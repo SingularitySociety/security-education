@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const incidentFirstResponseCourse: Course = {
   id: "incident-first-response",
-  title: "ウイルス感染や誤送信に気づいたら、まずすること",
+  title: "セキュリティの事故に気づいたら、まずすること",
   summary:
     "ウイルス感染・メールの誤送信・端末の紛失・アカウントの乗っ取りに気づいた直後に何をするか、通信を止める・電源・記録を残すの使い分けと、誰に何を報告するかを学びます。個人の場合の相談先も紹介します。",
   scenes: [
