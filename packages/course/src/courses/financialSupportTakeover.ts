@@ -336,7 +336,7 @@ export const financialSupportTakeoverCourse: Course = {
       ],
       correctChoiceId: "b",
       explanation:
-        "リアルタイムフィッシングでは、犯人が盗んだ情報ですぐ本物にログインし、届いたコードも偽サイトで聞き出して使います。",
+        "偽サイトにその場で入力させる手口では、犯人が盗んだ情報ですぐ本物にログインし、届いたコードも偽サイトで聞き出して使います。",
     },
     {
       id: "q5",
@@ -433,11 +433,11 @@ export const financialSupportTakeoverCourse: Course = {
     },
     {
       id: "q12",
-      prompt: "フィッシングによる乗っ取りへの備えとして、最も効果的なものはどれですか？",
+      prompt: "偽サイトを使った乗っ取りへの備えとして、最も効果的なものはどれですか？",
       choices: [
         { id: "a", label: "パスワードを、すべてのサービスで同じにして覚えやすくする" },
         { id: "b", label: "取引の通知はうるさいので、オフにしておく" },
-        { id: "c", label: "パスキーなど、フィッシングに強い認証が使えるなら設定する" },
+        { id: "c", label: "パスキーなど、偽サイトにだまされにくい認証が使えるなら設定する" },
         { id: "d", label: "SMSのリンクは、文面が丁寧なら開いてよい" },
       ],
       correctChoiceId: "c",

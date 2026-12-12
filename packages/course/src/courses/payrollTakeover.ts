@@ -422,7 +422,7 @@ export const payrollTakeoverCourse: Course = {
       id: "q13",
       prompt: "給与や人事のサイトのログインを守る方法として、偽の画面にだまされにくいのはどれですか？",
       choices: [
-        { id: "a", label: "パスキーのような、フィッシングに強い認証" },
+        { id: "a", label: "パスキーのような、偽サイトにだまされにくい認証" },
         { id: "b", label: "短く覚えやすいパスワードだけ" },
         { id: "c", label: "ほかのサービスと同じパスワード" },
         { id: "d", label: "確認コードを、同僚と共有しておく方法" },
