@@ -10,6 +10,7 @@ import { courses, voiceFileName } from "@security-education/course";
 import type { Course, Scene } from "@security-education/course";
 import { durationsFileName, type VoiceDurations } from "../src/voice.ts";
 import { isCourseReadings, readingProblem, readingsFileName, type CourseReadings } from "../src/readings.ts";
+import { sentenceTimingsFileName, type SentenceSpan, type SentenceTimings } from "../src/subtitles.ts";
 
 const run = promisify(execFile);
 
@@ -69,7 +70,25 @@ const joinWithGaps = (speeches: readonly Speech[]): Speech => {
   return { samples, sampleRate, texts: [], times: [] };
 };
 
-const synthesizeScene = async (katarite: Katarite, utterances: readonly string[], wavPath: string, workDir: string) => {
+// atempo shortens the whole scene evenly, so each sentence's place in the raw audio scales by the same factor.
+const sentenceSpans = (speeches: readonly Speech[]): SentenceSpan[] =>
+  speeches.reduce<{ spans: SentenceSpan[]; startSeconds: number }>(
+    ({ spans, startSeconds }, speech) => {
+      const endSeconds = startSeconds + speech.samples.length / speech.sampleRate;
+      const span = { startSeconds: startSeconds / NARRATION_TEMPO, endSeconds: endSeconds / NARRATION_TEMPO };
+      return { spans: [...spans, span], startSeconds: endSeconds + SENTENCE_GAP_SECONDS };
+    },
+    { spans: [], startSeconds: 0 },
+  ).spans;
+
+type SceneVoice = { seconds: number; spans: SentenceSpan[] };
+
+const synthesizeScene = async (
+  katarite: Katarite,
+  utterances: readonly string[],
+  wavPath: string,
+  workDir: string,
+): Promise<SceneVoice> => {
   const speeches: Speech[] = [];
   for (const utterance of utterances) {
     speeches.push(await katarite.speak(utterance));
@@ -87,18 +106,25 @@ const synthesizeScene = async (katarite: Katarite, utterances: readonly string[]
     String(SAMPLE_RATE_HZ),
     wavPath,
   ]);
-  return probeDurationSeconds(wavPath);
+  return { seconds: await probeDurationSeconds(wavPath), spans: sentenceSpans(speeches) };
 };
 
 const synthesizeCourse = async (katarite: Katarite, course: Course, workDir: string): Promise<void> => {
   const readings = await loadReadings(course);
   await mkdir(path.join(publicDir, path.dirname(voiceFileName(course.id, "x"))), { recursive: true });
   const durations: VoiceDurations = {};
+  const sentenceTimings: SentenceTimings = {};
   for (const scene of course.scenes) {
     const wavPath = path.join(publicDir, voiceFileName(course.id, scene.id));
-    durations[scene.id] = await synthesizeScene(katarite, readingsFor(readings, scene), wavPath, workDir);
+    const voice = await synthesizeScene(katarite, readingsFor(readings, scene), wavPath, workDir);
+    durations[scene.id] = voice.seconds;
+    sentenceTimings[scene.id] = voice.spans;
   }
   await writeFile(path.join(publicDir, durationsFileName(course.id)), `${JSON.stringify(durations, null, 2)}\n`);
+  await writeFile(
+    path.join(publicDir, sentenceTimingsFileName(course.id)),
+    `${JSON.stringify(sentenceTimings, null, 2)}\n`,
+  );
   const totalSeconds = Object.values(durations).reduce((sum, seconds) => sum + seconds, 0);
   console.log(`${course.id}: ${course.scenes.length} scenes, narration ${totalSeconds.toFixed(1)}s`);
 };

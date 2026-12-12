@@ -8,6 +8,7 @@
     "voice": "node scripts/generate-voice.ts",
     "render": "node scripts/render-all.ts",
     "og": "node scripts/render-og.ts",
+    "subtitles": "node scripts/generate-subtitles.ts",
     "readings:check": "node scripts/check-readings.ts",
     "readings:kana": "node scripts/readings-as-kana.ts",
     "typecheck": "tsc --noEmit"

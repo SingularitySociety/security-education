@@ -23,7 +23,7 @@ const firstDifference = (expected: string, actual: string): string => {
   return `differs at character ${at}: narration "…${around(expected)}…", reading "…${around(actual)}…"`;
 };
 
-const originalTextOf = (utterance: string): string => parse(utterance).texts.join("");
+export const originalTextOf = (utterance: string): string => parse(utterance).texts.join("");
 
 // A span is one word, so a long one means a whole phrase was given a single (likely wrong) reading.
 export const MAX_SPAN_CHARS = 16;
