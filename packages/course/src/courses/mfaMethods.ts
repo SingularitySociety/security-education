@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const mfaMethodsCourse: Course = {
   id: "mfa-methods",
-  title: "二要素認証の種類と選び方",
+  title: "ログインの二段階確認（二要素認証）の種類と選び方",
   summary:
     "SMSのコードを偽サイトで奪われる架空の例から始め、メールやSMSのコード、認証アプリ、パスキーの強さと弱さを比べ、承認通知の連打やSIMの乗っ取りの手口、被害のあとの連絡と認証の立て直しまで学びます。",
   scenes: [

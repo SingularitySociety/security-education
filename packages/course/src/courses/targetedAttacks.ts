@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const targetedAttacksCourse: Course = {
   id: "targeted-attacks",
-  title: "標的型攻撃と機密情報の守り方",
+  title: "特定の会社を狙う攻撃と、機密情報の守り方",
   summary:
     "特定の組織を狙って機密情報を盗む標的型攻撃の手口と、機密情報を必要な人だけに見せる扱い方、侵入に気づいたときの動き方を学びます。",
   scenes: [

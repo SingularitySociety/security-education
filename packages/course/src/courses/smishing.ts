@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const smishingCourse: Course = {
   id: "smishing",
-  title: "SMSのスミッシング",
+  title: "偽ショートメール（SMS）による詐欺",
   summary:
     "スマホに届くSMSから偽サイトや偽アプリへ誘導される流れを架空の例で見たうえで、宅配の不在通知や料金未払い、税務署などの公的機関を装う手口、だまされたかもしれないと気づく手がかり、偽アプリを入れてしまったときの動き方、QRコードの貼り替えや「返金」を装うQRコードへの対策を学びます。",
   scenes: [

@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const incidentReportingCourse: Course = {
   id: "incident-reporting",
-  title: "インシデントの報告・本人通知・公表",
+  title: "情報漏えいが起きたときの報告・本人への通知・公表",
   summary:
     "個人情報の漏えいなどが起きたとき、会社やお店が、個人情報保護委員会への速報と確報、本人への通知、公表、警察や取引先への連絡を、いつまでに何を伝えて進めるかを学びます。ランサムウェアなどの被害で使える、共通の報告様式も紹介します。個人事業の場合や、通知を受け取る側の注意も紹介します。",
   scenes: [

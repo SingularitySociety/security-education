@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const phishingCourse: Course = {
   id: "phishing",
-  title: "メールのフィッシング",
+  title: "偽メールで偽サイトに誘う詐欺",
   summary:
     "偽のメールがどうやって届くかを架空の例で見たうえで、本物のふりをしたメールの見抜き方、だまされないための習慣、だまされたかもしれないと気づく手がかり、開いたり入力したりしてしまった後の動き方を学びます。",
   scenes: [

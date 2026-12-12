@@ -2,7 +2,7 @@ import type { Course } from "../types.ts";
 
 export const realtimePhishingCourse: Course = {
   id: "realtime-phishing",
-  title: "QRコード・検索広告から始まる、リアルタイムのフィッシング",
+  title: "QRコードや検索広告から偽サイトに誘い、確認コードまで盗む詐欺",
   summary:
     "QRコードや検索結果の広告、偽のサポート電話から偽サイトに誘われる流れを架空の例で見たうえで、入力したパスワードと確認コードをその場で本物のサイトに使う仕組み、入口を決めておく習慣、だまされたかもしれないと気づく手がかり、入力してしまったあとに止めるもの・変えるもの・連絡する先を学びます。",
   scenes: [
