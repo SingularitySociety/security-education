@@ -147,6 +147,10 @@ describe("isSentenceTimings", () => {
       { a: [{ startSeconds: -1, endSeconds: 1 }] },
       { a: [{ startSeconds: 0 }] },
       { a: [null] },
+      { a: [{ startSeconds: 0, endSeconds: Infinity }] },
+      { a: [{ startSeconds: Infinity, endSeconds: Infinity }] },
+      { a: [{ startSeconds: 0, endSeconds: NaN }] },
+      JSON.parse('{"a":[{"startSeconds":0,"endSeconds":1e309}]}'),
     ].forEach((value) => assert.equal(isSentenceTimings(value), false, JSON.stringify(value)));
   });
 });

@@ -30,6 +30,7 @@ const isSentenceSpan = (value: unknown): value is SentenceSpan =>
   "endSeconds" in value &&
   typeof value.startSeconds === "number" &&
   typeof value.endSeconds === "number" &&
+  Number.isFinite(value.endSeconds) &&
   value.startSeconds >= 0 &&
   value.endSeconds > value.startSeconds;
 

@@ -1,0 +1,63 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { courses, subtitleFileName, videoDurationSeconds } from "../packages/course/src/index.ts";
+import type { SubtitleFormat } from "../packages/course/src/index.ts";
+import { formatSrt, formatVtt, MAX_CUE_CHARS } from "../packages/video/src/subtitles.ts";
+import type { SubtitleCue } from "../packages/video/src/subtitles.ts";
+
+const webPublicDir = fileURLToPath(new URL("../packages/web/public/", import.meta.url));
+const SRT_BLOCK = /^(\d+)\n(\d{2}):(\d{2}):(\d{2}),(\d{3}) --> (\d{2}):(\d{2}):(\d{2}),(\d{3})\n([^\n]+)$/;
+const SECONDS_PER_HOUR = 3600;
+const SECONDS_PER_MINUTE = 60;
+const MS_PER_SECOND = 1000;
+
+const readSubtitle = (courseId: string, format: SubtitleFormat): string =>
+  readFileSync(`${webPublicDir}${subtitleFileName(courseId, format)}`, "utf8");
+
+const secondsOf = (hours: string, minutes: string, seconds: string, ms: string): number =>
+  Number(hours) * SECONDS_PER_HOUR +
+  Number(minutes) * SECONDS_PER_MINUTE +
+  Number(seconds) +
+  Number(ms) / MS_PER_SECOND;
+
+const parseSrtBlock = (block: string, index: number): SubtitleCue => {
+  const match = SRT_BLOCK.exec(block);
+  assert.ok(match, `malformed SRT block ${index + 1}: ${JSON.stringify(block)}`);
+  const [, number, sh = "", sm = "", ss = "", sms = "", eh = "", em = "", es = "", ems = "", text = ""] = match;
+  assert.equal(Number(number), index + 1);
+  return { startSeconds: secondsOf(sh, sm, ss, sms), endSeconds: secondsOf(eh, em, es, ems), text };
+};
+
+const parseSrt = (content: string): SubtitleCue[] =>
+  content === "" ? [] : content.replace(/\n$/, "").split("\n\n").map(parseSrtBlock);
+
+const assertCuesMoveForward = (courseId: string, cues: readonly SubtitleCue[]): void =>
+  cues.forEach((cue, index) => {
+    const previousEnd = cues[index - 1]?.endSeconds ?? 0;
+    assert.ok(cue.startSeconds >= previousEnd, `${courseId} cue ${index + 1} starts before the previous one ends`);
+    assert.ok(cue.endSeconds > cue.startSeconds, `${courseId} cue ${index + 1} is empty in time`);
+    assert.ok(cue.text.trim().length > 0, `${courseId} cue ${index + 1} has no text`);
+    assert.ok([...cue.text].length <= MAX_CUE_CHARS, `${courseId} cue ${index + 1} is too long`);
+  });
+
+describe("committed subtitle files", () => {
+  courses.forEach((course) => {
+    it(`${course.id}: SRT is well formed and the VTT carries the same cues`, () => {
+      const srt = readSubtitle(course.id, "srt");
+      const cues = parseSrt(srt);
+      assert.ok(cues.length > 0);
+      assert.equal(formatSrt(cues), srt);
+      assert.equal(formatVtt(cues), readSubtitle(course.id, "vtt"));
+      assertCuesMoveForward(course.id, cues);
+    });
+
+    it(`${course.id}: the last cue ends within the video`, () => {
+      const duration = videoDurationSeconds(course.id);
+      assert.ok(duration !== undefined, course.id);
+      const lastEnd = parseSrt(readSubtitle(course.id, "srt")).at(-1)?.endSeconds ?? 0;
+      assert.ok(lastEnd <= duration, `${course.id}: ${lastEnd} > ${duration}`);
+    });
+  });
+});
