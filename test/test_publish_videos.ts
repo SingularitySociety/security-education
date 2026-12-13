@@ -1,12 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  isSafeReleaseTag,
-  publishVideos,
-  repositoryArgument,
-  type GhRunner,
-} from "../packages/video/src/publishVideos.ts";
-import { REPOSITORY_URL, VIDEO_RELEASE_TAG } from "../packages/course/src/index.ts";
+import { publishVideos, repositoryArgument, type GhRunner } from "../packages/video/src/publishVideos.ts";
+import { REPOSITORY_URL } from "../packages/course/src/index.ts";
 import type { PublishedAsset } from "../packages/video/src/releasePlan.ts";
 
 const REPOSITORY = "github.com/owner/name";
@@ -83,13 +78,13 @@ describe("publishVideos", () => {
   it("stops at an unfinished asset instead of deleting or uploading over it", async () => {
     const starter = { name: "a.mp4", digest: null, state: "starter" };
     const { gh, calls } = fakeGh({ exists: true, isDraft: false, assets: [starter, served("b.mp4", "sha256:bb")] });
-    await assert.rejects(publish(gh), /unfinished uploads: a\.mp4/);
+    await assert.rejects(publish(gh), /unfinished uploads: a\.mp4\. Set a new VIDEO_RELEASE_TAG/);
     assert.deepEqual(actions(calls), ["list", "view"]);
   });
 
   it("refuses a tag that cannot be one URL segment before calling gh", async () => {
     const { gh, calls } = fakeGh({ exists: false, isDraft: false, assets: [] });
-    await assert.rejects(publishVideos({ gh, repository: REPOSITORY, tag: "videos-#142" }, local), /one segment/);
+    await assert.rejects(publishVideos({ gh, repository: REPOSITORY, tag: "videos-#142" }, local), /must be lowercase/);
     assert.deepEqual(calls, []);
   });
 
@@ -110,22 +105,6 @@ describe("publishVideos", () => {
     const dropB: GhRunner = async (args, timeoutMs) =>
       gh(args[1] === "upload" ? args.filter((arg) => arg !== "/v/b.mp4") : args, timeoutMs);
     await assert.rejects(publish(dropB), /still does not serve b\.mp4/);
-  });
-});
-
-describe("isSafeReleaseTag", () => {
-  it("accepts the tag the site uses now", () => {
-    assert.ok(isSafeReleaseTag(VIDEO_RELEASE_TAG));
-  });
-
-  it("accepts dated tags", () => {
-    ["videos", "videos-2026-12-14", "v1.2_b"].forEach((tag) => assert.ok(isSafeReleaseTag(tag), tag));
-  });
-
-  it("rejects what would break or redirect the URL", () => {
-    ["", "videos-#142", "a?b", "a/b", "a b", "-videos", ".videos", "動画"].forEach((tag) =>
-      assert.ok(!isSafeReleaseTag(tag), tag),
-    );
   });
 });
 

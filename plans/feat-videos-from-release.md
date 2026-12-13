@@ -14,7 +14,7 @@ Part of #142
 - `packages/web/src/views/CourseView.vue`：動画の `src` を `videoUrl` にする。字幕は今までどおり Pages から読む。読み込めなかったときの案内を、開き直しを勧める文にして `role="alert"` を付ける
 - 字幕：`subtitleFileName` を `subtitles/<VIDEO_RELEASE_TAG>/<id>.<形式>` にし、今の字幕を `subtitles/videos/` に移す。字幕は Pages から読むので、公開前から開いていたタブ（前のタグの動画を再生し続ける）が新しい字幕を読んでずれないよう、タグごとのフォルダに分けて前のフォルダを残す。Release に字幕を置く案は、Release が他のサイトからの読み込みを許す見出し（`Access-Control-Allow-Origin`）を返さず、字幕を読み込めないので採らない
 - `.github/workflows/pages.yml`：Release から mp4 を取り込む手順と容量検査をやめる
-- `video:publish`（`packages/video/scripts/publish-videos.ts`）：`VIDEO_RELEASE_TAG` の Release を作り、足りない mp4 だけを上げ、全講座ぶんが同じ中身でそろったかを SHA-256 で確かめる。配信中のファイルと中身が違うとき、上げかけ（GitHub が途中で失敗したときに残すファイル）があるときは、何も消さず上げずに止まる（同時に走る別の公開が上げ終えたファイルを消さないため。上げかけを消すのは人の判断）。どの `gh` 呼び出しも `REPOSITORY_URL` のリポジトリにホスト名ごと固定し、下書きの Release は断る。タグは URL の一区切りに収まる文字だけにする（判断は `packages/video/src/releasePlan.ts`、手順は `packages/video/src/publishVideos.ts`。`gh` を差し替えてテストする）
+- `video:publish`（`packages/video/scripts/publish-videos.ts`）：`VIDEO_RELEASE_TAG` の Release を作り、足りない mp4 だけを上げ、全講座ぶんが同じ中身でそろったかを SHA-256 で確かめる。配信中のファイルと中身が違うとき、上げかけ（GitHub が途中で失敗したときに残すファイル）があるときは、何も消さず上げずに止まる（同時に走る別の公開が上げ終えたファイルを消さないため。上げかけが残ったら新しいタグで作り直す）。どの `gh` 呼び出しも `REPOSITORY_URL` のリポジトリにホスト名ごと固定し、下書きの Release は断る。タグは URL の一区切りに収まる小文字の文字だけにする（大文字小文字だけ違うタグが macOS で同じ字幕フォルダにならないように。字幕の書き出しと公開の両方で確かめる）（判断は `packages/video/src/releasePlan.ts`、手順は `packages/video/src/publishVideos.ts`。`gh` を差し替えてテストする）
 - `README.md`：公開の手順を書き直す
 - テスト：`test/test_video_url.ts`（サイトが求める名前と描き出しで付く名前の一致、一講座ぶんの完全なアドレス）、`test/test_release_plan.ts`、`test/test_publish_videos.ts`
 

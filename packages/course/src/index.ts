@@ -184,6 +184,12 @@ export const REPOSITORY_URL = "https://github.com/SingularitySociety/security-ed
 // a new tag, switched in the same commit as its subtitles and durations, so a publish never replaces a file in use.
 export const VIDEO_RELEASE_TAG = "videos";
 
+// One URL path segment (`#`, `?` or `/` would cut or move the address), and lowercase so two tags cannot share one
+// subtitle folder on a case-insensitive disk.
+const SAFE_RELEASE_TAG = /^[a-z0-9][a-z0-9._-]*$/;
+
+export const isSafeReleaseTag = (tag: string): boolean => SAFE_RELEASE_TAG.test(tag);
+
 export const VIDEO_RELEASE_URL = `${REPOSITORY_URL}/releases/download/${VIDEO_RELEASE_TAG}/`;
 
 export const videoUrl = (courseId: string): string => `${VIDEO_RELEASE_URL}${courseId}.mp4`;

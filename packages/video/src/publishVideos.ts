@@ -1,3 +1,4 @@
+import { isSafeReleaseTag } from "@security-education/course";
 import { planRelease, unmatchedFiles, type LocalVideo, type PublishedAsset } from "./releasePlan.ts";
 
 /** Runs `gh` with the given arguments and returns its standard output. */
@@ -66,14 +67,10 @@ const conflictMessage = (tag: string, conflicts: readonly string[]): string =>
   `Release ${tag} already serves different ${conflicts.join(", ")}. ` +
   "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts and publish again.";
 
+// Deleting an unfinished upload by hand could remove a file another publish has just finished, so only a new tag is offered.
 const unfinishedMessage = (tag: string, unfinished: readonly string[]): string =>
-  `Release ${tag} has unfinished uploads: ${unfinished.join(", ")}. Once no other publish is running, ` +
-  `delete them with \`gh release delete-asset ${tag} <name>\` and publish again, or use a new VIDEO_RELEASE_TAG.`;
-
-// Anything but a plain path segment would end the URL early (`#`, `?`) or move it to another folder (`/`).
-const SAFE_RELEASE_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
-
-export const isSafeReleaseTag = (tag: string): boolean => SAFE_RELEASE_TAG.test(tag);
+  `Release ${tag} has unfinished uploads: ${unfinished.join(", ")}. ` +
+  "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts, render the subtitles for it and publish again.";
 
 /** `gh --repo` form of a repository web address, host included. */
 export const repositoryArgument = (repositoryUrl: string): string => {
@@ -83,7 +80,8 @@ export const repositoryArgument = (repositoryUrl: string): string => {
 
 /** Uploads what the release lacks, never replacing a served asset, then checks the release serves every local file. */
 export const publishVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<void> => {
-  if (!isSafeReleaseTag(target.tag)) throw new Error(`Release tag "${target.tag}" cannot be one segment of a URL`);
+  if (!isSafeReleaseTag(target.tag))
+    throw new Error(`Release tag "${target.tag}" must be lowercase letters, digits, ".", "_" or "-"`);
   if (!(await releaseExists(target))) await createRelease(target);
   const plan = planRelease(local, (await viewRelease(target)).assets);
   if (plan.conflicts.length > 0) throw new Error(conflictMessage(target.tag, plan.conflicts));

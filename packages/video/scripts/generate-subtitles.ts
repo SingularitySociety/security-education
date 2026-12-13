@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { courses, subtitleFileName } from "@security-education/course";
+import { courses, isSafeReleaseTag, subtitleFileName, VIDEO_RELEASE_TAG } from "@security-education/course";
 import type { Course } from "@security-education/course";
 import { isCourseReadings, originalTextOf, readingsFileName } from "../src/readings.ts";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "../src/drama.ts";
@@ -67,6 +67,8 @@ const writeSubtitles = async (course: Course): Promise<void> => {
 };
 
 const main = async (): Promise<void> => {
+  if (!isSafeReleaseTag(VIDEO_RELEASE_TAG))
+    throw new Error(`VIDEO_RELEASE_TAG "${VIDEO_RELEASE_TAG}" is not a safe tag`);
   const requested = process.argv.slice(2);
   const targets = courses.filter((course) => requested.length === 0 || requested.includes(course.id));
   for (const course of targets) {
