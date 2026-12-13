@@ -28,6 +28,7 @@ const run = promisify(execFile);
 const SAMPLE_RATE_HZ = 48000;
 const AVATAR_HEIGHT_PX = 820;
 const TTS_TIMEOUT_MS = 60_000;
+const AVATAR_TIMEOUT_MS = 120_000;
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(packageDir, "public");
 const ttsCacheDir = path.join(packageDir, ".drama-tts-cache");
@@ -162,7 +163,7 @@ const renderActor = async (
   const { score, audio } = await compileActor(script, layout.durationSeconds);
   const voicePath = path.join(outDir, `${actor.id}.voice.wav`);
   await writeFile(voicePath, toWav(audio));
-  const avatar = await loadAvatar(actor.avatarUrl);
+  const avatar = await withTimeout(loadAvatar(actor.avatarUrl), AVATAR_TIMEOUT_MS, `avatar ${actor.avatarUrl}`);
   const width = Math.round((AVATAR_HEIGHT_PX * avatarAspect(avatar.rig, 0)) / 2) * 2;
   const file = `${actor.id}.webm`;
   const out = path.join(outDir, file);
