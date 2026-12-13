@@ -1,12 +1,13 @@
 import type { CodeLine, CodeScene } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
 import { useFadeUp, useIsShown } from "./motion.ts";
+import { Heading } from "./Heading.tsx";
 
 const CODE_FONT_SIZE_PX = 26;
 
 const markStyle = {
-  bad: { backgroundColor: "rgba(244, 63, 94, 0.22)", borderLeft: `6px solid ${theme.danger}` },
+  bad: { backgroundColor: "rgba(244, 63, 94, 0.28)", borderLeft: `6px solid ${theme.danger}` },
   good: { backgroundColor: "rgba(34, 197, 94, 0.2)", borderLeft: `6px solid ${theme.safe}` },
 } as const;
 
@@ -26,8 +27,29 @@ const CodeLineView = ({ line, markFrame }: { line: CodeLine; markFrame: number }
   );
 };
 
+const WINDOW_DOT_COLORS = ["#f87171", "#fbbf24", "#34d399"] as const;
+
+const WindowBar = ({ language }: { language: string }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 22px 16px" }}>
+    {WINDOW_DOT_COLORS.map((color) => (
+      <div key={color} style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: color }} />
+    ))}
+    <span style={{ marginLeft: 14, fontSize: 22, color: "#94a3b8" }}>{language}</span>
+  </div>
+);
+
 const NoteRow = ({ text, startFrame }: { text: string; startFrame: number }) => (
-  <div style={{ ...useFadeUp(startFrame), fontSize: 36, lineHeight: 1.4, display: "flex", gap: 16 }}>
+  <div
+    style={{
+      ...cardStyle,
+      ...useFadeUp(startFrame),
+      padding: "22px 28px",
+      fontSize: 34,
+      lineHeight: 1.45,
+      display: "flex",
+      gap: 16,
+    }}
+  >
     <span style={{ color: theme.accent, fontWeight: 800 }}>▶</span>
     <span>{text}</span>
   </div>
@@ -37,14 +59,16 @@ export const CodeSceneView = ({ scene, narrationFrames }: { scene: CodeScene; na
   const markFrame = revealFrame(0, scene.notes.length + 1, narrationFrames);
   return (
     <div>
-      <div style={{ ...useFadeUp(0), fontSize: 64, fontWeight: 800, marginBottom: 40 }}>{scene.heading}</div>
+      <Heading text={scene.heading} fontSize={64} marginBottom={40} />
       <div style={{ display: "flex", gap: 56, alignItems: "flex-start" }}>
         <div
           style={{
             ...useFadeUp(0),
             flex: 2,
-            backgroundColor: theme.surface,
-            borderRadius: 20,
+            backgroundColor: theme.codeBackground,
+            color: theme.codeText,
+            borderRadius: theme.radius,
+            boxShadow: theme.shadow,
             padding: "20px 0",
             fontFamily: "Menlo, monospace",
             fontSize: CODE_FONT_SIZE_PX,
@@ -52,7 +76,7 @@ export const CodeSceneView = ({ scene, narrationFrames }: { scene: CodeScene; na
             overflow: "hidden",
           }}
         >
-          <div style={{ padding: "0 22px 12px", fontSize: 24, color: theme.textMuted }}>{scene.language}</div>
+          <WindowBar language={scene.language} />
           {scene.lines.map((line, index) => (
             <CodeLineView key={`${index}-${line.text}`} line={line} markFrame={markFrame} />
           ))}

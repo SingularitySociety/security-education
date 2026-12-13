@@ -4,3 +4,8 @@ dist/
 packages/video/public/voice/
 packages/web/public/videos/
 out/
+packages/video/public/drama/
+packages/video/public/sfx/*.wav
+packages/video/public/sfx/*.timing.json
+packages/video/.drama-tts-cache/
+packages/video/.env

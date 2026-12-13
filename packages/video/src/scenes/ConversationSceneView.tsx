@@ -7,7 +7,9 @@ import {
 } from "@security-education/course";
 import { theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
-import { useFadeUp } from "./motion.ts";
+import { useFadeUp, usePop } from "./motion.ts";
+import { Icon } from "./Icon.tsx";
+import type { IconName } from "../iconRules.ts";
 import { RedFlagList, redFlagStartFrames } from "./RedFlags.tsx";
 
 const PHONE_WIDTH_PX = 640;
@@ -38,8 +40,33 @@ const MessageBubble = ({ message, startFrame }: { message: ConversationMessage; 
   </div>
 );
 
+const channelIcon: Record<ConversationScene["channel"], IconName> = {
+  phone: "phone",
+  chat: "message",
+  video: "computer",
+};
+
+const ContactAvatar = ({ scene }: { scene: ConversationScene }) => (
+  <div
+    style={{
+      ...usePop(0),
+      width: 104,
+      height: 104,
+      margin: "4px auto 10px",
+      borderRadius: 52,
+      background: `linear-gradient(135deg, ${theme.accent}, ${theme.accentSoft})`,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <Icon name={channelIcon[scene.channel]} size={56} color={theme.onColor} />
+  </div>
+);
+
 const ContactHeader = ({ scene }: { scene: ConversationScene }) => (
   <div style={{ textAlign: "center", borderBottom: "2px solid #d1d5db", paddingBottom: 12 }}>
+    <ContactAvatar scene={scene} />
     <div style={{ fontSize: 24, color: "#6b7280" }}>{channelLabel[scene.channel]}</div>
     <div style={{ fontSize: 30, fontWeight: 800, marginTop: 2 }}>{scene.contactName}</div>
     <div style={{ fontSize: 24, color: "#6b7280", marginTop: 4 }}>{scene.contactDetail}</div>
@@ -65,7 +92,8 @@ export const ConversationSceneView = ({
           width: PHONE_WIDTH_PX,
           height: PHONE_HEIGHT_PX,
           borderRadius: 64,
-          border: `14px solid ${theme.surfaceRaised}`,
+          border: `14px solid ${theme.device}`,
+          boxShadow: theme.shadow,
           backgroundColor: "#f9fafb",
           color: theme.paperText,
           padding: "28px 24px",

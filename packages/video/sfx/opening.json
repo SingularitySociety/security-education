@@ -1,0 +1,31 @@
+{
+  "format": "jinglescript/1",
+  "title": "course opening",
+  "tempo": 116,
+  "length": { "seconds": 5.5 },
+  "cues": { "title": { "seconds": 1.6 } },
+  "tracks": [
+    { "instrument": "riser", "gain": -6, "notes": [{ "end": "title", "variant": "tone", "len": { "seconds": 1.5 } }] },
+    { "instrument": "impact", "gain": -4, "notes": [{ "at": "title", "variant": "soft", "vel": 0.8 }] },
+    {
+      "instrument": "electricpiano",
+      "pedal": [{ "at": "title", "until": "title+6" }],
+      "notes": [
+        { "at": "title", "pitch": ["A2", "E3", "B3", "C4", "E4"], "len": 1, "vel": 0.55 },
+        { "at": "title+2", "pitch": ["F2", "C3", "A3", "C4", "G4"], "len": 1, "vel": 0.5 },
+        { "at": "title+4", "pitch": ["E2", "B2", "G#3", "B3", "E4"], "len": 1, "vel": 0.5 }
+      ]
+    },
+    {
+      "instrument": "glockenspiel",
+      "gain": -9,
+      "notes": [
+        { "at": "title", "pitch": "E6", "vel": 0.5 },
+        { "at": "title+0.5", "pitch": "B5", "vel": 0.4 },
+        { "at": "title+1", "pitch": "C6", "vel": 0.4 },
+        { "at": "title+2", "pitch": "A5", "vel": 0.4 },
+        { "at": "title+4", "pitch": "G#5", "vel": 0.4 }
+      ]
+    }
+  ]
+}

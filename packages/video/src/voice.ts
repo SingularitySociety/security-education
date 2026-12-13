@@ -9,6 +9,8 @@ export const isVoiceDurations = (value: unknown): value is VoiceDurations =>
   Object.values(value).every((seconds) => typeof seconds === "number" && Number.isFinite(seconds) && seconds > 0);
 
 export const VIDEO_FPS = 30;
+// Kokoro speaks about a quarter slower than the narration pace the videos were timed for.
+export const NARRATION_TEMPO = 1.25;
 export const SCENE_LEAD_IN_FRAMES = 12;
 export const SCENE_TAIL_FRAMES = 24;
 

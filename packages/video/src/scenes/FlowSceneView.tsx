@@ -1,42 +1,77 @@
 import type { FlowScene, FlowStep } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme, tint } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
-import { useFadeUp } from "./motion.ts";
+import { useFadeUp, useGrow, usePop } from "./motion.ts";
+import { Heading } from "./Heading.tsx";
+import { IconTile } from "./Icon.tsx";
+import { iconFor } from "../iconRules.ts";
 
+const CONNECTOR_GROW_FRAMES = 14;
 const toneColor = { normal: theme.accent, danger: theme.danger, safe: theme.safe } as const;
 
-const StepBox = ({ step, startFrame }: { step: FlowStep; startFrame: number }) => (
+const StepNumber = ({ number, color, startFrame }: { number: number; color: string; startFrame: number }) => (
   <div
     style={{
-      ...useFadeUp(startFrame),
-      flex: 1,
-      minWidth: 0,
-      backgroundColor: theme.surface,
-      borderTop: `8px solid ${toneColor[step.tone]}`,
-      borderRadius: 16,
-      padding: "24px 22px",
+      ...usePop(startFrame),
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      backgroundColor: color,
+      color: theme.onColor,
+      fontSize: 26,
+      fontWeight: 800,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
     }}
   >
-    <div style={{ fontSize: 34, fontWeight: 800, color: toneColor[step.tone] }}>{step.label}</div>
-    <div style={{ fontSize: 28, lineHeight: 1.45, marginTop: 12, color: theme.text }}>{step.detail}</div>
+    {number}
   </div>
 );
 
-const Arrow = ({ startFrame }: { startFrame: number }) => (
-  <div style={{ ...useFadeUp(startFrame), flex: "none", alignSelf: "center", fontSize: 44, color: theme.textMuted }}>
-    →
-  </div>
-);
+const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number; startFrame: number }) => {
+  const color = toneColor[step.tone];
+  return (
+    <div
+      style={{
+        ...cardStyle,
+        ...useFadeUp(startFrame),
+        flex: 1,
+        minWidth: 0,
+        padding: "36px 24px 32px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        gap: 22,
+        background: `linear-gradient(180deg, ${tint(color, 0.08)} 0%, ${theme.surface} 45%)`,
+      }}
+    >
+      <StepNumber number={number} color={color} startFrame={startFrame} />
+      <IconTile name={iconFor(step.label, step.detail)} size={150} color={color} />
+      <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35 }}>{step.label}</div>
+    </div>
+  );
+};
+
+const Connector = ({ startFrame }: { startFrame: number }) => {
+  const grow = useGrow(startFrame, CONNECTOR_GROW_FRAMES);
+  return (
+    <div style={{ flex: "none", width: 36, alignSelf: "center", display: "flex", alignItems: "center" }}>
+      <div style={{ width: `${grow * 100}%`, height: 6, borderRadius: 3, backgroundColor: tint(theme.text, 0.18) }} />
+    </div>
+  );
+};
 
 export const FlowSceneView = ({ scene, narrationFrames }: { scene: FlowScene; narrationFrames: number }) => (
   <div>
-    <div style={{ ...useFadeUp(0), fontSize: 72, fontWeight: 800, marginBottom: 64 }}>{scene.heading}</div>
-    <div style={{ display: "flex", gap: 18, alignItems: "stretch" }}>
+    <Heading text={scene.heading} />
+    <div style={{ display: "flex", alignItems: "stretch" }}>
       {scene.steps.map((step, index) => {
         const startFrame = revealFrame(index, scene.steps.length, narrationFrames);
         return [
-          index > 0 ? <Arrow key={`arrow-${step.label}`} startFrame={startFrame} /> : null,
-          <StepBox key={step.label} step={step} startFrame={startFrame} />,
+          index > 0 ? <Connector key={`connector-${step.label}`} startFrame={startFrame} /> : null,
+          <StepCard key={step.label} step={step} number={index + 1} startFrame={startFrame} />,
         ];
       })}
     </div>

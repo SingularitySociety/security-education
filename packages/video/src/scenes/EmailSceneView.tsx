@@ -1,5 +1,5 @@
 import type { EmailScene } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme } from "../theme.ts";
 import { useFadeUp } from "./motion.ts";
 import { Highlight, RedFlagList, redFlagStartFrames } from "./RedFlags.tsx";
 
@@ -12,9 +12,8 @@ export const EmailSceneView = ({ scene, narrationFrames }: { scene: EmailScene; 
         style={{
           ...useFadeUp(0),
           flex: 3,
-          backgroundColor: theme.paper,
+          ...cardStyle,
           color: theme.paperText,
-          borderRadius: 24,
           padding: 48,
           display: "flex",
           flexDirection: "column",

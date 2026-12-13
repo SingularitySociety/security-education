@@ -1,16 +1,59 @@
 import type { TitleScene } from "@security-education/course";
-import { theme } from "../theme.ts";
-import { useFadeUp } from "./motion.ts";
+import { theme, tint } from "../theme.ts";
+import { useFadeUp, useGrow, usePop } from "./motion.ts";
 
 const SUBTITLE_DELAY_FRAMES = 15;
+const BADGE_DELAY_FRAMES = 4;
+const LINE_DELAY_FRAMES = 10;
+const LINE_GROW_FRAMES = 30;
+const LINE_WIDTH_PX = 320;
 
 export const TitleSceneView = ({ scene }: { scene: TitleScene }) => {
-  const titleStyle = useFadeUp(0);
-  const subtitleStyle = useFadeUp(SUBTITLE_DELAY_FRAMES);
+  const line = useGrow(LINE_DELAY_FRAMES, LINE_GROW_FRAMES);
   return (
-    <div style={{ textAlign: "center" }}>
-      <div style={{ ...titleStyle, fontSize: 120, fontWeight: 800 }}>{scene.title}</div>
-      <div style={{ ...subtitleStyle, marginTop: 40, fontSize: 52, color: theme.accent }}>{scene.subtitle}</div>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <div
+        style={{
+          ...usePop(BADGE_DELAY_FRAMES),
+          padding: "12px 32px",
+          borderRadius: 999,
+          backgroundColor: tint(theme.accent, 0.1),
+          color: theme.accent,
+          fontSize: 30,
+          fontWeight: 800,
+          letterSpacing: 4,
+          marginBottom: 40,
+        }}
+      >
+        セキュリティ講座
+      </div>
+      <div
+        style={{
+          ...useFadeUp(0),
+          fontSize: 124,
+          fontWeight: 900,
+          letterSpacing: 2,
+          backgroundImage: `linear-gradient(100deg, ${theme.text} 30%, ${theme.accent} 75%, ${theme.accentSoft})`,
+          backgroundClip: "text",
+          WebkitBackgroundClip: "text",
+          color: "transparent",
+          paddingBottom: 8,
+        }}
+      >
+        {scene.title}
+      </div>
+      <div
+        style={{
+          width: LINE_WIDTH_PX * line,
+          height: 10,
+          borderRadius: 5,
+          marginTop: 28,
+          background: `linear-gradient(90deg, ${theme.accent}, ${theme.accentSoft})`,
+        }}
+      />
+      <div style={{ ...useFadeUp(SUBTITLE_DELAY_FRAMES), marginTop: 40, fontSize: 52, color: theme.textMuted }}>
+        {scene.subtitle}
+      </div>
     </div>
   );
 };

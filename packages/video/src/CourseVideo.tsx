@@ -1,14 +1,48 @@
-import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile } from "remotion";
+import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile, useVideoConfig } from "remotion";
 import { findCourse, voiceFileName } from "@security-education/course";
 import type { Course, Scene } from "@security-education/course";
+import type { DramaManifest } from "./drama.ts";
+import { findDrama } from "./dramas/index.ts";
+import { SFX_VOLUME, sceneSoundCues, sfxFileName } from "./sfx.ts";
 import { theme } from "./theme.ts";
 import { SCENE_LEAD_IN_FRAMES, SCENE_TAIL_FRAMES } from "./voice.ts";
+import { Backdrop } from "./scenes/Backdrop.tsx";
+import { DramaSceneView } from "./scenes/DramaSceneView.tsx";
 import { SceneShell } from "./scenes/SceneShell.tsx";
 import { SceneView } from "./scenes/SceneView.tsx";
+
+export type TrialExtras = { dramaFrames: number; manifest: DramaManifest };
 
 export type CourseVideoProps = {
   courseId: string;
   sceneFrames: number[];
+  trial?: TrialExtras;
+};
+
+const SceneSoundEffects = ({
+  scene,
+  index,
+  narrationFrames,
+}: {
+  scene: Scene;
+  index: number;
+  narrationFrames: number;
+}) => {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {sceneSoundCues(scene, index, narrationFrames, fps).map((cue) => (
+        <Sequence
+          key={`${cue.effect}-${cue.fromFrame}`}
+          from={cue.fromFrame}
+          durationInFrames={cue.durationFrames}
+          layout="none"
+        >
+          <Html5Audio src={staticFile(sfxFileName(cue.effect))} volume={SFX_VOLUME[cue.effect]} />
+        </Sequence>
+      ))}
+    </>
+  );
 };
 
 const SceneWithVoice = ({
@@ -16,11 +50,13 @@ const SceneWithVoice = ({
   scene,
   index,
   frames,
+  soundEffects,
 }: {
   course: Course;
   scene: Scene;
   index: number;
   frames: number;
+  soundEffects: boolean;
 }) => {
   const narrationFrames = frames - SCENE_LEAD_IN_FRAMES - SCENE_TAIL_FRAMES;
   return (
@@ -29,19 +65,39 @@ const SceneWithVoice = ({
       <Sequence from={SCENE_LEAD_IN_FRAMES} layout="none">
         <Html5Audio src={staticFile(voiceFileName(course.id, scene.id))} />
       </Sequence>
+      {soundEffects ? <SceneSoundEffects scene={scene} index={index} narrationFrames={narrationFrames} /> : null}
     </SceneShell>
   );
 };
 
-export const CourseVideo = ({ courseId, sceneFrames }: CourseVideoProps) => {
+const TrialDrama = ({ courseId, trial }: { courseId: string; trial: TrialExtras }) => {
+  const { fps } = useVideoConfig();
+  const drama = findDrama(courseId);
+  if (!drama) throw new Error(`No drama for ${courseId}`);
+  return <DramaSceneView drama={drama} manifest={trial.manifest} fps={fps} />;
+};
+
+export const CourseVideo = ({ courseId, sceneFrames, trial }: CourseVideoProps) => {
   const course = findCourse(courseId);
   if (!course) throw new Error(`Unknown course: ${courseId}`);
   return (
     <AbsoluteFill style={{ backgroundColor: theme.background, fontFamily: theme.fontFamily, color: theme.text }}>
+      <Backdrop />
       <Series>
+        {trial ? (
+          <Series.Sequence durationInFrames={trial.dramaFrames}>
+            <TrialDrama courseId={courseId} trial={trial} />
+          </Series.Sequence>
+        ) : null}
         {course.scenes.map((scene, index) => (
           <Series.Sequence key={scene.id} durationInFrames={sceneFrames[index] ?? 1}>
-            <SceneWithVoice course={course} scene={scene} index={index} frames={sceneFrames[index] ?? 1} />
+            <SceneWithVoice
+              course={course}
+              scene={scene}
+              index={index}
+              frames={sceneFrames[index] ?? 1}
+              soundEffects={trial !== undefined}
+            />
           </Series.Sequence>
         ))}
       </Series>
