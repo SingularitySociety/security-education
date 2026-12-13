@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { findCourse } from "../packages/course/src/index.ts";
@@ -7,6 +9,7 @@ import { dramas } from "../packages/video/src/dramas/index.ts";
 import { readingProblem } from "../packages/video/src/readings.ts";
 import { RINGTONE_ONE_RING_SECONDS, sceneSoundCues } from "../packages/video/src/sfx.ts";
 import { withTimeout } from "../packages/video/src/withTimeout.ts";
+import { KOTODAMA_CACHE_REVISION, kotodamaCacheName, kotodamaRequest } from "../packages/video/src/kotodama.ts";
 
 const FPS = 30;
 const TOLERANCE_SECONDS = 1e-9;
@@ -157,5 +160,40 @@ describe("withTimeout", () => {
       withTimeout(never, SHORT_MS, 'elevenlabs "もしもし"'),
       /elevenlabs "もしもし": no answer within 5 ms/,
     );
+  });
+});
+
+const scoreSeconds = (score: unknown): number | undefined => {
+  if (typeof score !== "object" || score === null || !("length" in score)) return undefined;
+  const { length } = score;
+  if (typeof length !== "object" || length === null || !("seconds" in length)) return undefined;
+  return typeof length.seconds === "number" ? length.seconds : undefined;
+};
+
+describe("stop sound", () => {
+  it("ends before the narrator starts, so it does not cover the first sentence", () => {
+    const score: unknown = JSON.parse(
+      readFileSync(new URL("../packages/video/sfx/stop.json", import.meta.url), "utf8"),
+    );
+    const seconds = scoreSeconds(score);
+    assert.ok(seconds !== undefined, "stop.json gives its length in seconds");
+    assert.ok(seconds <= DRAMA_TIMING.narrationAfterStopSeconds, `stop lasts ${seconds}s`);
+  });
+});
+
+describe("kotodamaCacheName", () => {
+  const body = JSON.stringify(kotodamaRequest("もしもし", "Mikko", "neutral"));
+  it("is stable for the same request", () => {
+    assert.equal(kotodamaCacheName(body), kotodamaCacheName(body));
+    assert.match(kotodamaCacheName(body), /^[0-9a-f]{64}\.mp3$/);
+  });
+  it("differs when the request differs", () => {
+    const other = JSON.stringify(kotodamaRequest("もしもし", "Mikko", "sad"));
+    assert.notEqual(kotodamaCacheName(body), kotodamaCacheName(other));
+  });
+  it("is not the hash of the body alone, so a revision bump invalidates old files", () => {
+    assert.ok(KOTODAMA_CACHE_REVISION >= 1);
+    const bodyOnly = createHash("sha256").update(body).digest("hex");
+    assert.notEqual(kotodamaCacheName(body), `${bodyOnly}.mp3`);
   });
 });

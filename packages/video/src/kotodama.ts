@@ -1,6 +1,16 @@
+import { createHash } from "node:crypto";
 import type { DramaEmotion } from "./drama.ts";
 
 export const KOTODAMA_URL = "https://tts3.spiral-ai-app.com/api/tts_generate";
+
+/** Bump when the request shape or its meaning changes, so older cached audio is not reused. */
+export const KOTODAMA_CACHE_REVISION = 1;
+
+/** Cache file name for one request: the same request at the same revision and URL reuses the audio. */
+export const kotodamaCacheName = (body: string): string => {
+  const key = JSON.stringify({ revision: KOTODAMA_CACHE_REVISION, url: KOTODAMA_URL, body });
+  return `${createHash("sha256").update(key).digest("hex")}.mp3`;
+};
 
 /** Kotodama speaks a "decoration" (speaking style); our six emotions each map to one of its Japanese styles. */
 export const KOTODAMA_DECORATION: Record<DramaEmotion, string> = {

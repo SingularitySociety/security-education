@@ -1,9 +1,8 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readAudio } from "avatarscript";
 import type { DramaEmotion } from "../src/drama.ts";
-import { KOTODAMA_URL, kotodamaAudio, kotodamaRequest } from "../src/kotodama.ts";
+import { KOTODAMA_URL, kotodamaAudio, kotodamaCacheName, kotodamaRequest } from "../src/kotodama.ts";
 
 const REQUEST_TIMEOUT_MS = 60_000;
 const SPEECH_SAMPLE_RATE_HZ = 24_000;
@@ -31,13 +30,28 @@ const fetchMp3 = async (body: string, apiKey: string): Promise<Buffer> => {
   }
 };
 
-const cachedMp3 = async (cacheDir: string, body: string, apiKey: string): Promise<string> => {
-  const file = path.join(cacheDir, `${createHash("sha256").update(body).digest("hex")}.mp3`);
-  const cached = await readFile(file).catch(() => undefined);
-  if (cached) return file;
+const decodeCached = async (file: string): Promise<KotodamaSpeech | undefined> => {
+  try {
+    return await readAudio(file, SPEECH_SAMPLE_RATE_HZ);
+  } catch {
+    return undefined;
+  }
+};
+
+/** Writes beside the target and renames, so an interrupted run never leaves a half-written MP3 under the final name. */
+const writeAtomically = async (file: string, data: Buffer): Promise<void> => {
+  const partial = `${file}.${process.pid}.partial`;
+  await writeFile(partial, data);
+  await rename(partial, file);
+};
+
+const speakCached = async (cacheDir: string, body: string, apiKey: string): Promise<KotodamaSpeech> => {
+  const file = path.join(cacheDir, kotodamaCacheName(body));
+  const cached = await decodeCached(file);
+  if (cached) return cached;
   await mkdir(cacheDir, { recursive: true });
-  await writeFile(file, await fetchMp3(body, apiKey));
-  return file;
+  await writeAtomically(file, await fetchMp3(body, apiKey));
+  return readAudio(file, SPEECH_SAMPLE_RATE_HZ);
 };
 
 /** Speaks one line with Kotodama; the MP3 is cached by request so a rerun costs nothing. */
@@ -46,7 +60,6 @@ export const createKotodama = (voice: string, cacheDir: string) => {
   if (!apiKey) throw new Error("KOTODAMA_API_KEY is not set (environment or packages/video/.env)");
   return async (text: string, emotion: DramaEmotion): Promise<KotodamaSpeech> => {
     const body = JSON.stringify(kotodamaRequest(text, voice, emotion));
-    const mp3 = await cachedMp3(path.join(cacheDir, "kotodama"), body, apiKey);
-    return readAudio(mp3, SPEECH_SAMPLE_RATE_HZ);
+    return speakCached(path.join(cacheDir, "kotodama"), body, apiKey);
   };
 };

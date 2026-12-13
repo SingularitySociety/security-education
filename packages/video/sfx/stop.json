@@ -2,14 +2,14 @@
   "format": "jinglescript/1",
   "title": "stop the scene",
   "tempo": 120,
-  "length": { "seconds": 2.5 },
+  "length": { "seconds": 1 },
   "cues": { "hit": { "seconds": 0.05 } },
   "tracks": [
     { "instrument": "impact", "notes": [{ "at": "hit", "variant": "hard", "vel": 0.9 }] },
     {
       "instrument": "organ",
       "gain": -10,
-      "notes": [{ "at": "hit", "pitch": ["C3", "F#3", "C4"], "len": 2, "vel": 0.6 }]
+      "notes": [{ "at": "hit", "pitch": ["C3", "F#3", "C4"], "len": 1, "vel": 0.6 }]
     }
   ]
 }
