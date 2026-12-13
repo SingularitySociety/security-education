@@ -96,8 +96,7 @@ const keyUnder =
 export const parseListing = (listed: Record<string, unknown>, prefix: string): string[] => {
   const unexpected = Object.keys(listed).filter((field) => !LISTING_FIELDS.has(field));
   if (unexpected.length > 0) throw new Error(`list-objects-v2 returned unexpected fields: ${unexpected.join(", ")}`);
-  if (listed.Prefix !== undefined && listed.Prefix !== prefix)
-    throw new Error(`list-objects-v2 listed ${String(listed.Prefix)} instead of ${prefix}`);
+  if (listed.Prefix !== prefix) throw new Error(`list-objects-v2 listed ${String(listed.Prefix)} instead of ${prefix}`);
   if (listed.Contents === undefined) return [];
   if (!Array.isArray(listed.Contents)) throw new Error("list-objects-v2 Contents is not a list");
   return listed.Contents.map(keyUnder(prefix));

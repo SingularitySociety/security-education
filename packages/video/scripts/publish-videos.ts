@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { courses, VIDEO_RELEASE_TAG, videoFileName } from "@security-education/course";
 import { r2Bucket, type CommandRunner } from "../src/r2Bucket.ts";
+import { assertNoNodeDebug } from "../src/nodeDebug.ts";
 import { publishVideos, type VideoBucket } from "../src/publishVideos.ts";
 import type { LocalVideo } from "../src/publishPlan.ts";
 
@@ -67,6 +68,7 @@ const localVideo = async (courseId: string): Promise<LocalVideo> => {
 };
 
 const main = async (): Promise<void> => {
+  assertNoNodeDebug(process.env.NODE_DEBUG);
   const local = await Promise.all(courses.map((course) => localVideo(course.id)));
   await publishVideos({ bucket: configuredBucket(), tag: VIDEO_RELEASE_TAG }, local);
   console.log(

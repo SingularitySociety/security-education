@@ -87,7 +87,7 @@ describe("publishVideos", () => {
   });
 
   it("looks up only this batch's files, a few at a time", async () => {
-    const many = Array.from({ length: HEAD_BATCH_SIZE * 3 }, (_, index) => ({
+    const many = Array.from({ length: 24 }, (_, index) => ({
       name: `v${index}.mp4`,
       digest: `sha256:${index}`,
       filePath: `/v/v${index}.mp4`,
@@ -113,7 +113,8 @@ describe("publishVideos", () => {
       },
     };
     await publishVideos({ bucket, tag: TAG }, many);
-    assert.ok(active.peak <= HEAD_BATCH_SIZE, `peak ${active.peak}`);
+    assert.ok(active.peak <= 8, `peak ${active.peak}`);
+    assert.equal(HEAD_BATCH_SIZE, 8);
     assert.ok(!heads.includes(`${TAG}/unrelated.mp4`));
   });
 

@@ -101,10 +101,13 @@ describe("r2Bucket digestOf and listKeys", () => {
   });
 
   it("lists keys under the prefix, and an empty answer as no keys", async () => {
-    const listing = recordingRunner(() => JSON.stringify({ Contents: [{ Key: "t/a.mp4" }, { Key: "t/b.mp4" }] }));
+    const listing = recordingRunner(() =>
+      JSON.stringify({ Contents: [{ Key: "t/a.mp4" }, { Key: "t/b.mp4" }], Prefix: "t/" }),
+    );
     assert.deepEqual(await r2Bucket(config, listing.run).listKeys("t/"), ["t/a.mp4", "t/b.mp4"]);
     assert.equal(flagValue(listing.calls[0]?.args ?? [], "--prefix"), "t/");
-    assert.deepEqual(await r2Bucket(config, recordingRunner(() => "").run).listKeys("t/"), []);
+    const empty = recordingRunner(() => JSON.stringify({ RequestCharged: null, Prefix: "t/" }));
+    assert.deepEqual(await r2Bucket(config, empty.run).listKeys("t/"), []);
   });
 });
 
@@ -136,9 +139,9 @@ describe("r2Bucket failures", () => {
 
 describe("parseListing", () => {
   it("accepts the shapes the aws CLI prints for a complete listing", () => {
-    assert.deepEqual(parseListing({}, "t/"), []);
     assert.deepEqual(parseListing({ RequestCharged: null, Prefix: "t/" }, "t/"), []);
     assert.deepEqual(parseListing({ Contents: [], Prefix: "t/" }, "t/"), []);
+    assert.deepEqual(parseListing({ Contents: [{ Key: "t/a.mp4" }], Prefix: "t/" }, "t/"), ["t/a.mp4"]);
     const entry = { Key: "t/a.mp4", ETag: '"x"', Size: 1, StorageClass: "STANDARD", LastModified: "2026-12-14" };
     assert.deepEqual(parseListing({ Contents: [entry], RequestCharged: null, Prefix: "t/" }, "t/"), ["t/a.mp4"]);
   });
@@ -157,17 +160,36 @@ describe("parseListing", () => {
   });
 
   it("refuses a listing of another prefix, or entries that are not keys under it", () => {
-    assert.throws(() => parseListing({ Prefix: "other/" }, "t/"), /instead of t\//);
-    [{ Contents: null }, { Contents: "x" }].forEach((listed) =>
-      assert.throws(() => parseListing(listed, "t/"), /not a list/, JSON.stringify(listed)),
+    [{}, { RequestCharged: null }, { Contents: [{ Key: "t/a.mp4" }] }, { Prefix: "other/" }].forEach((listed) =>
+      assert.throws(() => parseListing(listed, "t/"), /instead of t\//, JSON.stringify(listed)),
     );
+    [
+      { Contents: null, Prefix: "t/" },
+      { Contents: "x", Prefix: "t/" },
+    ].forEach((listed) => assert.throws(() => parseListing(listed, "t/"), /not a list/, JSON.stringify(listed)));
     [[{ Key: null }], [null], [{ Key: "other/a.mp4" }], [{}]].forEach((contents) =>
-      assert.throws(() => parseListing({ Contents: contents }, "t/"), /not a key under t\//, JSON.stringify(contents)),
+      assert.throws(
+        () => parseListing({ Contents: contents, Prefix: "t/" }, "t/"),
+        /not a key under t\//,
+        JSON.stringify(contents),
+      ),
     );
   });
 });
 
 describe("r2Bucket with a broken listing", () => {
+  it("uploads nothing when the CLI prints nothing, or a listing without its prefix", async () => {
+    for (const listing of ["", "{}", JSON.stringify({ RequestCharged: null })]) {
+      const puts: string[] = [];
+      const run: CommandRunner = async (_command, args) => {
+        if (args[1] === "put-object") puts.push(args.join(" "));
+        return args[1] === "list-objects-v2" ? listing : "{}";
+      };
+      await assert.rejects(publishVideos({ bucket: r2Bucket(config, run), tag: "t" }, [video]), /instead of t\//);
+      assert.deepEqual(puts, [], listing);
+    }
+  });
+
   it("uploads nothing when the listing is incomplete", async () => {
     const puts: string[] = [];
     const run: CommandRunner = async (_command, args) => {
