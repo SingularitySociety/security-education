@@ -97,13 +97,13 @@
 ```sh
 yarn install
 yarn dev           # http://localhost:5173（動画は開発中も公開中の Release から再生する）
-yarn video:build   # 動画を作り直すときだけ：ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
+yarn video:build   # 動画を作り直すときだけ：ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/<タグ>/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
 ```
 
 - `yarn video:voice [courseId...]` — 読みから音声だけ再生成（→ `yarn video:render`）。台本を変えたら、その場面の読みも書き直す
 - `yarn workspace @security-education/video readings:check [courseId...]` — 読みの元の文字（`<t:…>`）をつなげたものが台本と一致するか確かめる（`yarn test` でも確かめる）
 - `yarn video:render [courseId...]` — 動画だけ再レンダリング。描き出した長さを `packages/course/src/videoDurations.json` に書き込み、一覧の「動画 ○分○秒」に使う（このファイルもコミットする）
-- `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
+- `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/<VIDEO_RELEASE_TAG>/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
 - 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
@@ -122,10 +122,10 @@ https://singularitysociety.github.io/security-education/
 - main に push すると `.github/workflows/pages.yml` がビルドして公開する
 - 動画の描き出しは重いので CI では行わない。mp4 は Release に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない）。どの Release から再生するかは `packages/course/src/index.ts` の `VIDEO_RELEASE_TAG` で決まる
 - 動画を作り直したら：
-  1. `yarn video:build`
-  2. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`）に変える
-  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
-  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/`）を一つの PR で main に入れる。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておけば、戻すときにタグを戻すだけで済む
+  1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`）に変える
+  2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
+  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない（中身は SHA-256 で比べる）。途中で失敗したら、もう一度実行すれば足りない分と上げかけの分だけ上げ直す。上げる先は `REPOSITORY_URL` のリポジトリに固定し、下書きの Release には上げない
+  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておく。戻すときはこの PR を取り消せば、動画・字幕・長さがそろって元に戻る
 
 ## 確認
 

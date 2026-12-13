@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import {
   courses,
+  subtitleFileName,
   VIDEO_RELEASE_TAG,
   VIDEO_RELEASE_URL,
   videoFileName,
@@ -34,5 +35,12 @@ describe("videoUrl for one course", () => {
       videoUrl("passwords"),
       `https://github.com/SingularitySociety/security-education/releases/download/${VIDEO_RELEASE_TAG}/passwords.mp4`,
     );
+  });
+});
+
+describe("subtitleFileName", () => {
+  it("keeps each batch's subtitles in the folder of its release tag", () => {
+    assert.equal(subtitleFileName("passwords", "vtt"), `subtitles/${VIDEO_RELEASE_TAG}/passwords.vtt`);
+    assert.equal(subtitleFileName("passwords", "srt"), `subtitles/${VIDEO_RELEASE_TAG}/passwords.srt`);
   });
 });

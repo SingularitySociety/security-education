@@ -190,7 +190,10 @@ export const videoUrl = (courseId: string): string => `${VIDEO_RELEASE_URL}${cou
 
 export type SubtitleFormat = "srt" | "vtt";
 
-export const subtitleFileName = (courseId: string, format: SubtitleFormat): string => `subtitles/${courseId}.${format}`;
+// Subtitles sit under the batch's tag so a tab opened before a deploy, still playing the earlier batch's video, keeps
+// loading that batch's cues. Earlier batches' folders stay committed for those tabs.
+export const subtitleFileName = (courseId: string, format: SubtitleFormat): string =>
+  `subtitles/${VIDEO_RELEASE_TAG}/${courseId}.${format}`;
 
 export const sitePages = (): SitePage[] =>
   buildSitePages({
