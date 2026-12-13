@@ -1,9 +1,15 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { publishVideos, type GhRunner } from "../packages/video/src/publishVideos.ts";
+import {
+  isSafeReleaseTag,
+  publishVideos,
+  repositoryArgument,
+  type GhRunner,
+} from "../packages/video/src/publishVideos.ts";
+import { REPOSITORY_URL, VIDEO_RELEASE_TAG } from "../packages/course/src/index.ts";
 import type { PublishedAsset } from "../packages/video/src/releasePlan.ts";
 
-const REPOSITORY = "owner/name";
+const REPOSITORY = "github.com/owner/name";
 const TAG = "videos-test";
 
 const local = [
@@ -27,7 +33,6 @@ const answer = (release: FakeRelease, args: readonly string[]): string => {
   if (action === "list") return JSON.stringify(release.exists ? [{ tagName: TAG }] : []);
   if (action === "view") return JSON.stringify({ isDraft: release.isDraft, assets: release.assets });
   if (action === "create") release.exists = true;
-  if (action === "delete-asset") release.assets = release.assets.filter((asset) => asset.name !== args[3]);
   if (action === "upload") uploadInto(release, args);
   return "";
 };
@@ -75,12 +80,17 @@ describe("publishVideos", () => {
     assert.ok(!actions(calls).includes("upload"));
   });
 
-  it("deletes an unfinished asset and uploads it again", async () => {
+  it("stops at an unfinished asset instead of deleting or uploading over it", async () => {
     const starter = { name: "a.mp4", digest: null, state: "starter" };
     const { gh, calls } = fakeGh({ exists: true, isDraft: false, assets: [starter, served("b.mp4", "sha256:bb")] });
-    await publish(gh);
-    assert.deepEqual(actions(calls), ["list", "view", "delete-asset", "upload", "view"]);
-    assert.deepEqual(calls[2], ["release", "delete-asset", TAG, "a.mp4", "--yes", "--repo", REPOSITORY]);
+    await assert.rejects(publish(gh), /unfinished uploads: a\.mp4/);
+    assert.deepEqual(actions(calls), ["list", "view"]);
+  });
+
+  it("refuses a tag that cannot be one URL segment before calling gh", async () => {
+    const { gh, calls } = fakeGh({ exists: false, isDraft: false, assets: [] });
+    await assert.rejects(publishVideos({ gh, repository: REPOSITORY, tag: "videos-#142" }, local), /one segment/);
+    assert.deepEqual(calls, []);
   });
 
   it("does nothing but check when the release already serves every video", async () => {
@@ -100,5 +110,31 @@ describe("publishVideos", () => {
     const dropB: GhRunner = async (args, timeoutMs) =>
       gh(args[1] === "upload" ? args.filter((arg) => arg !== "/v/b.mp4") : args, timeoutMs);
     await assert.rejects(publish(dropB), /still does not serve b\.mp4/);
+  });
+});
+
+describe("isSafeReleaseTag", () => {
+  it("accepts the tag the site uses now", () => {
+    assert.ok(isSafeReleaseTag(VIDEO_RELEASE_TAG));
+  });
+
+  it("accepts dated tags", () => {
+    ["videos", "videos-2026-12-14", "v1.2_b"].forEach((tag) => assert.ok(isSafeReleaseTag(tag), tag));
+  });
+
+  it("rejects what would break or redirect the URL", () => {
+    ["", "videos-#142", "a?b", "a/b", "a b", "-videos", ".videos", "動画"].forEach((tag) =>
+      assert.ok(!isSafeReleaseTag(tag), tag),
+    );
+  });
+});
+
+describe("repositoryArgument", () => {
+  it("keeps the host, so GH_HOST cannot send a publish elsewhere", () => {
+    assert.equal(repositoryArgument(REPOSITORY_URL), "github.com/SingularitySociety/security-education");
+  });
+
+  it("drops a trailing slash", () => {
+    assert.equal(repositoryArgument("https://github.com/owner/name/"), "github.com/owner/name");
   });
 });

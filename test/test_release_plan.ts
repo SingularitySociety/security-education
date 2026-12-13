@@ -37,13 +37,9 @@ describe("planRelease", () => {
     assert.deepEqual(planRelease(local, published).conflicts, ["a.mp4"]);
   });
 
-  it("re-uploads an asset an interrupted upload left unfinished", () => {
+  it("reports an asset an interrupted upload left unfinished, without uploading over it", () => {
     const published = [{ name: "b.mp4", digest: null, state: "starter" }, served("a.mp4", "sha256:aa")];
-    assert.deepEqual(planRelease(local, published), {
-      toUpload: ["c.mp4", "b.mp4"],
-      unfinished: ["b.mp4"],
-      conflicts: [],
-    });
+    assert.deepEqual(planRelease(local, published), { toUpload: ["c.mp4"], unfinished: ["b.mp4"], conflicts: [] });
   });
 
   it("ignores release assets that are not local videos", () => {

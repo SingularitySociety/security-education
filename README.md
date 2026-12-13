@@ -122,10 +122,10 @@ https://singularitysociety.github.io/security-education/
 - main に push すると `.github/workflows/pages.yml` がビルドして公開する
 - 動画の描き出しは重いので CI では行わない。mp4 は Release に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない）。どの Release から再生するかは `packages/course/src/index.ts` の `VIDEO_RELEASE_TAG` で決まる
 - 動画を作り直したら：
-  1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`）に変える
+  1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`。英数字・`.`・`_`・`-` だけ）に変える
   2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
-  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない（中身は SHA-256 で比べる）。途中で失敗したら、もう一度実行すれば足りない分と上げかけの分だけ上げ直す。上げる先は `REPOSITORY_URL` のリポジトリに固定し、下書きの Release には上げない
-  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておく。戻すときはこの PR を取り消せば、動画・字幕・長さがそろって元に戻る
+  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない（中身は SHA-256 で比べる）。途中で失敗したら、もう一度実行すれば足りない分だけ上げる。上げかけのまま残ったファイルがあれば止まるので、ほかに公開を走らせていないことを確かめてから `gh release delete-asset` で消して、もう一度実行する。上げる先は `REPOSITORY_URL` のリポジトリ（ホスト名を含む）に固定し、下書きの Release には上げない
+  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておく。戻すときは、タグと長さを前のものに戻す。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
 
 ## 確認
 

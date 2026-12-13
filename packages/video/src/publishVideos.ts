@@ -5,7 +5,7 @@ export type GhRunner = (args: string[], timeoutMs: number) => Promise<string>;
 
 export type PublishTarget = {
   gh: GhRunner;
-  /** `owner/name` of the repository the site's player downloads from. */
+  /** `host/owner/name` of the repository the site's player downloads from, so `GH_HOST` cannot redirect a publish. */
   repository: string;
   tag: string;
 };
@@ -56,12 +56,6 @@ const createRelease = async (target: PublishTarget): Promise<void> => {
   await ghFor(target, ["release", "create", target.tag, "--title", target.tag, "--notes", notes], GH_QUERY_TIMEOUT_MS);
 };
 
-const deleteUnfinished = async (target: PublishTarget, names: readonly string[]): Promise<void> => {
-  await Promise.all(
-    names.map((name) => ghFor(target, ["release", "delete-asset", target.tag, name, "--yes"], GH_QUERY_TIMEOUT_MS)),
-  );
-};
-
 const upload = async (target: PublishTarget, local: readonly LocalVideo[], names: readonly string[]): Promise<void> => {
   if (names.length === 0) return;
   const filePaths = local.filter((video) => names.includes(video.name)).map((video) => video.filePath);
@@ -72,12 +66,28 @@ const conflictMessage = (tag: string, conflicts: readonly string[]): string =>
   `Release ${tag} already serves different ${conflicts.join(", ")}. ` +
   "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts and publish again.";
 
+const unfinishedMessage = (tag: string, unfinished: readonly string[]): string =>
+  `Release ${tag} has unfinished uploads: ${unfinished.join(", ")}. Once no other publish is running, ` +
+  `delete them with \`gh release delete-asset ${tag} <name>\` and publish again, or use a new VIDEO_RELEASE_TAG.`;
+
+// Anything but a plain path segment would end the URL early (`#`, `?`) or move it to another folder (`/`).
+const SAFE_RELEASE_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+export const isSafeReleaseTag = (tag: string): boolean => SAFE_RELEASE_TAG.test(tag);
+
+/** `gh --repo` form of a repository web address, host included. */
+export const repositoryArgument = (repositoryUrl: string): string => {
+  const url = new URL(repositoryUrl);
+  return `${url.host}${url.pathname.replace(/\/$/, "")}`;
+};
+
 /** Uploads what the release lacks, never replacing a served asset, then checks the release serves every local file. */
 export const publishVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<void> => {
+  if (!isSafeReleaseTag(target.tag)) throw new Error(`Release tag "${target.tag}" cannot be one segment of a URL`);
   if (!(await releaseExists(target))) await createRelease(target);
   const plan = planRelease(local, (await viewRelease(target)).assets);
   if (plan.conflicts.length > 0) throw new Error(conflictMessage(target.tag, plan.conflicts));
-  await deleteUnfinished(target, plan.unfinished);
+  if (plan.unfinished.length > 0) throw new Error(unfinishedMessage(target.tag, plan.unfinished));
   await upload(target, local, plan.toUpload);
   const unmatched = unmatchedFiles(local, (await viewRelease(target)).assets);
   if (unmatched.length > 0) throw new Error(`Release ${target.tag} still does not serve ${unmatched.join(", ")}`);

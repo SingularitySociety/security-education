@@ -4,9 +4,9 @@ export type LocalVideo = { name: string; digest: string; filePath: string };
 export type PublishedAsset = { name: string; digest: string | null; state: string };
 
 export type ReleasePlan = {
-  /** Local files to upload: absent from the release, or left unfinished by an interrupted upload. */
+  /** Local files the release does not have yet. */
   toUpload: string[];
-  /** Assets an interrupted upload left behind (never served), to delete before uploading again. */
+  /** Assets an interrupted upload left unfinished: removing them is left to a person, who can rule out another publish. */
   unfinished: string[];
   /** Assets already served with other content: replacing them would change what the site plays now. */
   conflicts: string[];
@@ -31,7 +31,7 @@ export const planRelease = (local: readonly LocalVideo[], published: readonly Pu
     return asset !== undefined && isServed(asset) && asset.digest !== video.digest;
   });
   return {
-    toUpload: namesOf([...absent, ...unfinished]),
+    toUpload: namesOf(absent),
     unfinished: namesOf(unfinished),
     conflicts: namesOf(conflicts),
   };

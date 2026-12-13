@@ -7,7 +7,7 @@ import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { courses, REPOSITORY_URL, VIDEO_RELEASE_TAG, videoFileName } from "@security-education/course";
-import { publishVideos, type GhRunner } from "../src/publishVideos.ts";
+import { publishVideos, repositoryArgument, type GhRunner } from "../src/publishVideos.ts";
 import type { LocalVideo } from "../src/releasePlan.ts";
 
 const run = promisify(execFile);
@@ -41,8 +41,7 @@ const localVideo = async (courseId: string): Promise<LocalVideo> => {
 
 const main = async (): Promise<void> => {
   const local = await Promise.all(courses.map((course) => localVideo(course.id)));
-  const repository = new URL(REPOSITORY_URL).pathname.replace(/^\//, "");
-  await publishVideos({ gh, repository, tag: VIDEO_RELEASE_TAG }, local);
+  await publishVideos({ gh, repository: repositoryArgument(REPOSITORY_URL), tag: VIDEO_RELEASE_TAG }, local);
   console.log(
     `${VIDEO_RELEASE_TAG}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`,
   );
