@@ -41,17 +41,29 @@ const failureDetail = (error: unknown, secrets: readonly string[]): string => {
 
 type RunOutcome = { stdout: string; detail?: undefined } | { stdout?: undefined; detail: string };
 
-const awsEnv = (config: R2Config): Record<string, string | undefined> => ({
-  ...process.env,
+// Only what the CLI needs to start: an inherited AWS_SESSION_TOKEN, profile or config file would be signed into, or
+// change, requests to R2.
+const PASSED_THROUGH_ENV = ["PATH", "HOME", "TMPDIR"];
+
+/** The whole environment of the `aws` child: an allowlist, never the parent's environment. */
+export const awsEnv = (config: R2Config, parentEnv: Record<string, string | undefined>): Record<string, string> => ({
+  ...Object.fromEntries(
+    PASSED_THROUGH_ENV.flatMap((name) => {
+      const value = parentEnv[name];
+      return value === undefined ? [] : [[name, value]];
+    }),
+  ),
   AWS_ACCESS_KEY_ID: config.accessKeyId,
   AWS_SECRET_ACCESS_KEY: config.secretAccessKey,
   AWS_DEFAULT_REGION: "auto",
+  AWS_CONFIG_FILE: "/dev/null",
+  AWS_SHARED_CREDENTIALS_FILE: "/dev/null",
 });
 
 const s3apiFor = (config: R2Config, run: CommandRunner): S3Api => {
   const endpoint = `https://${config.accountId}.r2.cloudflarestorage.com`;
   const secrets = [config.accessKeyId, config.secretAccessKey];
-  const env = awsEnv(config);
+  const env = awsEnv(config, process.env);
   return async (args, timeoutMs) => {
     const fullArgs = ["s3api", ...args, "--bucket", config.bucket, "--endpoint-url", endpoint, "--output", "json"];
     const failed = (detail: string): Error =>
@@ -68,16 +80,23 @@ const s3apiFor = (config: R2Config, run: CommandRunner): S3Api => {
   };
 };
 
+const claimsKeys = (keyCount: unknown): boolean =>
+  typeof keyCount === "number" ? keyCount > 0 : keyCount !== undefined;
+
+const keyOf = (item: unknown): string => {
+  if (!isRecord(item) || typeof item.Key !== "string") throw new Error("list-objects-v2 entry has no Key");
+  return item.Key;
+};
+
 /** Keys from `list-objects-v2`. Anything other than a complete, well-formed listing stops the publish. */
 export const parseListing = (listed: Record<string, unknown>): string[] => {
-  if (listed.IsTruncated === true) throw new Error("list-objects-v2 returned a truncated listing");
-  if (listed.Contents === undefined) return [];
-  const contents: unknown = listed.Contents;
+  if (listed.IsTruncated !== undefined && listed.IsTruncated !== false)
+    throw new Error("list-objects-v2 returned a truncated listing");
+  const contents: unknown = listed.Contents ?? [];
   if (!Array.isArray(contents)) throw new Error("list-objects-v2 Contents is not a list");
-  return contents.map((item: unknown) => {
-    if (!isRecord(item) || typeof item.Key !== "string") throw new Error("list-objects-v2 entry has no Key");
-    return item.Key;
-  });
+  if (contents.length === 0 && claimsKeys(listed.KeyCount))
+    throw new Error("list-objects-v2 reports keys but lists none");
+  return contents.map(keyOf);
 };
 
 const putArgs = (key: string, filePath: string, digest: string): string[] => [

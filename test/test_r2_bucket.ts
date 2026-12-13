@@ -1,13 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import {
-  parseListing,
-  r2Bucket,
-  VIDEO_CACHE_CONTROL,
-  type CommandRunner,
-  type R2Config,
-} from "../packages/video/src/r2Bucket.ts";
+import { awsEnv, parseListing, r2Bucket, type CommandRunner, type R2Config } from "../packages/video/src/r2Bucket.ts";
 import { safeErrorLine } from "../packages/video/src/redact.ts";
 
 const config: R2Config = {
@@ -53,11 +47,33 @@ describe("r2Bucket putNew", () => {
     assert.equal(flagValue(call.args, "--if-none-match"), "*");
     assert.equal(flagValue(call.args, "--checksum-sha256"), base64);
     assert.equal(flagValue(call.args, "--content-type"), "video/mp4");
-    assert.equal(flagValue(call.args, "--cache-control"), VIDEO_CACHE_CONTROL);
+    assert.equal(flagValue(call.args, "--cache-control"), "public, max-age=31536000, immutable");
     assert.equal(flagValue(call.args, "--key"), "t/a.mp4");
     assert.equal(flagValue(call.args, "--body"), "/v/a.mp4");
     assert.equal(flagValue(call.args, "--bucket"), "videos-bucket");
     assert.equal(flagValue(call.args, "--endpoint-url"), "https://acct0123.r2.cloudflarestorage.com");
+  });
+
+  it("gives the child only an allowlisted environment, so inherited AWS sessions and profiles never reach R2", () => {
+    const parent = {
+      PATH: "/bin",
+      HOME: "/home/me",
+      AWS_SESSION_TOKEN: "TOKEN-SENTINEL",
+      AWS_SECURITY_TOKEN: "TOKEN-SENTINEL",
+      AWS_CREDENTIAL_EXPIRATION: "2099-01-01",
+      AWS_PROFILE: "work",
+      AWS_ENDPOINT_URL: "https://elsewhere.example",
+      UNRELATED_SECRET: "x",
+    };
+    assert.deepEqual(awsEnv(config, parent), {
+      PATH: "/bin",
+      HOME: "/home/me",
+      AWS_ACCESS_KEY_ID: "AKID-SENTINEL",
+      AWS_SECRET_ACCESS_KEY: "SECRET-SENTINEL",
+      AWS_DEFAULT_REGION: "auto",
+      AWS_CONFIG_FILE: "/dev/null",
+      AWS_SHARED_CREDENTIALS_FILE: "/dev/null",
+    });
   });
 
   it("passes the keys only through the environment", async () => {
@@ -121,10 +137,16 @@ describe("parseListing", () => {
   it("accepts an empty listing in either shape", () => {
     assert.deepEqual(parseListing({}), []);
     assert.deepEqual(parseListing({ Contents: [] }), []);
+    assert.deepEqual(parseListing({ KeyCount: 0, IsTruncated: false }), []);
+    assert.deepEqual(parseListing({ KeyCount: 1, Contents: [{ Key: "t/a.mp4" }] }), ["t/a.mp4"]);
   });
 
   it("refuses a truncated listing or a malformed entry", () => {
     assert.throws(() => parseListing({ IsTruncated: true, Contents: [] }), /truncated/);
+    assert.throws(() => parseListing({ IsTruncated: "true", Contents: [] }), /truncated/);
+    assert.throws(() => parseListing({ KeyCount: 1 }), /reports keys but lists none/);
+    assert.throws(() => parseListing({ KeyCount: 2, Contents: [] }), /reports keys but lists none/);
+    assert.throws(() => parseListing({ KeyCount: "1" }), /reports keys but lists none/);
     assert.throws(() => parseListing({ Contents: "x" }), /not a list/);
     assert.throws(() => parseListing({ Contents: [{ Key: null }] }), /no Key/);
     assert.throws(() => parseListing({ Contents: [null] }), /no Key/);
