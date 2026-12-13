@@ -22,6 +22,7 @@ import { dramas } from "../src/dramas/index.ts";
 import { NARRATION_TEMPO } from "../src/voice.ts";
 import { withTimeout } from "../src/withTimeout.ts";
 import { createKotodama } from "./kotodama-tts.ts";
+import { assertNoNodeDebug } from "../src/nodeDebug.ts";
 
 const run = promisify(execFile);
 
@@ -225,6 +226,7 @@ const makeDrama = async (drama: Drama, provider: TtsProvider, workDir: string): 
 };
 
 const main = async (): Promise<void> => {
+  assertNoNodeDebug(process.env.NODE_DEBUG);
   const args = process.argv.slice(2);
   const provider: TtsProvider = args.includes("--mock")
     ? "mock"

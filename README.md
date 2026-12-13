@@ -96,7 +96,7 @@
 
 ```sh
 yarn install
-yarn dev           # http://localhost:5173（動画は開発中も公開中の Release から再生する）
+yarn dev           # http://localhost:5173（動画は開発中も公開中の置き場所 `security-videos.receptron.org` から再生する）
 yarn video:build   # 動画を作り直すときだけ：ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/<タグ>/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
 ```
 
@@ -120,12 +120,12 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
 https://singularitysociety.github.io/security-education/
 
 - main に push すると `.github/workflows/pages.yml` がビルドして公開する
-- 動画の描き出しは重いので CI では行わない。mp4 は Release に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない）。どの Release から再生するかは `packages/course/src/index.ts` の `VIDEO_RELEASE_TAG` で決まる
+- 動画の描き出しは重いので CI では行わない。mp4 は Cloudflare R2 の入れ物に `<タグ>/<講座>.mp4` として置き、サイトは `https://security-videos.receptron.org/<タグ>/<講座>.mp4` から直接再生する（GitHub Pages はサイト全体で 1GB まで、GitHub の Release はファイルをダウンロード扱いで返すので Safari で再生できない）。どのタグから再生するかは `packages/course/src/index.ts` の `VIDEO_RELEASE_TAG` で決まる。動画は git に入れない
 - 動画を作り直したら：
   1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`。小文字の英字・数字・`.`・`_`・`-` だけ。大文字と小文字だけが違う名前は、macOS では同じ字幕フォルダになってしまう）に変える
   2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
-  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない（中身は SHA-256 で比べる）。途中で失敗したら、もう一度実行すれば足りない分だけ上げる。上げかけのまま残ったファイルがあれば止まるので、そのときは新しいタグで作り直す（上げかけを手で消すと、同時に走っていた別の公開が上げ終えたファイルまで消すおそれがある）。上げる先は `REPOSITORY_URL` のリポジトリ（ホスト名を含む）に固定し、下書きの Release には上げない
-  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておく。戻すときは、タグと長さを前のものに戻す。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
+  3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
+  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古いタグのフォルダ（と、以前使っていた GitHub の Release）は残しておく。戻すときは、タグと長さを前のものに戻す（R2 に置いたタグに限る。R2 に移す前のタグ `videos` は GitHub の Release にしか無いので、そこまで戻すなら `videoUrl` も Release のアドレスに戻す）。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
 
 ## 確認
 

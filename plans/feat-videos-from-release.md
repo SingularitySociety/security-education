@@ -1,5 +1,7 @@
 # 動画を Release から直接再生する
 
+> 配信先は後に Cloudflare R2 に移した（Safari が Release の動画を再生しないため）。`plans/feat-videos-from-r2.md`
+
 Part of #142
 
 ## 背景

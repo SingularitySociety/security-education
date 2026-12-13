@@ -6,15 +6,18 @@ import {
   isSafeReleaseTag,
   subtitleFileName,
   VIDEO_RELEASE_TAG,
-  VIDEO_RELEASE_URL,
+  VIDEO_BASE_URL,
   videoFileName,
   videoUrl,
 } from "../packages/course/src/index.ts";
 
 describe("videoUrl", () => {
-  it("asks the release for the file name that rendering writes and the upload keeps", () => {
+  it("asks the bucket for the batch's tag and the file name that rendering writes and the upload keeps", () => {
     courses.forEach((course) => {
-      assert.equal(videoUrl(course.id), `${VIDEO_RELEASE_URL}${path.basename(videoFileName(course.id))}`);
+      assert.equal(
+        videoUrl(course.id),
+        `${VIDEO_BASE_URL}${VIDEO_RELEASE_TAG}/${path.basename(videoFileName(course.id))}`,
+      );
     });
   });
 
@@ -23,19 +26,16 @@ describe("videoUrl", () => {
     assert.equal(urls.size, courses.length);
   });
 
-  it("points at a release download over https", () => {
-    const releaseUrl = new URL(VIDEO_RELEASE_URL);
-    assert.equal(releaseUrl.protocol, "https:");
-    assert.ok(releaseUrl.pathname.endsWith(`/releases/download/${VIDEO_RELEASE_TAG}/`));
+  it("points at a site root over https", () => {
+    const baseUrl = new URL(VIDEO_BASE_URL);
+    assert.equal(baseUrl.protocol, "https:");
+    assert.equal(baseUrl.pathname, "/");
   });
 });
 
 describe("videoUrl for one course", () => {
-  it("is the full release download address in this repository", () => {
-    assert.equal(
-      videoUrl("passwords"),
-      `https://github.com/SingularitySociety/security-education/releases/download/${VIDEO_RELEASE_TAG}/passwords.mp4`,
-    );
+  it("is the full address on the video host", () => {
+    assert.equal(videoUrl("passwords"), `https://security-videos.receptron.org/${VIDEO_RELEASE_TAG}/passwords.mp4`);
   });
 });
 
