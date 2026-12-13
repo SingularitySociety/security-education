@@ -10,18 +10,24 @@ Part of #142
 
 ## 変更
 
-- `packages/course/src/index.ts`：`VIDEO_RELEASE_URL` と `videoUrl(courseId)` を足す。`videoFileName` は描き出し先（`packages/web/public/videos/`）の名前として残す
-- `packages/web/src/views/CourseView.vue`：動画の `src` を `videoUrl` にする。字幕は今までどおり Pages から読む
+- `packages/course/src/index.ts`：`VIDEO_RELEASE_TAG`・`VIDEO_RELEASE_URL`・`videoUrl(courseId)` を足す。`videoFileName` は描き出し先（`packages/web/public/videos/`）の名前として残す
+- `packages/web/src/views/CourseView.vue`：動画の `src` を `videoUrl` にする。字幕は今までどおり Pages から読む。読み込めなかったときの案内を、開き直しを勧める文にして `role="alert"` を付ける
 - `.github/workflows/pages.yml`：Release から mp4 を取り込む手順と容量検査をやめる
-- `package.json` の `video:publish`：アップロードだけにする（差し替えた時点でサイトの動画も変わるので、公開ワークフローを回し直す必要がない）
+- `video:publish`（`packages/video/scripts/publish-videos.ts`）：`VIDEO_RELEASE_TAG` の Release を作り、足りない mp4 だけを上げ、全講座ぶんそろったかを確かめる。公開済みのファイルと大きさが違うときは上書きせずに止まる（どれを上げるかの判断は `packages/video/src/releasePlan.ts`）
 - `README.md`：公開の手順を書き直す
-- `test/test_video_url.ts`：サイトが求める名前と、描き出し（とアップロード）で付く名前が一致すること
+- テスト：`test/test_video_url.ts`（サイトが求める名前と描き出しで付く名前の一致、一講座ぶんの完全なアドレス）、`test/test_release_plan.ts`
 
-## 公開の順番
+## 公開の手順と、上書きしない理由
 
-1. この変更をマージする（Release の今の動画をそのまま再生するので、見た目は変わらない）
-2. 描き直した動画を `yarn video:publish` でアップロードする
-3. 長さと字幕の PR をすぐにマージする（この間だけ、新しい動画に古い字幕が付く）
+`gh release upload --clobber` は古いファイルを消してから新しいファイルを上げるので、同じタグに上げ直すと、その間（失敗すればその後も）公開中の講座の動画が見られなくなる。また動画だけ先に変わると、ドラマの分だけずれた古い字幕が付く。
+
+そこで描き直しのたびに新しいタグの Release を作る：
+
+1. `VIDEO_RELEASE_TAG` を新しい名前にして `yarn video:publish`（公開中のサイトは古いタグのまま）
+2. タグ・長さ・字幕を一つの PR でマージする。公開ワークフローの一回の反映で、三つが一緒に切り替わる
+3. 古い Release は残す。戻すときはタグを戻すだけで済む
+
+この PR 自体はタグを今の `videos` のままにするので、マージしても見た目は変わらない。
 
 ## 確かめたこと・確かめていないこと
 

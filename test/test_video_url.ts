@@ -1,7 +1,13 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
-import { courses, VIDEO_RELEASE_URL, videoFileName, videoUrl } from "../packages/course/src/index.ts";
+import {
+  courses,
+  VIDEO_RELEASE_TAG,
+  VIDEO_RELEASE_URL,
+  videoFileName,
+  videoUrl,
+} from "../packages/course/src/index.ts";
 
 describe("videoUrl", () => {
   it("asks the release for the file name that rendering writes and the upload keeps", () => {
@@ -18,6 +24,15 @@ describe("videoUrl", () => {
   it("points at a release download over https", () => {
     const releaseUrl = new URL(VIDEO_RELEASE_URL);
     assert.equal(releaseUrl.protocol, "https:");
-    assert.match(releaseUrl.pathname, /\/releases\/download\/videos\/$/);
+    assert.ok(releaseUrl.pathname.endsWith(`/releases/download/${VIDEO_RELEASE_TAG}/`));
+  });
+});
+
+describe("videoUrl for one course", () => {
+  it("is the full release download address in this repository", () => {
+    assert.equal(
+      videoUrl("passwords"),
+      `https://github.com/SingularitySociety/security-education/releases/download/${VIDEO_RELEASE_TAG}/passwords.mp4`,
+    );
   });
 });

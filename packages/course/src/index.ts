@@ -178,8 +178,13 @@ export const voiceFileName = (courseId: string, sceneId: string): string => `voi
 
 export const videoFileName = (courseId: string): string => `videos/${courseId}.mp4`;
 
-// GitHub Pages rejects sites over 1 GB, so the site plays videos straight from the release they are uploaded to.
-export const VIDEO_RELEASE_URL = "https://github.com/SingularitySociety/security-education/releases/download/videos/";
+export const REPOSITORY_URL = "https://github.com/SingularitySociety/security-education";
+
+// GitHub Pages rejects sites over 1 GB, so the site plays videos straight from a release. Each batch of renders gets
+// a new tag, switched in the same commit as its subtitles and durations, so a publish never replaces a file in use.
+export const VIDEO_RELEASE_TAG = "videos";
+
+export const VIDEO_RELEASE_URL = `${REPOSITORY_URL}/releases/download/${VIDEO_RELEASE_TAG}/`;
 
 export const videoUrl = (courseId: string): string => `${VIDEO_RELEASE_URL}${courseId}.mp4`;
 

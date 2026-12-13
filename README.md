@@ -96,8 +96,8 @@
 
 ```sh
 yarn install
-yarn video:build   # ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
-yarn dev           # http://localhost:5173
+yarn dev           # http://localhost:5173（動画は開発中も公開中の Release から再生する）
+yarn video:build   # 動画を作り直すときだけ：ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
 ```
 
 - `yarn video:voice [courseId...]` — 読みから音声だけ再生成（→ `yarn video:render`）。台本を変えたら、その場面の読みも書き直す
@@ -120,8 +120,12 @@ yarn dev           # http://localhost:5173
 https://singularitysociety.github.io/security-education/
 
 - main に push すると `.github/workflows/pages.yml` がビルドして公開する
-- 動画の描き出しは重いので CI では行わない。mp4 は Release `videos` に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない。置き場所は `packages/course/src/index.ts` の `VIDEO_RELEASE_URL`）
-- 動画を作り直したら `yarn video:build && yarn video:publish`（Release の mp4 を差し替える。差し替えた時点でサイトの動画も変わる。`gh` のログインが必要）。長さ（`packages/course/src/videoDurations.json`）と字幕（`packages/web/public/subtitles/`）はリポジトリにあるので、続けて main に入れる
+- 動画の描き出しは重いので CI では行わない。mp4 は Release に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない）。どの Release から再生するかは `packages/course/src/index.ts` の `VIDEO_RELEASE_TAG` で決まる
+- 動画を作り直したら：
+  1. `yarn video:build`
+  2. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`）に変える
+  3. `yarn video:publish` — そのタグの Release を作って全講座の mp4 を上げ、全部そろったか確かめる（`gh` のログインが必要）。公開済みのファイルは上書きしない。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
+  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/`）を一つの PR で main に入れる。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古い Release は残しておけば、戻すときにタグを戻すだけで済む
 
 ## 確認
 

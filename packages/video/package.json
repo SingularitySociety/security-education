@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "drama": "node --env-file-if-exists=.env scripts/generate-drama.ts",
     "sfx": "node scripts/generate-sfx.ts",
-    "render:preview": "node scripts/render-preview.ts"
+    "render:preview": "node scripts/render-preview.ts",
+    "release-videos": "node scripts/publish-videos.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.541",

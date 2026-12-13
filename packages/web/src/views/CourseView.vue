@@ -73,8 +73,8 @@ const onSeeking = (event: Event) => {
         <track kind="subtitles" srclang="ja" label="日本語" :src="subtitleSrc" default />
       </video>
     </div>
-    <p v-if="videoError" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-      動画を読み込めませんでした。開発環境では <code>yarn video:build</code> で動画を生成してください。
+    <p v-if="videoError" role="alert" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+      動画を読み込めませんでした。通信状況を確かめて、ページを開き直してください。
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-4">
