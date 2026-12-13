@@ -1,10 +1,9 @@
 import { AbsoluteFill, Html5Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { CSSProperties } from "react";
-import type { Drama, DramaActor, DramaManifest } from "../drama.ts";
-import { SFX_VOLUME, sfxFileName } from "../sfx.ts";
+import { callStatus, senderOf, type Drama, type DramaActor, type DramaManifest } from "../drama.ts";
+import { dramaSoundCues, SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
 
-const RING_START_SECONDS = 0.3;
 const STOP_FADE_FRAMES = 6;
 const CAPTION_FONT_PX = 46;
 
@@ -26,20 +25,20 @@ const callerPillStyle: CSSProperties = {
   fontWeight: 800,
 };
 
-const callStatusStyle = (ringing: boolean): CSSProperties => ({
+const callStatusStyle = (arriving: boolean): CSSProperties => ({
   ...cardStyle,
   padding: "10px 26px",
   borderRadius: 40,
-  backgroundColor: ringing ? theme.safe : theme.surface,
-  color: ringing ? theme.onColor : theme.text,
+  backgroundColor: arriving ? theme.safe : theme.surface,
+  color: arriving ? theme.onColor : theme.text,
   fontWeight: 700,
 });
 
-const CallBanner = ({ drama, ringing }: { drama: Drama; ringing: boolean }) => (
+const CallBanner = ({ drama, arriving }: { drama: Drama; arriving: boolean }) => (
   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
     <span style={callerPillStyle}>{drama.caption}</span>
-    <span style={callStatusStyle(ringing)}>
-      {ringing ? "着信中" : "通話中"} {drama.caller.name}（{drama.caller.detail}）
+    <span style={callStatusStyle(arriving)}>
+      {callStatus(drama.channel, arriving)} {drama.caller.name}（{drama.caller.detail}）
     </span>
   </div>
 );
@@ -81,19 +80,37 @@ const ActorPanel = (props: ActorPanelProps) => (
   </div>
 );
 
-const Caption = ({ speaker, text }: { speaker: string; text: string }) => (
-  <div
-    style={{
-      minHeight: 130,
-      padding: "18px 36px",
-      ...cardStyle,
-      borderRadius: 24,
-      fontSize: CAPTION_FONT_PX,
-      lineHeight: 1.4,
-      textAlign: "center",
-    }}
-  >
-    {speaker ? <span style={{ color: theme.textMuted, marginRight: 18 }}>{speaker}</span> : null}
+const captionStyle: CSSProperties = {
+  minHeight: 130,
+  padding: "18px 36px",
+  ...cardStyle,
+  borderRadius: 24,
+  fontSize: CAPTION_FONT_PX,
+  lineHeight: 1.4,
+  textAlign: "center",
+};
+
+/** A message reads as a chat bubble from the sender's side, so it is not mistaken for something said aloud. */
+const messageStyle: CSSProperties = {
+  ...captionStyle,
+  textAlign: "left",
+  alignSelf: "flex-start",
+  maxWidth: "78%",
+  borderRadius: "8px 32px 32px 32px",
+  backgroundColor: tint(theme.danger, 0.08),
+  border: `3px solid ${tint(theme.danger, 0.35)}`,
+};
+
+type CaptionLine = { speaker: string; text: string; isMessage: boolean };
+
+const Caption = ({ speaker, text, isMessage }: CaptionLine) => (
+  <div style={isMessage ? messageStyle : captionStyle}>
+    {speaker ? (
+      <span style={{ color: theme.textMuted, marginRight: 18 }}>
+        {isMessage ? `${speaker}からのメッセージ` : speaker}
+      </span>
+    ) : null}
+    {isMessage ? <br /> : null}
     {text}
   </div>
 );
@@ -123,31 +140,36 @@ const StopOverlay = ({ fromFrame }: { fromFrame: number }) => {
   );
 };
 
-const DramaAudio = ({ manifest, fps }: { manifest: DramaManifest; fps: number }) => {
-  const firstLineFrame = toFrame(manifest.lines[0]?.startSeconds ?? 0, fps);
-  const ringFrom = toFrame(RING_START_SECONDS, fps);
-  return (
-    <>
-      <Sequence from={ringFrom} durationInFrames={Math.max(1, firstLineFrame - ringFrom)} layout="none">
-        <Html5Audio src={staticFile(sfxFileName("ringtone"))} volume={SFX_VOLUME.ringtone} />
-      </Sequence>
-      {[...manifest.lines, ...manifest.narration].map((line) => (
-        <Sequence key={line.audio} from={toFrame(line.startSeconds, fps)} layout="none">
-          <Html5Audio src={staticFile(line.audio)} />
-        </Sequence>
-      ))}
-      <Sequence from={toFrame(manifest.stopSeconds, fps)} layout="none">
-        <Html5Audio src={staticFile(sfxFileName("stop"))} volume={SFX_VOLUME.stop} />
-      </Sequence>
-    </>
-  );
-};
+const SoundEffects = ({ drama, manifest, fps }: DramaSceneProps) =>
+  dramaSoundCues(drama, manifest).map((cue) => (
+    <Sequence
+      key={`${cue.effect}-${cue.startSeconds}`}
+      from={toFrame(cue.startSeconds, fps)}
+      durationInFrames={cue.durationSeconds === undefined ? undefined : Math.max(1, toFrame(cue.durationSeconds, fps))}
+      layout="none"
+    >
+      <Html5Audio src={staticFile(sfxFileName(cue.effect))} volume={SFX_VOLUME[cue.effect]} />
+    </Sequence>
+  ));
 
-const currentCaption = (drama: Drama, manifest: DramaManifest, seconds: number) => {
-  if (seconds >= manifest.stopSeconds) return { speaker: "", text: narrationAt(manifest, seconds)?.text ?? "" };
+const DramaAudio = ({ drama, manifest, fps }: DramaSceneProps) => (
+  <>
+    <SoundEffects drama={drama} manifest={manifest} fps={fps} />
+    {[...manifest.lines, ...manifest.narration].map((line) => (
+      <Sequence key={line.audio} from={toFrame(line.startSeconds, fps)} layout="none">
+        <Html5Audio src={staticFile(line.audio)} />
+      </Sequence>
+    ))}
+  </>
+);
+
+const currentCaption = (drama: Drama, manifest: DramaManifest, seconds: number): CaptionLine => {
+  if (seconds >= manifest.stopSeconds)
+    return { speaker: "", text: narrationAt(manifest, seconds)?.text ?? "", isMessage: false };
   const line = spokenAt(manifest, seconds);
   const actor = drama.actors.find((candidate) => candidate.id === line?.speaker);
-  return { speaker: actor?.label ?? "", text: line?.text ?? "" };
+  const isMessage = drama.channel === "message" && actor !== undefined && actor.id === senderOf(drama)?.id;
+  return { speaker: actor?.label ?? "", text: line?.text ?? "", isMessage };
 };
 
 const leftFirst = (a: DramaActor, b: DramaActor): number => (a.side === b.side ? 0 : a.side === "left" ? -1 : 1);
@@ -175,15 +197,15 @@ export const DramaSceneView = ({ drama, manifest, fps }: DramaSceneProps) => {
   const seconds = useCurrentFrame() / fps;
   const stopped = seconds >= manifest.stopSeconds;
   const speaker = stopped ? undefined : spokenAt(manifest, seconds)?.speaker;
-  const ringing = seconds < (manifest.lines[0]?.startSeconds ?? 0);
+  const arriving = seconds < (manifest.lines[0]?.startSeconds ?? 0);
   const caption = currentCaption(drama, manifest, seconds);
   return (
     <AbsoluteFill style={{ padding: "48px 96px", gap: 28, display: "flex", flexDirection: "column" }}>
-      <CallBanner drama={drama} ringing={ringing} />
+      <CallBanner drama={drama} arriving={arriving} />
       <ActorPanels drama={drama} manifest={manifest} fps={fps} speaker={speaker} stopped={stopped} />
-      <Caption speaker={caption.speaker} text={caption.text} />
+      <Caption {...caption} />
       {stopped ? <StopOverlay fromFrame={toFrame(manifest.stopSeconds, fps)} /> : null}
-      <DramaAudio manifest={manifest} fps={fps} />
+      <DramaAudio drama={drama} manifest={manifest} fps={fps} />
     </AbsoluteFill>
   );
 };

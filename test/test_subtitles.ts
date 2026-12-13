@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildCues,
+  dramaCues,
   formatSrt,
   formatVtt,
   isSentenceTimings,
@@ -82,6 +83,16 @@ describe("buildCues", () => {
     assertClose(cues[2]?.startSeconds, secondSceneStart + LEAD_IN_SECONDS);
   });
 
+  it("starts the first scene at firstFrame, after an opening drama", () => {
+    const firstFrame = 95;
+    const shifted = buildCues(scenes, timing, firstFrame);
+    const plain = buildCues(scenes, timing);
+    shifted.forEach((cue, index) => {
+      assertClose(cue.startSeconds, (plain[index]?.startSeconds ?? 0) + firstFrame / FPS);
+      assertClose(cue.endSeconds, (plain[index]?.endSeconds ?? 0) + firstFrame / FPS);
+    });
+  });
+
   it("shares a long sentence's time between its chunks by length", () => {
     const long = "あ".repeat(MAX_CUE_CHARS) + "い".repeat(MAX_CUE_CHARS);
     const cues = buildCues([{ id: "s", sentences: [long] }], {
@@ -152,5 +163,40 @@ describe("isSentenceTimings", () => {
       { a: [{ startSeconds: 0, endSeconds: NaN }] },
       JSON.parse('{"a":[{"startSeconds":0,"endSeconds":1e309}]}'),
     ].forEach((value) => assert.equal(isSentenceTimings(value), false, JSON.stringify(value)));
+  });
+});
+
+describe("dramaCues", () => {
+  const manifest = {
+    durationSeconds: 10,
+    stopSeconds: 6,
+    tracks: {},
+    lines: [
+      { startSeconds: 2, endSeconds: 3, speaker: "caller", text: "もしもし。", audio: "a" },
+      { startSeconds: 3.5, endSeconds: 4, speaker: "sato", text: "はい。", audio: "b" },
+    ],
+    narration: [{ startSeconds: 7, endSeconds: 9, text: "ちょっと待って。", audio: "c" }],
+  };
+
+  it("names who speaks each line, at the time it is spoken, then the narration", () => {
+    const cues = dramaCues(manifest, { caller: "男", sato: "佐藤さん" });
+    assert.deepEqual(
+      cues.map((cue) => [cue.startSeconds, cue.endSeconds, cue.text]),
+      [
+        [2, 3, "男：もしもし。"],
+        [3.5, 4, "佐藤さん：はい。"],
+        [7, 9, "ちょっと待って。"],
+      ],
+    );
+  });
+
+  it("leaves a line without a known speaker unlabelled", () => {
+    assert.equal(dramaCues(manifest, {})[0]?.text, "もしもし。");
+  });
+
+  it("keeps every cue within the drama, before the course's own subtitles", () => {
+    dramaCues(manifest, { caller: "男".repeat(MAX_CUE_CHARS) }).forEach((cue) =>
+      assert.ok(cue.endSeconds <= manifest.durationSeconds && [...cue.text].length <= MAX_CUE_CHARS),
+    );
   });
 });

@@ -1,3 +1,4 @@
+import type { DramaManifest } from "./drama.ts";
 import { SCENE_LEAD_IN_FRAMES, sceneFramesFor, type VoiceDurations } from "./voice.ts";
 
 // Where each sentence sits in a scene's narration audio, in seconds from the start of that audio.
@@ -107,14 +108,25 @@ const sceneFrames = (scene: SubtitleScene, timing: SubtitleTiming): number => {
 };
 
 // Scenes play back to back, each starting after the previous scene's frames, as in CourseVideo.
-export const buildCues = (scenes: readonly SubtitleScene[], timing: SubtitleTiming): SubtitleCue[] =>
+// `firstFrame` is where the first scene starts: after the opening drama, when the course has one.
+export const buildCues = (scenes: readonly SubtitleScene[], timing: SubtitleTiming, firstFrame = 0): SubtitleCue[] =>
   scenes.reduce<{ cues: SubtitleCue[]; startFrame: number }>(
     ({ cues, startFrame }, scene) => ({
       cues: [...cues, ...sceneCues(scene, startFrame, timing)],
       startFrame: startFrame + sceneFrames(scene, timing),
     }),
-    { cues: [], startFrame: 0 },
+    { cues: [], startFrame: firstFrame },
   ).cues;
+
+/** The opening drama's subtitles: each actor's line with who says it, then the narrator who stops the scene. */
+export const dramaCues = (manifest: DramaManifest, speakerLabels: Readonly<Record<string, string>>): SubtitleCue[] => [
+  ...manifest.lines.flatMap((line) => {
+    const label = speakerLabels[line.speaker];
+    const text = label === undefined ? line.text : `${label}：${line.text}`;
+    return cuesForSentence(text, line.startSeconds, line.endSeconds);
+  }),
+  ...manifest.narration.flatMap((line) => cuesForSentence(line.text, line.startSeconds, line.endSeconds)),
+];
 
 const pad = (value: number, width: number): string => String(value).padStart(width, "0");
 

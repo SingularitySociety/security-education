@@ -1,9 +1,10 @@
 import { conversationNotesKind, type Scene } from "@security-education/course";
+import { senderOf, type Drama, type DramaManifest } from "./drama.ts";
 import { revealFrame } from "./reveal.ts";
 
 export const sfxDir = "sfx";
 
-export type SoundEffect = "ringtone" | "stop" | "opening" | "red-flag";
+export type SoundEffect = "ringtone" | "stop" | "opening" | "red-flag" | "notify";
 
 export const sfxFileName = (effect: SoundEffect): string => `${sfxDir}/${effect}.wav`;
 
@@ -13,6 +14,7 @@ export const SFX_VOLUME: Record<SoundEffect, number> = {
   stop: 0.8,
   opening: 0.6,
   "red-flag": 0.25,
+  notify: 0.5,
 };
 
 export const RINGTONE_ONE_RING_SECONDS = 2;
@@ -52,4 +54,32 @@ export const sceneSoundCues = (scene: Scene, sceneIndex: number, narrationFrames
   ...openingCues(scene, sceneIndex),
   ...ringCues(scene, fps),
   ...redFlagCues(scene, narrationFrames),
+];
+
+/** Where the ring starts in a drama: a moment of silence first, so it does not begin on the very first frame. */
+export const DRAMA_RING_START_SECONDS = 0.3;
+
+/** A message chimes just before its text is read, so the sound does not cover the first word. */
+export const NOTIFY_LEAD_SECONDS = 0.5;
+
+export type DramaSoundCue = { effect: SoundEffect; startSeconds: number; durationSeconds?: number };
+
+const arrivalCues = (drama: Drama, manifest: DramaManifest): DramaSoundCue[] => {
+  if (drama.channel === "message") {
+    const sender = senderOf(drama)?.id;
+    const messages = manifest.lines.filter((line) => line.speaker === sender);
+    return messages.map((line) => ({
+      effect: "notify",
+      startSeconds: Math.max(0, line.startSeconds - NOTIFY_LEAD_SECONDS),
+    }));
+  }
+  const firstLineSeconds = manifest.lines[0]?.startSeconds ?? 0;
+  const durationSeconds = Math.max(firstLineSeconds - DRAMA_RING_START_SECONDS, 0);
+  return [{ effect: "ringtone", startSeconds: DRAMA_RING_START_SECONDS, durationSeconds }];
+};
+
+/** The effects a drama plays: the call rings or each message chimes, then the hit that stops the scene. */
+export const dramaSoundCues = (drama: Drama, manifest: DramaManifest): DramaSoundCue[] => [
+  ...arrivalCues(drama, manifest),
+  { effect: "stop", startSeconds: manifest.stopSeconds },
 ];

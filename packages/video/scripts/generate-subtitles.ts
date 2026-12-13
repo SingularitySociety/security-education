@@ -4,7 +4,17 @@ import { fileURLToPath } from "node:url";
 import { courses, subtitleFileName } from "@security-education/course";
 import type { Course } from "@security-education/course";
 import { isCourseReadings, originalTextOf, readingsFileName } from "../src/readings.ts";
-import { buildCues, formatSrt, formatVtt, isSentenceTimings, sentenceTimingsFileName } from "../src/subtitles.ts";
+import { dramaFrames, dramaManifestFileName, isDramaManifest } from "../src/drama.ts";
+import { findDrama } from "../src/dramas/index.ts";
+import {
+  buildCues,
+  dramaCues,
+  formatSrt,
+  formatVtt,
+  isSentenceTimings,
+  sentenceTimingsFileName,
+} from "../src/subtitles.ts";
+import type { SubtitleCue } from "../src/subtitles.ts";
 import type { SubtitleScene } from "../src/subtitles.ts";
 import { durationsFileName, isVoiceDurations, VIDEO_FPS } from "../src/voice.ts";
 
@@ -12,9 +22,13 @@ const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const voicePublicDir = path.join(packageDir, "public");
 const webPublicDir = fileURLToPath(new URL("../../web/public/", import.meta.url));
 
-const readJson = async <T>(filePath: string, isExpected: (value: unknown) => value is T): Promise<T> => {
+const readJson = async <T>(
+  filePath: string,
+  isExpected: (value: unknown) => value is T,
+  makeWith = "yarn video:voice",
+): Promise<T> => {
   const text = await readFile(filePath, "utf8").catch((error: unknown) => {
-    throw new Error(`Cannot read ${filePath}; run \`yarn video:voice\` first`, { cause: error });
+    throw new Error(`Cannot read ${filePath}; run \`${makeWith}\` first`, { cause: error });
   });
   const parsed: unknown = JSON.parse(text);
   if (!isExpected(parsed)) throw new Error(`Unexpected content in ${filePath}`);
@@ -26,13 +40,25 @@ const subtitleScenes = async (course: Course): Promise<SubtitleScene[]> => {
   return course.scenes.map((scene) => ({ id: scene.id, sentences: (readings[scene.id] ?? []).map(originalTextOf) }));
 };
 
+/** The drama's own cues and the frame where the course's first scene starts after it. */
+const openingOf = async (courseId: string): Promise<{ cues: SubtitleCue[]; firstFrame: number }> => {
+  const drama = findDrama(courseId);
+  if (!drama) return { cues: [], firstFrame: 0 };
+  const manifestPath = path.join(voicePublicDir, dramaManifestFileName(courseId));
+  const manifest = await readJson(manifestPath, isDramaManifest, `yarn video:drama ${courseId} --kotodama`);
+  const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.label]));
+  return { cues: dramaCues(manifest, labels), firstFrame: dramaFrames(manifest.durationSeconds, VIDEO_FPS) };
+};
+
 const writeSubtitles = async (course: Course): Promise<void> => {
   const narrationSeconds = await readJson(path.join(voicePublicDir, durationsFileName(course.id)), isVoiceDurations);
   const sentenceTimings = await readJson(
     path.join(voicePublicDir, sentenceTimingsFileName(course.id)),
     isSentenceTimings,
   );
-  const cues = buildCues(await subtitleScenes(course), { narrationSeconds, sentenceTimings, fps: VIDEO_FPS });
+  const opening = await openingOf(course.id);
+  const timing = { narrationSeconds, sentenceTimings, fps: VIDEO_FPS };
+  const cues = [...opening.cues, ...buildCues(await subtitleScenes(course), timing, opening.firstFrame)];
   const srtPath = path.join(webPublicDir, subtitleFileName(course.id, "srt"));
   await mkdir(path.dirname(srtPath), { recursive: true });
   await writeFile(srtPath, formatSrt(cues));

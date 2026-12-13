@@ -2,10 +2,14 @@ export type DramaEmotion = "neutral" | "happy" | "sad" | "angry" | "surprised" |
 
 export type VoiceProvider = "elevenlabs" | "kotodama";
 
+/** How the scam reaches the victim; messages are shown as bubbles and announced by a notification sound. */
+export type DramaChannel = "phone" | "video" | "message";
+
 export type DramaActor = {
   id: string;
   label: string;
   avatarUrl: string;
+  /** The left actor is the one who reaches out; with a message channel, their lines are messages. */
   side: "left" | "right";
   voices: Record<VoiceProvider, string>;
 };
@@ -23,6 +27,7 @@ export type NarratorLine = {
 
 export type Drama = {
   courseId: string;
+  channel: DramaChannel;
   caption: string;
   caller: { name: string; detail: string };
   actors: DramaActor[];
@@ -39,9 +44,13 @@ export type DramaLayout = {
   durationSeconds: number;
 };
 
+/** Silence before the first line: a call rings for a while, a message arrives with one short chime. */
+export const DRAMA_LEAD_SECONDS: Record<DramaChannel, number> = { phone: 2.6, video: 2.6, message: 1.2 };
+
+/** Pause between lines; a message needs room for its chime before it is read. */
+export const DRAMA_LINE_GAP_SECONDS: Record<DramaChannel, number> = { phone: 0.35, video: 0.35, message: 0.6 };
+
 export const DRAMA_TIMING = {
-  ringSeconds: 2.6,
-  lineGapSeconds: 0.35,
   stopAfterLastLineSeconds: 0.15,
   narrationAfterStopSeconds: 1.1,
   narrationGapSeconds: 0.4,
@@ -63,11 +72,15 @@ const assertPositive = (lengthsSeconds: readonly number[], what: string): void =
   if (bad !== undefined) throw new Error(`Every ${what} must have a positive length, got ${bad}`);
 };
 
-/** Where each spoken line falls: the phone rings, the call plays out, a hit stops it, the narrator speaks. */
-export const layoutDrama = (lineSeconds: readonly number[], narrationSeconds: readonly number[]): DramaLayout => {
+/** Where each spoken line falls: the call or message arrives, the exchange plays out, a hit stops it, the narrator speaks. */
+export const layoutDrama = (
+  lineSeconds: readonly number[],
+  narrationSeconds: readonly number[],
+  channel: DramaChannel,
+): DramaLayout => {
   assertPositive(lineSeconds, "line");
   assertPositive(narrationSeconds, "narration line");
-  const lines = placeInSequence(lineSeconds, DRAMA_TIMING.ringSeconds, DRAMA_TIMING.lineGapSeconds);
+  const lines = placeInSequence(lineSeconds, DRAMA_LEAD_SECONDS[channel], DRAMA_LINE_GAP_SECONDS[channel]);
   const stopSeconds = (lines.at(-1)?.endSeconds ?? 0) + DRAMA_TIMING.stopAfterLastLineSeconds;
   const narration = placeInSequence(
     narrationSeconds,
@@ -78,7 +91,21 @@ export const layoutDrama = (lineSeconds: readonly number[], narrationSeconds: re
   return { lines, stopSeconds, narration, durationSeconds };
 };
 
-export const trialCompositionId = (courseId: string): string => `${courseId}-trial`;
+const CALL_STATUS: Record<DramaChannel, { arriving: string; ongoing: string }> = {
+  phone: { arriving: "着信中", ongoing: "通話中" },
+  video: { arriving: "ビデオ通話の着信", ongoing: "ビデオ通話中" },
+  message: { arriving: "新着メッセージ", ongoing: "メッセージのやりとり" },
+};
+
+/** The status shown beside the sender: before the first line the call or message is still arriving. */
+export const callStatus = (channel: DramaChannel, arriving: boolean): string =>
+  arriving ? CALL_STATUS[channel].arriving : CALL_STATUS[channel].ongoing;
+
+/** The actor who reaches out; with a message channel, their lines are shown as messages. */
+export const senderOf = (drama: Drama): DramaActor | undefined => drama.actors.find((actor) => actor.side === "left");
+
+/** The drama's length in video frames; the course's own scenes start right after it. */
+export const dramaFrames = (durationSeconds: number, fps: number): number => Math.ceil(durationSeconds * fps);
 
 export const dramaDir = (courseId: string): string => `drama/${courseId}`;
 export const dramaManifestFileName = (courseId: string): string => `${dramaDir(courseId)}/manifest.json`;

@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "drama": "node --env-file-if-exists=.env scripts/generate-drama.ts",
     "sfx": "node scripts/generate-sfx.ts",
-    "render:trial": "node scripts/render-trial.ts"
+    "render:preview": "node scripts/render-preview.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.541",
