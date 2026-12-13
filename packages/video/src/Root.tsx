@@ -2,8 +2,8 @@ import { Composition, staticFile } from "remotion";
 import type { CalculateMetadataFunction } from "remotion";
 import { courses, findCourse } from "@security-education/course";
 import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
-import { dramaManifestFileName, isDramaManifest, trialCompositionId } from "./drama.ts";
-import { dramas } from "./dramas/index.ts";
+import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts";
+import { findDrama } from "./dramas/index.ts";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
 import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
 
@@ -20,19 +20,6 @@ const loadDurations = async (courseId: string, abortSignal: AbortSignal) => {
   return durations;
 };
 
-const calculateMetadata: CalculateMetadataFunction<CourseVideoProps> = async ({ props, abortSignal }) => {
-  const course = findCourse(props.courseId);
-  if (!course) throw new Error(`Unknown course: ${props.courseId}`);
-  const durations = await loadDurations(course.id, abortSignal);
-  const narrationSeconds = course.scenes.map((scene) => durations[scene.id] ?? 0);
-  if (narrationSeconds.some((seconds) => seconds === 0)) {
-    throw new Error(`Narration missing for some scenes of ${course.id}. Run \`yarn video:voice\`.`);
-  }
-  const sceneFrames = narrationSeconds.map((seconds) => sceneFramesFor(seconds, VIDEO_FPS));
-  const durationInFrames = sceneFrames.reduce((sum, frames) => sum + frames, 0);
-  return { durationInFrames, props: { ...props, sceneFrames } };
-};
-
 const loadDramaManifest = async (courseId: string, abortSignal: AbortSignal) => {
   const url = staticFile(dramaManifestFileName(courseId));
   const response = await fetch(url, { signal: abortSignal });
@@ -42,15 +29,28 @@ const loadDramaManifest = async (courseId: string, abortSignal: AbortSignal) => 
   return manifest;
 };
 
-const calculateTrialMetadata: CalculateMetadataFunction<CourseVideoProps> = async (options) => {
-  const course = await calculateMetadata(options);
-  const manifest = await loadDramaManifest(options.props.courseId, options.abortSignal);
-  const dramaFrames = Math.ceil(manifest.durationSeconds * VIDEO_FPS);
-  const courseFrames = course.durationInFrames ?? 0;
-  return {
-    durationInFrames: courseFrames + dramaFrames,
-    props: { ...options.props, ...course.props, trial: { dramaFrames, manifest } },
-  };
+const loadSceneFrames = async (courseId: string, abortSignal: AbortSignal): Promise<number[]> => {
+  const course = findCourse(courseId);
+  if (!course) throw new Error(`Unknown course: ${courseId}`);
+  const durations = await loadDurations(course.id, abortSignal);
+  const narrationSeconds = course.scenes.map((scene) => durations[scene.id] ?? 0);
+  if (narrationSeconds.some((seconds) => seconds === 0)) {
+    throw new Error(`Narration missing for some scenes of ${course.id}. Run \`yarn video:voice\`.`);
+  }
+  return narrationSeconds.map((seconds) => sceneFramesFor(seconds, VIDEO_FPS));
+};
+
+const loadOpening = async (courseId: string, abortSignal: AbortSignal) => {
+  if (!findDrama(courseId)) return undefined;
+  const manifest = await loadDramaManifest(courseId, abortSignal);
+  return { frames: dramaFrames(manifest.durationSeconds, VIDEO_FPS), manifest };
+};
+
+const calculateMetadata: CalculateMetadataFunction<CourseVideoProps> = async ({ props, abortSignal }) => {
+  const sceneFrames = await loadSceneFrames(props.courseId, abortSignal);
+  const drama = await loadOpening(props.courseId, abortSignal);
+  const courseFrames = sceneFrames.reduce((sum, frames) => sum + frames, 0);
+  return { durationInFrames: courseFrames + (drama?.frames ?? 0), props: { ...props, sceneFrames, drama } };
 };
 
 const videoSize = { fps: VIDEO_FPS, width: WIDTH_PX, height: HEIGHT_PX, durationInFrames: PLACEHOLDER_FRAMES };
@@ -65,23 +65,10 @@ const CourseComposition = ({ courseId }: { courseId: string }) => (
   />
 );
 
-const TrialComposition = ({ courseId }: { courseId: string }) => (
-  <Composition
-    id={trialCompositionId(courseId)}
-    component={CourseVideo}
-    defaultProps={{ courseId, sceneFrames: [] }}
-    calculateMetadata={calculateTrialMetadata}
-    {...videoSize}
-  />
-);
-
 export const Root = () => (
   <>
     {courses.map((course) => (
       <CourseComposition key={course.id} courseId={course.id} />
-    ))}
-    {dramas.map((drama) => (
-      <TrialComposition key={drama.courseId} courseId={drama.courseId} />
     ))}
     <Composition
       id="og-image"

@@ -16,8 +16,8 @@
     "video:subtitles": "yarn workspace @security-education/video subtitles",
     "video:sfx": "yarn workspace @security-education/video sfx",
     "video:drama": "yarn workspace @security-education/video drama",
-    "video:trial": "yarn workspace @security-education/video render:trial",
-    "video:build": "yarn video:voice && yarn video:render && yarn video:subtitles",
+    "video:preview": "yarn workspace @security-education/video render:preview",
+    "video:build": "yarn video:voice && yarn video:sfx && yarn video:render && yarn video:subtitles",
     "video:publish": "gh release upload videos packages/web/public/videos/*.mp4 --clobber && gh workflow run pages.yml"
   },
   "devDependencies": {

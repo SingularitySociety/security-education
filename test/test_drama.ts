@@ -4,35 +4,64 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { findCourse } from "../packages/course/src/index.ts";
 import type { Scene } from "../packages/course/src/index.ts";
-import { DRAMA_TIMING, firstSecondsEndFrame, isDramaManifest, layoutDrama } from "../packages/video/src/drama.ts";
+import {
+  callStatus,
+  DRAMA_LEAD_SECONDS,
+  DRAMA_LINE_GAP_SECONDS,
+  DRAMA_TIMING,
+  dramaFrames,
+  firstSecondsEndFrame,
+  isDramaManifest,
+  layoutDrama,
+  senderOf,
+  type Drama,
+  type DramaChannel,
+  type DramaManifest,
+} from "../packages/video/src/drama.ts";
 import { dramas } from "../packages/video/src/dramas/index.ts";
 import { readingProblem } from "../packages/video/src/readings.ts";
-import { RINGTONE_ONE_RING_SECONDS, sceneSoundCues } from "../packages/video/src/sfx.ts";
+import {
+  DRAMA_RING_START_SECONDS,
+  dramaSoundCues,
+  NOTIFY_LEAD_SECONDS,
+  RINGTONE_ONE_RING_SECONDS,
+  sceneSoundCues,
+} from "../packages/video/src/sfx.ts";
 import { withTimeout } from "../packages/video/src/withTimeout.ts";
 import { KOTODAMA_CACHE_REVISION, kotodamaCacheName, kotodamaRequest } from "../packages/video/src/kotodama.ts";
 
 const FPS = 30;
+const CHANNELS: DramaChannel[] = ["phone", "video", "message"];
 const TOLERANCE_SECONDS = 1e-9;
 const assertClose = (actual: number | undefined, expected: number): void =>
   assert.ok(actual !== undefined && Math.abs(actual - expected) < TOLERANCE_SECONDS, `${actual} != ${expected}`);
 
 describe("layoutDrama", () => {
   it("rings first, plays the lines in order, stops, then lets the narrator speak", () => {
-    const layout = layoutDrama([2, 1], [1.5]);
-    assertClose(layout.lines[0]?.startSeconds, DRAMA_TIMING.ringSeconds);
-    assertClose(layout.lines[0]?.endSeconds, DRAMA_TIMING.ringSeconds + 2);
-    assertClose(layout.lines[1]?.startSeconds, DRAMA_TIMING.ringSeconds + 2 + DRAMA_TIMING.lineGapSeconds);
+    const layout = layoutDrama([2, 1], [1.5], "phone");
+    const lead = DRAMA_LEAD_SECONDS.phone;
+    assertClose(layout.lines[0]?.startSeconds, lead);
+    assertClose(layout.lines[0]?.endSeconds, lead + 2);
+    assertClose(layout.lines[1]?.startSeconds, lead + 2 + DRAMA_LINE_GAP_SECONDS.phone);
     const lastLineEnd = layout.lines[1]?.endSeconds ?? 0;
     assertClose(layout.stopSeconds, lastLineEnd + DRAMA_TIMING.stopAfterLastLineSeconds);
     assertClose(layout.narration[0]?.startSeconds, layout.stopSeconds + DRAMA_TIMING.narrationAfterStopSeconds);
     assertClose(layout.durationSeconds, (layout.narration[0]?.endSeconds ?? 0) + DRAMA_TIMING.tailSeconds);
   });
 
-  it("never overlaps two spoken lines", () => {
-    const layout = layoutDrama([1.2, 0.4, 3, 0.9], [0.8, 2]);
-    [layout.lines, layout.narration].forEach((spans) =>
-      spans.slice(1).forEach((span, index) => assert.ok(span.startSeconds > (spans[index]?.endSeconds ?? 0))),
-    );
+  it("never overlaps two spoken lines, on any channel", () => {
+    CHANNELS.forEach((channel) => {
+      const layout = layoutDrama([1.2, 0.4, 3, 0.9], [0.8, 2], channel);
+      [layout.lines, layout.narration].forEach((spans) =>
+        spans.slice(1).forEach((span, index) => assert.ok(span.startSeconds > (spans[index]?.endSeconds ?? 0))),
+      );
+    });
+  });
+
+  it("starts a message sooner than a call, which has to ring first", () => {
+    const first = (channel: DramaChannel) => layoutDrama([1], [1], channel).lines[0]?.startSeconds ?? 0;
+    assert.ok(first("message") < first("phone"));
+    assertClose(first("video"), first("phone"));
   });
 
   it("refuses no lines and lengths that are not positive", () => {
@@ -43,7 +72,7 @@ describe("layoutDrama", () => {
       [[1], [-1]],
       [[Number.NaN], [1]],
       [[1], [Number.POSITIVE_INFINITY]],
-    ].forEach(([lines = [], narration = []]) => assert.throws(() => layoutDrama(lines, narration)));
+    ].forEach(([lines = [], narration = []]) => assert.throws(() => layoutDrama(lines, narration, "phone")));
   });
 });
 
@@ -65,7 +94,7 @@ describe("isDramaManifest", () => {
   });
 
   it("accepts any manifest laid out by layoutDrama", () => {
-    const layout = layoutDrama([2.1, 0.7, 3.4], [1.9, 2.2]);
+    const layout = layoutDrama([2.1, 0.7, 3.4], [1.9, 2.2], "message");
     const laidOut = {
       durationSeconds: layout.durationSeconds,
       stopSeconds: layout.stopSeconds,
@@ -223,5 +252,92 @@ describe("kotodamaCacheName", () => {
     assert.ok(KOTODAMA_CACHE_REVISION >= 1);
     const bodyOnly = createHash("sha256").update(body).digest("hex");
     assert.notEqual(kotodamaCacheName(body), `${bodyOnly}.mp3`);
+  });
+});
+
+const sampleDrama = (channel: DramaChannel): Drama => ({
+  courseId: "phone-scams",
+  channel,
+  caption: "再現ドラマ（架空の話です）",
+  caller: { name: "+1 (555) 010-0000", detail: "テスト" },
+  actors: [
+    { id: "scammer", label: "だます人", avatarUrl: "x", side: "left", voices: { elevenlabs: "e", kotodama: "k" } },
+    { id: "victim", label: "佐藤さん", avatarUrl: "y", side: "right", voices: { elevenlabs: "e", kotodama: "k" } },
+  ],
+  lines: [
+    { speaker: "scammer", text: "a", emotion: "neutral" },
+    { speaker: "victim", text: "b", emotion: "neutral" },
+    { speaker: "scammer", text: "c", emotion: "neutral" },
+  ],
+  narration: [{ text: "n", reading: "" }],
+});
+
+const manifestFor = (drama: Drama): DramaManifest => {
+  const layout = layoutDrama([1.5, 0.8, 2.2], [1.4], drama.channel);
+  return {
+    durationSeconds: layout.durationSeconds,
+    stopSeconds: layout.stopSeconds,
+    tracks: {},
+    lines: layout.lines.map((span, index) => ({
+      ...span,
+      speaker: drama.lines[index]?.speaker ?? "",
+      text: drama.lines[index]?.text ?? "",
+      audio: `l-${index}.wav`,
+    })),
+    narration: layout.narration.map((span) => ({ ...span, text: "n", audio: "n.wav" })),
+  };
+};
+
+describe("callStatus", () => {
+  it("says the call or message is arriving before the first line, and ongoing after", () => {
+    assert.equal(callStatus("phone", true), "着信中");
+    assert.equal(callStatus("phone", false), "通話中");
+    assert.match(callStatus("video", false), /ビデオ通話/);
+    assert.match(callStatus("message", true), /メッセージ/);
+    CHANNELS.forEach((channel) => assert.notEqual(callStatus(channel, true), callStatus(channel, false)));
+  });
+});
+
+describe("senderOf", () => {
+  it("is the actor on the left", () => {
+    assert.equal(senderOf(sampleDrama("message"))?.id, "scammer");
+  });
+});
+
+describe("dramaSoundCues", () => {
+  it("rings a call from just after the start until the first line, then stops with a hit", () => {
+    const drama = sampleDrama("phone");
+    const manifest = manifestFor(drama);
+    const [ring, stop] = dramaSoundCues(drama, manifest);
+    assert.equal(ring?.effect, "ringtone");
+    assertClose(ring?.startSeconds, DRAMA_RING_START_SECONDS);
+    assertClose((ring?.startSeconds ?? 0) + (ring?.durationSeconds ?? 0), manifest.lines[0]?.startSeconds ?? 0);
+    assert.deepEqual(stop, { effect: "stop", startSeconds: manifest.stopSeconds });
+  });
+
+  it("chimes before each message from the sender, never during the line before it", () => {
+    const drama = sampleDrama("message");
+    const manifest = manifestFor(drama);
+    const chimes = dramaSoundCues(drama, manifest).filter((cue) => cue.effect === "notify");
+    const messages = manifest.lines.filter((line) => line.speaker === "scammer");
+    assert.equal(chimes.length, messages.length);
+    chimes.forEach((chime, index) => {
+      assertClose(chime.startSeconds, (messages[index]?.startSeconds ?? 0) - NOTIFY_LEAD_SECONDS);
+      const previous = manifest.lines.filter((line) => line.endSeconds <= (messages[index]?.startSeconds ?? 0)).at(-1);
+      assert.ok(previous === undefined || chime.startSeconds >= previous.endSeconds, "chime over the previous line");
+      assert.ok(chime.startSeconds >= 0);
+    });
+  });
+
+  it("does not ring for a message", () => {
+    const drama = sampleDrama("message");
+    assert.ok(!dramaSoundCues(drama, manifestFor(drama)).some((cue) => cue.effect === "ringtone"));
+  });
+});
+
+describe("dramaFrames", () => {
+  it("rounds up, so the drama is never cut short", () => {
+    assert.equal(dramaFrames(1, FPS), FPS);
+    assert.equal(dramaFrames(1.001, FPS), FPS + 1);
   });
 });

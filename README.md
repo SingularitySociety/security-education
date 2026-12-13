@@ -104,10 +104,11 @@ yarn dev           # http://localhost:5173
 - `yarn workspace @security-education/video readings:check [courseId...]` — 読みの元の文字（`<t:…>`）をつなげたものが台本と一致するか確かめる（`yarn test` でも確かめる）
 - `yarn video:render [courseId...]` — 動画だけ再レンダリング。描き出した長さを `packages/course/src/videoDurations.json` に書き込み、一覧の「動画 ○分○秒」に使う（このファイルもコミットする）
 - `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
-- 試作（再現ドラマと効果音、issue #140）：公開する動画とは別の `<courseId>-trial` を `packages/video/out/` に描き出す。今は phone-scams だけ
-  - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る
-  - `yarn video:drama [courseId...]` — 冒頭の再現ドラマの声（ElevenLabs。`ELEVENLABS_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。`--kotodama` で Kotodama（SpiralAI、`KOTODAMA_API_KEY` を同じように置く）の声にする。口の動きは AvatarScript が音声から合わせる。`--mock` で音声サービスを使わずに流れだけ確かめる。台本は `packages/video/src/dramas/`
-  - `yarn video:trial [courseId...] [--first <秒>]` — 試作の動画を描き出す。`--first` は冒頭だけ
+- 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
+  - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
+  - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
+  - `yarn video:preview <courseId...> [--first <秒>]` — 確認用に `packages/video/out/` へ描き出す（公開用の動画と長さの記録には触れない）。`--first` は冒頭だけ
+  - 字幕はドラマの台詞（話す人の名前つき）とナレーションを先頭に入れ、講座の字幕をドラマの長さだけ後ろにずらす
 - `yarn workspace @security-education/video og [pageKey...]` — SNS で共有したときの画像（1200x630）を `packages/web/public/og/` に描き出す。キーはコースの id、`home`、`checklist`、`category-<id>`、`for-<id>`。ヒラギノで描くので macOS で作り、画像はコミットする（`yarn test` が画像の欠けを見つける）
 - `yarn workspace @security-education/video studio` — Remotion Studio でプレビュー
 - `yarn build` — 静的サイトを `packages/web/dist/` に出力。ページごとの HTML（題名・説明文・共有用の画像・構造化データと、JavaScript なしで読める本文）、`404.html`、`sitemap.xml`、`llms.txt`、`llms-full.txt` も書き出す。URL は `/security-education/courses/<id>/` の形で、置き場所は `packages/web/vite.config.ts` の `base` と `packages/course/src/sitePages.ts` の `SITE_URL` で決まる

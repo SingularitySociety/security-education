@@ -202,6 +202,10 @@ const manifestOf = (
   };
 };
 
+const writeManifest = async (courseId: string, manifest: DramaManifest): Promise<void> => {
+  await writeFile(path.join(publicDir, dramaManifestFileName(courseId)), `${JSON.stringify(manifest, null, 2)}\n`);
+};
+
 const makeDrama = async (drama: Drama, provider: TtsProvider, workDir: string): Promise<void> => {
   const outDir = path.join(publicDir, dramaDir(drama.courseId));
   await mkdir(outDir, { recursive: true });
@@ -210,16 +214,13 @@ const makeDrama = async (drama: Drama, provider: TtsProvider, workDir: string): 
   const layout = layoutDrama(
     actorLines.map((line) => line.seconds),
     narration.map((line) => line.seconds),
+    drama.channel,
   );
   const tracks: Record<string, string> = {};
   for (const actor of drama.actors) {
     tracks[actor.id] = await renderActor(drama, actor, actorLines, layout, outDir);
   }
-  const manifest = manifestOf(drama, layout, tracks, actorLines, narration);
-  await writeFile(
-    path.join(publicDir, dramaManifestFileName(drama.courseId)),
-    `${JSON.stringify(manifest, null, 2)}\n`,
-  );
+  await writeManifest(drama.courseId, manifestOf(drama, layout, tracks, actorLines, narration));
   console.log(`${drama.courseId}: drama ${layout.durationSeconds.toFixed(1)}s (${provider})`);
 };
 

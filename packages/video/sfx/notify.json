@@ -1,0 +1,16 @@
+{
+  "format": "jinglescript/1",
+  "title": "a message arrives",
+  "tempo": 120,
+  "length": { "seconds": 0.5 },
+  "tracks": [
+    {
+      "instrument": "glockenspiel",
+      "gain": -4,
+      "notes": [
+        { "at": 0, "pitch": "E6", "len": 0.25, "vel": 0.6 },
+        { "at": 0.25, "pitch": "B6", "len": 0.5, "vel": 0.5 }
+      ]
+    }
+  ]
+}

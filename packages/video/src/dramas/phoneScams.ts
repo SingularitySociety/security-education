@@ -12,6 +12,7 @@ const KOTODAMA_SATO = "Mikko";
 
 export const phoneScamsDrama: Drama = {
   courseId: "phone-scams",
+  channel: "phone",
   caption: "再現ドラマ（架空の話です）",
   caller: { name: "+1 (555) 010-0110", detail: "警察署を名乗る着信" },
   actors: [

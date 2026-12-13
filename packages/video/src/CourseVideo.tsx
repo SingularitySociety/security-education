@@ -11,12 +11,13 @@ import { DramaSceneView } from "./scenes/DramaSceneView.tsx";
 import { SceneShell } from "./scenes/SceneShell.tsx";
 import { SceneView } from "./scenes/SceneView.tsx";
 
-export type TrialExtras = { dramaFrames: number; manifest: DramaManifest };
+/** A course with a drama opens with it; the frame count is computed with the course's own timing. */
+export type DramaOpening = { frames: number; manifest: DramaManifest };
 
 export type CourseVideoProps = {
   courseId: string;
   sceneFrames: number[];
-  trial?: TrialExtras;
+  drama?: DramaOpening;
 };
 
 type SoundEffectsProps = { scene: Scene; index: number; narrationFrames: number };
@@ -54,11 +55,11 @@ const SceneWithVoice = ({ course, scene, index, frames, soundEffects }: SceneWit
   );
 };
 
-const TrialDrama = ({ courseId, trial }: { courseId: string; trial: TrialExtras }) => {
+const OpeningDrama = ({ courseId, opening }: { courseId: string; opening: DramaOpening }) => {
   const { fps } = useVideoConfig();
   const drama = findDrama(courseId);
   if (!drama) throw new Error(`No drama for ${courseId}`);
-  return <DramaSceneView drama={drama} manifest={trial.manifest} fps={fps} />;
+  return <DramaSceneView drama={drama} manifest={opening.manifest} fps={fps} />;
 };
 
 const courseScenes = ({
@@ -82,19 +83,19 @@ const courseScenes = ({
     </Series.Sequence>
   ));
 
-export const CourseVideo = ({ courseId, sceneFrames, trial }: CourseVideoProps) => {
+export const CourseVideo = ({ courseId, sceneFrames, drama }: CourseVideoProps) => {
   const course = findCourse(courseId);
   if (!course) throw new Error(`Unknown course: ${courseId}`);
   return (
     <AbsoluteFill style={{ backgroundColor: theme.background, fontFamily: theme.fontFamily, color: theme.text }}>
       <Backdrop />
       <Series>
-        {trial ? (
-          <Series.Sequence durationInFrames={trial.dramaFrames}>
-            <TrialDrama courseId={courseId} trial={trial} />
+        {drama ? (
+          <Series.Sequence durationInFrames={drama.frames}>
+            <OpeningDrama courseId={courseId} opening={drama} />
           </Series.Sequence>
         ) : null}
-        {courseScenes({ course, sceneFrames, soundEffects: trial !== undefined })}
+        {courseScenes({ course, sceneFrames, soundEffects: drama !== undefined })}
       </Series>
     </AbsoluteFill>
   );
