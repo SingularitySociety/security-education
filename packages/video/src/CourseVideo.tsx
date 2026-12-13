@@ -19,15 +19,9 @@ export type CourseVideoProps = {
   trial?: TrialExtras;
 };
 
-const SceneSoundEffects = ({
-  scene,
-  index,
-  narrationFrames,
-}: {
-  scene: Scene;
-  index: number;
-  narrationFrames: number;
-}) => {
+type SoundEffectsProps = { scene: Scene; index: number; narrationFrames: number };
+
+const SceneSoundEffects = ({ scene, index, narrationFrames }: SoundEffectsProps) => {
   const { fps } = useVideoConfig();
   return (
     <>
@@ -45,19 +39,9 @@ const SceneSoundEffects = ({
   );
 };
 
-const SceneWithVoice = ({
-  course,
-  scene,
-  index,
-  frames,
-  soundEffects,
-}: {
-  course: Course;
-  scene: Scene;
-  index: number;
-  frames: number;
-  soundEffects: boolean;
-}) => {
+type SceneWithVoiceProps = { course: Course; scene: Scene; index: number; frames: number; soundEffects: boolean };
+
+const SceneWithVoice = ({ course, scene, index, frames, soundEffects }: SceneWithVoiceProps) => {
   const narrationFrames = frames - SCENE_LEAD_IN_FRAMES - SCENE_TAIL_FRAMES;
   return (
     <SceneShell courseTitle={course.title} sceneIndex={index} sceneCount={course.scenes.length} frames={frames}>
@@ -77,6 +61,27 @@ const TrialDrama = ({ courseId, trial }: { courseId: string; trial: TrialExtras 
   return <DramaSceneView drama={drama} manifest={trial.manifest} fps={fps} />;
 };
 
+const courseScenes = ({
+  course,
+  sceneFrames,
+  soundEffects,
+}: {
+  course: Course;
+  sceneFrames: number[];
+  soundEffects: boolean;
+}) =>
+  course.scenes.map((scene, index) => (
+    <Series.Sequence key={scene.id} durationInFrames={sceneFrames[index] ?? 1}>
+      <SceneWithVoice
+        course={course}
+        scene={scene}
+        index={index}
+        frames={sceneFrames[index] ?? 1}
+        soundEffects={soundEffects}
+      />
+    </Series.Sequence>
+  ));
+
 export const CourseVideo = ({ courseId, sceneFrames, trial }: CourseVideoProps) => {
   const course = findCourse(courseId);
   if (!course) throw new Error(`Unknown course: ${courseId}`);
@@ -89,17 +94,7 @@ export const CourseVideo = ({ courseId, sceneFrames, trial }: CourseVideoProps) 
             <TrialDrama courseId={courseId} trial={trial} />
           </Series.Sequence>
         ) : null}
-        {course.scenes.map((scene, index) => (
-          <Series.Sequence key={scene.id} durationInFrames={sceneFrames[index] ?? 1}>
-            <SceneWithVoice
-              course={course}
-              scene={scene}
-              index={index}
-              frames={sceneFrames[index] ?? 1}
-              soundEffects={trial !== undefined}
-            />
-          </Series.Sequence>
-        ))}
+        {courseScenes({ course, sceneFrames, soundEffects: trial !== undefined })}
       </Series>
     </AbsoluteFill>
   );

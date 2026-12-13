@@ -20,12 +20,14 @@ import {
 } from "../src/drama.ts";
 import { dramas } from "../src/dramas/index.ts";
 import { NARRATION_TEMPO } from "../src/voice.ts";
+import { withTimeout } from "../src/withTimeout.ts";
 import { createKotodama } from "./kotodama-tts.ts";
 
 const run = promisify(execFile);
 
 const SAMPLE_RATE_HZ = 48000;
 const AVATAR_HEIGHT_PX = 820;
+const TTS_TIMEOUT_MS = 60_000;
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(packageDir, "public");
 const ttsCacheDir = path.join(packageDir, ".drama-tts-cache");
@@ -63,16 +65,16 @@ const probeDurationSeconds = async (wavPath: string): Promise<number> => {
 };
 
 const fromAvatarScript =
-  (tts: TextToSpeech): Speak =>
+  (tts: TextToSpeech, provider: TtsProvider): Speak =>
   async (text, emotion, previousText) =>
-    tts.synthesize({ text, lang: "ja", emotion, previousText });
+    withTimeout(tts.synthesize({ text, lang: "ja", emotion, previousText }), TTS_TIMEOUT_MS, `${provider} "${text}"`);
 
 const speakerFor = (actor: DramaActor, provider: TtsProvider): Speak => {
   switch (provider) {
     case "mock":
-      return fromAvatarScript(createTts({ provider: "mock" }));
+      return fromAvatarScript(createTts({ provider: "mock" }), provider);
     case "elevenlabs":
-      return fromAvatarScript(createTts({ provider, voice: actor.voices.elevenlabs, cacheDir: ttsCacheDir }));
+      return fromAvatarScript(createTts({ provider, voice: actor.voices.elevenlabs, cacheDir: ttsCacheDir }), provider);
     case "kotodama": {
       const speak = createKotodama(actor.voices.kotodama, ttsCacheDir);
       return async (text, emotion) => speak(text, emotion);
@@ -100,6 +102,12 @@ const speakActorLines = async (drama: Drama, outDir: string, provider: TtsProvid
   return spoken;
 };
 
+const slowDown = async (rawPath: string, wavPath: string): Promise<void> => {
+  const filter = `atempo=${NARRATION_TEMPO}`;
+  const args = ["-y", "-loglevel", "error", "-i", rawPath, "-filter:a", filter, "-ar", String(SAMPLE_RATE_HZ), wavPath];
+  await runTool("ffmpeg", args);
+};
+
 const speakNarration = async (drama: Drama, outDir: string, workDir: string): Promise<SpokenLine[]> => {
   const katarite = await openKatarite("kokoro");
   const spoken: SpokenLine[] = [];
@@ -109,23 +117,38 @@ const speakNarration = async (drama: Drama, outDir: string, workDir: string): Pr
       path.join(workDir, `narration-${index}.raw.wav`),
     );
     const file = `narration-${index}.wav`;
-    const filter = `atempo=${NARRATION_TEMPO}`;
     const wavPath = path.join(outDir, file);
-    await runTool("ffmpeg", [
-      "-y",
-      "-loglevel",
-      "error",
-      "-i",
-      rawPath,
-      "-filter:a",
-      filter,
-      "-ar",
-      String(SAMPLE_RATE_HZ),
-      wavPath,
-    ]);
+    await slowDown(rawPath, wavPath);
     spoken.push({ file, seconds: await probeDurationSeconds(wavPath) });
   }
   return spoken;
+};
+
+type ActorScript = {
+  segments: { text: string; audio: string; start: number; emotion: DramaEmotion }[];
+  timingByText: Map<string, CharTime[] | undefined>;
+};
+
+const scriptFor = (drama: Drama, actor: DramaActor, lines: ActorLine[], layout: DramaLayout, outDir: string) => {
+  const mine = drama.lines.flatMap((line, index) => (line.speaker === actor.id ? [{ line, index }] : []));
+  const timingByText = new Map(mine.map(({ line, index }) => [line.text, lines[index]?.speech.timing]));
+  if (timingByText.size !== mine.length) throw new Error(`${actor.id}: two lines with the same text`);
+  const segments = mine.map(({ line, index }) => ({
+    text: line.text,
+    audio: path.join(outDir, lines[index]?.file ?? ""),
+    start: layout.lines[index]?.startSeconds ?? 0,
+    emotion: line.emotion,
+  }));
+  const script: ActorScript = { segments, timingByText };
+  return script;
+};
+
+/** Passes provider timing only when every line has it; otherwise AvatarScript aligns from the audio. */
+const compileActor = async ({ segments, timingByText }: ActorScript, durationSeconds: number) => {
+  const knownTiming = [...timingByText.values()].every((timing) => timing !== undefined);
+  const timing = async (text: string) => timingByText.get(text) ?? [];
+  const view = { background: "transparent" };
+  return compileTimeline(segments, { lang: "ja", duration: durationSeconds, ...(knownTiming ? { timing } : {}), view });
 };
 
 const renderActor = async (
@@ -135,24 +158,8 @@ const renderActor = async (
   layout: DramaLayout,
   outDir: string,
 ) => {
-  const mine = drama.lines.flatMap((line, index) => (line.speaker === actor.id ? [{ line, index }] : []));
-  const timingByText = new Map(mine.map(({ line, index }) => [line.text, lines[index]?.speech.timing]));
-  if (timingByText.size !== mine.length) throw new Error(`${actor.id}: two lines with the same text`);
-  const knownTiming = [...timingByText.values()].every((timing) => timing !== undefined);
-  const segments = mine.map(({ line, index }) => ({
-    text: line.text,
-    audio: path.join(outDir, lines[index]?.file ?? ""),
-    start: layout.lines[index]?.startSeconds ?? 0,
-    emotion: line.emotion,
-  }));
-  const timing = async (text: string) => timingByText.get(text) ?? [];
-  const view = { background: "transparent" };
-  const { score, audio } = await compileTimeline(segments, {
-    lang: "ja",
-    duration: layout.durationSeconds,
-    ...(knownTiming ? { timing } : {}),
-    view,
-  });
+  const script = scriptFor(drama, actor, lines, layout, outDir);
+  const { score, audio } = await compileActor(script, layout.durationSeconds);
   const voicePath = path.join(outDir, `${actor.id}.voice.wav`);
   await writeFile(voicePath, toWav(audio));
   const avatar = await loadAvatar(actor.avatarUrl);
@@ -162,6 +169,20 @@ const renderActor = async (
   await render({ avatar, score, audioPath: voicePath, audio: false, out, width, height: AVATAR_HEIGHT_PX, padTop: 0 });
   return file;
 };
+
+const manifestLines = (drama: Drama, layout: DramaLayout, actorLines: SpokenLine[], dir: string) =>
+  drama.lines.flatMap((line, index) => {
+    const span = layout.lines[index];
+    const file = actorLines[index]?.file;
+    return span && file ? [{ ...span, speaker: line.speaker, text: line.text, audio: `${dir}/${file}` }] : [];
+  });
+
+const manifestNarration = (drama: Drama, layout: DramaLayout, narration: SpokenLine[], dir: string) =>
+  drama.narration.flatMap((line, index) => {
+    const span = layout.narration[index];
+    const file = narration[index]?.file;
+    return span && file ? [{ ...span, text: line.text, audio: `${dir}/${file}` }] : [];
+  });
 
 const manifestOf = (
   drama: Drama,
@@ -175,16 +196,8 @@ const manifestOf = (
     durationSeconds: layout.durationSeconds,
     stopSeconds: layout.stopSeconds,
     tracks: Object.fromEntries(Object.entries(tracks).map(([id, file]) => [id, `${dir}/${file}`])),
-    lines: drama.lines.flatMap((line, index) => {
-      const span = layout.lines[index];
-      const file = actorLines[index]?.file;
-      return span && file ? [{ ...span, speaker: line.speaker, text: line.text, audio: `${dir}/${file}` }] : [];
-    }),
-    narration: drama.narration.flatMap((line, index) => {
-      const span = layout.narration[index];
-      const file = narration[index]?.file;
-      return span && file ? [{ ...span, text: line.text, audio: `${dir}/${file}` }] : [];
-    }),
+    lines: manifestLines(drama, layout, actorLines, dir),
+    narration: manifestNarration(drama, layout, narration, dir),
   };
 };
 

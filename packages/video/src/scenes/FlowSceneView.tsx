@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { FlowScene, FlowStep } from "@security-education/course";
 import { cardStyle, theme, tint } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
@@ -29,24 +30,23 @@ const StepNumber = ({ number, color, startFrame }: { number: number; color: stri
   </div>
 );
 
+const stepCardStyle = (color: string): CSSProperties => ({
+  ...cardStyle,
+  flex: 1,
+  minWidth: 0,
+  padding: "36px 24px 32px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  textAlign: "center",
+  gap: 22,
+  background: `linear-gradient(180deg, ${tint(color, 0.08)} 0%, ${theme.surface} 45%)`,
+});
+
 const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number; startFrame: number }) => {
   const color = toneColor[step.tone];
   return (
-    <div
-      style={{
-        ...cardStyle,
-        ...useFadeUp(startFrame),
-        flex: 1,
-        minWidth: 0,
-        padding: "36px 24px 32px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        textAlign: "center",
-        gap: 22,
-        background: `linear-gradient(180deg, ${tint(color, 0.08)} 0%, ${theme.surface} 45%)`,
-      }}
-    >
+    <div style={{ ...stepCardStyle(color), ...useFadeUp(startFrame) }}>
       <StepNumber number={number} color={color} startFrame={startFrame} />
       <IconTile name={iconFor(step.label, step.detail)} size={150} color={color} />
       <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35 }}>{step.label}</div>

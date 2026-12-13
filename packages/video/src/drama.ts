@@ -112,3 +112,9 @@ export const isDramaManifest = (value: unknown): value is DramaManifest =>
   value.lines.every((line) => isSpokenLine(line) && isRecord(line) && typeof line.speaker === "string") &&
   Array.isArray(value.narration) &&
   value.narration.every(isSpokenLine);
+
+/** Remotion's frameRange end is inclusive, so the first `seconds` end one frame before seconds × fps. */
+export const firstSecondsEndFrame = (seconds: number, fps: number, durationInFrames: number): number => {
+  const lastFrame = durationInFrames - 1;
+  return Math.max(0, Math.min(lastFrame, Math.ceil(seconds * fps) - 1));
+};

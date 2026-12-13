@@ -53,33 +53,35 @@ const calculateTrialMetadata: CalculateMetadataFunction<CourseVideoProps> = asyn
   };
 };
 
+const videoSize = { fps: VIDEO_FPS, width: WIDTH_PX, height: HEIGHT_PX, durationInFrames: PLACEHOLDER_FRAMES };
+
+const CourseComposition = ({ courseId }: { courseId: string }) => (
+  <Composition
+    id={courseId}
+    component={CourseVideo}
+    defaultProps={{ courseId, sceneFrames: [] }}
+    calculateMetadata={calculateMetadata}
+    {...videoSize}
+  />
+);
+
+const TrialComposition = ({ courseId }: { courseId: string }) => (
+  <Composition
+    id={trialCompositionId(courseId)}
+    component={CourseVideo}
+    defaultProps={{ courseId, sceneFrames: [] }}
+    calculateMetadata={calculateTrialMetadata}
+    {...videoSize}
+  />
+);
+
 export const Root = () => (
   <>
     {courses.map((course) => (
-      <Composition
-        key={course.id}
-        id={course.id}
-        component={CourseVideo}
-        defaultProps={{ courseId: course.id, sceneFrames: [] }}
-        calculateMetadata={calculateMetadata}
-        durationInFrames={PLACEHOLDER_FRAMES}
-        fps={VIDEO_FPS}
-        width={WIDTH_PX}
-        height={HEIGHT_PX}
-      />
+      <CourseComposition key={course.id} courseId={course.id} />
     ))}
     {dramas.map((drama) => (
-      <Composition
-        key={drama.courseId}
-        id={trialCompositionId(drama.courseId)}
-        component={CourseVideo}
-        defaultProps={{ courseId: drama.courseId, sceneFrames: [] }}
-        calculateMetadata={calculateTrialMetadata}
-        durationInFrames={PLACEHOLDER_FRAMES}
-        fps={VIDEO_FPS}
-        width={WIDTH_PX}
-        height={HEIGHT_PX}
-      />
+      <TrialComposition key={drama.courseId} courseId={drama.courseId} />
     ))}
     <Composition
       id="og-image"

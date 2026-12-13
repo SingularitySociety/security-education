@@ -1,4 +1,5 @@
 import { AbsoluteFill, Html5Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import type { CSSProperties } from "react";
 import type { Drama, DramaActor, DramaManifest } from "../drama.ts";
 import { SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
@@ -17,74 +18,66 @@ const spokenAt = (manifest: DramaManifest, seconds: number) =>
 const narrationAt = (manifest: DramaManifest, seconds: number) =>
   manifest.narration.find((line) => seconds >= line.startSeconds - 0.2 && seconds < line.endSeconds + 0.4);
 
+const callerPillStyle: CSSProperties = {
+  padding: "8px 22px",
+  borderRadius: 999,
+  backgroundColor: tint(theme.warning, 0.14),
+  color: theme.warning,
+  fontWeight: 800,
+};
+
+const callStatusStyle = (ringing: boolean): CSSProperties => ({
+  ...cardStyle,
+  padding: "10px 26px",
+  borderRadius: 40,
+  backgroundColor: ringing ? theme.safe : theme.surface,
+  color: ringing ? theme.onColor : theme.text,
+  fontWeight: 700,
+});
+
 const CallBanner = ({ drama, ringing }: { drama: Drama; ringing: boolean }) => (
   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
-    <span
-      style={{
-        padding: "8px 22px",
-        borderRadius: 999,
-        backgroundColor: tint(theme.warning, 0.14),
-        color: theme.warning,
-        fontWeight: 800,
-      }}
-    >
-      {drama.caption}
-    </span>
-    <span
-      style={{
-        ...cardStyle,
-        padding: "10px 26px",
-        borderRadius: 40,
-        backgroundColor: ringing ? theme.safe : theme.surface,
-        color: ringing ? theme.onColor : theme.text,
-        fontWeight: 700,
-      }}
-    >
+    <span style={callerPillStyle}>{drama.caption}</span>
+    <span style={callStatusStyle(ringing)}>
       {ringing ? "着信中" : "通話中"} {drama.caller.name}（{drama.caller.detail}）
     </span>
   </div>
 );
 
-const ActorPanel = ({
-  actor,
-  track,
-  speaking,
-  stopped,
-}: {
-  actor: DramaActor;
-  track: string | undefined;
-  speaking: boolean;
-  stopped: boolean;
-}) => (
-  <div
-    style={{
-      flex: 1,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: 12,
-      opacity: speaking || stopped ? 1 : 0.75,
-      filter: stopped ? "grayscale(1) brightness(0.85)" : "none",
-    }}
-  >
-    <div
-      style={{
-        height: 640,
-        width: "100%",
-        display: "flex",
-        justifyContent: "center",
-        ...cardStyle,
-        borderRadius: 36,
-        background: `linear-gradient(180deg, ${tint(actor.side === "left" ? theme.danger : theme.accent, 0.14)} 0%, ${theme.surface} 100%)`,
-        outline: speaking && !stopped ? `6px solid ${theme.accent}` : "none",
-        overflow: "hidden",
-      }}
-    >
-      {track ? <OffthreadVideo src={staticFile(track)} transparent muted style={{ height: "100%" }} /> : null}
+type ActorPanelProps = { actor: DramaActor; track: string | undefined; speaking: boolean; stopped: boolean };
+
+const actorColor = (actor: DramaActor): string => (actor.side === "left" ? theme.danger : theme.accent);
+
+const actorColumnStyle = ({ speaking, stopped }: ActorPanelProps): CSSProperties => ({
+  flex: 1,
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: 12,
+  opacity: speaking || stopped ? 1 : 0.75,
+  filter: stopped ? "grayscale(1) brightness(0.85)" : "none",
+});
+
+const actorFrameStyle = ({ actor, speaking, stopped }: ActorPanelProps): CSSProperties => ({
+  height: 640,
+  width: "100%",
+  display: "flex",
+  justifyContent: "center",
+  ...cardStyle,
+  borderRadius: 36,
+  background: `linear-gradient(180deg, ${tint(actorColor(actor), 0.14)} 0%, ${theme.surface} 100%)`,
+  outline: speaking && !stopped ? `6px solid ${theme.accent}` : "none",
+  overflow: "hidden",
+});
+
+const ActorPanel = (props: ActorPanelProps) => (
+  <div style={actorColumnStyle(props)}>
+    <div style={actorFrameStyle(props)}>
+      {props.track ? (
+        <OffthreadVideo src={staticFile(props.track)} transparent muted style={{ height: "100%" }} />
+      ) : null}
     </div>
-    <div style={{ fontSize: 34, fontWeight: 700, color: actor.side === "left" ? theme.danger : theme.accent }}>
-      {actor.label}
-    </div>
+    <div style={{ fontSize: 34, fontWeight: 700, color: actorColor(props.actor) }}>{props.actor.label}</div>
   </div>
 );
 
@@ -105,6 +98,18 @@ const Caption = ({ speaker, text }: { speaker: string; text: string }) => (
   </div>
 );
 
+const stopBoxStyle: CSSProperties = {
+  marginTop: -160,
+  padding: "28px 80px",
+  borderRadius: 28,
+  border: `8px solid ${theme.danger}`,
+  backgroundColor: theme.surface,
+  boxShadow: `0 30px 80px ${tint(theme.danger, 0.35)}`,
+  fontSize: 96,
+  fontWeight: 900,
+  color: theme.danger,
+};
+
 const StopOverlay = ({ fromFrame }: { fromFrame: number }) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [fromFrame, fromFrame + STOP_FADE_FRAMES], [0, 1], {
@@ -113,21 +118,7 @@ const StopOverlay = ({ fromFrame }: { fromFrame: number }) => {
   });
   return (
     <AbsoluteFill style={{ opacity, justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
-      <div
-        style={{
-          marginTop: -160,
-          padding: "28px 80px",
-          borderRadius: 28,
-          border: `8px solid ${theme.danger}`,
-          backgroundColor: theme.surface,
-          boxShadow: `0 30px 80px ${tint(theme.danger, 0.35)}`,
-          fontSize: 96,
-          fontWeight: 900,
-          color: theme.danger,
-        }}
-      >
-        ちょっと待って！
-      </div>
+      <div style={stopBoxStyle}>ちょっと待って！</div>
     </AbsoluteFill>
   );
 };
@@ -159,9 +150,29 @@ const currentCaption = (drama: Drama, manifest: DramaManifest, seconds: number) 
   return { speaker: actor?.label ?? "", text: line?.text ?? "" };
 };
 
+const leftFirst = (a: DramaActor, b: DramaActor): number => (a.side === b.side ? 0 : a.side === "left" ? -1 : 1);
+
+const ActorPanels = ({
+  drama,
+  manifest,
+  speaker,
+  stopped,
+}: DramaSceneProps & { speaker?: string; stopped: boolean }) => (
+  <div style={{ flex: 1, display: "flex", gap: 56 }}>
+    {[...drama.actors].sort(leftFirst).map((actor) => (
+      <ActorPanel
+        key={actor.id}
+        actor={actor}
+        track={manifest.tracks[actor.id]}
+        speaking={speaker === actor.id}
+        stopped={stopped}
+      />
+    ))}
+  </div>
+);
+
 export const DramaSceneView = ({ drama, manifest, fps }: DramaSceneProps) => {
-  const frame = useCurrentFrame();
-  const seconds = frame / fps;
+  const seconds = useCurrentFrame() / fps;
   const stopped = seconds >= manifest.stopSeconds;
   const speaker = stopped ? undefined : spokenAt(manifest, seconds)?.speaker;
   const ringing = seconds < (manifest.lines[0]?.startSeconds ?? 0);
@@ -169,19 +180,7 @@ export const DramaSceneView = ({ drama, manifest, fps }: DramaSceneProps) => {
   return (
     <AbsoluteFill style={{ padding: "48px 96px", gap: 28, display: "flex", flexDirection: "column" }}>
       <CallBanner drama={drama} ringing={ringing} />
-      <div style={{ flex: 1, display: "flex", gap: 56 }}>
-        {[...drama.actors]
-          .sort((a, b) => (a.side === b.side ? 0 : a.side === "left" ? -1 : 1))
-          .map((actor) => (
-            <ActorPanel
-              key={actor.id}
-              actor={actor}
-              track={manifest.tracks[actor.id]}
-              speaking={speaker === actor.id}
-              stopped={stopped}
-            />
-          ))}
-      </div>
+      <ActorPanels drama={drama} manifest={manifest} fps={fps} speaker={speaker} stopped={stopped} />
       <Caption speaker={caption.speaker} text={caption.text} />
       {stopped ? <StopOverlay fromFrame={toFrame(manifest.stopSeconds, fps)} /> : null}
       <DramaAudio manifest={manifest} fps={fps} />

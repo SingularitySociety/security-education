@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { trialCompositionId } from "../src/drama.ts";
+import { firstSecondsEndFrame, trialCompositionId } from "../src/drama.ts";
 import { dramas } from "../src/dramas/index.ts";
 import { VIDEO_FPS } from "../src/voice.ts";
 import { withBundle } from "./bundle.ts";
@@ -25,17 +25,26 @@ const firstSecondsOf = (args: readonly string[]): number | undefined => {
   return seconds;
 };
 
+const outputFileFor = (courseId: string, firstSeconds: number | undefined): string =>
+  path.join(outDir, firstSeconds === undefined ? `${courseId}-trial.mp4` : `${courseId}-trial-first.mp4`);
+
+const lastFrameFor = (durationInFrames: number, firstSeconds: number | undefined): number =>
+  firstSeconds === undefined ? durationInFrames - 1 : firstSecondsEndFrame(firstSeconds, VIDEO_FPS, durationInFrames);
+
+const progressLogger = (courseId: string) => {
+  const logged = new Set<number>();
+  return ({ progress }: { progress: number }): void => {
+    const step = Math.floor((progress * PERCENT_SCALE) / PROGRESS_LOG_STEP_PERCENT);
+    if (!logged.has(step)) console.log(`${courseId}-trial: ${step * PROGRESS_LOG_STEP_PERCENT}%`);
+    logged.add(step);
+  };
+};
+
 const renderTrial = async (serveUrl: string, courseId: string, firstSeconds: number | undefined): Promise<void> => {
   const inputProps = { courseId, sceneFrames: [] };
   const composition = await selectComposition({ serveUrl, id: trialCompositionId(courseId), inputProps });
-  const lastFrame = composition.durationInFrames - 1;
-  const endFrame = firstSeconds === undefined ? lastFrame : Math.min(lastFrame, Math.round(firstSeconds * VIDEO_FPS));
-  const outputLocation = path.join(
-    outDir,
-    firstSeconds === undefined ? `${courseId}-trial.mp4` : `${courseId}-trial-first.mp4`,
-  );
-  await mkdir(outDir, { recursive: true });
-  const logged = new Set<number>();
+  const endFrame = lastFrameFor(composition.durationInFrames, firstSeconds);
+  const outputLocation = outputFileFor(courseId, firstSeconds);
   await renderMedia({
     serveUrl,
     composition,
@@ -46,11 +55,7 @@ const renderTrial = async (serveUrl: string, courseId: string, firstSeconds: num
     frameRange: [0, endFrame],
     inputProps,
     outputLocation,
-    onProgress: ({ progress }) => {
-      const step = Math.floor((progress * PERCENT_SCALE) / PROGRESS_LOG_STEP_PERCENT);
-      if (!logged.has(step)) console.log(`${courseId}-trial: ${step * PROGRESS_LOG_STEP_PERCENT}%`);
-      logged.add(step);
-    },
+    onProgress: progressLogger(courseId),
   });
   console.log(`${courseId}-trial: wrote ${outputLocation}`);
 };
@@ -60,6 +65,7 @@ const main = async (): Promise<void> => {
   const firstSeconds = firstSecondsOf(args);
   const requested = args.filter((arg, index) => !arg.startsWith("--") && args[index - 1] !== "--first");
   const targets = dramas.filter((drama) => requested.length === 0 || requested.includes(drama.courseId));
+  await mkdir(outDir, { recursive: true });
   await withBundle(async (serveUrl) => {
     for (const drama of targets) {
       await renderTrial(serveUrl, drama.courseId, firstSeconds);

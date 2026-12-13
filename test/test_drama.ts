@@ -2,10 +2,11 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { findCourse } from "../packages/course/src/index.ts";
 import type { Scene } from "../packages/course/src/index.ts";
-import { DRAMA_TIMING, isDramaManifest, layoutDrama } from "../packages/video/src/drama.ts";
+import { DRAMA_TIMING, firstSecondsEndFrame, isDramaManifest, layoutDrama } from "../packages/video/src/drama.ts";
 import { dramas } from "../packages/video/src/dramas/index.ts";
 import { readingProblem } from "../packages/video/src/readings.ts";
 import { RINGTONE_ONE_RING_SECONDS, sceneSoundCues } from "../packages/video/src/sfx.ts";
+import { withTimeout } from "../packages/video/src/withTimeout.ts";
 
 const FPS = 30;
 const TOLERANCE_SECONDS = 1e-9;
@@ -121,5 +122,40 @@ describe("sceneSoundCues", () => {
     const points = sceneOf("points");
     assert.ok(points);
     assert.deepEqual(sceneSoundCues(points, 2, 600, FPS), []);
+  });
+});
+
+describe("firstSecondsEndFrame", () => {
+  const LONG_VIDEO_FRAMES = 10_000;
+  it("ends one frame before seconds × fps, because the range end is inclusive", () => {
+    assert.equal(firstSecondsEndFrame(1, FPS, LONG_VIDEO_FRAMES), FPS - 1);
+    assert.equal(firstSecondsEndFrame(2, FPS, LONG_VIDEO_FRAMES), 2 * FPS - 1);
+  });
+  it("covers a partial last frame", () => {
+    assert.equal(firstSecondsEndFrame(1.01, FPS, LONG_VIDEO_FRAMES), FPS);
+  });
+  it("never passes the last frame of the video", () => {
+    assert.equal(firstSecondsEndFrame(1000, FPS, FPS), FPS - 1);
+  });
+  it("renders at least the first frame", () => {
+    assert.equal(firstSecondsEndFrame(0.001, FPS, LONG_VIDEO_FRAMES), 0);
+  });
+});
+
+describe("withTimeout", () => {
+  const SHORT_MS = 5;
+  const LONG_MS = 1000;
+  it("returns the value when the work finishes in time", async () => {
+    assert.equal(await withTimeout(Promise.resolve("done"), LONG_MS, "fast"), "done");
+  });
+  it("passes the work's own error through", async () => {
+    await assert.rejects(withTimeout(Promise.reject(new Error("boom")), LONG_MS, "failing"), /boom/);
+  });
+  it("rejects with the context when the work does not settle", async () => {
+    const never = new Promise<string>(() => {});
+    await assert.rejects(
+      withTimeout(never, SHORT_MS, 'elevenlabs "もしもし"'),
+      /elevenlabs "もしもし": no answer within 5 ms/,
+    );
   });
 });
