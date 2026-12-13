@@ -1,0 +1,19 @@
+# 動画を Cloudflare R2 から配る
+
+#147
+
+## 起きていること
+
+動画は GitHub の Release から配っていた（`plans/feat-videos-from-release.md`）。Release はファイルを `application/octet-stream`・ダウンロード扱いで返すので、Safari が動画として再生しない。返し方はこちらから変えられない。
+
+## 直し方
+
+- 動画を Cloudflare R2 の入れ物に `<タグ>/<講座>.mp4` として置き、独自ドメイン `security-videos.receptron.org` から配る。`receptron.org` は Cloudflare で管理しているので付けられる。R2 は `video/mp4` で返し、範囲指定の読み込み（206）に応える（試験用の 1 本で確かめた）
+- `videoUrl` を `https://security-videos.receptron.org/<タグ>/<講座>.mp4` にする。タグ・字幕・長さの扱いは変えない（タグの名前 `VIDEO_RELEASE_TAG` は、使われている場所が多いので据え置く）
+- `yarn video:publish` の上げる先を Release から R2 に替える。`aws s3api`（R2 は S3 と同じ窓口を持つ）を使い、鍵は `packages/video/.env`（git の対象外）から読む
+  - 上書きしない：`put-object --if-none-match '*'`。中身の違うファイルが既にあれば、何も上げずに止まり、新しいタグを勧める
+  - 照合：上げるときに `--checksum-sha256` を渡して R2 に中身を確かめさせ、最後に全ファイルの SHA-256 を読み直して手元と比べる。SHA-256 の記録が無いファイルは「違う」として扱う
+  - ファイルの住所はタグごとに変わるので、`Cache-Control: public, max-age=31536000, immutable` を付ける
+  - Release にだけあった「上げかけ」という状態は R2 には無いので、その判断と `gh` まわりは消す
+- 判断は `packages/video/src/publishPlan.ts`、手順は `packages/video/src/publishVideos.ts`（入れ物を差し替えてテストする）、SHA-256 の書式の変換は `packages/video/src/bucketChecksum.ts`
+- 既存の Release は消さない（使わなくなるだけ）

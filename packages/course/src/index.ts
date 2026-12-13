@@ -178,10 +178,9 @@ export const voiceFileName = (courseId: string, sceneId: string): string => `voi
 
 export const videoFileName = (courseId: string): string => `videos/${courseId}.mp4`;
 
-export const REPOSITORY_URL = "https://github.com/SingularitySociety/security-education";
-
-// GitHub Pages rejects sites over 1 GB, so the site plays videos straight from a release. Each batch of renders gets
-// a new tag, switched in the same commit as its subtitles and durations, so a publish never replaces a file in use.
+// GitHub Pages rejects sites over 1 GB, and a GitHub release serves files as downloads, which Safari will not play, so
+// videos live in a Cloudflare R2 bucket. Each batch of renders gets a new tag, switched in the same commit as its
+// subtitles and durations, so a publish never replaces a file in use.
 export const VIDEO_RELEASE_TAG = "videos-2026-12-14";
 
 // One URL path segment (`#`, `?` or `/` would cut or move the address), and lowercase so two tags cannot share one
@@ -190,9 +189,9 @@ const SAFE_RELEASE_TAG = /^[a-z0-9][a-z0-9._-]*$/;
 
 export const isSafeReleaseTag = (tag: string): boolean => SAFE_RELEASE_TAG.test(tag);
 
-export const VIDEO_RELEASE_URL = `${REPOSITORY_URL}/releases/download/${VIDEO_RELEASE_TAG}/`;
+export const VIDEO_BASE_URL = "https://security-videos.receptron.org/";
 
-export const videoUrl = (courseId: string): string => `${VIDEO_RELEASE_URL}${courseId}.mp4`;
+export const videoUrl = (courseId: string): string => `${VIDEO_BASE_URL}${VIDEO_RELEASE_TAG}/${courseId}.mp4`;
 
 export type SubtitleFormat = "srt" | "vtt";
 
