@@ -43,7 +43,7 @@ export const financialSupportTakeoverDrama: Drama = {
     { speaker: "caller", text: "そのコードを、読み上げてください。", emotion: "neutral" },
     { speaker: "sato", text: "えっと、コードは……。", emotion: "neutral" },
     { speaker: "caller", text: "急いでください。送金が完了してしまいます。", emotion: "angry" },
-    { speaker: "sato", text: "は、はい！ 言います。いち、なな、さん……", emotion: "sad" },
+    { speaker: "sato", text: "は、はい！ 今、読み上げます。", emotion: "sad" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },

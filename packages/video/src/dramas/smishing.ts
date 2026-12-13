@@ -55,7 +55,7 @@ export const smishingDrama: Drama = {
     { speaker: "sender", text: "アプリを入れないと、お荷物をお届けできません。", emotion: "neutral" },
     { speaker: "takahashi", text: "それは困る。じゃあ、入れておこう。", emotion: "surprised" },
     { speaker: "sender", text: "下のボタンから、インストールを許可してください。", emotion: "neutral" },
-    { speaker: "takahashi", text: "許可、っと。これでいいのかな……。", emotion: "relaxed" },
+    { speaker: "takahashi", text: "許可を押せばいいのかな……。押してみよう。", emotion: "relaxed" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
