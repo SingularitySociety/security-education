@@ -7,7 +7,7 @@ import { courses, isVideoDurations, videoFileName, withVideoDuration } from "@se
 
 const PROGRESS_LOG_STEP_PERCENT = 20;
 const PERCENT_SCALE = 100;
-// The Pages site has a total size limit. Narration needs little audio bitrate, and mostly still slides
+// Small files start quickly on slow connections. Narration needs little audio bitrate, and mostly still slides
 // stay readable at 720p with a high CRF.
 const AUDIO_BITRATE = "64k";
 const OUTPUT_SCALE = 2 / 3;

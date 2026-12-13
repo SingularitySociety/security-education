@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import {
-  findCourse,
-  resumeSeconds,
-  shouldSavePlayback,
-  subtitleFileName,
-  videoFileName,
-} from "@security-education/course";
+import { findCourse, resumeSeconds, shouldSavePlayback, subtitleFileName, videoUrl } from "@security-education/course";
 import CourseNotFound from "../components/CourseNotFound.vue";
 import CourseReviewPoints from "../components/CourseReviewPoints.vue";
 import { usePlayback } from "../lib/playbackStore.ts";
@@ -18,7 +12,7 @@ const props = defineProps<{ courseId: string }>();
 const course = computed(() => findCourse(props.courseId));
 const { courseProgress, markWatched } = useProgress();
 const watched = computed(() => courseProgress(props.courseId).watched);
-const videoSrc = computed(() => `${import.meta.env.BASE_URL}${videoFileName(props.courseId)}`);
+const videoSrc = computed(() => videoUrl(props.courseId));
 const subtitleSrc = computed(() => `${import.meta.env.BASE_URL}${subtitleFileName(props.courseId, "vtt")}`);
 const videoError = ref(false);
 const { coursePlayback, savePosition, saveFinished } = usePlayback();
@@ -79,8 +73,8 @@ const onSeeking = (event: Event) => {
         <track kind="subtitles" srclang="ja" label="日本語" :src="subtitleSrc" default />
       </video>
     </div>
-    <p v-if="videoError" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-      動画を読み込めませんでした。開発環境では <code>yarn video:build</code> で動画を生成してください。
+    <p v-if="videoError" role="alert" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+      動画を読み込めませんでした。通信状況を確かめて、ページを開き直してください。
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-4">
