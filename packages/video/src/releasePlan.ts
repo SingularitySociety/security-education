@@ -6,7 +6,7 @@ export type PublishedAsset = { name: string; digest: string | null; state: strin
 export type ReleasePlan = {
   /** Local files the release does not have yet. */
   toUpload: string[];
-  /** Assets an interrupted upload left unfinished: removing them is left to a person, who can rule out another publish. */
+  /** Assets an interrupted upload left unfinished: the publish stops, and a new tag is the way on. */
   unfinished: string[];
   /** Assets already served with other content: replacing them would change what the site plays now. */
   conflicts: string[];

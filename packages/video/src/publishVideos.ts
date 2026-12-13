@@ -65,7 +65,7 @@ const upload = async (target: PublishTarget, local: readonly LocalVideo[], names
 
 const conflictMessage = (tag: string, conflicts: readonly string[]): string =>
   `Release ${tag} already serves different ${conflicts.join(", ")}. ` +
-  "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts and publish again.";
+  "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts, run `yarn video:subtitles` for it and publish again.";
 
 // Deleting an unfinished upload by hand could remove a file another publish has just finished, so only a new tag is offered.
 const unfinishedMessage = (tag: string, unfinished: readonly string[]): string =>

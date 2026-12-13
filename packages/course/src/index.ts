@@ -182,7 +182,7 @@ export const REPOSITORY_URL = "https://github.com/SingularitySociety/security-ed
 
 // GitHub Pages rejects sites over 1 GB, so the site plays videos straight from a release. Each batch of renders gets
 // a new tag, switched in the same commit as its subtitles and durations, so a publish never replaces a file in use.
-export const VIDEO_RELEASE_TAG = "videos";
+export const VIDEO_RELEASE_TAG = "videos-2026-12-14";
 
 // One URL path segment (`#`, `?` or `/` would cut or move the address), and lowercase so two tags cannot share one
 // subtitle folder on a case-insensitive disk.
