@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { publishVideos, type VideoBucket } from "../packages/video/src/publishVideos.ts";
+import { HEAD_BATCH_SIZE, publishVideos, type VideoBucket } from "../packages/video/src/publishVideos.ts";
 
 const TAG = "videos-test";
 
@@ -84,6 +84,49 @@ describe("publishVideos", () => {
   it("fails when the bucket still lacks a file after uploading", async () => {
     const { bucket } = fakeBucket(new Map(), { putIsLost: true });
     await assert.rejects(publishVideos({ bucket, tag: TAG }, local), /still does not serve a\.mp4, b\.mp4/);
+  });
+
+  it("looks up only this batch's files, a few at a time", async () => {
+    const many = Array.from({ length: HEAD_BATCH_SIZE * 3 }, (_, index) => ({
+      name: `v${index}.mp4`,
+      digest: `sha256:${index}`,
+      filePath: `/v/v${index}.mp4`,
+    }));
+    const objects = new Map<string, string | null>([
+      ...many.map((video): [string, string] => [`${TAG}/${video.name}`, video.digest]),
+      [`${TAG}/unrelated.mp4`, "sha256:x"],
+    ]);
+    const heads: string[] = [];
+    const active = { now: 0, peak: 0 };
+    const bucket: VideoBucket = {
+      listKeys: async (prefix) => [...objects.keys()].filter((key) => key.startsWith(prefix)),
+      digestOf: async (key) => {
+        heads.push(key);
+        active.now += 1;
+        active.peak = Math.max(active.peak, active.now);
+        await new Promise((resolve) => setTimeout(resolve, 1));
+        active.now -= 1;
+        return objects.get(key) ?? null;
+      },
+      putNew: async () => {
+        throw new Error("nothing should be uploaded");
+      },
+    };
+    await publishVideos({ bucket, tag: TAG }, many);
+    assert.ok(active.peak <= HEAD_BATCH_SIZE, `peak ${active.peak}`);
+    assert.ok(!heads.includes(`${TAG}/unrelated.mp4`));
+  });
+
+  it("uploads nothing when the listing cannot be read", async () => {
+    const { bucket, calls } = fakeBucket(new Map());
+    const broken: VideoBucket = {
+      ...bucket,
+      listKeys: async () => {
+        throw new Error("list-objects-v2 entry has no Key");
+      },
+    };
+    await assert.rejects(publishVideos({ bucket: broken, tag: TAG }, local), /no Key/);
+    assert.deepEqual(puts(calls), []);
   });
 
   it("does nothing more when everything is already served", async () => {

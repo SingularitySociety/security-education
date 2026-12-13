@@ -125,7 +125,7 @@ https://singularitysociety.github.io/security-education/
   1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`。小文字の英字・数字・`.`・`_`・`-` だけ。大文字と小文字だけが違う名前は、macOS では同じ字幕フォルダになってしまう）に変える
   2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
   3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
-  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古いタグのフォルダ（と、以前使っていた GitHub の Release）は残しておく。戻すときは、タグと長さを前のものに戻す。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
+  4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古いタグのフォルダ（と、以前使っていた GitHub の Release）は残しておく。戻すときは、タグと長さを前のものに戻す（R2 に置いたタグに限る。R2 に移す前のタグ `videos` は GitHub の Release にしか無いので、そこまで戻すなら `videoUrl` も Release のアドレスに戻す）。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
 
 ## 確認
 

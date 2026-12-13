@@ -12,12 +12,28 @@ export type VideoBucket = {
 
 export type PublishTarget = { bucket: VideoBucket; tag: string };
 
-const servedVideos = async (target: PublishTarget): Promise<ServedVideo[]> => {
-  const prefix = `${target.tag}/`;
-  const keys = await target.bucket.listKeys(prefix);
-  return Promise.all(
-    keys.map(async (key) => ({ name: key.slice(prefix.length), digest: await target.bucket.digestOf(key) })),
+// Each lookup is one child process, so a large batch is looked up a few at a time.
+export const HEAD_BATCH_SIZE = 8;
+
+const inBatches = async <T, R>(items: readonly T[], size: number, apply: (item: T) => Promise<R>): Promise<R[]> => {
+  const batches = Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+    items.slice(index * size, (index + 1) * size),
   );
+  return batches.reduce<Promise<R[]>>(
+    async (done, batch) => [...(await done), ...(await Promise.all(batch.map(apply)))],
+    Promise.resolve([]),
+  );
+};
+
+/** The local files the bucket already has under the tag; other objects are never looked at. */
+const servedVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<ServedVideo[]> => {
+  const prefix = `${target.tag}/`;
+  const wanted = new Set(local.map((video) => `${prefix}${video.name}`));
+  const keys = (await target.bucket.listKeys(prefix)).filter((key) => wanted.has(key));
+  return inBatches(keys, HEAD_BATCH_SIZE, async (key) => ({
+    name: key.slice(prefix.length),
+    digest: await target.bucket.digestOf(key),
+  }));
 };
 
 const upload = async (target: PublishTarget, local: readonly LocalVideo[], names: readonly string[]): Promise<void> => {
@@ -36,9 +52,9 @@ const conflictMessage = (tag: string, conflicts: readonly string[]): string =>
 export const publishVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<void> => {
   if (!isSafeReleaseTag(target.tag))
     throw new Error(`Video tag "${target.tag}" must be lowercase letters, digits, ".", "_" or "-"`);
-  const plan = planPublish(local, await servedVideos(target));
+  const plan = planPublish(local, await servedVideos(target, local));
   if (plan.conflicts.length > 0) throw new Error(conflictMessage(target.tag, plan.conflicts));
   await upload(target, local, plan.toUpload);
-  const unmatched = unmatchedFiles(local, await servedVideos(target));
+  const unmatched = unmatchedFiles(local, await servedVideos(target, local));
   if (unmatched.length > 0) throw new Error(`${target.tag}/ still does not serve ${unmatched.join(", ")}`);
 };
