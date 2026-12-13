@@ -3,9 +3,8 @@ import type { CalculateMetadataFunction } from "remotion";
 import { courses, findCourse } from "@security-education/course";
 import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
-import { durationsFileName, isVoiceDurations, sceneFramesFor } from "./voice.ts";
+import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
 
-const FPS = 30;
 const WIDTH_PX = 1920;
 const HEIGHT_PX = 1080;
 const PLACEHOLDER_FRAMES = 1;
@@ -27,7 +26,7 @@ const calculateMetadata: CalculateMetadataFunction<CourseVideoProps> = async ({ 
   if (narrationSeconds.some((seconds) => seconds === 0)) {
     throw new Error(`Narration missing for some scenes of ${course.id}. Run \`yarn video:voice\`.`);
   }
-  const sceneFrames = narrationSeconds.map((seconds) => sceneFramesFor(seconds, FPS));
+  const sceneFrames = narrationSeconds.map((seconds) => sceneFramesFor(seconds, VIDEO_FPS));
   const durationInFrames = sceneFrames.reduce((sum, frames) => sum + frames, 0);
   return { durationInFrames, props: { ...props, sceneFrames } };
 };
@@ -42,7 +41,7 @@ export const Root = () => (
         defaultProps={{ courseId: course.id, sceneFrames: [] }}
         calculateMetadata={calculateMetadata}
         durationInFrames={PLACEHOLDER_FRAMES}
-        fps={FPS}
+        fps={VIDEO_FPS}
         width={WIDTH_PX}
         height={HEIGHT_PX}
       />
@@ -52,7 +51,7 @@ export const Root = () => (
       component={OgImage}
       defaultProps={{ title: "", tagline: "" }}
       durationInFrames={PLACEHOLDER_FRAMES}
-      fps={FPS}
+      fps={VIDEO_FPS}
       width={OG_IMAGE_WIDTH_PX}
       height={OG_IMAGE_HEIGHT_PX}
     />

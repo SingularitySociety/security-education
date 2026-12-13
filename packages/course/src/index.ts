@@ -178,6 +178,10 @@ export const voiceFileName = (courseId: string, sceneId: string): string => `voi
 
 export const videoFileName = (courseId: string): string => `videos/${courseId}.mp4`;
 
+export type SubtitleFormat = "srt" | "vtt";
+
+export const subtitleFileName = (courseId: string, format: SubtitleFormat): string => `subtitles/${courseId}.${format}`;
+
 export const sitePages = (): SitePage[] =>
   buildSitePages({
     courses,

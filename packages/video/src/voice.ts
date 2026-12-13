@@ -8,6 +8,7 @@ export const isVoiceDurations = (value: unknown): value is VoiceDurations =>
   !Array.isArray(value) &&
   Object.values(value).every((seconds) => typeof seconds === "number" && Number.isFinite(seconds) && seconds > 0);
 
+export const VIDEO_FPS = 30;
 export const SCENE_LEAD_IN_FRAMES = 12;
 export const SCENE_TAIL_FRAMES = 24;
 

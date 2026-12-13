@@ -96,13 +96,14 @@
 
 ```sh
 yarn install
-yarn video:build   # ナレーション生成 → mp4 を packages/web/public/videos/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
+yarn video:build   # ナレーション生成 → mp4 を packages/web/public/videos/ に出力 → 字幕を packages/web/public/subtitles/ に出力（ffmpeg が必要。初回は読み上げモデルを取得する）
 yarn dev           # http://localhost:5173
 ```
 
 - `yarn video:voice [courseId...]` — 読みから音声だけ再生成（→ `yarn video:render`）。台本を変えたら、その場面の読みも書き直す
 - `yarn workspace @security-education/video readings:check [courseId...]` — 読みの元の文字（`<t:…>`）をつなげたものが台本と一致するか確かめる（`yarn test` でも確かめる）
 - `yarn video:render [courseId...]` — 動画だけ再レンダリング。描き出した長さを `packages/course/src/videoDurations.json` に書き込み、一覧の「動画 ○分○秒」に使う（このファイルもコミットする）
+- `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
 - `yarn workspace @security-education/video og [pageKey...]` — SNS で共有したときの画像（1200x630）を `packages/web/public/og/` に描き出す。キーはコースの id、`home`、`checklist`、`category-<id>`、`for-<id>`。ヒラギノで描くので macOS で作り、画像はコミットする（`yarn test` が画像の欠けを見つける）
 - `yarn workspace @security-education/video studio` — Remotion Studio でプレビュー
 - `yarn build` — 静的サイトを `packages/web/dist/` に出力。ページごとの HTML（題名・説明文・共有用の画像・構造化データと、JavaScript なしで読める本文）、`404.html`、`sitemap.xml`、`llms.txt`、`llms-full.txt` も書き出す。URL は `/security-education/courses/<id>/` の形で、置き場所は `packages/web/vite.config.ts` の `base` と `packages/course/src/sitePages.ts` の `SITE_URL` で決まる
