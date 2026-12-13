@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { awsEnv, parseListing, r2Bucket, type CommandRunner, type R2Config } from "../packages/video/src/r2Bucket.ts";
 import { safeErrorLine } from "../packages/video/src/redact.ts";
+import { publishVideos } from "../packages/video/src/publishVideos.ts";
 
 const config: R2Config = {
   accountId: "acct0123",
@@ -134,22 +135,50 @@ describe("r2Bucket failures", () => {
 });
 
 describe("parseListing", () => {
-  it("accepts an empty listing in either shape", () => {
-    assert.deepEqual(parseListing({}), []);
-    assert.deepEqual(parseListing({ Contents: [] }), []);
-    assert.deepEqual(parseListing({ KeyCount: 0, IsTruncated: false }), []);
-    assert.deepEqual(parseListing({ KeyCount: 1, Contents: [{ Key: "t/a.mp4" }] }), ["t/a.mp4"]);
+  it("accepts the shapes the aws CLI prints for a complete listing", () => {
+    assert.deepEqual(parseListing({}, "t/"), []);
+    assert.deepEqual(parseListing({ RequestCharged: null, Prefix: "t/" }, "t/"), []);
+    assert.deepEqual(parseListing({ Contents: [], Prefix: "t/" }, "t/"), []);
+    const entry = { Key: "t/a.mp4", ETag: '"x"', Size: 1, StorageClass: "STANDARD", LastModified: "2026-12-14" };
+    assert.deepEqual(parseListing({ Contents: [entry], RequestCharged: null, Prefix: "t/" }, "t/"), ["t/a.mp4"]);
   });
 
-  it("refuses a truncated listing or a malformed entry", () => {
-    assert.throws(() => parseListing({ IsTruncated: true, Contents: [] }), /truncated/);
-    assert.throws(() => parseListing({ IsTruncated: "true", Contents: [] }), /truncated/);
-    assert.throws(() => parseListing({ KeyCount: 1 }), /reports keys but lists none/);
-    assert.throws(() => parseListing({ KeyCount: 2, Contents: [] }), /reports keys but lists none/);
-    assert.throws(() => parseListing({ KeyCount: "1" }), /reports keys but lists none/);
-    assert.throws(() => parseListing({ Contents: "x" }), /not a list/);
-    assert.throws(() => parseListing({ Contents: [{ Key: null }] }), /no Key/);
-    assert.throws(() => parseListing({ Contents: [null] }), /no Key/);
+  // Deliberately strict: any field the CLI does not print for a complete listing is refused, even ones that would
+  // be harmless, because a partial listing would let a publish upload some files before it sees a conflict.
+  it("refuses any field a complete listing does not have", () => {
+    [
+      { IsTruncated: false },
+      { IsTruncated: true, Contents: [] },
+      { KeyCount: 0 },
+      { NextToken: "more" },
+      { NextContinuationToken: "more", Contents: [] },
+      { CommonPrefixes: [] },
+    ].forEach((listed) => assert.throws(() => parseListing(listed, "t/"), /unexpected fields/, JSON.stringify(listed)));
+  });
+
+  it("refuses a listing of another prefix, or entries that are not keys under it", () => {
+    assert.throws(() => parseListing({ Prefix: "other/" }, "t/"), /instead of t\//);
+    [{ Contents: null }, { Contents: "x" }].forEach((listed) =>
+      assert.throws(() => parseListing(listed, "t/"), /not a list/, JSON.stringify(listed)),
+    );
+    [[{ Key: null }], [null], [{ Key: "other/a.mp4" }], [{}]].forEach((contents) =>
+      assert.throws(() => parseListing({ Contents: contents }, "t/"), /not a key under t\//, JSON.stringify(contents)),
+    );
+  });
+});
+
+describe("r2Bucket with a broken listing", () => {
+  it("uploads nothing when the listing is incomplete", async () => {
+    const puts: string[] = [];
+    const run: CommandRunner = async (_command, args) => {
+      if (args[1] === "put-object") puts.push(args.join(" "));
+      return args[1] === "list-objects-v2" ? JSON.stringify({ NextToken: "more", Prefix: "t/" }) : "{}";
+    };
+    await assert.rejects(
+      publishVideos({ bucket: r2Bucket(config, run), tag: "t" }, [video]),
+      /unexpected fields: NextToken/,
+    );
+    assert.deepEqual(puts, []);
   });
 });
 

@@ -80,23 +80,27 @@ const s3apiFor = (config: R2Config, run: CommandRunner): S3Api => {
   };
 };
 
-const claimsKeys = (keyCount: unknown): boolean =>
-  typeof keyCount === "number" ? keyCount > 0 : keyCount !== undefined;
+// `aws s3api list-objects-v2` fetches every page itself and prints only these. Any other field (a continuation
+// token, a count, a truncation flag) means the listing may be partial, so it is refused rather than interpreted.
+const LISTING_FIELDS = new Set(["Contents", "RequestCharged", "Prefix"]);
 
-const keyOf = (item: unknown): string => {
-  if (!isRecord(item) || typeof item.Key !== "string") throw new Error("list-objects-v2 entry has no Key");
-  return item.Key;
-};
+const keyUnder =
+  (prefix: string) =>
+  (item: unknown): string => {
+    if (!isRecord(item) || typeof item.Key !== "string" || !item.Key.startsWith(prefix))
+      throw new Error(`list-objects-v2 entry is not a key under ${prefix}`);
+    return item.Key;
+  };
 
-/** Keys from `list-objects-v2`. Anything other than a complete, well-formed listing stops the publish. */
-export const parseListing = (listed: Record<string, unknown>): string[] => {
-  if (listed.IsTruncated !== undefined && listed.IsTruncated !== false)
-    throw new Error("list-objects-v2 returned a truncated listing");
-  const contents: unknown = listed.Contents ?? [];
-  if (!Array.isArray(contents)) throw new Error("list-objects-v2 Contents is not a list");
-  if (contents.length === 0 && claimsKeys(listed.KeyCount))
-    throw new Error("list-objects-v2 reports keys but lists none");
-  return contents.map(keyOf);
+/** Keys from a complete `list-objects-v2` listing of `prefix`; any other shape stops the publish. */
+export const parseListing = (listed: Record<string, unknown>, prefix: string): string[] => {
+  const unexpected = Object.keys(listed).filter((field) => !LISTING_FIELDS.has(field));
+  if (unexpected.length > 0) throw new Error(`list-objects-v2 returned unexpected fields: ${unexpected.join(", ")}`);
+  if (listed.Prefix !== undefined && listed.Prefix !== prefix)
+    throw new Error(`list-objects-v2 listed ${String(listed.Prefix)} instead of ${prefix}`);
+  if (listed.Contents === undefined) return [];
+  if (!Array.isArray(listed.Contents)) throw new Error("list-objects-v2 Contents is not a list");
+  return listed.Contents.map(keyUnder(prefix));
 };
 
 const putArgs = (key: string, filePath: string, digest: string): string[] => [
@@ -110,7 +114,7 @@ export const r2Bucket = (config: R2Config, run: CommandRunner): VideoBucket => {
   const s3api = s3apiFor(config, run);
   return {
     listKeys: async (prefix) =>
-      parseListing(await s3api(["list-objects-v2", "--prefix", prefix], AWS_QUERY_TIMEOUT_MS)),
+      parseListing(await s3api(["list-objects-v2", "--prefix", prefix], AWS_QUERY_TIMEOUT_MS), prefix),
     digestOf: async (key) => {
       const head = await s3api(["head-object", "--key", key, "--checksum-mode", "ENABLED"], AWS_QUERY_TIMEOUT_MS);
       return digestFromChecksum(typeof head.ChecksumSHA256 === "string" ? head.ChecksumSHA256 : undefined);

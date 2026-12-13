@@ -129,6 +129,20 @@ describe("publishVideos", () => {
     assert.deepEqual(puts(calls), []);
   });
 
+  it("rechecks files that already matched, not only the new uploads", async () => {
+    const objects = new Map<string, string | null>([[`${TAG}/a.mp4`, "sha256:aa"]]);
+    const { bucket } = fakeBucket(objects);
+    const heads = new Map<string, number>();
+    const changing: VideoBucket = {
+      ...bucket,
+      digestOf: async (key) => {
+        heads.set(key, (heads.get(key) ?? 0) + 1);
+        return key === `${TAG}/a.mp4` && heads.get(key) === 2 ? "sha256:changed" : bucket.digestOf(key);
+      },
+    };
+    await assert.rejects(publishVideos({ bucket: changing, tag: TAG }, local), /still does not serve a\.mp4$/);
+  });
+
   it("does nothing more when everything is already served", async () => {
     const objects = new Map<string, string | null>(local.map((video) => [`${TAG}/${video.name}`, video.digest]));
     const { bucket, calls } = fakeBucket(objects);
