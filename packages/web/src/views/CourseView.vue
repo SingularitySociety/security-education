@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import {
-  findCourse,
-  resumeSeconds,
-  shouldSavePlayback,
-  subtitleFileName,
-  videoFileName,
-} from "@security-education/course";
+import { findCourse, resumeSeconds, shouldSavePlayback, subtitleFileName, videoUrl } from "@security-education/course";
 import CourseNotFound from "../components/CourseNotFound.vue";
 import CourseReviewPoints from "../components/CourseReviewPoints.vue";
 import { usePlayback } from "../lib/playbackStore.ts";
@@ -18,7 +12,7 @@ const props = defineProps<{ courseId: string }>();
 const course = computed(() => findCourse(props.courseId));
 const { courseProgress, markWatched } = useProgress();
 const watched = computed(() => courseProgress(props.courseId).watched);
-const videoSrc = computed(() => `${import.meta.env.BASE_URL}${videoFileName(props.courseId)}`);
+const videoSrc = computed(() => videoUrl(props.courseId));
 const subtitleSrc = computed(() => `${import.meta.env.BASE_URL}${subtitleFileName(props.courseId, "vtt")}`);
 const videoError = ref(false);
 const { coursePlayback, savePosition, saveFinished } = usePlayback();

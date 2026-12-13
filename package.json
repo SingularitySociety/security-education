@@ -18,7 +18,7 @@
     "video:drama": "yarn workspace @security-education/video drama",
     "video:preview": "yarn workspace @security-education/video render:preview",
     "video:build": "yarn video:voice && yarn video:sfx && yarn video:render && yarn video:subtitles",
-    "video:publish": "gh release upload videos packages/web/public/videos/*.mp4 --clobber && gh workflow run pages.yml"
+    "video:publish": "gh release upload videos packages/web/public/videos/*.mp4 --clobber"
   },
   "devDependencies": {
     "@eslint/js": "^10",

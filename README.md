@@ -120,8 +120,8 @@ yarn dev           # http://localhost:5173
 https://singularitysociety.github.io/security-education/
 
 - main に push すると `.github/workflows/pages.yml` がビルドして公開する
-- 動画の描き出しは重いので CI では行わず、Release `videos` に添付した mp4 をワークフローが取り込む
-- 動画を作り直したら `yarn video:build && yarn video:publish`（Release の mp4 を差し替え、公開ワークフローを再実行する。`gh` のログインが必要）
+- 動画の描き出しは重いので CI では行わない。mp4 は Release `videos` に添付し、サイトはそこから直接再生する（GitHub Pages はサイト全体で 1GB までなので、動画は Pages に含めない。置き場所は `packages/course/src/index.ts` の `VIDEO_RELEASE_URL`）
+- 動画を作り直したら `yarn video:build && yarn video:publish`（Release の mp4 を差し替える。差し替えた時点でサイトの動画も変わる。`gh` のログインが必要）。長さ（`packages/course/src/videoDurations.json`）と字幕（`packages/web/public/subtitles/`）はリポジトリにあるので、続けて main に入れる
 
 ## 確認
 

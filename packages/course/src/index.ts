@@ -178,6 +178,11 @@ export const voiceFileName = (courseId: string, sceneId: string): string => `voi
 
 export const videoFileName = (courseId: string): string => `videos/${courseId}.mp4`;
 
+// GitHub Pages rejects sites over 1 GB, so the site plays videos straight from the release they are uploaded to.
+export const VIDEO_RELEASE_URL = "https://github.com/SingularitySociety/security-education/releases/download/videos/";
+
+export const videoUrl = (courseId: string): string => `${VIDEO_RELEASE_URL}${courseId}.mp4`;
+
 export type SubtitleFormat = "srt" | "vtt";
 
 export const subtitleFileName = (courseId: string, format: SubtitleFormat): string => `subtitles/${courseId}.${format}`;
