@@ -76,7 +76,7 @@ const onSeeking = (event: Event) => {
         @ended="onEnded"
         @error="videoError = true"
       >
-        <track kind="subtitles" srclang="ja" label="日本語" :src="subtitleSrc" />
+        <track kind="subtitles" srclang="ja" label="日本語" :src="subtitleSrc" default />
       </video>
     </div>
     <p v-if="videoError" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
