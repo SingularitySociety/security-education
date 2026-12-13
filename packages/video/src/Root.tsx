@@ -11,21 +11,31 @@ const WIDTH_PX = 1920;
 const HEIGHT_PX = 1080;
 const PLACEHOLDER_FRAMES = 1;
 
+const STATIC_FETCH_TIMEOUT_MS = 30_000;
+
+const fetchStaticJson = async (fileName: string, abortSignal: AbortSignal, makeWith: string): Promise<unknown> => {
+  const url = staticFile(fileName);
+  const deadline = AbortSignal.timeout(STATIC_FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, { signal: AbortSignal.any([abortSignal, deadline]) });
+    if (!response.ok) throw new Error(`Failed to load ${url} (${response.status}). Run \`${makeWith}\` first.`);
+    return await response.json();
+  } catch (error) {
+    if (deadline.aborted && !abortSignal.aborted)
+      throw new Error(`${url}: no answer within ${STATIC_FETCH_TIMEOUT_MS} ms`, { cause: error });
+    throw error;
+  }
+};
+
 const loadDurations = async (courseId: string, abortSignal: AbortSignal) => {
-  const url = staticFile(durationsFileName(courseId));
-  const response = await fetch(url, { signal: abortSignal });
-  if (!response.ok) throw new Error(`Failed to load ${url} (${response.status}). Run \`yarn video:voice\` first.`);
-  const durations: unknown = await response.json();
-  if (!isVoiceDurations(durations)) throw new Error(`Malformed narration durations in ${url}`);
+  const durations = await fetchStaticJson(durationsFileName(courseId), abortSignal, "yarn video:voice");
+  if (!isVoiceDurations(durations)) throw new Error(`Malformed narration durations for ${courseId}`);
   return durations;
 };
 
 const loadDramaManifest = async (courseId: string, abortSignal: AbortSignal) => {
-  const url = staticFile(dramaManifestFileName(courseId));
-  const response = await fetch(url, { signal: abortSignal });
-  if (!response.ok) throw new Error(`Failed to load ${url} (${response.status}). Run \`yarn video:drama\` first.`);
-  const manifest: unknown = await response.json();
-  if (!isDramaManifest(manifest)) throw new Error(`Malformed drama manifest in ${url}`);
+  const manifest = await fetchStaticJson(dramaManifestFileName(courseId), abortSignal, "yarn video:drama");
+  if (!isDramaManifest(manifest)) throw new Error(`Malformed drama manifest for ${courseId}`);
   return manifest;
 };
 
