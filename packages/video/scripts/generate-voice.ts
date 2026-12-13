@@ -8,7 +8,7 @@ import type { Katarite, Speech } from "@yomiscript/core";
 import { openKatarite, writeWav } from "yomiscript";
 import { courses, voiceFileName } from "@security-education/course";
 import type { Course, Scene } from "@security-education/course";
-import { durationsFileName, type VoiceDurations } from "../src/voice.ts";
+import { durationsFileName, NARRATION_TEMPO, type VoiceDurations } from "../src/voice.ts";
 import { isCourseReadings, readingProblem, readingsFileName, type CourseReadings } from "../src/readings.ts";
 import { sentenceTimingsFileName, type SentenceSpan, type SentenceTimings } from "../src/subtitles.ts";
 
@@ -16,8 +16,6 @@ const run = promisify(execFile);
 
 const SAMPLE_RATE_HZ = 48000;
 const SENTENCE_GAP_SECONDS = 0.3;
-// Kokoro speaks about a quarter slower than the narration pace the videos were timed for.
-const NARRATION_TEMPO = 1.25;
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(packageDir, "public");
 

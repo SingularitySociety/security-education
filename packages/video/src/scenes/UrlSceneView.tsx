@@ -1,7 +1,8 @@
 import type { UrlPart, UrlScene } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
-import { useFadeUp } from "./motion.ts";
+import { useFadeUp, usePop } from "./motion.ts";
+import { Heading } from "./Heading.tsx";
 
 type UrlRow = UrlScene["urls"][number];
 
@@ -11,7 +12,7 @@ const partStyle = (part: UrlPart, verdictColor: string) => {
   if (!part.isRegisteredDomain) return { color: theme.textMuted };
   const domainStyle = { color: verdictColor, fontWeight: 800, textDecoration: "underline" };
   return part.isLookalike
-    ? { ...domainStyle, color: theme.text, backgroundColor: theme.danger, borderRadius: 6 }
+    ? { ...domainStyle, color: theme.onColor, backgroundColor: theme.danger, borderRadius: 6 }
     : domainStyle;
 };
 
@@ -25,11 +26,13 @@ const layoutFor = (rowCount: number) =>
 const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: number; padding: string }) => {
   const verdictColor = row.verdict === "safe" ? theme.safe : theme.danger;
   return (
-    <div style={{ ...useFadeUp(startFrame), backgroundColor: theme.surface, borderRadius: 20, padding }}>
+    <div style={{ ...cardStyle, ...useFadeUp(startFrame), padding }}>
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
         <div
           style={{
+            ...usePop(startFrame),
             flex: "none",
+            color: theme.onColor,
             backgroundColor: verdictColor,
             borderRadius: 12,
             padding: "8px 20px",
@@ -56,9 +59,7 @@ export const UrlSceneView = ({ scene, narrationFrames }: { scene: UrlScene; narr
   const layout = layoutFor(scene.urls.length);
   return (
     <div>
-      <div style={{ ...useFadeUp(0), fontSize: 76, fontWeight: 800, marginBottom: layout.headingMargin }}>
-        {scene.heading}
-      </div>
+      <Heading text={scene.heading} fontSize={76} marginBottom={layout.headingMargin} />
       <div style={{ display: "flex", flexDirection: "column", gap: layout.rowGap }}>
         {scene.urls.map((row, index) => (
           <UrlRowView

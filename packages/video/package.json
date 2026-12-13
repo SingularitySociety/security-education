@@ -11,7 +11,10 @@
     "subtitles": "node scripts/generate-subtitles.ts",
     "readings:check": "node scripts/check-readings.ts",
     "readings:kana": "node scripts/readings-as-kana.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "drama": "node --env-file-if-exists=.env scripts/generate-drama.ts",
+    "sfx": "node scripts/generate-sfx.ts",
+    "render:trial": "node scripts/render-trial.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.541",
@@ -19,6 +22,8 @@
     "@remotion/renderer": "^4.0.541",
     "@security-education/course": "0.1.0",
     "@yomiscript/core": "^0.1.5",
+    "avatarscript": "0.7.1",
+    "jinglescript": "1.8.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.541",

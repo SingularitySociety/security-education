@@ -1,0 +1,15 @@
+{
+  "format": "jinglescript/1",
+  "title": "red flag appears",
+  "tempo": 120,
+  "length": { "seconds": 1.2 },
+  "tracks": [
+    {
+      "instrument": "vibraphone",
+      "notes": [
+        { "at": 0, "pitch": "E5", "vel": 0.6 },
+        { "at": 0.25, "pitch": "C5", "vel": 0.55 }
+      ]
+    }
+  ]
+}

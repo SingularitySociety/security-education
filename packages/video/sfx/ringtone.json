@@ -1,0 +1,31 @@
+{
+  "format": "jinglescript/1",
+  "title": "phone ringtone",
+  "tempo": 150,
+  "length": { "seconds": 4.2 },
+  "cues": { "second": { "seconds": 2.0 } },
+  "tracks": [
+    {
+      "instrument": "marimba",
+      "gain": -2,
+      "notes": [
+        { "at": 0, "pitch": "E6", "vel": 0.8 },
+        { "at": 0.25, "pitch": "B5", "vel": 0.7 },
+        { "at": 0.5, "pitch": "E6", "vel": 0.8 },
+        { "at": 0.75, "pitch": "B5", "vel": 0.7 },
+        { "at": 1, "pitch": "E6", "vel": 0.8 },
+        { "at": 1.25, "pitch": "B5", "vel": 0.7 },
+        { "at": 1.5, "pitch": "G#6", "vel": 0.85 },
+        { "at": 1.75, "pitch": "E6", "vel": 0.7 },
+        { "at": "second", "pitch": "E6", "vel": 0.8 },
+        { "at": "second+0.25", "pitch": "B5", "vel": 0.7 },
+        { "at": "second+0.5", "pitch": "E6", "vel": 0.8 },
+        { "at": "second+0.75", "pitch": "B5", "vel": 0.7 },
+        { "at": "second+1", "pitch": "E6", "vel": 0.8 },
+        { "at": "second+1.25", "pitch": "B5", "vel": 0.7 },
+        { "at": "second+1.5", "pitch": "G#6", "vel": 0.85 },
+        { "at": "second+1.75", "pitch": "E6", "vel": 0.7 }
+      ]
+    }
+  ]
+}

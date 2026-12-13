@@ -1,7 +1,8 @@
 import type { PasswordRow, PasswordsScene } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
-import { useFadeUp } from "./motion.ts";
+import { useFadeUp, usePop } from "./motion.ts";
+import { Heading } from "./Heading.tsx";
 
 const statusStyle = {
   leaked: { label: "漏えい", color: theme.danger },
@@ -14,12 +15,11 @@ const PasswordRowView = ({ row, startFrame }: { row: PasswordRow; startFrame: nu
   return (
     <div
       style={{
+        ...cardStyle,
         ...useFadeUp(startFrame),
         display: "flex",
         alignItems: "center",
         gap: 32,
-        backgroundColor: theme.surface,
-        borderRadius: 20,
         padding: "28px 36px",
       }}
     >
@@ -36,7 +36,9 @@ const PasswordRowView = ({ row, startFrame }: { row: PasswordRow; startFrame: nu
       </div>
       <div
         style={{
+          ...usePop(startFrame),
           flex: "none",
+          color: theme.onColor,
           backgroundColor: status.color,
           borderRadius: 12,
           padding: "8px 20px",
@@ -52,7 +54,7 @@ const PasswordRowView = ({ row, startFrame }: { row: PasswordRow; startFrame: nu
 
 export const PasswordsSceneView = ({ scene, narrationFrames }: { scene: PasswordsScene; narrationFrames: number }) => (
   <div>
-    <div style={{ ...useFadeUp(0), fontSize: 76, fontWeight: 800, marginBottom: 56 }}>{scene.heading}</div>
+    <Heading text={scene.heading} fontSize={76} />
     <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       {scene.rows.map((row, index) => (
         <PasswordRowView

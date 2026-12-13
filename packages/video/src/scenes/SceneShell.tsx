@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { theme } from "../theme.ts";
+import { cardStyle, theme, tint } from "../theme.ts";
 
-const FADE_FRAMES = 10;
+const FADE_FRAMES = 12;
+const ENTER_SCALE = 0.97;
+const ENTER_BLUR_PX = 10;
+const PROGRESS_WIDTH_PX = 360;
+const PERCENT = 100;
 
 type SceneShellProps = {
   courseTitle: string;
@@ -12,36 +16,60 @@ type SceneShellProps = {
   children: ReactNode;
 };
 
-const SceneDots = ({ sceneIndex, sceneCount }: { sceneIndex: number; sceneCount: number }) => (
-  <div style={{ display: "flex", gap: 12 }}>
-    {Array.from({ length: sceneCount }, (_, index) => (
-      <div
-        key={index}
-        style={{
-          width: index === sceneIndex ? 48 : 14,
-          height: 14,
-          borderRadius: 7,
-          backgroundColor: index <= sceneIndex ? theme.accent : theme.surfaceRaised,
-        }}
-      />
-    ))}
+const ShieldIcon = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none">
+    <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill={theme.accent} />
+    <path d="m8.5 12 2.4 2.4L15.8 9.5" stroke={theme.onColor} strokeWidth={2.2} strokeLinecap="round" />
+  </svg>
+);
+
+const Header = ({ courseTitle }: { courseTitle: string }) => (
+  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14, fontWeight: 800, color: theme.text }}>
+      <ShieldIcon />
+      セキュリティ教育
+    </div>
+    <div style={{ ...cardStyle, borderRadius: 999, padding: "10px 26px", color: theme.textMuted, fontWeight: 600 }}>
+      {courseTitle}
+    </div>
   </div>
 );
 
-export const SceneShell = ({ courseTitle, sceneIndex, sceneCount, frames, children }: SceneShellProps) => {
+const Progress = ({ sceneIndex, sceneCount }: { sceneIndex: number; sceneCount: number }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 24, color: theme.textMuted }}>
+    <div style={{ width: PROGRESS_WIDTH_PX, height: 10, borderRadius: 5, backgroundColor: tint(theme.text, 0.08) }}>
+      <div
+        style={{
+          width: `${((sceneIndex + 1) / sceneCount) * PERCENT}%`,
+          height: "100%",
+          borderRadius: 5,
+          background: `linear-gradient(90deg, ${theme.accent}, ${theme.accentSoft})`,
+        }}
+      />
+    </div>
+    <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
+      {sceneIndex + 1} / {sceneCount}
+    </span>
+  </div>
+);
+
+const useEntrance = (frames: number) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, FADE_FRAMES, frames - FADE_FRAMES, frames], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  return (
-    <AbsoluteFill style={{ opacity, padding: "56px 96px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
-        <span style={{ color: theme.accent, fontWeight: 700, letterSpacing: 2 }}>セキュリティ教育</span>
-        <span style={{ color: theme.textMuted }}>{courseTitle}</span>
-      </div>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>{children}</div>
-      <SceneDots sceneIndex={sceneIndex} sceneCount={sceneCount} />
-    </AbsoluteFill>
-  );
+  const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const opacity = interpolate(frame, [0, FADE_FRAMES, frames - FADE_FRAMES, frames], [0, 1, 1, 0], clamp);
+  const scale = interpolate(frame, [0, FADE_FRAMES * 2], [ENTER_SCALE, 1], clamp);
+  const blur = interpolate(frame, [0, FADE_FRAMES], [ENTER_BLUR_PX, 0], clamp);
+  return { opacity, transform: `scale(${scale})`, filter: blur > 0 ? `blur(${blur}px)` : "none" };
 };
+
+export const SceneShell = ({ courseTitle, sceneIndex, sceneCount, frames, children }: SceneShellProps) => (
+  <AbsoluteFill style={{ padding: "52px 96px", gap: 12 }}>
+    <Header courseTitle={courseTitle} />
+    <div
+      style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", ...useEntrance(frames) }}
+    >
+      {children}
+    </div>
+    <Progress sceneIndex={sceneIndex} sceneCount={sceneCount} />
+  </AbsoluteFill>
+);

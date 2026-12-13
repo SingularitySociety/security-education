@@ -1,43 +1,84 @@
 import type { PointsScene } from "@security-education/course";
-import { theme } from "../theme.ts";
+import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
-import { useFadeUp } from "./motion.ts";
+import { useFadeUp, usePop } from "./motion.ts";
+import { Heading } from "./Heading.tsx";
+import { IconTile } from "./Icon.tsx";
+import { iconFor } from "../iconRules.ts";
 
-const PointRow = ({ text, startFrame, number }: { text: string; startFrame: number; number: number }) => (
-  <div style={{ ...useFadeUp(startFrame), display: "flex", alignItems: "center", gap: 32 }}>
-    <div
-      style={{
-        flex: "none",
-        width: 72,
-        height: 72,
-        borderRadius: 36,
-        backgroundColor: theme.accent,
-        color: theme.background,
-        fontSize: 40,
-        fontWeight: 800,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {number}
-    </div>
-    <div style={{ fontSize: 50, lineHeight: 1.35 }}>{text}</div>
+const NumberBadge = ({ number, startFrame }: { number: number; startFrame: number }) => (
+  <div
+    style={{
+      ...usePop(startFrame),
+      flex: "none",
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      background: `linear-gradient(135deg, ${theme.accent}, ${theme.accentSoft})`,
+      color: theme.onColor,
+      fontSize: 28,
+      fontWeight: 800,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    {number}
   </div>
 );
 
-export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene; narrationFrames: number }) => (
-  <div>
-    <div style={{ ...useFadeUp(0), fontSize: 76, fontWeight: 800, marginBottom: 64 }}>{scene.heading}</div>
-    <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-      {scene.points.map((point, index) => (
-        <PointRow
-          key={point}
-          text={point}
-          number={index + 1}
-          startFrame={revealFrame(index, scene.points.length, narrationFrames)}
-        />
-      ))}
-    </div>
+const COMPACT_POINT_COUNT = 4;
+
+const layoutFor = (pointCount: number) =>
+  pointCount >= COMPACT_POINT_COUNT
+    ? { padding: "18px 36px", gap: 18, fontSize: 40, iconSize: 80, headingSize: 64, headingGap: 36 }
+    : { padding: "28px 40px", gap: 28, fontSize: 46, iconSize: 96, headingSize: 76, headingGap: 56 };
+
+type PointLayout = ReturnType<typeof layoutFor>;
+
+const PointRow = ({
+  text,
+  startFrame,
+  number,
+  layout,
+}: {
+  text: string;
+  startFrame: number;
+  number: number;
+  layout: PointLayout;
+}) => (
+  <div
+    style={{
+      ...cardStyle,
+      ...useFadeUp(startFrame),
+      display: "flex",
+      alignItems: "center",
+      gap: 36,
+      padding: layout.padding,
+    }}
+  >
+    <NumberBadge number={number} startFrame={startFrame} />
+    <IconTile name={iconFor(text)} size={layout.iconSize} />
+    <div style={{ fontSize: layout.fontSize, lineHeight: 1.35, fontWeight: 600 }}>{text}</div>
   </div>
 );
+
+export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene; narrationFrames: number }) => {
+  const layout = layoutFor(scene.points.length);
+  return (
+    <div>
+      <Heading text={scene.heading} fontSize={layout.headingSize} marginBottom={layout.headingGap} />
+      <div style={{ display: "flex", flexDirection: "column", gap: layout.gap }}>
+        {scene.points.map((point, index) => (
+          <PointRow
+            key={point}
+            text={point}
+            number={index + 1}
+            layout={layout}
+            startFrame={revealFrame(index, scene.points.length, narrationFrames)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
