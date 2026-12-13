@@ -20,6 +20,7 @@ import {
   renderStaticBody,
   SITE_URL,
   sitePages,
+  subtitleFileName,
 } from "../packages/course/src/index.ts";
 import type { SitePage } from "../packages/course/src/index.ts";
 
@@ -66,6 +67,13 @@ describe("site pages", () => {
     const missing = [...new Set(pages.map((page) => page.ogImageKey))].filter(
       (key) => !existsSync(`${webPublicDir}${ogImagePath(key)}`),
     );
+    assert.deepEqual(missing, []);
+  });
+
+  it("has SRT and VTT subtitles for every course (run `yarn video:subtitles`)", () => {
+    const missing = courses
+      .flatMap((course) => (["srt", "vtt"] as const).map((format) => subtitleFileName(course.id, format)))
+      .filter((file) => !existsSync(`${webPublicDir}${file}`));
     assert.deepEqual(missing, []);
   });
 
