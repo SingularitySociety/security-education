@@ -1,6 +1,46 @@
 import type { Drama } from "../drama.ts";
+import { aiVoiceImpersonationDrama } from "./aiVoiceImpersonation.ts";
+import { bossImpersonationDrama } from "./bossImpersonation.ts";
+import { chatImpersonationDrama } from "./chatImpersonation.ts";
+import { consentPhishingDrama } from "./consentPhishing.ts";
+import { fakeBillingDrama } from "./fakeBilling.ts";
+import { fakeJobOffersDrama } from "./fakeJobOffers.ts";
+import { fakePoliceDrama } from "./fakePolice.ts";
+import { fakeSideJobsDrama } from "./fakeSideJobs.ts";
+import { financialSupportTakeoverDrama } from "./financialSupportTakeover.ts";
+import { investmentRomanceScamsDrama } from "./investmentRomanceScams.ts";
+import { onlineScamsDrama } from "./onlineScams.ts";
+import { p2pTradeScamsDrama } from "./p2pTradeScams.ts";
+import { payrollTakeoverDrama } from "./payrollTakeover.ts";
+import { phishingDrama } from "./phishing.ts";
 import { phoneScamsDrama } from "./phoneScams.ts";
+import { protectParentsDrama } from "./protectParents.ts";
+import { realtimePhishingDrama } from "./realtimePhishing.ts";
+import { shoppingSiteScamsDrama } from "./shoppingSiteScams.ts";
+import { smishingDrama } from "./smishing.ts";
+import { supportDeskIdentityDrama } from "./supportDeskIdentity.ts";
 
-export const dramas: Drama[] = [phoneScamsDrama];
+export const dramas: Drama[] = [
+  aiVoiceImpersonationDrama,
+  bossImpersonationDrama,
+  chatImpersonationDrama,
+  consentPhishingDrama,
+  fakeBillingDrama,
+  fakeJobOffersDrama,
+  fakePoliceDrama,
+  fakeSideJobsDrama,
+  financialSupportTakeoverDrama,
+  investmentRomanceScamsDrama,
+  onlineScamsDrama,
+  p2pTradeScamsDrama,
+  payrollTakeoverDrama,
+  phishingDrama,
+  phoneScamsDrama,
+  protectParentsDrama,
+  realtimePhishingDrama,
+  shoppingSiteScamsDrama,
+  smishingDrama,
+  supportDeskIdentityDrama,
+];
 
 export const findDrama = (courseId: string): Drama | undefined => dramas.find((drama) => drama.courseId === courseId);
