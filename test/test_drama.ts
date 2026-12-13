@@ -60,6 +60,22 @@ describe("isDramaManifest", () => {
     assert.ok(isDramaManifest(manifest));
   });
 
+  it("accepts a line that ends exactly at the end of the drama", () => {
+    assert.ok(isDramaManifest({ ...manifest, narration: [{ ...manifest.narration[0], endSeconds: 10 }] }));
+  });
+
+  it("accepts any manifest laid out by layoutDrama", () => {
+    const layout = layoutDrama([2.1, 0.7, 3.4], [1.9, 2.2]);
+    const laidOut = {
+      durationSeconds: layout.durationSeconds,
+      stopSeconds: layout.stopSeconds,
+      tracks: { a: "drama/x/a.webm" },
+      lines: layout.lines.map((span, index) => ({ ...span, speaker: "a", text: "t", audio: `l-${index}.wav` })),
+      narration: layout.narration.map((span, index) => ({ ...span, text: "n", audio: `n-${index}.wav` })),
+    };
+    assert.ok(isDramaManifest(laidOut));
+  });
+
   it("rejects malformed manifests", () => {
     [
       null,
@@ -70,6 +86,18 @@ describe("isDramaManifest", () => {
       { ...manifest, lines: [{ ...manifest.lines[0], endSeconds: 1 }] },
       { ...manifest, narration: [{ ...manifest.narration[0], audio: undefined }] },
       { ...manifest, narration: "x" },
+      { ...manifest, durationSeconds: -1, stopSeconds: -2 },
+      { ...manifest, durationSeconds: 0 },
+      { ...manifest, stopSeconds: 0 },
+      { ...manifest, stopSeconds: -1 },
+      { ...manifest, stopSeconds: 10 },
+      { ...manifest, lines: [] },
+      { ...manifest, narration: [] },
+      { ...manifest, tracks: { a: "" } },
+      { ...manifest, lines: [{ ...manifest.lines[0], audio: "" }] },
+      { ...manifest, lines: [{ ...manifest.lines[0], startSeconds: -1 }] },
+      { ...manifest, lines: [{ ...manifest.lines[0], endSeconds: 11 }] },
+      { ...manifest, narration: [{ ...manifest.narration[0], endSeconds: 10.5 }] },
     ].forEach((value) => assert.equal(isDramaManifest(value), false, JSON.stringify(value)));
   });
 });

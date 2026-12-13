@@ -97,21 +97,41 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isFiniteNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 
 const isSpan = (value: Record<string, unknown>): boolean =>
-  isFiniteNumber(value.startSeconds) && isFiniteNumber(value.endSeconds) && value.endSeconds > value.startSeconds;
+  isFiniteNumber(value.startSeconds) &&
+  isFiniteNumber(value.endSeconds) &&
+  value.startSeconds >= 0 &&
+  value.endSeconds > value.startSeconds;
+
+const isPath = (value: unknown): boolean => typeof value === "string" && value.length > 0;
 
 const isSpokenLine = (value: unknown): boolean =>
-  isRecord(value) && isSpan(value) && typeof value.text === "string" && typeof value.audio === "string";
+  isRecord(value) && isSpan(value) && typeof value.text === "string" && isPath(value.audio);
+
+const isActorLine = (value: unknown): boolean =>
+  isSpokenLine(value) && isRecord(value) && typeof value.speaker === "string";
+
+const isNonEmptyArrayOf = (value: unknown, isItem: (item: unknown) => boolean): value is unknown[] =>
+  Array.isArray(value) && value.length > 0 && value.every(isItem);
+
+const endsBy = (spans: unknown[], limitSeconds: number): boolean =>
+  spans.every((span) => isRecord(span) && isFiniteNumber(span.endSeconds) && span.endSeconds <= limitSeconds);
+
+/** The stop falls inside the drama, and every line and narration fits before its end. */
+const hasValidTiming = (value: Record<string, unknown>, lines: unknown[], narration: unknown[]): boolean =>
+  isFiniteNumber(value.durationSeconds) &&
+  isFiniteNumber(value.stopSeconds) &&
+  value.stopSeconds > 0 &&
+  value.stopSeconds < value.durationSeconds &&
+  endsBy(lines, value.durationSeconds) &&
+  endsBy(narration, value.durationSeconds);
 
 export const isDramaManifest = (value: unknown): value is DramaManifest =>
   isRecord(value) &&
-  isFiniteNumber(value.durationSeconds) &&
-  isFiniteNumber(value.stopSeconds) &&
   isRecord(value.tracks) &&
-  Object.values(value.tracks).every((track) => typeof track === "string") &&
-  Array.isArray(value.lines) &&
-  value.lines.every((line) => isSpokenLine(line) && isRecord(line) && typeof line.speaker === "string") &&
-  Array.isArray(value.narration) &&
-  value.narration.every(isSpokenLine);
+  Object.values(value.tracks).every(isPath) &&
+  isNonEmptyArrayOf(value.lines, isActorLine) &&
+  isNonEmptyArrayOf(value.narration, isSpokenLine) &&
+  hasValidTiming(value, value.lines, value.narration);
 
 /** Remotion's frameRange end is inclusive, so the first `seconds` end one frame before seconds × fps. */
 export const firstSecondsEndFrame = (seconds: number, fps: number, durationInFrames: number): number => {
