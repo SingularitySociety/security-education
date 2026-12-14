@@ -15,7 +15,8 @@ import {
   videoUrl,
 } from "../packages/course/src/index.ts";
 import { englishSentences } from "../packages/video/src/englishText.ts";
-import { englishDramas } from "../packages/video/src/dramas/index.ts";
+import { englishDramas, findDrama } from "../packages/video/src/dramas/index.ts";
+import { ENGLISH_MAX_CUE_CHARS } from "../packages/video/src/englishText.ts";
 import { senderOf } from "../packages/video/src/drama.ts";
 import { VIDEO_LABELS } from "../packages/video/src/labels.ts";
 
@@ -139,6 +140,24 @@ describe("English drama captions fit on screen", () => {
         if (isMessage) assert.ok(line.text.length <= ENGLISH_MAX_MESSAGE_CHARS, line.text);
         else assert.ok(`${actor.label} ${line.text}`.length <= ENGLISH_MAX_SPOKEN_CAPTION_CHARS, line.text);
       });
+    });
+  });
+
+  englishDramas.forEach((drama) => {
+    it(`${drama.courseId}: every line fits one subtitle cue under a short caption name`, () => {
+      drama.actors.forEach((actor) => assert.ok(actor.captionName, actor.id));
+      drama.lines.forEach((line) => {
+        const actor = drama.actors.find((candidate) => candidate.id === line.speaker);
+        const cue = `${actor?.captionName ?? ""}: ${line.text}`;
+        assert.ok(cue.length <= ENGLISH_MAX_CUE_CHARS, cue);
+      });
+    });
+  });
+
+  it("gives every English course a drama when its Japanese original has one", () => {
+    englishCourses.forEach((course) => {
+      const original = course.id.slice(ENGLISH_COURSE_PREFIX.length);
+      if (findDrama(original)) assert.ok(findDrama(course.id), course.id);
     });
   });
 

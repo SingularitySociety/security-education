@@ -63,7 +63,7 @@ const openingOf = async (courseId: string): Promise<{ cues: SubtitleCue[]; first
   if (!drama) return { cues: [], firstFrame: 0 };
   const manifestPath = path.join(voicePublicDir, dramaManifestFileName(courseId));
   const manifest = await readJson(manifestPath, isDramaManifest, `run \`${remakeCommand("drama", courseId)}\` first`);
-  const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.label]));
+  const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.captionName ?? actor.label]));
   return {
     cues: dramaCues(manifest, labels, courseLanguage(courseId)),
     firstFrame: dramaFrames(manifest.durationSeconds, VIDEO_FPS),

@@ -74,24 +74,42 @@ describe("committed subtitle files", () => {
 describe("committed English subtitles say the current script", () => {
   const spaced = (text: string): string => text.replace(/\s+/gu, " ").trim();
   englishCourses.forEach((course) => {
-    it(`${course.id}: every narration and drama line appears, in order`, () => {
+    it(`${course.id}: the whole transcript is the drama, then the lesson, with nothing missing or extra`, () => {
       const said = spaced(
         parseSrt(readSubtitle(course.id, "srt"))
           .map((cue) => cue.text)
           .join(" "),
       );
       const drama = findDrama(course.id);
-      const labels = new Map(drama?.actors.map((actor) => [actor.id, actor.label]));
-      const expected = [
-        ...(drama?.lines ?? []).map((line) => `${labels.get(line.speaker) ?? ""}: ${line.text}`),
-        ...(drama?.narration ?? []).map((line) => line.text),
-        ...course.scenes.map((scene) => scene.narration),
-      ].map(spaced);
-      expected.reduce((from, text) => {
-        const at = said.indexOf(text, from);
-        assert.ok(at >= 0, text);
-        return at + text.length;
-      }, 0);
+      const names = new Map(drama?.actors.map((actor) => [actor.id, actor.captionName ?? actor.label]));
+      const expected = spaced(
+        [
+          ...(drama?.lines ?? []).map((line) => `${names.get(line.speaker) ?? ""}: ${line.text}`),
+          ...(drama?.narration ?? []).map((line) => line.text),
+          ...course.scenes.map((scene) => scene.narration),
+        ].join(" "),
+      );
+      assert.equal(said, expected);
+    });
+  });
+});
+
+// Drama captions hold a whole line and stay up into the pause after it; past this pace a line is too fast to read.
+const ENGLISH_MAX_DRAMA_CUE_CHARS_PER_SECOND = 22;
+
+describe("committed English drama subtitles are readable", () => {
+  englishCourses.forEach((course) => {
+    const drama = findDrama(course.id);
+    if (drama === undefined) return;
+    it(`${course.id}: one cue per line, at a readable pace`, () => {
+      const cues = parseSrt(readSubtitle(course.id, "srt")).slice(0, drama.lines.length);
+      cues.forEach((cue) => {
+        const charsPerSecond = cue.text.length / (cue.endSeconds - cue.startSeconds);
+        assert.ok(
+          charsPerSecond <= ENGLISH_MAX_DRAMA_CUE_CHARS_PER_SECOND,
+          `${cue.text} (${charsPerSecond.toFixed(1)}/s)`,
+        );
+      });
     });
   });
 });

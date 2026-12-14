@@ -17,6 +17,7 @@ export const englishPhoneScamsDrama: Drama = {
     {
       id: "caller",
       label: "Caller posing as a deputy",
+      captionName: "Caller",
       avatarUrl: `${AVATARS}/ken`,
       side: "left",
       voices: { elevenlabs: VOICE_BRIAN, kotodama: KOTODAMA_CALLER },
@@ -24,6 +25,7 @@ export const englishPhoneScamsDrama: Drama = {
     {
       id: "linda",
       label: "Linda (retired teacher)",
+      captionName: "Linda",
       avatarUrl: `${AVATARS}/ane`,
       side: "right",
       voices: { elevenlabs: VOICE_MATILDA, kotodama: KOTODAMA_LINDA },
@@ -49,7 +51,7 @@ export const englishPhoneScamsDrama: Drama = {
     },
     {
       speaker: "caller",
-      text: "But this is a sealed court matter. Don't tell your family, and don't tell the bank.",
+      text: "But this is a sealed court matter. Don't tell your family or the bank.",
       emotion: "neutral",
     },
     { speaker: "linda", text: "Okay... What do I need to do?", emotion: "sad" },

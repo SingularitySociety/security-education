@@ -17,6 +17,7 @@ export const englishSmishingDrama: Drama = {
     {
       id: "sender",
       label: "Fake courier",
+      captionName: "Courier",
       avatarUrl: `${AVATARS}/seiya`,
       side: "left",
       voices: { elevenlabs: VOICE_BRIAN, kotodama: KOTODAMA_SENDER },
@@ -24,6 +25,7 @@ export const englishSmishingDrama: Drama = {
     {
       id: "taylor",
       label: "Jessica Taylor (office worker)",
+      captionName: "Jessica",
       avatarUrl: `${AVATARS}/reika`,
       side: "right",
       voices: { elevenlabs: VOICE_MATILDA, kotodama: KOTODAMA_TAYLOR },

@@ -78,21 +78,20 @@ const maxCueChars = (language: CourseLanguage): number => (language === "en" ? E
 const cueTexts = (sentence: string, language: CourseLanguage, maxChars: number): string[] =>
   language === "en" ? splitEnglishSentence(sentence, maxChars) : splitSentence(sentence, maxChars);
 
-// Within one sentence, each chunk gets time in proportion to its length; `leadChars` adds reading time to the first.
+// Within one sentence, each chunk gets time in proportion to its length.
 const cuesForSentence = (
   sentence: string,
   startSeconds: number,
   endSeconds: number,
   language: CourseLanguage,
   maxChars: number = maxCueChars(language),
-  leadChars = 0,
 ): SubtitleCue[] => {
   const chunks = cueTexts(sentence, language, maxChars);
-  const totalChars = leadChars + chunks.reduce((sum, chunk) => sum + [...chunk].length, 0);
+  const totalChars = chunks.reduce((sum, chunk) => sum + [...chunk].length, 0);
   const secondsPerChar = (endSeconds - startSeconds) / totalChars;
   return chunks.reduce<{ cues: SubtitleCue[]; offsetChars: number }>(
-    ({ cues, offsetChars }, chunk, index) => {
-      const nextOffset = offsetChars + [...chunk].length + (index === 0 ? leadChars : 0);
+    ({ cues, offsetChars }, chunk) => {
+      const nextOffset = offsetChars + [...chunk].length;
       const cue = {
         startSeconds: startSeconds + offsetChars * secondsPerChar,
         endSeconds: startSeconds + nextOffset * secondsPerChar,
@@ -136,6 +135,34 @@ export const buildCues = (scenes: readonly SubtitleScene[], timing: SubtitleTimi
   ).cues;
 
 /** The opening drama's subtitles: each actor's line with who says it, then the narrator who stops the scene. */
+// A comfortable reading pace for adult English subtitles; a short line stays up into the pause after it to reach it.
+export const ENGLISH_READING_CHARS_PER_SECOND = 20;
+
+const startsAfter = (manifest: DramaManifest, seconds: number): number =>
+  Math.min(
+    manifest.durationSeconds,
+    ...[...manifest.lines, ...manifest.narration]
+      .map((line) => line.startSeconds)
+      .filter((startSeconds) => startSeconds > seconds),
+  );
+
+/**
+ * One cue for one English line, never split by time (a split by length drifts from the speech): it runs from the
+ * line's start into the following pause, if the text needs it, but never past the next line.
+ */
+const wholeLineCue = (manifest: DramaManifest, line: DramaManifest["lines"][number], text: string): SubtitleCue => {
+  if ([...text].length > ENGLISH_MAX_CUE_CHARS) throw new Error(`Drama line is too long for one subtitle: ${text}`);
+  const readingEnd = line.startSeconds + [...text].length / ENGLISH_READING_CHARS_PER_SECOND;
+  const endSeconds = Math.min(startsAfter(manifest, line.startSeconds), Math.max(line.endSeconds, readingEnd));
+  return { startSeconds: line.startSeconds, endSeconds, text };
+};
+
+const japaneseLineCues = (line: DramaManifest["lines"][number], label: string | undefined): SubtitleCue[] => {
+  const text = label === undefined ? line.text : `${label}${VIDEO_LABELS.ja.speakerSeparator}${line.text}`;
+  return cuesForSentence(text, line.startSeconds, line.endSeconds, "ja");
+};
+
+/** Drama subtitles: each line with its speaker's name, then the narrator. */
 export const dramaCues = (
   manifest: DramaManifest,
   speakerLabels: Readonly<Record<string, string>>,
@@ -143,15 +170,9 @@ export const dramaCues = (
 ): SubtitleCue[] => [
   ...manifest.lines.flatMap((line) => {
     const label = speakerLabels[line.speaker];
-    if (label === undefined) return cuesForSentence(line.text, line.startSeconds, line.endSeconds, language);
-    const prefix = `${label}${VIDEO_LABELS[language].speakerSeparator}`;
-    // Japanese subtitles already published time the name with the line; keep them as they are.
-    if (language === "ja")
-      return cuesForSentence(`${prefix}${line.text}`, line.startSeconds, line.endSeconds, language);
-    // The name rides on the line's first cue, which leaves room for it and stays up long enough to read it too.
-    const room = maxCueChars(language) - [...prefix].length;
-    const cues = cuesForSentence(line.text, line.startSeconds, line.endSeconds, language, room, [...prefix].length);
-    return cues.map((cue, index) => (index === 0 ? { ...cue, text: `${prefix}${cue.text}` } : cue));
+    if (language === "ja") return japaneseLineCues(line, label);
+    const text = label === undefined ? line.text : `${label}${VIDEO_LABELS.en.speakerSeparator}${line.text}`;
+    return [wholeLineCue(manifest, line, text)];
   }),
   ...manifest.narration.flatMap((line) => cuesForSentence(line.text, line.startSeconds, line.endSeconds, language)),
 ];

@@ -10,6 +10,8 @@ export type DramaChannel = "phone" | "video" | "message";
 export type DramaActor = {
   id: string;
   label: string;
+  /** A short name for subtitles, so a whole English line fits one cue; the screen keeps `label`. */
+  captionName?: string;
   avatarUrl: string;
   /** The left actor is the one who reaches out; with a message channel, their lines are messages. */
   side: "left" | "right";

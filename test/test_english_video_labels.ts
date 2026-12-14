@@ -2,8 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { iconFor, iconForLanguage } from "../packages/video/src/iconRules.ts";
 import { VIDEO_LABELS } from "../packages/video/src/labels.ts";
-import { dramaCues } from "../packages/video/src/subtitles.ts";
-import { ENGLISH_MAX_CUE_CHARS } from "../packages/video/src/englishText.ts";
+import { dramaCues, ENGLISH_READING_CHARS_PER_SECOND } from "../packages/video/src/subtitles.ts";
 import { callStatus } from "../packages/video/src/drama.ts";
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
@@ -66,25 +65,46 @@ describe("video labels", () => {
     narration: [],
   });
 
-  it("puts the name on the first cue only, and times each cue by the text it shows", () => {
-    const text =
-      "Pay a twenty-five-hundred-dollar bond at a Bitcoin machine today and stay on the line with me, or a deputy comes to your door before the end of the day.";
-    const withName = dramaCues(longLine(text), { a: "Caller posing as a deputy" }, "en");
-    assert.ok(withName.length > 1);
-    const spoken = withName.map((cue) => cue.text.replace(/^Caller posing as a deputy: /u, ""));
-    assert.ok(withName[0]?.text.startsWith("Caller posing as a deputy: "));
+  const twoLines = {
+    durationSeconds: 10,
+    stopSeconds: 10,
+    tracks: {},
+    lines: [
+      {
+        speaker: "a",
+        text: "Ma'am, stay calm. You missed your jury duty summons last month.",
+        startSeconds: 1,
+        endSeconds: 4,
+        audio: "x",
+      },
+      { speaker: "b", text: "Yes.", startSeconds: 4.5, endSeconds: 4.8, audio: "y" },
+      { speaker: "a", text: "Okay.", startSeconds: 5.6, endSeconds: 5.9, audio: "z" },
+    ],
+    narration: [{ text: "Hang up.", reading: "Hang up.", startSeconds: 6.1, endSeconds: 7 }],
+  };
+
+  it("gives each English line exactly one cue, never split by time", () => {
+    const cues = dramaCues(twoLines, { a: "Caller", b: "Linda" }, "en");
     assert.deepEqual(
-      spoken.slice(1),
-      withName.slice(1).map((cue) => cue.text),
+      cues.slice(0, 3).map((cue) => cue.text),
+      ["Caller: Ma'am, stay calm. You missed your jury duty summons last month.", "Linda: Yes.", "Caller: Okay."],
     );
-    assert.equal(spoken.join(" "), text);
-    const totalChars = withName.reduce((sum, cue) => sum + cue.text.length, 0);
-    withName.forEach((cue) =>
-      assert.ok(Math.abs(cue.endSeconds - cue.startSeconds - (8 * cue.text.length) / totalChars) < 1e-9, cue.text),
+    assert.equal(cues[0]?.startSeconds, 1);
+    assert.equal(cues[0]?.endSeconds, 4.5);
+  });
+
+  it("keeps a short line up into the pause after it, at a readable pace, but never past the next line", () => {
+    const cues = dramaCues(twoLines, { a: "Caller", b: "Linda" }, "en");
+    assert.ok(
+      Math.abs((cues[1]?.endSeconds ?? 0) - (4.5 + "Linda: Yes.".length / ENGLISH_READING_CHARS_PER_SECOND)) < 1e-9,
     );
-    assert.equal(withName[0]?.startSeconds, 0);
-    assert.ok(Math.abs((withName.at(-1)?.endSeconds ?? 0) - 8) < 1e-9);
-    withName.forEach((cue) => assert.ok(cue.text.length <= ENGLISH_MAX_CUE_CHARS, cue.text));
+    assert.equal(cues[2]?.endSeconds, 6.1);
+    cues.slice(1).forEach((cue, index) => assert.ok((cues[index]?.endSeconds ?? 0) <= cue.startSeconds, cue.text));
+  });
+
+  it("stops on an English line too long for one cue, instead of splitting it", () => {
+    const long = { ...twoLines, lines: [{ ...twoLines.lines[0], text: "word ".repeat(30).trim() }] };
+    assert.throws(() => dramaCues(long, { a: "Caller" }, "en"), /too long for one subtitle/);
   });
 
   it("keeps Japanese drama cues as published, with the name timed as part of the line", () => {
