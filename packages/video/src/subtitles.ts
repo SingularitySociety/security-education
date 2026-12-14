@@ -78,20 +78,21 @@ const maxCueChars = (language: CourseLanguage): number => (language === "en" ? E
 const cueTexts = (sentence: string, language: CourseLanguage, maxChars: number): string[] =>
   language === "en" ? splitEnglishSentence(sentence, maxChars) : splitSentence(sentence, maxChars);
 
-// Within one sentence, each chunk gets time in proportion to its length.
+// Within one sentence, each chunk gets time in proportion to its length; `leadChars` adds reading time to the first.
 const cuesForSentence = (
   sentence: string,
   startSeconds: number,
   endSeconds: number,
   language: CourseLanguage,
   maxChars: number = maxCueChars(language),
+  leadChars = 0,
 ): SubtitleCue[] => {
   const chunks = cueTexts(sentence, language, maxChars);
-  const totalChars = chunks.reduce((sum, chunk) => sum + [...chunk].length, 0);
+  const totalChars = leadChars + chunks.reduce((sum, chunk) => sum + [...chunk].length, 0);
   const secondsPerChar = (endSeconds - startSeconds) / totalChars;
   return chunks.reduce<{ cues: SubtitleCue[]; offsetChars: number }>(
-    ({ cues, offsetChars }, chunk) => {
-      const nextOffset = offsetChars + [...chunk].length;
+    ({ cues, offsetChars }, chunk, index) => {
+      const nextOffset = offsetChars + [...chunk].length + (index === 0 ? leadChars : 0);
       const cue = {
         startSeconds: startSeconds + offsetChars * secondsPerChar,
         endSeconds: startSeconds + nextOffset * secondsPerChar,
@@ -147,9 +148,9 @@ export const dramaCues = (
     // Japanese subtitles already published time the name with the line; keep them as they are.
     if (language === "ja")
       return cuesForSentence(`${prefix}${line.text}`, line.startSeconds, line.endSeconds, language);
-    // The name is not spoken, so it takes no time: it rides on the line's first cue, which leaves room for it.
+    // The name rides on the line's first cue, which leaves room for it and stays up long enough to read it too.
     const room = maxCueChars(language) - [...prefix].length;
-    const cues = cuesForSentence(line.text, line.startSeconds, line.endSeconds, language, room);
+    const cues = cuesForSentence(line.text, line.startSeconds, line.endSeconds, language, room, [...prefix].length);
     return cues.map((cue, index) => (index === 0 ? { ...cue, text: `${prefix}${cue.text}` } : cue));
   }),
   ...manifest.narration.flatMap((line) => cuesForSentence(line.text, line.startSeconds, line.endSeconds, language)),

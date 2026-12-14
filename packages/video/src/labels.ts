@@ -8,6 +8,8 @@ export type VideoLabels = {
   brand: string;
   messageFrom: (speaker: string) => string;
   dramaStop: string;
+  /** English words are longer, so an English message bubble takes the full width to stay within two lines. */
+  messageMaxWidth: string;
   passwordStatus: ReviewLabels["passwordStatus"];
   notes: ReviewLabels["notes"];
   channel: { phone: string; chat: string; video: string };
@@ -24,6 +26,7 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     brand: "セキュリティ教育",
     messageFrom: (speaker) => `${speaker}からのメッセージ`,
     dramaStop: "ちょっと待って！",
+    messageMaxWidth: "78%",
     passwordStatus: REVIEW_LABELS.ja.passwordStatus,
     notes: REVIEW_LABELS.ja.notes,
     channel: { phone: "通話中", chat: "チャット", video: "ビデオ通話" },
@@ -42,6 +45,7 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     brand: "Scam awareness",
     messageFrom: (speaker) => `Message from ${speaker}`,
     dramaStop: "Wait!",
+    messageMaxWidth: "100%",
     passwordStatus: REVIEW_LABELS.en.passwordStatus,
     notes: REVIEW_LABELS.en.notes,
     channel: { phone: "On a call", chat: "Chat", video: "Video call" },

@@ -66,7 +66,7 @@ describe("video labels", () => {
     narration: [],
   });
 
-  it("times English cues by the spoken words only, with the name on the first cue", () => {
+  it("puts the name on the first cue only, and times each cue by the text it shows", () => {
     const text =
       "Pay a twenty-five-hundred-dollar bond at a Bitcoin machine today and stay on the line with me, or a deputy comes to your door before the end of the day.";
     const withName = dramaCues(longLine(text), { a: "Caller posing as a deputy" }, "en");
@@ -78,13 +78,12 @@ describe("video labels", () => {
       withName.slice(1).map((cue) => cue.text),
     );
     assert.equal(spoken.join(" "), text);
-    const totalChars = spoken.reduce((sum, chunk) => sum + chunk.length, 0);
-    withName.forEach((cue, index) =>
-      assert.ok(
-        Math.abs(cue.endSeconds - cue.startSeconds - (8 * (spoken[index] ?? "").length) / totalChars) < 1e-9,
-        cue.text,
-      ),
+    const totalChars = withName.reduce((sum, cue) => sum + cue.text.length, 0);
+    withName.forEach((cue) =>
+      assert.ok(Math.abs(cue.endSeconds - cue.startSeconds - (8 * cue.text.length) / totalChars) < 1e-9, cue.text),
     );
+    assert.equal(withName[0]?.startSeconds, 0);
+    assert.ok(Math.abs((withName.at(-1)?.endSeconds ?? 0) - 8) < 1e-9);
     withName.forEach((cue) => assert.ok(cue.text.length <= ENGLISH_MAX_CUE_CHARS, cue.text));
   });
 

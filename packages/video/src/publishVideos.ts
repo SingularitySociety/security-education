@@ -10,8 +10,8 @@ export type VideoBucket = {
   putNew: (key: string, video: LocalVideo) => Promise<void>;
 };
 
-/** `tagSetting` is the constant to change when the tag must move on (Japanese and English have their own). */
-export type PublishTarget = { bucket: VideoBucket; tag: string; tagSetting?: string };
+/** `retagAdvice` says how to move the whole edition to a new tag when a served file must change. */
+export type PublishTarget = { bucket: VideoBucket; tag: string; retagAdvice?: string };
 
 // Each lookup is one child process, so a large batch is looked up a few at a time.
 export const HEAD_BATCH_SIZE = 8;
@@ -45,15 +45,11 @@ const upload = async (target: PublishTarget, local: readonly LocalVideo[], names
   }, Promise.resolve());
 };
 
-const conflictMessage = (target: PublishTarget, conflicts: readonly string[]): string => {
-  const courseIds = conflicts.map((name) => name.replace(/\.mp4$/u, ""));
-  const tagSetting = target.tagSetting ?? "VIDEO_RELEASE_TAG";
-  return (
-    `${target.tag}/ already serves different ${conflicts.join(", ")}. ` +
-    `Set a new ${tagSetting} in packages/course/src/index.ts, run \`yarn video:subtitles ${courseIds.join(" ")}\` ` +
-    "and publish again."
-  );
-};
+const DEFAULT_RETAG_ADVICE =
+  "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts, run `yarn video:subtitles` for it and publish again.";
+
+const conflictMessage = (target: PublishTarget, conflicts: readonly string[]): string =>
+  `${target.tag}/ already serves different ${conflicts.join(", ")}. ${target.retagAdvice ?? DEFAULT_RETAG_ADVICE}`;
 
 /** Uploads what the bucket lacks under the tag, never replacing a served file, then checks it serves every local file. */
 export const publishVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<void> => {

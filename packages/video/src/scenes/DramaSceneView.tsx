@@ -100,7 +100,6 @@ const messageStyle: CSSProperties = {
   ...captionStyle,
   textAlign: "left",
   alignSelf: "flex-start",
-  maxWidth: "78%",
   borderRadius: "8px 32px 32px 32px",
   backgroundColor: tint(theme.danger, 0.08),
   border: `3px solid ${tint(theme.danger, 0.35)}`,
@@ -111,7 +110,7 @@ type CaptionLine = { speaker: string; text: string; isMessage: boolean };
 const Caption = ({ speaker, text, isMessage }: CaptionLine) => {
   const labels = useLabels();
   return (
-    <div style={isMessage ? messageStyle : captionStyle}>
+    <div style={isMessage ? { ...messageStyle, maxWidth: labels.messageMaxWidth } : captionStyle}>
       {speaker ? (
         <span style={{ color: theme.textMuted, marginRight: 18 }}>
           {isMessage ? labels.messageFrom(speaker) : speaker}

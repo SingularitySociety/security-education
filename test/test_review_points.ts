@@ -365,3 +365,20 @@ describe("English review sections", () => {
     assert.equal(toReviewSections([sms], "en")[0]?.heading, REVIEW_LABELS.en.smsExample);
   });
 });
+
+describe("Japanese review labels", () => {
+  it("keep the words the published pages and videos use", () => {
+    assert.deepEqual(REVIEW_LABELS.ja, {
+      emailExample: "例：届いたメール",
+      smsExample: "例：届いたSMS",
+      conversationExample: {
+        phone: "例：電話でのやりとり",
+        chat: "例：チャットでのやりとり",
+        video: "例：ビデオ通話でのやりとり",
+      },
+      notes: { redFlags: "ここが怪しい", keyPoints: "ここがポイント" },
+      urlVerdict: { safe: "公式", fake: "偽物" },
+      passwordStatus: { leaked: "漏えい", reused: "同じパスワードで突破", guessed: "推測で突破" },
+    });
+  });
+});

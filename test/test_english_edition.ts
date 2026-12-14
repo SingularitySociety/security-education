@@ -15,6 +15,9 @@ import {
   videoUrl,
 } from "../packages/course/src/index.ts";
 import { englishSentences } from "../packages/video/src/englishText.ts";
+import { englishDramas } from "../packages/video/src/dramas/index.ts";
+import { senderOf } from "../packages/video/src/drama.ts";
+import { VIDEO_LABELS } from "../packages/video/src/labels.ts";
 
 describe("courseLanguage", () => {
   it("reads English only from the en- prefix", () => {
@@ -118,5 +121,29 @@ describe("English narration splits into sentences where a reader would", () => {
         assert.doesNotMatch(scene.narration, /\b(?:Dr|Mr|Mrs|Ms|St|e\.g|i\.e|etc|U\.S)\.\s/, scene.id),
       ),
     );
+  });
+});
+
+// Measured on rendered frames: at the caption size, two lines hold about this much English text.
+const ENGLISH_MAX_MESSAGE_CHARS = 64;
+const ENGLISH_MAX_SPOKEN_CAPTION_CHARS = 120;
+
+describe("English drama captions fit on screen", () => {
+  englishDramas.forEach((drama) => {
+    it(`${drama.courseId}: a message fits on one line under its sender, a spoken line on two`, () => {
+      const sender = senderOf(drama);
+      drama.lines.forEach((line) => {
+        const actor = drama.actors.find((candidate) => candidate.id === line.speaker);
+        assert.ok(actor, line.speaker);
+        const isMessage = drama.channel === "message" && actor.id === sender?.id;
+        if (isMessage) assert.ok(line.text.length <= ENGLISH_MAX_MESSAGE_CHARS, line.text);
+        else assert.ok(`${actor.label} ${line.text}`.length <= ENGLISH_MAX_SPOKEN_CAPTION_CHARS, line.text);
+      });
+    });
+  });
+
+  it("lets an English message bubble take the full width, and keeps the Japanese one as published", () => {
+    assert.equal(VIDEO_LABELS.en.messageMaxWidth, "100%");
+    assert.equal(VIDEO_LABELS.ja.messageMaxWidth, "78%");
   });
 });

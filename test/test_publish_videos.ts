@@ -153,12 +153,12 @@ describe("publishVideos", () => {
 });
 
 describe("publishVideos conflict advice", () => {
-  it("names the edition's tag setting and the courses to remake", async () => {
+  it("passes on the edition's advice", async () => {
     const { bucket } = fakeBucket(new Map([["t/en-a.mp4", `sha256:${"1".repeat(64)}`]]));
     const local = [{ name: "en-a.mp4", digest: `sha256:${"2".repeat(64)}`, filePath: "/x" }];
     await assert.rejects(
-      publishVideos({ bucket, tag: "t", tagSetting: "ENGLISH_VIDEO_TAG" }, local),
-      /new ENGLISH_VIDEO_TAG .*yarn video:subtitles en-a`/,
+      publishVideos({ bucket, tag: "t", retagAdvice: "ADVICE" }, local),
+      /^Error: t\/ already serves different en-a\.mp4\. ADVICE$/,
     );
   });
 });
