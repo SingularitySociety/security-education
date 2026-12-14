@@ -1,11 +1,12 @@
 import { Composition, staticFile } from "remotion";
 import type { CalculateMetadataFunction } from "remotion";
-import { findVideoCourse, videoCourses } from "@security-education/course";
+import { findKidsCourse, findVideoCourse, videoCourses } from "@security-education/course";
 import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts";
 import { findDrama } from "./dramas/index.ts";
 import { remakeCommand } from "./remakeHints.ts";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
+import { isSentenceTimings, sentenceTimingsFileName } from "./subtitles.ts";
 import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
 
 const WIDTH_PX = 1920;
@@ -61,11 +62,26 @@ const loadOpening = async (courseId: string, abortSignal: AbortSignal) => {
   return { frames: dramaFrames(manifest.durationSeconds, VIDEO_FPS), manifest };
 };
 
+const loadDialogueSpans = async (courseId: string, abortSignal: AbortSignal) => {
+  if (!findKidsCourse(courseId)) return undefined;
+  const timings = await fetchStaticJson(
+    sentenceTimingsFileName(courseId),
+    abortSignal,
+    remakeCommand("voice", courseId),
+  );
+  if (!isSentenceTimings(timings)) throw new Error(`Malformed line timings for ${courseId}`);
+  return timings;
+};
+
 const calculateMetadata: CalculateMetadataFunction<CourseVideoProps> = async ({ props, abortSignal }) => {
   const sceneFrames = await loadSceneFrames(props.courseId, abortSignal);
   const drama = await loadOpening(props.courseId, abortSignal);
+  const dialogueSpans = await loadDialogueSpans(props.courseId, abortSignal);
   const courseFrames = sceneFrames.reduce((sum, frames) => sum + frames, 0);
-  return { durationInFrames: courseFrames + (drama?.frames ?? 0), props: { ...props, sceneFrames, drama } };
+  return {
+    durationInFrames: courseFrames + (drama?.frames ?? 0),
+    props: { ...props, sceneFrames, drama, dialogueSpans },
+  };
 };
 
 const videoSize = { fps: VIDEO_FPS, width: WIDTH_PX, height: HEIGHT_PX, durationInFrames: PLACEHOLDER_FRAMES };

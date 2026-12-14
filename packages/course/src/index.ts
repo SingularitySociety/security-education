@@ -74,6 +74,11 @@ import { payrollTakeoverCourse } from "./courses/payrollTakeover.ts";
 import type { Course } from "./types.ts";
 import { englishPhoneScamsCourse } from "./courses/en/phoneScams.ts";
 import { englishSmishingCourse } from "./courses/en/smishing.ts";
+import { kidsElementaryPasswordsCourse } from "./courses/kids/elementaryPasswords.ts";
+import { kidsElementaryStrangersCourse } from "./courses/kids/elementaryStrangers.ts";
+import { kidsJuniorHighPasswordsCourse } from "./courses/kids/juniorHighPasswords.ts";
+import { kidsJuniorHighStrangersCourse } from "./courses/kids/juniorHighStrangers.ts";
+import type { KidsCourse } from "./kids.ts";
 import { courseLanguage } from "./language.ts";
 import { audiencePages } from "./audiencePages.ts";
 import { courseCategories } from "./categories.ts";
@@ -97,6 +102,7 @@ export * from "./audiencePages.ts";
 export * from "./pageHtml.ts";
 export * from "./language.ts";
 export * from "./selectCourses.ts";
+export * from "./kids.ts";
 
 export const courses: readonly Course[] = [
   passwordsCourse,
@@ -185,8 +191,19 @@ export const englishCourses: readonly Course[] = [englishSmishingCourse, english
 export const findEnglishCourse = (courseId: string): Course | undefined =>
   englishCourses.find((course) => course.id === courseId);
 
-/** Every course that gets a video, in either language. */
-export const videoCourses: readonly Course[] = [...courses, ...englishCourses];
+// Lessons for primary and junior-high students, told by Marumo and Macoro. Kept out of `courses` like the US edition.
+export const kidsCourses: readonly KidsCourse[] = [
+  kidsElementaryPasswordsCourse,
+  kidsJuniorHighPasswordsCourse,
+  kidsElementaryStrangersCourse,
+  kidsJuniorHighStrangersCourse,
+];
+
+export const findKidsCourse = (courseId: string): KidsCourse | undefined =>
+  kidsCourses.find((course) => course.id === courseId);
+
+/** Every course that gets a video. */
+export const videoCourses: readonly Course[] = [...courses, ...englishCourses, ...kidsCourses];
 
 export const findVideoCourse = (courseId: string): Course | undefined =>
   videoCourses.find((course) => course.id === courseId);
@@ -203,8 +220,13 @@ export const VIDEO_RELEASE_TAG = "videos-2026-12-14";
 // English videos are rendered on their own schedule, so they get their own tag.
 export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-14.4";
 
-export const videoTagFor = (courseId: string): string =>
-  courseLanguage(courseId) === "en" ? ENGLISH_VIDEO_TAG : VIDEO_RELEASE_TAG;
+// The lessons for students are rendered on their own schedule too.
+export const KIDS_VIDEO_TAG = "kids-videos-2026-12-14";
+
+export const videoTagFor = (courseId: string): string => {
+  if (findKidsCourse(courseId)) return KIDS_VIDEO_TAG;
+  return courseLanguage(courseId) === "en" ? ENGLISH_VIDEO_TAG : VIDEO_RELEASE_TAG;
+};
 
 // One URL path segment (`#`, `?` or `/` would cut or move the address), and lowercase so two tags cannot share one
 // subtitle folder on a case-insensitive disk.

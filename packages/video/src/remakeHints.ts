@@ -8,16 +8,16 @@ export const remakeCommand = (step: RemakeStep, courseId: string): string => {
   return `yarn video:${step} ${courseId}`;
 };
 
-export type VideoEdition = "ja" | "en";
+export type VideoEdition = "ja" | "en" | "kids";
 
-const EDITIONS: readonly VideoEdition[] = ["ja", "en"];
+const EDITIONS: readonly VideoEdition[] = ["ja", "en", "kids"];
 
 const isEdition = (value: string): value is VideoEdition => EDITIONS.some((edition) => edition === value);
 
-/** Which language's videos to publish: Japanese by default, so a Japanese release never needs English files. */
+/** Which edition's videos to publish: Japanese by default, so a Japanese release never needs the other files. */
 export const parsePublishArgs = (args: readonly string[]): VideoEdition[] => {
   const unknown = args.filter((arg) => !isEdition(arg));
-  if (unknown.length > 0) throw new Error(`Unknown edition: ${unknown.join(", ")} (use ja, en or both)`);
+  if (unknown.length > 0) throw new Error(`Unknown edition: ${unknown.join(", ")} (use any of ja, en and kids)`);
   const editions = EDITIONS.filter((edition) => args.includes(edition));
   return editions.length === 0 ? ["ja"] : editions;
 };

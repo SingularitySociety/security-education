@@ -4,8 +4,11 @@ import { fileURLToPath } from "node:url";
 import {
   courseLanguage,
   courses,
+  dialogueCaption,
+  findKidsCourse,
   ENGLISH_VIDEO_TAG,
   isSafeReleaseTag,
+  KIDS_VIDEO_TAG,
   selectCourses,
   subtitleFileName,
   VIDEO_RELEASE_TAG,
@@ -47,6 +50,8 @@ const readJson = async <T>(
 };
 
 const subtitleScenes = async (course: Course): Promise<SubtitleScene[]> => {
+  const kids = findKidsCourse(course.id);
+  if (kids) return kids.scenes.map((scene) => ({ id: scene.id, sentences: scene.dialogue.map(dialogueCaption) }));
   if (courseLanguage(course.id) === "en")
     return course.scenes.map((scene) => ({ id: scene.id, sentences: englishSentences(scene.narration) }));
   const readings = await readJson(
@@ -92,7 +97,7 @@ const writeSubtitles = async (course: Course): Promise<void> => {
 };
 
 const main = async (): Promise<void> => {
-  const unsafe = [VIDEO_RELEASE_TAG, ENGLISH_VIDEO_TAG].filter((tag) => !isSafeReleaseTag(tag));
+  const unsafe = [VIDEO_RELEASE_TAG, ENGLISH_VIDEO_TAG, KIDS_VIDEO_TAG].filter((tag) => !isSafeReleaseTag(tag));
   if (unsafe.length > 0) throw new Error(`Not a safe video tag: ${unsafe.join(", ")}`);
   const targets = selectCourses(process.argv.slice(2), courses, videoCourses);
   for (const course of targets) {

@@ -1,12 +1,21 @@
-import { courses, englishCourses, ENGLISH_VIDEO_TAG, VIDEO_RELEASE_TAG, type Course } from "@security-education/course";
+import {
+  courses,
+  englishCourses,
+  ENGLISH_VIDEO_TAG,
+  KIDS_VIDEO_TAG,
+  kidsCourses,
+  VIDEO_RELEASE_TAG,
+  type Course,
+} from "@security-education/course";
 import type { VideoEdition } from "./remakeHints.ts";
 
 export type VideoEditionSpec = { tag: string; tagSetting: string; courses: readonly Course[] };
 
-// Each language has its own tag, so English videos can be published again without touching the Japanese ones.
+// Each edition has its own tag, so one can be published again without touching the others.
 export const VIDEO_EDITIONS: Record<VideoEdition, VideoEditionSpec> = {
   ja: { tag: VIDEO_RELEASE_TAG, tagSetting: "VIDEO_RELEASE_TAG", courses },
   en: { tag: ENGLISH_VIDEO_TAG, tagSetting: "ENGLISH_VIDEO_TAG", courses: englishCourses },
+  kids: { tag: KIDS_VIDEO_TAG, tagSetting: "KIDS_VIDEO_TAG", courses: kidsCourses },
 };
 
 /**

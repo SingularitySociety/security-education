@@ -4,6 +4,7 @@ import {
   courses,
   draftCourses,
   englishCourses,
+  kidsCourses,
   isQuizComplete,
   scoreQuiz,
   toScorePercent,
@@ -21,7 +22,7 @@ const wrongChoiceOf = (question: QuizQuestion): string => {
 };
 
 describe("course data", () => {
-  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses, ...kidsCourses].forEach((course) => {
     it(`${course.id}: every correctChoiceId points at an existing choice`, () => {
       course.questionPool.forEach((question) => {
         assert.ok(

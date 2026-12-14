@@ -6,6 +6,7 @@ import {
   courses,
   courseLanguage,
   englishCourses,
+  kidsCourses,
   draftCourses,
   EMAIL_EXAMPLE_HEADING,
   SMS_EXAMPLE_HEADING,
@@ -319,7 +320,7 @@ describe("toReviewSections", () => {
     assert.deepEqual(toReviewSections([]), []);
   });
 
-  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses, ...kidsCourses].forEach((course) => {
     it(`${course.id}: every scene converts, in order, with a heading and its narration`, () => {
       const sections = toReviewSections(course.scenes, courseLanguage(course.id));
       assert.deepEqual(

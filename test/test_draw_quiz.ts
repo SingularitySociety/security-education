@@ -5,6 +5,7 @@ import {
   courses,
   draftCourses,
   englishCourses,
+  kidsCourses,
   drawQuiz,
   shuffled,
   QUIZ_QUESTION_COUNT,
@@ -52,7 +53,7 @@ describe("shuffled", () => {
 });
 
 describe("drawQuiz", () => {
-  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses, ...kidsCourses].forEach((course) => {
     const pool = course.questionPool;
 
     it(`${course.id}: draws distinct questions from the pool with the same choices`, () => {
@@ -106,7 +107,7 @@ describe("drawQuiz", () => {
 });
 
 describe("question pools", () => {
-  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses, ...kidsCourses].forEach((course) => {
     it(`${course.id}: the pool is large enough that one attempt shows only a fraction of it`, () => {
       assert.ok(course.questionPool.length >= QUIZ_QUESTION_COUNT * POOL_SIZE_PER_DRAW);
     });
