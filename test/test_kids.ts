@@ -35,11 +35,14 @@ const SPEAKERS: readonly KidsSpeaker[] = ["marumo", "macoro"];
 const EXPECTED_PREFIX: Record<KidsSpeaker, string> = { marumo: "マルモ：", macoro: "マコロ：" };
 const EMOTIONS: readonly KidsEmotion[] = ["neutral", "happy", "sad", "angry", "surprised", "relaxed"];
 
-const clip = (length: number, sampleRate = 10) => ({ samples: new Float32Array(length).fill(1), sampleRate });
+const clip = (length: number, sampleRate = 10, value = 1) => ({
+  samples: new Float32Array(length).fill(value),
+  sampleRate,
+});
 
 describe("joinClips", () => {
   it("places each clip after the previous one and a gap, and says where each sits", () => {
-    const joined = joinClips([clip(10), clip(20), clip(5)], 0.5);
+    const joined = joinClips([clip(10, 10, 1), clip(20, 10, 2), clip(5, 10, 3)], 0.5);
     assert.equal(joined.sampleRate, 10);
     assert.equal(joined.samples.length, 10 + 5 + 20 + 5 + 5);
     assert.deepEqual(joined.spans, [
@@ -47,12 +50,20 @@ describe("joinClips", () => {
       { startSeconds: 1.5, endSeconds: 3.5 },
       { startSeconds: 4, endSeconds: 4.5 },
     ]);
-    assert.equal(joined.samples[12], 0, "the gap is silent");
-    assert.equal(joined.samples[16], 1);
+    const expected = [
+      ...Array(10).fill(1),
+      ...Array(5).fill(0),
+      ...Array(20).fill(2),
+      ...Array(5).fill(0),
+      ...Array(5).fill(3),
+    ];
+    assert.deepEqual([...joined.samples], expected, "every clip in its place, silent gaps between");
   });
 
   it("gives one clip back unchanged, and nothing for no clips", () => {
-    assert.deepEqual(joinClips([clip(4)], 1).spans, [{ startSeconds: 0, endSeconds: 0.4 }]);
+    const single = joinClips([clip(4, 10, 7)], 1);
+    assert.deepEqual(single.spans, [{ startSeconds: 0, endSeconds: 0.4 }]);
+    assert.deepEqual([...single.samples], [7, 7, 7, 7]);
     const empty = joinClips([], 1);
     assert.equal(empty.samples.length, 0);
     assert.deepEqual(empty.spans, []);
