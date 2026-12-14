@@ -229,7 +229,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       id: "q1",
       prompt: "うその情報が広がりやすいわけとして、正しいのはどれですか？",
       choices: [
-        { id: "a", label: "人に話したくなるから" },
+        { id: "a", label: "おどろく話は、だれかに言いたくなるから" },
         { id: "b", label: "正しい話ほど早く広がるから" },
         { id: "c", label: "うその情報はだれも見ないから" },
       ],
@@ -285,7 +285,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       id: "q6",
       prompt: "動画を作る人が、わざと話を大げさにする理由として、考えられるのはどれですか？",
       choices: [
-        { id: "a", label: "再生回数がお金になるから" },
+        { id: "a", label: "再生回数が増えると、お金になることがあるから" },
         { id: "b", label: "大げさな話ほど、正しいと証明されるから" },
         { id: "c", label: "大げさにすると、専門家の推薦を受けやすいから" },
       ],
@@ -308,7 +308,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       id: "q8",
       prompt: "ネットで『医者です』と書いている人の話を、どう受け止めますか？",
       choices: [
-        { id: "a", label: "肩書きだけでは決めない" },
+        { id: "a", label: "医者という肩書きだけでは、正しいと決めない" },
         { id: "b", label: "医者と書いてあれば、すべて信じる" },
         { id: "c", label: "名前が本名なら、内容も正しい" },
       ],
@@ -320,7 +320,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       id: "q9",
       prompt: "専門家の話を聞くとき、何を確かめるとよいですか？",
       choices: [
-        { id: "a", label: "その人の専門分野" },
+        { id: "a", label: "その話が、その人の専門分野かどうか" },
         { id: "b", label: "その人の動画の再生回数" },
         { id: "c", label: "その人がテレビに出た回数" },
       ],
@@ -366,7 +366,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       id: "q13",
       prompt: "『明日は学校が休み』という投稿を見ました。元の発表にあたる方法はどれですか？",
       choices: [
-        { id: "a", label: "学校のお知らせを見る" },
+        { id: "a", label: "学校が出したお知らせを自分で確かめる" },
         { id: "b", label: "友だちの投稿を読み直す" },
         { id: "c", label: "休みだという動画をもう一本見る" },
       ],

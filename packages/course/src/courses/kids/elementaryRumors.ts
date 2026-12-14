@@ -197,7 +197,7 @@ export const kidsElementaryRumorsCourse: KidsCourse = {
       id: "q3",
       prompt: "動画を作った人について、正しいのはどれですか？",
       choices: [
-        { id: "a", label: "調べずに作る人もいる" },
+        { id: "a", label: "本当かどうか調べずに作る人もいる" },
         { id: "b", label: "人気の人なら、調べている" },
         { id: "c", label: "動画の話は、どれも本当" },
       ],
@@ -231,7 +231,7 @@ export const kidsElementaryRumorsCourse: KidsCourse = {
       id: "q6",
       prompt: "地しんへのそなえは、いつしておくとよいですか？",
       choices: [
-        { id: "a", label: "毎日しておく" },
+        { id: "a", label: "ふだんから毎日しておく" },
         { id: "b", label: "うわさの日の前の日だけ" },
         { id: "c", label: "地しんが来てから" },
       ],
@@ -288,7 +288,7 @@ export const kidsElementaryRumorsCourse: KidsCourse = {
       id: "q11",
       prompt: "地しんについてのうわさを、たしかめるとき、何を見るとよいですか？",
       choices: [
-        { id: "a", label: "気象庁の発表" },
+        { id: "a", label: "気象庁が出している地しんの発表" },
         { id: "b", label: "名前の分からない人の動画" },
         { id: "c", label: "いいねが多いコメント" },
       ],
