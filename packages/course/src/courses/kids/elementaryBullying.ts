@@ -212,9 +212,9 @@ export const kidsElementaryBullyingCourse: KidsCourse = {
     },
     {
       id: "q4",
-      prompt: "悪口を言われた子は、どうなることがありますか？",
+      prompt: "悪口を言われた子について、動画で話していたのはどれですか？",
       choices: [
-        { id: "a", label: "その言葉を、何回も読み返してしまうことがある" },
+        { id: "a", label: "何回も読み返してしまう" },
         { id: "b", label: "一回読めば、すぐ忘れる" },
         { id: "c", label: "家にいれば、とどかない" },
       ],
