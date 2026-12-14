@@ -7,7 +7,7 @@
 ## 方針
 
 - `packages/course/src/audiencePages.ts` に `developers` を足す。ページ・トップの入口・サイトマップ・JSON-LD はこのデータから組み立てられる
-- 順番は issue の案のとおり：まず全員で（秘密・道具・コマンド）→ 作るとき（設計・セッション・Web・API・クラウド）→ 運用するとき（ログ・侵入検知・入口）→ 起きたとき（初動・フォレンジック・報告）
+- 順番は issue の案のとおり：まず全員で（秘密・道具・コマンド）→ 作るとき（設計・セッション・Web・API・クラウド）→ 運用するとき（ログ・侵入検知・入口）→ 事故が起きたとき（初動・フォレンジック・報告）
 - チェックリストは `dev-it`
 - 共有用の画像 `packages/web/public/og/for-developers.png` を `yarn workspace @security-education/video og for-developers` で作る
 - 「無料で、登録はいりません」と書く
