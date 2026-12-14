@@ -1,3 +1,4 @@
+import type { CourseLanguage } from "./language.ts";
 import type {
   CodeLine,
   ConversationMessage,
@@ -50,41 +51,57 @@ export type ReviewSection = {
   body: ReviewBody;
 };
 
-export const EMAIL_EXAMPLE_HEADING = "例：届いたメール";
-export const SMS_EXAMPLE_HEADING = "例：届いたSMS";
-
-export const CONVERSATION_EXAMPLE_HEADINGS: Record<ConversationScene["channel"], string> = {
-  phone: "例：電話でのやりとり",
-  chat: "例：チャットでのやりとり",
-  video: "例：ビデオ通話でのやりとり",
+export type ReviewLabels = {
+  emailExample: string;
+  smsExample: string;
+  conversationExample: Record<ConversationScene["channel"], string>;
+  notes: Record<ConversationNotesKind, string>;
+  urlVerdict: Record<UrlScene["urls"][number]["verdict"], string>;
+  passwordStatus: Record<PasswordRow["status"], string>;
 };
 
-export const CONVERSATION_NOTES_HEADINGS: Record<ConversationNotesKind, string> = {
-  redFlags: "ここが怪しい",
-  keyPoints: "ここがポイント",
+/** Fixed words around a course's own text, shared by the review pages and the video slides. */
+export const REVIEW_LABELS: Record<CourseLanguage, ReviewLabels> = {
+  ja: {
+    emailExample: "例：届いたメール",
+    smsExample: "例：届いたSMS",
+    conversationExample: {
+      phone: "例：電話でのやりとり",
+      chat: "例：チャットでのやりとり",
+      video: "例：ビデオ通話でのやりとり",
+    },
+    notes: { redFlags: "ここが怪しい", keyPoints: "ここがポイント" },
+    urlVerdict: { safe: "公式", fake: "偽物" },
+    passwordStatus: { leaked: "漏えい", reused: "同じパスワードで突破", guessed: "推測で突破" },
+  },
+  en: {
+    emailExample: "Example: an email",
+    smsExample: "Example: a text message",
+    conversationExample: { phone: "Example: a phone call", chat: "Example: a chat", video: "Example: a video call" },
+    notes: { redFlags: "Red flags", keyPoints: "Key points" },
+    urlVerdict: { safe: "Official", fake: "Fake" },
+    passwordStatus: { leaked: "Leaked", reused: "Reused and broken", guessed: "Guessed" },
+  },
 };
+
+export const EMAIL_EXAMPLE_HEADING = REVIEW_LABELS.ja.emailExample;
+export const SMS_EXAMPLE_HEADING = REVIEW_LABELS.ja.smsExample;
+export const CONVERSATION_EXAMPLE_HEADINGS = REVIEW_LABELS.ja.conversationExample;
+export const CONVERSATION_NOTES_HEADINGS = REVIEW_LABELS.ja.notes;
 
 export const conversationNotesKind = (scene: ConversationScene): ConversationNotesKind => scene.notesKind ?? "redFlags";
 
-const VERDICT_LABELS: Record<UrlScene["urls"][number]["verdict"], string> = { safe: "公式", fake: "偽物" };
-
-const PASSWORD_STATUS_LABELS: Record<PasswordRow["status"], string> = {
-  leaked: "漏えい",
-  reused: "同じパスワードで突破",
-  guessed: "推測で突破",
-};
-
-const toReviewUrl = (row: UrlScene["urls"][number]): ReviewUrl => ({
+const toReviewUrl = (row: UrlScene["urls"][number], labels: ReviewLabels): ReviewUrl => ({
   url: row.parts.map((part) => part.text).join(""),
   isFake: row.verdict === "fake",
-  verdictLabel: VERDICT_LABELS[row.verdict],
+  verdictLabel: labels.urlVerdict[row.verdict],
   note: row.note,
 });
 
-const toReviewPassword = (row: PasswordRow): ReviewPassword => ({
+const toReviewPassword = (row: PasswordRow, labels: ReviewLabels): ReviewPassword => ({
   service: row.service,
   password: row.parts.map((part) => part.text).join(""),
-  statusLabel: PASSWORD_STATUS_LABELS[row.status],
+  statusLabel: labels.passwordStatus[row.status],
 });
 
 const flagLabels = (scene: { redFlags: readonly { label: string }[] }): string[] =>
@@ -94,7 +111,7 @@ const assertNever = (value: never): never => {
   throw new Error(`Unknown scene kind: ${JSON.stringify(value)}`);
 };
 
-const headingAndBody = (scene: Scene): Pick<ReviewSection, "heading" | "body"> => {
+const headingAndBody = (scene: Scene, labels: ReviewLabels): Pick<ReviewSection, "heading" | "body"> => {
   switch (scene.kind) {
     case "title":
       return { heading: scene.title, body: { kind: "subtitle", text: scene.subtitle } };
@@ -102,18 +119,24 @@ const headingAndBody = (scene: Scene): Pick<ReviewSection, "heading" | "body"> =
       return { heading: scene.heading, body: { kind: "points", points: [...scene.points] } };
     case "email":
       return {
-        heading: EMAIL_EXAMPLE_HEADING,
+        heading: labels.emailExample,
         body: { kind: "email", email: scene.email, redFlags: flagLabels(scene) },
       };
     case "sms":
-      return { heading: SMS_EXAMPLE_HEADING, body: { kind: "sms", sms: scene.sms, redFlags: flagLabels(scene) } };
+      return { heading: labels.smsExample, body: { kind: "sms", sms: scene.sms, redFlags: flagLabels(scene) } };
     case "url":
-      return { heading: scene.heading, body: { kind: "urls", urls: scene.urls.map(toReviewUrl) } };
+      return {
+        heading: scene.heading,
+        body: { kind: "urls", urls: scene.urls.map((row) => toReviewUrl(row, labels)) },
+      };
     case "passwords":
-      return { heading: scene.heading, body: { kind: "passwords", rows: scene.rows.map(toReviewPassword) } };
+      return {
+        heading: scene.heading,
+        body: { kind: "passwords", rows: scene.rows.map((row) => toReviewPassword(row, labels)) },
+      };
     case "conversation":
       return {
-        heading: CONVERSATION_EXAMPLE_HEADINGS[scene.channel],
+        heading: labels.conversationExample[scene.channel],
         body: {
           kind: "conversation",
           contactName: scene.contactName,
@@ -121,7 +144,7 @@ const headingAndBody = (scene: Scene): Pick<ReviewSection, "heading" | "body"> =
           messages: [...scene.messages],
           redFlags: [...scene.redFlags],
           notesKind: conversationNotesKind(scene),
-          notesHeading: CONVERSATION_NOTES_HEADINGS[conversationNotesKind(scene)],
+          notesHeading: labels.notes[conversationNotesKind(scene)],
         },
       };
     case "code":
@@ -136,10 +159,11 @@ const headingAndBody = (scene: Scene): Pick<ReviewSection, "heading" | "body"> =
   }
 };
 
-export const toReviewSection = (scene: Scene): ReviewSection => ({
+export const toReviewSection = (scene: Scene, language: CourseLanguage = "ja"): ReviewSection => ({
   sceneId: scene.id,
   narration: scene.narration,
-  ...headingAndBody(scene),
+  ...headingAndBody(scene, REVIEW_LABELS[language]),
 });
 
-export const toReviewSections = (scenes: readonly Scene[]): ReviewSection[] => scenes.map(toReviewSection);
+export const toReviewSections = (scenes: readonly Scene[], language: CourseLanguage = "ja"): ReviewSection[] =>
+  scenes.map((scene) => toReviewSection(scene, language));

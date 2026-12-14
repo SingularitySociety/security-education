@@ -1,47 +1,23 @@
-import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import type { Katarite, Speech } from "@yomiscript/core";
 import { openKatarite, writeWav } from "yomiscript";
-import { courses, voiceFileName } from "@security-education/course";
+import { courseLanguage, courses, selectCourses, videoCourses, voiceFileName } from "@security-education/course";
 import type { Course, Scene } from "@security-education/course";
 import { durationsFileName, NARRATION_TEMPO, type VoiceDurations } from "../src/voice.ts";
 import { isCourseReadings, readingProblem, readingsFileName, type CourseReadings } from "../src/readings.ts";
 import { sentenceTimingsFileName, type SentenceSpan, type SentenceTimings } from "../src/subtitles.ts";
-
-const run = promisify(execFile);
+import { probeDurationSeconds, runTool } from "./audioTools.ts";
+import { englishNarrator, synthesizeEnglishCourse } from "./english-voice.ts";
+import { assertNoNodeDebug } from "../src/nodeDebug.ts";
 
 const SAMPLE_RATE_HZ = 48000;
 const SENTENCE_GAP_SECONDS = 0.3;
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(packageDir, "public");
-
-const runTool = async (command: string, args: string[]): Promise<string> => {
-  try {
-    const { stdout } = await run(command, args);
-    return stdout;
-  } catch (error) {
-    throw new Error(`${command} failed (${args.join(" ")}): ${String(error)}`, { cause: error });
-  }
-};
-
-const probeDurationSeconds = async (wavPath: string): Promise<number> => {
-  const stdout = await runTool("ffprobe", [
-    "-v",
-    "error",
-    "-show_entries",
-    "format=duration",
-    "-of",
-    "csv=p=0",
-    wavPath,
-  ]);
-  const seconds = Number.parseFloat(stdout.trim());
-  if (!Number.isFinite(seconds)) throw new Error(`ffprobe returned no duration for ${wavPath}`);
-  return seconds;
-};
+const ttsCacheDir = path.join(packageDir, ".drama-tts-cache");
 
 const loadReadings = async (course: Course): Promise<CourseReadings> => {
   const readingsPath = path.join(packageDir, readingsFileName(course.id));
@@ -129,15 +105,27 @@ const synthesizeCourse = async (katarite: Katarite, course: Course, workDir: str
 
 const readingsFor = (readings: CourseReadings, scene: Scene): string[] => readings[scene.id] ?? [];
 
+const synthesizeAll = async (targets: readonly Course[], workDir: string): Promise<void> => {
+  const japanese = targets.filter((course) => courseLanguage(course.id) === "ja");
+  const english = targets.filter((course) => courseLanguage(course.id) === "en");
+  const katarite = japanese.length > 0 ? await openKatarite("kokoro") : undefined;
+  for (const course of japanese) {
+    if (katarite) await synthesizeCourse(katarite, course, workDir);
+  }
+  if (english.length === 0) return;
+  const narrator = englishNarrator(ttsCacheDir);
+  for (const course of english) {
+    await synthesizeEnglishCourse(narrator, course, publicDir, workDir);
+  }
+};
+
+// English courses are read by a paid voice, so they are made only when named.
 const main = async (): Promise<void> => {
-  const requested = process.argv.slice(2);
-  const targets = courses.filter((course) => requested.length === 0 || requested.includes(course.id));
-  const katarite = await openKatarite("kokoro");
+  assertNoNodeDebug(process.env.NODE_DEBUG);
+  const targets = selectCourses(process.argv.slice(2), courses, videoCourses);
   const workDir = await mkdtemp(path.join(tmpdir(), "security-voice-"));
   try {
-    for (const course of targets) {
-      await synthesizeCourse(katarite, course, workDir);
-    }
+    await synthesizeAll(targets, workDir);
   } finally {
     await rm(workDir, { recursive: true, force: true });
   }

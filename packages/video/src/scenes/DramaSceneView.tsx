@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { callStatus, senderOf, type Drama, type DramaActor, type DramaManifest } from "../drama.ts";
 import { dramaSoundCues, SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
+import { useLabels, useLanguage } from "../videoLanguage.tsx";
 
 const STOP_FADE_FRAMES = 6;
 const CAPTION_FONT_PX = 46;
@@ -34,14 +35,18 @@ const callStatusStyle = (arriving: boolean): CSSProperties => ({
   fontWeight: 700,
 });
 
-const CallBanner = ({ drama, arriving }: { drama: Drama; arriving: boolean }) => (
-  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
-    <span style={callerPillStyle}>{drama.caption}</span>
-    <span style={callStatusStyle(arriving)}>
-      {callStatus(drama.channel, arriving)} {drama.caller.name}（{drama.caller.detail}）
-    </span>
-  </div>
-);
+const CallBanner = ({ drama, arriving }: { drama: Drama; arriving: boolean }) => {
+  const language = useLanguage();
+  const labels = useLabels();
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
+      <span style={callerPillStyle}>{drama.caption}</span>
+      <span style={callStatusStyle(arriving)}>
+        {callStatus(drama.channel, arriving, language)} {labels.callerLine(drama.caller.name, drama.caller.detail)}
+      </span>
+    </div>
+  );
+};
 
 type ActorPanelProps = { actor: DramaActor; track: string | undefined; speaking: boolean; stopped: boolean };
 
@@ -95,7 +100,6 @@ const messageStyle: CSSProperties = {
   ...captionStyle,
   textAlign: "left",
   alignSelf: "flex-start",
-  maxWidth: "78%",
   borderRadius: "8px 32px 32px 32px",
   backgroundColor: tint(theme.danger, 0.08),
   border: `3px solid ${tint(theme.danger, 0.35)}`,
@@ -103,17 +107,20 @@ const messageStyle: CSSProperties = {
 
 type CaptionLine = { speaker: string; text: string; isMessage: boolean };
 
-const Caption = ({ speaker, text, isMessage }: CaptionLine) => (
-  <div style={isMessage ? messageStyle : captionStyle}>
-    {speaker ? (
-      <span style={{ color: theme.textMuted, marginRight: 18 }}>
-        {isMessage ? `${speaker}からのメッセージ` : speaker}
-      </span>
-    ) : null}
-    {isMessage ? <br /> : null}
-    {text}
-  </div>
-);
+const Caption = ({ speaker, text, isMessage }: CaptionLine) => {
+  const labels = useLabels();
+  return (
+    <div style={isMessage ? { ...messageStyle, maxWidth: labels.messageMaxWidth } : captionStyle}>
+      {speaker ? (
+        <span style={{ color: theme.textMuted, marginRight: 18 }}>
+          {isMessage ? labels.messageFrom(speaker) : speaker}
+        </span>
+      ) : null}
+      {isMessage ? <br /> : null}
+      {text}
+    </div>
+  );
+};
 
 const stopBoxStyle: CSSProperties = {
   marginTop: -160,
@@ -129,13 +136,14 @@ const stopBoxStyle: CSSProperties = {
 
 const StopOverlay = ({ fromFrame }: { fromFrame: number }) => {
   const frame = useCurrentFrame();
+  const labels = useLabels();
   const opacity = interpolate(frame, [fromFrame, fromFrame + STOP_FADE_FRAMES], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   return (
     <AbsoluteFill style={{ opacity, justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
-      <div style={stopBoxStyle}>ちょっと待って！</div>
+      <div style={stopBoxStyle}>{labels.dramaStop}</div>
     </AbsoluteFill>
   );
 };

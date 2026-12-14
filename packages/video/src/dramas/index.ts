@@ -19,6 +19,8 @@ import { realtimePhishingDrama } from "./realtimePhishing.ts";
 import { shoppingSiteScamsDrama } from "./shoppingSiteScams.ts";
 import { smishingDrama } from "./smishing.ts";
 import { supportDeskIdentityDrama } from "./supportDeskIdentity.ts";
+import { englishPhoneScamsDrama } from "./en/phoneScams.ts";
+import { englishSmishingDrama } from "./en/smishing.ts";
 
 export const dramas: Drama[] = [
   aiVoiceImpersonationDrama,
@@ -43,4 +45,9 @@ export const dramas: Drama[] = [
   supportDeskIdentityDrama,
 ];
 
-export const findDrama = (courseId: string): Drama | undefined => dramas.find((drama) => drama.courseId === courseId);
+export const englishDramas: readonly Drama[] = [englishSmishingDrama, englishPhoneScamsDrama];
+
+const allDramas: readonly Drama[] = [...dramas, ...englishDramas];
+
+export const findDrama = (courseId: string): Drama | undefined =>
+  allDramas.find((drama) => drama.courseId === courseId);

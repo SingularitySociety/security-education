@@ -1,3 +1,5 @@
+import type { CourseLanguage } from "@security-education/course";
+import { useLanguage } from "../videoLanguage.tsx";
 import type { ReactNode } from "react";
 import type { IconName } from "../iconRules.ts";
 import { theme, tint } from "../theme.ts";
@@ -136,6 +138,17 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
   ),
 };
 
+// The coin carries a yen sign in Japanese videos and a dollar sign in English ones.
+const DOLLAR_COIN: ReactNode = (
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.2 0 1.1-1.1 1.9-2.5 1.9-1 0-1.9-.4-2.5-1.2M12 6.5v11" />
+  </>
+);
+
+const shapeFor = (name: IconName, language: CourseLanguage): ReactNode =>
+  name === "money" && language === "en" ? DOLLAR_COIN : ICON_SHAPES[name];
+
 export const Icon = ({ name, size, color }: { name: IconName; size: number; color: string }) => (
   <svg
     width={size}
@@ -147,7 +160,7 @@ export const Icon = ({ name, size, color }: { name: IconName; size: number; colo
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    {ICON_SHAPES[name]}
+    {shapeFor(name, useLanguage())}
   </svg>
 );
 

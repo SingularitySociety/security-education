@@ -6,10 +6,12 @@ import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { courses, VIDEO_RELEASE_TAG, videoFileName } from "@security-education/course";
+import { videoFileName } from "@security-education/course";
 import { r2Bucket, type CommandRunner } from "../src/r2Bucket.ts";
 import { assertNoNodeDebug } from "../src/nodeDebug.ts";
+import { parsePublishArgs, remakeCommand, type VideoEdition } from "../src/remakeHints.ts";
 import { publishVideos, type VideoBucket } from "../src/publishVideos.ts";
+import { retagAdvice, VIDEO_EDITIONS } from "../src/videoEditions.ts";
 import type { LocalVideo } from "../src/publishPlan.ts";
 
 const AWS_MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
@@ -61,19 +63,26 @@ const sha256Of = async (filePath: string): Promise<string> => {
 const localVideo = async (courseId: string): Promise<LocalVideo> => {
   const filePath = path.join(webPublicDir, videoFileName(courseId));
   const info = await stat(filePath).catch((error: unknown) => {
-    throw new Error(`${filePath} is missing. Run \`yarn video:render\` first.`, { cause: error });
+    throw new Error(`${filePath} is missing. Run \`${remakeCommand("render", courseId)}\` first.`, { cause: error });
   });
   if (!info.isFile() || info.size === 0) throw new Error(`${filePath} is not a rendered video`);
   return { name: path.basename(filePath), digest: await sha256Of(filePath), filePath };
 };
 
+const publishEdition = async (bucket: VideoBucket, edition: VideoEdition): Promise<void> => {
+  const { tag, courses: editionCourses } = VIDEO_EDITIONS[edition];
+  const local = await Promise.all(editionCourses.map((course) => localVideo(course.id)));
+  await publishVideos({ bucket, tag, retagAdvice: retagAdvice(edition) }, local);
+  console.log(`${tag}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`);
+};
+
 const main = async (): Promise<void> => {
   assertNoNodeDebug(process.env.NODE_DEBUG);
-  const local = await Promise.all(courses.map((course) => localVideo(course.id)));
-  await publishVideos({ bucket: configuredBucket(), tag: VIDEO_RELEASE_TAG }, local);
-  console.log(
-    `${VIDEO_RELEASE_TAG}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`,
-  );
+  const editions = parsePublishArgs(process.argv.slice(2));
+  const bucket = configuredBucket();
+  for (const edition of editions) {
+    await publishEdition(bucket, edition);
+  }
 };
 
 await main();

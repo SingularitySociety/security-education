@@ -1,3 +1,5 @@
+import type { CourseLanguage } from "@security-education/course";
+
 export const ICON_NAMES = [
   "phone",
   "mail",
@@ -63,9 +65,49 @@ const ICON_RULES: readonly (readonly [IconName, readonly string[]])[] = [
   ["check", ["公式", "ブックマーク", "設定", "変える", "残す"]],
 ];
 
-const matchedIcon = (text: string): IconName | undefined =>
-  ICON_RULES.find(([, words]) => words.some((word) => text.includes(word)))?.[0];
+const ENGLISH_ICON_WORDS: Partial<Record<IconName, readonly string[]>> = {
+  stop: ["stop", "hang up", "don't", "do not", "never", "close", "delete", "block"],
+  police: ["police", "arrest", "warrant", "sheriff", "deputy", "FBI", "jury duty"],
+  bank: ["bank", "account", "wire", "transfer", "Zelle"],
+  card: ["card", "payment", "charge", "bill", "billing", "statement"],
+  money: ["money", "refund", "fee", "dollar", "cash", "crypto", "bitcoin", "$"],
+  warning: ["virus", "warning", "infected", "damage", "leak", "leaked", "hacked", "takeover", "alert"],
+  key: ["password", "passkey"],
+  lock: ["two-factor", "2FA", "verification code", "one-time code", "sign in", "log in", "login"],
+  qr: ["QR"],
+  link: ["link", "URL", "domain", "web address"],
+  message: ["text", "SMS", "message", "chat", "social media"],
+  mail: ["email", "attachment"],
+  phone: ["phone", "call", "caller", "number"],
+  app: ["app", "software", "install", "download"],
+  computer: ["computer", "browser", "screen", "page", "site", "website", "pop-up"],
+  smartphone: ["smartphone", "cell phone", "mobile"],
+  people: ["family", "son", "daughter", "friend", "coworker", "company", "help desk", "staff", "neighbor"],
+  bell: ["notification", "notice", "arrive", "arrived"],
+  search: ["check", "verify", "confirm", "look", "spot"],
+  check: ["official", "bookmark", "settings", "change", "save", "keep"],
+};
+
+const escapeRegExp = (word: string): string => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Whole words only, so "app" does not match "happen"; a plural "s" still counts.
+const englishWordPattern = (word: string): RegExp =>
+  new RegExp(`(?<![A-Za-z])${escapeRegExp(word)}s?(?![A-Za-z])`, "i");
+
+const ENGLISH_PATTERNS: Readonly<Record<string, readonly RegExp[]>> = Object.fromEntries(
+  ICON_NAMES.map((name) => [name, (ENGLISH_ICON_WORDS[name] ?? []).map(englishWordPattern)]),
+);
+
+const matchesRule = (language: CourseLanguage, text: string, name: IconName, japaneseWords: readonly string[]) =>
+  language === "ja"
+    ? japaneseWords.some((word) => text.includes(word))
+    : (ENGLISH_PATTERNS[name] ?? []).some((pattern) => pattern.test(text));
+
+const matchedIcon = (language: CourseLanguage, text: string): IconName | undefined =>
+  ICON_RULES.find(([name, words]) => matchesRule(language, text, name, words))?.[0];
 
 /** The icon that best pictures slide text: the first text with a matching word wins; "shield" when none match. */
-export const iconFor = (...texts: string[]): IconName =>
-  texts.reduce<IconName | undefined>((found, text) => found ?? matchedIcon(text), undefined) ?? "shield";
+export const iconForLanguage = (language: CourseLanguage, ...texts: string[]): IconName =>
+  texts.reduce<IconName | undefined>((found, text) => found ?? matchedIcon(language, text), undefined) ?? "shield";
+
+export const iconFor = (...texts: string[]): IconName => iconForLanguage("ja", ...texts);

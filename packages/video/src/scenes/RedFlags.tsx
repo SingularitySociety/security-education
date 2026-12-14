@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { CONVERSATION_NOTES_HEADINGS, type RedFlag } from "@security-education/course";
+import type { ConversationNotesKind, RedFlag } from "@security-education/course";
+import { useLabels } from "../videoLanguage.tsx";
 import { cardStyle, theme, tint } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
 import { useFadeUp, useIsShown, usePop } from "./motion.ts";
@@ -76,16 +77,16 @@ const RedFlagItem = ({
 export const RedFlagList = <Target extends string>({
   redFlags,
   startFrames,
-  heading = CONVERSATION_NOTES_HEADINGS.redFlags,
+  notesKind = "redFlags",
   color = theme.danger,
 }: {
   redFlags: readonly RedFlag<Target>[];
   startFrames: Map<Target, number>;
-  heading?: string;
+  notesKind?: ConversationNotesKind;
   color?: string;
 }) => (
   <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-    <div style={{ fontSize: 48, fontWeight: 800, color, marginBottom: 8 }}>{heading}</div>
+    <div style={{ fontSize: 48, fontWeight: 800, color, marginBottom: 8 }}>{useLabels().notes[notesKind]}</div>
     {redFlags.map((flag, index) => (
       <RedFlagItem
         key={flag.target}

@@ -3,10 +3,9 @@ import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
+import { useLabels } from "../videoLanguage.tsx";
 
 type UrlRow = UrlScene["urls"][number];
-
-const verdictLabel = { safe: "公式", fake: "偽物" } as const;
 
 const partStyle = (part: UrlPart, verdictColor: string) => {
   if (!part.isRegisteredDomain) return { color: theme.textMuted };
@@ -25,6 +24,7 @@ const layoutFor = (rowCount: number) =>
 
 const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: number; padding: string }) => {
   const verdictColor = row.verdict === "safe" ? theme.safe : theme.danger;
+  const labels = useLabels();
   return (
     <div style={{ ...cardStyle, ...useFadeUp(startFrame), padding }}>
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -40,7 +40,7 @@ const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: num
             fontWeight: 800,
           }}
         >
-          {verdictLabel[row.verdict]}
+          {labels.urlVerdict[row.verdict]}
         </div>
         <div style={{ fontFamily: "Menlo, monospace", fontSize: 40 }}>
           {row.parts.map((part, index) => (

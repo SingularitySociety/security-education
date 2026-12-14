@@ -5,7 +5,8 @@ import { revealFrame } from "../reveal.ts";
 import { useFadeUp, useGrow, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
-import { iconFor } from "../iconRules.ts";
+import { iconForLanguage } from "../iconRules.ts";
+import { useLanguage } from "../videoLanguage.tsx";
 
 const CONNECTOR_GROW_FRAMES = 14;
 const toneColor = { normal: theme.accent, danger: theme.danger, safe: theme.safe } as const;
@@ -45,10 +46,11 @@ const stepCardStyle = (color: string): CSSProperties => ({
 
 const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number; startFrame: number }) => {
   const color = toneColor[step.tone];
+  const language = useLanguage();
   return (
     <div style={{ ...stepCardStyle(color), ...useFadeUp(startFrame) }}>
       <StepNumber number={number} color={color} startFrame={startFrame} />
-      <IconTile name={iconFor(step.label, step.detail)} size={150} color={color} />
+      <IconTile name={iconForLanguage(language, step.label, step.detail)} size={150} color={color} />
       <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35 }}>{step.label}</div>
     </div>
   );

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { findCourse } from "../packages/course/src/index.ts";
+import { courseLanguage, findCourse, findVideoCourse } from "../packages/course/src/index.ts";
 import type { Scene } from "../packages/course/src/index.ts";
 import {
   callStatus,
@@ -18,7 +18,7 @@ import {
   type DramaChannel,
   type DramaManifest,
 } from "../packages/video/src/drama.ts";
-import { dramas } from "../packages/video/src/dramas/index.ts";
+import { dramas, englishDramas, findDrama } from "../packages/video/src/dramas/index.ts";
 import { readingProblem } from "../packages/video/src/readings.ts";
 import {
   DRAMA_RING_START_SECONDS,
@@ -132,9 +132,10 @@ describe("isDramaManifest", () => {
 });
 
 describe("dramas", () => {
-  dramas.forEach((drama) => {
+  [...dramas, ...englishDramas].forEach((drama) => {
     it(`${drama.courseId}: belongs to a course, and every line has a known actor`, () => {
-      assert.ok(findCourse(drama.courseId));
+      assert.ok(findVideoCourse(drama.courseId));
+      assert.equal(findDrama(drama.courseId), drama);
       const actorIds = new Set(drama.actors.map((actor) => actor.id));
       drama.lines.forEach((line) => assert.ok(actorIds.has(line.speaker), line.speaker));
       assert.equal(new Set(drama.actors.map((actor) => actor.side)).size, drama.actors.length);
@@ -148,7 +149,12 @@ describe("dramas", () => {
     });
 
     it(`${drama.courseId}: every narrator reading says its text`, () => {
-      drama.narration.forEach((line) => assert.equal(readingProblem(line.text, [line.reading]), undefined, line.text));
+      if (courseLanguage(drama.courseId) === "en")
+        drama.narration.forEach((line) => assert.equal(line.reading, line.text));
+      else
+        drama.narration.forEach((line) =>
+          assert.equal(readingProblem(line.text, [line.reading]), undefined, line.text),
+        );
     });
   });
 });

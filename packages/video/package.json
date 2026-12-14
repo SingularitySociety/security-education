@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "voice": "node scripts/generate-voice.ts",
+    "voice": "node --env-file-if-exists=.env scripts/generate-voice.ts",
     "render": "node scripts/render-all.ts",
     "og": "node scripts/render-og.ts",
     "subtitles": "node scripts/generate-subtitles.ts",

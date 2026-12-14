@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  courses,
+  videoCourses,
   formatMinutesSeconds,
   isVideoDurations,
   videoDurationSeconds,
@@ -31,8 +31,8 @@ describe("formatMinutesSeconds", () => {
 });
 
 describe("videoDurationSeconds", () => {
-  it("knows the length of every published course video", () => {
-    courses.forEach((course) => {
+  it("knows the length of every published course video, in either language", () => {
+    videoCourses.forEach((course) => {
       const seconds = videoDurationSeconds(course.id);
       assert.ok(seconds !== undefined && seconds > 0, course.id);
     });

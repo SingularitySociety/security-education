@@ -1,3 +1,5 @@
+import type { CourseLanguage } from "@security-education/course";
+import { VIDEO_LABELS } from "./labels.ts";
 export type DramaEmotion = "neutral" | "happy" | "sad" | "angry" | "surprised" | "relaxed";
 
 export type VoiceProvider = "elevenlabs" | "kotodama";
@@ -8,6 +10,8 @@ export type DramaChannel = "phone" | "video" | "message";
 export type DramaActor = {
   id: string;
   label: string;
+  /** A short name for subtitles, so a whole English line fits one cue; the screen keeps `label`. */
+  captionName?: string;
   avatarUrl: string;
   /** The left actor is the one who reaches out; with a message channel, their lines are messages. */
   side: "left" | "right";
@@ -57,7 +61,7 @@ export const DRAMA_TIMING = {
   tailSeconds: 1.2,
 } as const;
 
-const placeInSequence = (lengthsSeconds: readonly number[], firstStartSeconds: number, gapSeconds: number) =>
+export const placeInSequence = (lengthsSeconds: readonly number[], firstStartSeconds: number, gapSeconds: number) =>
   lengthsSeconds.reduce<{ spans: TimedSpan[]; nextStartSeconds: number }>(
     ({ spans, nextStartSeconds }, lengthSeconds) => {
       const span = { startSeconds: nextStartSeconds, endSeconds: nextStartSeconds + lengthSeconds };
@@ -91,15 +95,11 @@ export const layoutDrama = (
   return { lines, stopSeconds, narration, durationSeconds };
 };
 
-const CALL_STATUS: Record<DramaChannel, { arriving: string; ongoing: string }> = {
-  phone: { arriving: "着信中", ongoing: "通話中" },
-  video: { arriving: "ビデオ通話の着信", ongoing: "ビデオ通話中" },
-  message: { arriving: "新着メッセージ", ongoing: "メッセージのやりとり" },
-};
-
 /** The status shown beside the sender: before the first line the call or message is still arriving. */
-export const callStatus = (channel: DramaChannel, arriving: boolean): string =>
-  arriving ? CALL_STATUS[channel].arriving : CALL_STATUS[channel].ongoing;
+export const callStatus = (channel: DramaChannel, arriving: boolean, language: CourseLanguage = "ja"): string => {
+  const status = VIDEO_LABELS[language].callStatus[channel];
+  return arriving ? status.arriving : status.ongoing;
+};
 
 /** The actor who reaches out; with a message channel, their lines are shown as messages. */
 export const senderOf = (drama: Drama): DramaActor | undefined => drama.actors.find((actor) => actor.side === "left");

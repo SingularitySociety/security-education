@@ -10,7 +10,8 @@ export type VideoBucket = {
   putNew: (key: string, video: LocalVideo) => Promise<void>;
 };
 
-export type PublishTarget = { bucket: VideoBucket; tag: string };
+/** `retagAdvice` says how to move the whole edition to a new tag when a served file must change. */
+export type PublishTarget = { bucket: VideoBucket; tag: string; retagAdvice?: string };
 
 // Each lookup is one child process, so a large batch is looked up a few at a time.
 export const HEAD_BATCH_SIZE = 8;
@@ -44,16 +45,18 @@ const upload = async (target: PublishTarget, local: readonly LocalVideo[], names
   }, Promise.resolve());
 };
 
-const conflictMessage = (tag: string, conflicts: readonly string[]): string =>
-  `${tag}/ already serves different ${conflicts.join(", ")}. ` +
+const DEFAULT_RETAG_ADVICE =
   "Set a new VIDEO_RELEASE_TAG in packages/course/src/index.ts, run `yarn video:subtitles` for it and publish again.";
+
+const conflictMessage = (target: PublishTarget, conflicts: readonly string[]): string =>
+  `${target.tag}/ already serves different ${conflicts.join(", ")}. ${target.retagAdvice ?? DEFAULT_RETAG_ADVICE}`;
 
 /** Uploads what the bucket lacks under the tag, never replacing a served file, then checks it serves every local file. */
 export const publishVideos = async (target: PublishTarget, local: readonly LocalVideo[]): Promise<void> => {
   if (!isSafeReleaseTag(target.tag))
     throw new Error(`Video tag "${target.tag}" must be lowercase letters, digits, ".", "_" or "-"`);
   const plan = planPublish(local, await servedVideos(target, local));
-  if (plan.conflicts.length > 0) throw new Error(conflictMessage(target.tag, plan.conflicts));
+  if (plan.conflicts.length > 0) throw new Error(conflictMessage(target, plan.conflicts));
   await upload(target, local, plan.toUpload);
   const unmatched = unmatchedFiles(local, await servedVideos(target, local));
   if (unmatched.length > 0) throw new Error(`${target.tag}/ still does not serve ${unmatched.join(", ")}`);

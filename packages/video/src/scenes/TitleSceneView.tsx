@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { TitleScene } from "@security-education/course";
 import { theme, tint } from "../theme.ts";
 import { useFadeUp, useGrow, usePop } from "./motion.ts";
+import { useLabels } from "../videoLanguage.tsx";
 
 const SUBTITLE_DELAY_FRAMES = 15;
 const BADGE_DELAY_FRAMES = 4;
@@ -41,9 +42,10 @@ const lineStyle = (grow: number): CSSProperties => ({
 
 export const TitleSceneView = ({ scene }: { scene: TitleScene }) => {
   const line = useGrow(LINE_DELAY_FRAMES, LINE_GROW_FRAMES);
+  const labels = useLabels();
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-      <div style={{ ...usePop(BADGE_DELAY_FRAMES), ...badgeStyle }}>セキュリティ講座</div>
+      <div style={{ ...usePop(BADGE_DELAY_FRAMES), ...badgeStyle }}>{labels.titleBadge}</div>
       <div style={{ ...useFadeUp(0), ...titleStyle }}>{scene.title}</div>
       <div style={lineStyle(line)} />
       <div style={{ ...useFadeUp(SUBTITLE_DELAY_FRAMES), marginTop: 40, fontSize: 52, color: theme.textMuted }}>

@@ -103,7 +103,12 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
 - `yarn video:voice [courseId...]` — 読みから音声だけ再生成（→ `yarn video:render`）。台本を変えたら、その場面の読みも書き直す
 - `yarn workspace @security-education/video readings:check [courseId...]` — 読みの元の文字（`<t:…>`）をつなげたものが台本と一致するか確かめる（`yarn test` でも確かめる）
 - `yarn video:render [courseId...]` — 動画だけ再レンダリング。描き出した長さを `packages/course/src/videoDurations.json` に書き込み、一覧の「動画 ○分○秒」に使う（このファイルもコミットする）
-- `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/<VIDEO_RELEASE_TAG>/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
+- `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/<VIDEO_RELEASE_TAG>/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声を作り直すと長さが変わることがあるので、そのときは動画も作り直し、新しいタグで公開する
+- 英語版（米国向け）：詐欺の講座の一部は、`packages/course/src/courses/en/` に英語版がある（ID は日本語版の ID に `en-` を付けたもの）。日本語の `courses` には入らず、このサイトには出ない（ページは ss_website の `/en/learn/scams/`）。動画は R2 の `ENGLISH_VIDEO_TAG` の下、字幕は `packages/web/public/subtitles/<ENGLISH_VIDEO_TAG>/`
+  - 英語版の声は、ナレーションもドラマも ElevenLabs（`ELEVENLABS_API_KEY`）。有料の声なので、`yarn video:voice` と `yarn video:drama` は ID を名指ししたときだけ英語版を作る（例：`yarn video:voice en-smishing`）。名指しした ID が無ければ止まる。英語版のドラマに `--kotodama` は効かず（ElevenLabs で作る）、`--mock` なら音声サービスを使わない。一度作った声はキャッシュ（`packages/video/.drama-tts-cache/`）から使う。キャッシュは前の文も含めて照合するので、費用がかかるのは書き換えた文と、そのすぐ後ろの文
+  - 英語版を作り直して公開する順番：`packages/course/src/index.ts` の `ENGLISH_VIDEO_TAG` を新しくする → `yarn video:voice <英語版の ID…>` → `yarn video:drama <英語版の ID…>` → `yarn video:sfx`（効果音がまだ無いとき） → `yarn video:render <英語版の ID…>` → `yarn video:subtitles <英語版の全 ID>` → `yarn video:publish en`。タグを変えると英語版の動画はすべて新しいタグから再生されるので、字幕は変えなかった講座の分も新しいタグに書き出す
+  - 英語のドラマの字幕は、台詞 1 つを字幕 1 つにして時間で割らない（割ると声とずれる）。名前は短い字幕用の名前（`captionName`）で出し、名前と台詞が字幕 1 つ（84 字）に収まらない台詞は字幕を作るときに止まる。短い台詞は、次の台詞の前までの間に読める長さだけ残す
+  - 英語のナレーションは `.`・`!`・`?` の後ろで文に分けて読み上げと字幕の時刻を決めるので、`Dr.` や `e.g.` のような略語は書かない（`yarn test` が見つける）。画面に収まるよう、英語の箇条書きと手順は 1 枚に 5 つまで、1 項目 60 字まで
 - 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
@@ -124,7 +129,7 @@ https://singularitysociety.github.io/security-education/
 - 動画を作り直したら：
   1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`。小文字の英字・数字・`.`・`_`・`-` だけ。大文字と小文字だけが違う名前は、macOS では同じ字幕フォルダになってしまう）に変える
   2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
-  3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
+  3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ（英語版は `yarn video:publish en` で `ENGLISH_VIDEO_TAG` のフォルダに上げる。両方なら `ja en`）、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
   4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古いタグのフォルダ（と、以前使っていた GitHub の Release）は残しておく。戻すときは、タグと長さを前のものに戻す（R2 に置いたタグに限る。R2 に移す前のタグ `videos` は GitHub の Release にしか無いので、そこまで戻すなら `videoUrl` も Release のアドレスに戻す）。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
 
 ## 確認
