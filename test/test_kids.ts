@@ -32,6 +32,8 @@ import { parsePublishArgs } from "../packages/video/src/remakeHints.ts";
 import { VIDEO_EDITIONS } from "../packages/video/src/videoEditions.ts";
 
 const SPEAKERS: readonly KidsSpeaker[] = ["marumo", "macoro"];
+// Written out rather than taken from dialogueSpeakerPrefix, so a swapped name there turns these tests red.
+const EXPECTED_PREFIX: Record<KidsSpeaker, string> = { marumo: "マルモ：", macoro: "マコロ：" };
 const EMOTIONS: readonly KidsEmotion[] = ["neutral", "happy", "sad", "angry", "surprised", "relaxed"];
 
 const clip = (length: number, sampleRate = 10) => ({ samples: new Float32Array(length).fill(1), sampleRate });
@@ -170,26 +172,30 @@ describe("lessons for students", () => {
   });
 });
 
+const pipelineCueTexts = (course: (typeof kidsCourses)[number]): string[] => {
+  const sentenceTimings = Object.fromEntries(
+    course.scenes.map((each) => [
+      each.id,
+      each.dialogue.map((_, index) => ({ startSeconds: index * 10, endSeconds: index * 10 + 9 })),
+    ]),
+  );
+  const narrationSeconds = Object.fromEntries(course.scenes.map((each) => [each.id, each.dialogue.length * 10]));
+  return buildCues(course.scenes.map(dialogueSubtitleScene), { narrationSeconds, sentenceTimings, fps: 30 }).map(
+    (cue) => cue.text,
+  );
+};
+
 describe("committed subtitles for students say the current script", () => {
-  const prefixes = SPEAKERS.map((speaker) => dialogueSpeakerPrefix({ speaker, emotion: "neutral", text: "" }));
   kidsCourses.forEach((course) => {
-    it(`${course.id}: every cue names its speaker, fits, and together they say every line`, () => {
+    it(`${course.id}: the cues are, in order, what the script makes, each within the cue length`, () => {
       const path = new URL(`../packages/web/public/${subtitleFileName(course.id, "vtt")}`, import.meta.url);
       const cues = readFileSync(path, "utf8")
         .split("\n\n")
         .slice(1)
-        .map((block) => block.split("\n").slice(1).join(""))
+        .map((block) => block.split("\n").slice(1).join("\n").trim())
         .filter((text) => text.length > 0);
-      cues.forEach((cue) => {
-        assert.ok(
-          prefixes.some((prefix) => cue.startsWith(prefix)),
-          cue,
-        );
-        assert.ok([...cue].length <= MAX_CUE_CHARS, cue);
-      });
-      const spoken = cues.map((cue) => cue.slice(cue.indexOf("：") + 1)).join("");
-      const script = course.scenes.flatMap((scene) => scene.dialogue.map((line) => line.text)).join("");
-      assert.equal(spoken.replace(/\s+/gu, ""), script.replace(/\s+/gu, ""));
+      assert.deepEqual(cues, pipelineCueTexts(course));
+      cues.forEach((cue) => assert.ok([...cue].length <= MAX_CUE_CHARS, cue));
     });
   });
 });
@@ -305,7 +311,7 @@ describe("a lesson's subtitles, from the script through the cue builder", () => 
       const narrationSeconds = Object.fromEntries(course.scenes.map((each) => [each.id, each.dialogue.length * 10]));
       const cues = buildCues(scenes, { narrationSeconds, sentenceTimings, fps: 30 });
       const expected = course.scenes.flatMap((each) =>
-        each.dialogue.map((line) => ({ prefix: dialogueSpeakerPrefix(line), text: line.text })),
+        each.dialogue.map((line) => ({ prefix: EXPECTED_PREFIX[line.speaker], text: line.text })),
       );
       const rebuilt = expected.map(({ prefix }) => ({ prefix, text: "" }));
       let lineIndex = -1;
