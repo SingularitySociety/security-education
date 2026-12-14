@@ -47,7 +47,7 @@ export const kidsElementaryPasswordsCourse: KidsCourse = {
         macoro("sad", "そうしたら、その友だちが、べつの子にも話しちゃって。"),
         macoro("surprised", "ある日、ゲームに入れなくなったの。だれかが、パスワードを変えていたんだ。"),
         macoro("sad", "集めたアイテムも、ぜんぶなくなってた……。"),
-        marumo("relaxed", "それは、かなしかったね。でも、マコロのせいだけじゃないよ。"),
+        marumo("relaxed", "それは、かなしかったね。話してくれて、ありがとう。"),
         marumo("neutral", "一度、人に教えたパスワードは、どこまで広がるか、わからなくなるんだ。"),
       ],
     ),

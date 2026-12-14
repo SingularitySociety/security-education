@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import {
   courseLanguage,
   courses,
-  dialogueCaption,
+  dialogueSpeakerPrefix,
   findKidsCourse,
   ENGLISH_VIDEO_TAG,
   isSafeReleaseTag,
@@ -51,7 +51,12 @@ const readJson = async <T>(
 
 const subtitleScenes = async (course: Course): Promise<SubtitleScene[]> => {
   const kids = findKidsCourse(course.id);
-  if (kids) return kids.scenes.map((scene) => ({ id: scene.id, sentences: scene.dialogue.map(dialogueCaption) }));
+  if (kids)
+    return kids.scenes.map((scene) => ({
+      id: scene.id,
+      sentences: scene.dialogue.map((line) => line.text),
+      speakers: scene.dialogue.map(dialogueSpeakerPrefix),
+    }));
   if (courseLanguage(course.id) === "en")
     return course.scenes.map((scene) => ({ id: scene.id, sentences: englishSentences(scene.narration) }));
   const readings = await readJson(

@@ -6,6 +6,7 @@ import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts"
 import { findDrama } from "./dramas/index.ts";
 import { remakeCommand } from "./remakeHints.ts";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
+import { dialogueTimingProblems } from "./kidsStage.ts";
 import { isSentenceTimings, sentenceTimingsFileName } from "./subtitles.ts";
 import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
 
@@ -63,13 +64,14 @@ const loadOpening = async (courseId: string, abortSignal: AbortSignal) => {
 };
 
 const loadDialogueSpans = async (courseId: string, abortSignal: AbortSignal) => {
-  if (!findKidsCourse(courseId)) return undefined;
-  const timings = await fetchStaticJson(
-    sentenceTimingsFileName(courseId),
-    abortSignal,
-    remakeCommand("voice", courseId),
-  );
+  const course = findKidsCourse(courseId);
+  if (!course) return undefined;
+  const remake = remakeCommand("voice", courseId);
+  const timings = await fetchStaticJson(sentenceTimingsFileName(courseId), abortSignal, remake);
   if (!isSentenceTimings(timings)) throw new Error(`Malformed line timings for ${courseId}`);
+  const problems = dialogueTimingProblems(course.scenes, timings);
+  if (problems.length > 0)
+    throw new Error(`Line timings for ${courseId} do not match the script; run \`${remake}\`.\n${problems.join("\n")}`);
   return timings;
 };
 

@@ -116,7 +116,7 @@ const readingsFor = (readings: CourseReadings, scene: Scene): string[] => readin
 const synthesizeKids = async (targets: readonly Course[], workDir: string): Promise<void> => {
   for (const target of targets) {
     const course = findKidsCourse(target.id);
-    if (course) await synthesizeKidsCourse(course, publicDir, workDir, ttsCacheDir);
+    if (course) await synthesizeKidsCourse(course, { publicDir, workDir, cacheDir: ttsCacheDir });
   }
 };
 

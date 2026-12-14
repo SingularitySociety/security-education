@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import {
   courses,
-  dialogueCaption,
+  dialogueSpeakerPrefix,
   dialogueScene,
   findKidsCourse,
   KIDS_VIDEO_TAG,
@@ -19,8 +19,9 @@ import {
   type KidsEmotion,
   type KidsSpeaker,
 } from "../packages/course/src/index.ts";
-import { characterImage, stageMomentAt } from "../packages/video/src/kidsStage.ts";
-import { joinClips, KIDS_VOICES } from "../packages/video/src/kidsVoice.ts";
+import { characterImage, dialogueFor, dialogueTimingProblems, stageMomentAt } from "../packages/video/src/kidsStage.ts";
+import { joinClips, KIDS_VOICES, voiceRequests } from "../packages/video/src/kidsVoice.ts";
+import { buildCues, MAX_CUE_CHARS } from "../packages/video/src/subtitles.ts";
 import { parsePublishArgs } from "../packages/video/src/remakeHints.ts";
 import { VIDEO_EDITIONS } from "../packages/video/src/videoEditions.ts";
 
@@ -137,6 +138,7 @@ describe("lessons for students", () => {
     assert.notEqual(videoTagFor("kids-games"), KIDS_VIDEO_TAG);
     assert.deepEqual(parsePublishArgs(["kids"]), ["kids"]);
     assert.deepEqual(VIDEO_EDITIONS.kids.courses, kidsCourses);
+    assert.equal(VIDEO_EDITIONS.kids.tag, KIDS_VIDEO_TAG);
   });
 
   it("gives every scene at least one line, and both characters something to say", () => {
@@ -147,9 +149,9 @@ describe("lessons for students", () => {
     });
   });
 
-  it("has a picture for every face and a voice for every speaker", () => {
+  it("has a picture for every face, and the chosen voice for each speaker", () => {
+    assert.deepEqual(KIDS_VOICES, { marumo: "Mikko", macoro: "Kodama" });
     SPEAKERS.forEach((speaker) => {
-      assert.ok(KIDS_VOICES[speaker].length > 0);
       EMOTIONS.forEach((emotion) => {
         const file = new URL(`../packages/video/public/${characterImage(speaker, emotion)}`, import.meta.url);
         assert.ok(existsSync(file), file.pathname);
@@ -163,19 +165,113 @@ describe("lessons for students", () => {
 });
 
 describe("committed subtitles for students say the current script", () => {
+  const prefixes = SPEAKERS.map((speaker) => dialogueSpeakerPrefix({ speaker, emotion: "neutral", text: "" }));
   kidsCourses.forEach((course) => {
-    it(course.id, () => {
-      const vtt = readFileSync(
-        new URL(`../packages/web/public/${subtitleFileName(course.id, "vtt")}`, import.meta.url),
-        "utf8",
-      );
-      const cueText = vtt
+    it(`${course.id}: every cue names its speaker, fits, and together they say every line`, () => {
+      const path = new URL(`../packages/web/public/${subtitleFileName(course.id, "vtt")}`, import.meta.url);
+      const cues = readFileSync(path, "utf8")
         .split("\n\n")
         .slice(1)
         .map((block) => block.split("\n").slice(1).join(""))
-        .join("");
-      const script = course.scenes.flatMap((scene) => scene.dialogue.map(dialogueCaption)).join("");
-      assert.equal(cueText.replace(/\s+/gu, ""), script.replace(/\s+/gu, ""));
+        .filter((text) => text.length > 0);
+      cues.forEach((cue) => {
+        assert.ok(
+          prefixes.some((prefix) => cue.startsWith(prefix)),
+          cue,
+        );
+        assert.ok([...cue].length <= MAX_CUE_CHARS, cue);
+      });
+      const spoken = cues.map((cue) => cue.slice(cue.indexOf("：") + 1)).join("");
+      const script = course.scenes.flatMap((scene) => scene.dialogue.map((line) => line.text)).join("");
+      assert.equal(spoken.replace(/\s+/gu, ""), script.replace(/\s+/gu, ""));
     });
+  });
+});
+
+describe("speaker cues", () => {
+  const timing = { narrationSeconds: { s: 10 }, sentenceTimings: { s: [{ startSeconds: 0, endSeconds: 6 }] }, fps: 30 };
+  const long = "あ".repeat(90);
+
+  it("splits a long line and puts the speaker on every piece, within the cue length", () => {
+    const cues = buildCues([{ id: "s", sentences: [long], speakers: ["マルモ："] }], timing);
+    assert.ok(cues.length > 1);
+    cues.forEach((cue) => {
+      assert.ok(cue.text.startsWith("マルモ："));
+      assert.ok([...cue.text].length <= MAX_CUE_CHARS, cue.text);
+    });
+    assert.equal(cues.map((cue) => cue.text.slice("マルモ：".length)).join(""), long);
+  });
+
+  it("leaves a course without speakers as it was", () => {
+    const cues = buildCues([{ id: "s", sentences: [long] }], timing);
+    assert.ok(cues.every((cue) => !cue.text.startsWith("マルモ")));
+    assert.equal(cues.map((cue) => cue.text).join(""), long);
+  });
+});
+
+describe("voiceRequests", () => {
+  it("asks each speaker's voice for the reading when given, the text otherwise, with the line's face", () => {
+    const scene = dialogueScene({ id: "s", kind: "title", title: "t", subtitle: "u" }, [
+      marumo("angry", "#9110", "シャープきゅういちいちぜろ"),
+      macoro("sad", "うん。"),
+    ]);
+    assert.deepEqual(voiceRequests(scene), [
+      { voice: "Mikko", text: "シャープきゅういちいちぜろ", emotion: "angry" },
+      { voice: "Kodama", text: "うん。", emotion: "sad" },
+    ]);
+  });
+});
+
+describe("dialogueTimingProblems", () => {
+  const scene = dialogueScene({ id: "s", kind: "title", title: "t", subtitle: "u" }, [
+    marumo("happy", "一"),
+    macoro("sad", "二"),
+  ]);
+  const first = { startSeconds: 0, endSeconds: 1 };
+  const second = { startSeconds: 1.2, endSeconds: 2 };
+  const good = [first, second];
+
+  it("accepts one timing per line, in order", () => {
+    assert.deepEqual(dialogueTimingProblems([scene], { s: good }), []);
+  });
+
+  it("names a missing scene, a wrong count, and lines that overlap or run backwards", () => {
+    assert.match(dialogueTimingProblems([scene], {}).join(), /s: no line timings/);
+    assert.match(dialogueTimingProblems([scene], { s: [] }).join(), /2 lines but 0 timings/);
+    assert.match(dialogueTimingProblems([scene], { s: [first] }).join(), /2 lines but 1 timings/);
+    assert.match(dialogueTimingProblems([scene], { s: [first, second, second] }).join(), /2 lines but 3 timings/);
+    assert.match(dialogueTimingProblems([scene], { s: [second, first] }).join(), /line 2 starts before line 1 ends/);
+    assert.match(
+      dialogueTimingProblems([scene], { s: [first, { startSeconds: 0.5, endSeconds: 2 }] }).join(),
+      /line 2 starts before line 1 ends/,
+    );
+  });
+
+  it("finds nothing wrong with the committed lessons' scripts against matching counts", () => {
+    kidsCourses.forEach((course) => {
+      const timings = Object.fromEntries(
+        course.scenes.map((each) => [
+          each.id,
+          each.dialogue.map((_, index) => ({ startSeconds: index, endSeconds: index + 0.5 })),
+        ]),
+      );
+      assert.deepEqual(dialogueTimingProblems(course.scenes, timings), []);
+    });
+  });
+});
+
+describe("dialogueFor", () => {
+  const timings = { intro: [{ startSeconds: 0, endSeconds: 1 }] };
+  const lessonId = kidsCourseId("elementary", "passwords");
+
+  it("gives a lesson scene its timings", () => {
+    assert.equal(dialogueFor(lessonId, "intro", timings)?.scene.id, "intro");
+  });
+
+  it("gives nothing to an ordinary course, an unknown scene, or a lesson without timings", () => {
+    assert.equal(dialogueFor("passwords", "intro", timings), undefined);
+    assert.equal(dialogueFor("kids-games", "intro", timings), undefined);
+    assert.equal(dialogueFor(lessonId, "nope", timings), undefined);
+    assert.equal(dialogueFor(lessonId, "intro", undefined), undefined);
   });
 });

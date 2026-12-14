@@ -1,4 +1,4 @@
-import type { KidsSpeaker } from "@security-education/course";
+import type { DialogueScene, KidsEmotion, KidsSpeaker } from "@security-education/course";
 import type { SentenceSpan } from "./subtitles.ts";
 
 /** Kotodama speakers: Marumo is a calm, mid-pitched teacher; Macoro, the student, is higher, so the two are told apart. */
@@ -31,3 +31,13 @@ export const joinClips = (clips: readonly AudioClip[], gapSeconds: number): Join
   });
   return { samples, sampleRate, spans };
 };
+
+export type VoiceRequest = { voice: string; text: string; emotion: KidsEmotion };
+
+/** What Kotodama is asked to say for each line: the speaker's voice, the reading when one is given, and the face. */
+export const voiceRequests = (scene: DialogueScene): VoiceRequest[] =>
+  scene.dialogue.map((line) => ({
+    voice: KIDS_VOICES[line.speaker],
+    text: line.reading ?? line.text,
+    emotion: line.emotion,
+  }));

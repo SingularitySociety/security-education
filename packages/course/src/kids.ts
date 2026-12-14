@@ -25,6 +25,9 @@ export const KIDS_GRADE_LABELS: Record<KidsGrade, string> = { elementary: "小�
 /** The line a subtitle shows: who speaks, then what they say. */
 export const dialogueCaption = (line: DialogueLine): string => `${KIDS_SPEAKER_NAMES[line.speaker]}「${line.text}」`;
 
+/** What starts every subtitle of a line, so a line split over several cues still says who speaks. */
+export const dialogueSpeakerPrefix = (line: DialogueLine): string => `${KIDS_SPEAKER_NAMES[line.speaker]}：`;
+
 type SceneDraft = { id: string; kind: Scene["kind"] };
 
 /** A scene told as a conversation; its narration is every line with its speaker, so the review reads as the conversation. */

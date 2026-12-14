@@ -127,7 +127,7 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
           { label: "返事をやめる", detail: "とちゅうでも、だまってやめてよい", tone: "safe" },
           { label: "画面を、おうちの人に見せる", detail: "メッセージは消さないでおく", tone: "safe" },
           { label: "ブロックや通報は、おうちの人といっしょに", detail: "ゲームやアプリの機能を使う", tone: "safe" },
-          { label: "ぜったいに、一人で会いに行かない", detail: "さそわれても、おうちの人に話す", tone: "danger" },
+          { label: "ぜったいに、会いに行かない", detail: "さそわれても、おうちの人に話す", tone: "danger" },
         ],
       },
       [
@@ -135,9 +135,12 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
         marumo("relaxed", "まず、返事をやめていいんだよ。とちゅうでも、だまってやめて、だいじょうぶ。"),
         marumo("neutral", "そして、その画面を、おうちの人に見せよう。メッセージは、消さないでおいてね。"),
         marumo("neutral", "ブロックや通報は、おうちの人といっしょにやろう。"),
-        marumo("angry", "そして、会おうとさそわれても、ぜったいに、一人で会いに行かないこと。"),
+        marumo("angry", "そして、会おうとさそわれても、ぜったいに、会いに行かないこと。"),
         macoro("sad", "でも、おこられないかな……。"),
-        marumo("happy", "話してくれたことを、おうちの人は、きっとよろこぶよ。わるいのは、きみじゃないからね。"),
+        marumo(
+          "happy",
+          "わるいのは、きみじゃないよ。おうちの人に話しにくいときは、先生など、ほかの信頼できる大人に話そう。",
+        ),
       ],
     ),
     dialogueScene(
@@ -235,7 +238,7 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       id: "q7",
       prompt: "ネットで知り合った人に「会おうよ」とさそわれました。どうしますか？",
       choices: [
-        { id: "a", label: "一人で会いに行かず、おうちの人に話す" },
+        { id: "a", label: "会いに行かず、おうちの人に話す" },
         { id: "b", label: "なかよしなので、一人で会いに行く" },
         { id: "c", label: "友だちと二人なら行く" },
       ],
@@ -302,12 +305,13 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       id: "q13",
       prompt: "おうちの人に話したら、おこられるかもしれない。どう考えますか？",
       choices: [
-        { id: "a", label: "話してくれたことを、おうちの人はよろこぶ。わるいのは自分ではない" },
+        { id: "a", label: "わるいのは自分ではない。話しにくければ、先生など信頼できる大人に話す" },
         { id: "b", label: "おこられるので、話さない" },
         { id: "c", label: "自分がわるいので、だまっている" },
       ],
       correctChoiceId: "a",
-      explanation: "わるいのは、だまそうとする人です。話してくれたことを、おうちの人はきっとよろこびます。",
+      explanation:
+        "わるいのは、だまそうとする人です。おうちの人に話しにくいときは、先生など、ほかの信頼できる大人に話しましょう。",
     },
     {
       id: "q14",

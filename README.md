@@ -107,12 +107,13 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
 - 英語版（米国向け）：詐欺の講座の一部は、`packages/course/src/courses/en/` に英語版がある（ID は日本語版の ID に `en-` を付けたもの）。日本語の `courses` には入らず、このサイトには出ない（ページは ss_website の `/en/learn/scams/`）。動画は R2 の `ENGLISH_VIDEO_TAG` の下、字幕は `packages/web/public/subtitles/<ENGLISH_VIDEO_TAG>/`
   - 英語版の声は、ナレーションもドラマも ElevenLabs（`ELEVENLABS_API_KEY`）。有料の声なので、`yarn video:voice` と `yarn video:drama` は ID を名指ししたときだけ英語版を作る（例：`yarn video:voice en-smishing`）。名指しした ID が無ければ止まる。英語版のドラマに `--kotodama` は効かず（ElevenLabs で作る）、`--mock` なら音声サービスを使わない。一度作った声はキャッシュ（`packages/video/.drama-tts-cache/`）から使う。キャッシュは前の文も含めて照合するので、費用がかかるのは書き換えた文と、そのすぐ後ろの文
   - 英語版を作り直して公開する順番：`packages/course/src/index.ts` の `ENGLISH_VIDEO_TAG` を新しくする → `yarn video:voice <英語版の ID…>` → `yarn video:drama <英語版の ID…>` → `yarn video:sfx`（効果音がまだ無いとき） → `yarn video:render <英語版の ID…>` → `yarn video:subtitles <英語版の全 ID>` → `yarn video:publish en`。タグを変えると英語版の動画はすべて新しいタグから再生されるので、字幕は変えなかった講座の分も新しいタグに書き出す
+  - 英語のドラマの字幕は、台詞 1 つを字幕 1 つにして時間で割らない（割ると声とずれる）。名前は短い字幕用の名前（`captionName`）で出し、名前と台詞が字幕 1 つ（84 字）に収まらない台詞は字幕を作るときに止まる。短い台詞は、次の台詞の前までの間に読める長さだけ残す
+  - 英語のナレーションは `.`・`!`・`?` の後ろで文に分けて読み上げと字幕の時刻を決めるので、`Dr.` や `e.g.` のような略語は書かない（`yarn test` が見つける）。画面に収まるよう、英語の箇条書きと手順は 1 枚に 5 つまで、1 項目 60 字まで
 - 小中学生向け：`packages/course/src/courses/kids/` に、マルモ（先生）とマコロ（生徒）の掛け合いで進む講座がある（ID は `kids-<elementary|junior-high>-<話題>`）。日本語の `courses` には入らず、このサイトには出ない（ページは ss_website の `/learn/kids/`）。場面ごとに `dialogue`（話し手・表情・台詞）を持ち、`narration` は台詞から作る。動画は R2 の `KIDS_VIDEO_TAG` の下、字幕は `packages/web/public/subtitles/<KIDS_VIDEO_TAG>/`
   - 声は Kotodama（`KOTODAMA_API_KEY`）。マルモは `Mikko`、マコロは `Kodama`（`packages/video/src/kidsVoice.ts`）。台詞の表情が話し方になる。読み間違える台詞には `reading` で読みを書く。有料の声なので、`yarn video:voice` は ID を名指ししたときだけ作る。キャッシュは英語版と同じ所
   - 表情の絵は `packages/video/public/kids/characters/<marumo|macoro>-<表情>.png`（元の絵から Gemini で作った六つ）。動画では、話している方が弾み、それぞれ自分の最後の台詞の表情を保つ
+  - 字幕は台詞ごとに声の時刻を使う。長い台詞を分けた字幕にも、頭に話し手の名前（`マルモ：`）が付く。会話の画面のメッセージは、二人がすぐに話題にするので最初から全部出す
   - 作り直して公開する順番：`KIDS_VIDEO_TAG` を新しくする → `yarn video:voice <ID…>` → `yarn video:render <ID…>` → `yarn video:subtitles <全 ID>` → `yarn video:publish kids`
-  - 英語のドラマの字幕は、台詞 1 つを字幕 1 つにして時間で割らない（割ると声とずれる）。名前は短い字幕用の名前（`captionName`）で出し、名前と台詞が字幕 1 つ（84 字）に収まらない台詞は字幕を作るときに止まる。短い台詞は、次の台詞の前までの間に読める長さだけ残す
-  - 英語のナレーションは `.`・`!`・`?` の後ろで文に分けて読み上げと字幕の時刻を決めるので、`Dr.` や `e.g.` のような略語は書かない（`yarn test` が見つける）。画面に収まるよう、英語の箇条書きと手順は 1 枚に 5 つまで、1 項目 60 字まで
 - 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる

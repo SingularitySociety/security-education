@@ -77,9 +77,12 @@ const ContactHeader = ({ scene }: { scene: ConversationScene }) => {
 export const ConversationSceneView = ({
   scene,
   narrationFrames,
+  messagesAtOnce = false,
 }: {
   scene: ConversationScene;
   narrationFrames: number;
+  // When the speakers talk about the messages from the first line, all of them are shown from the start.
+  messagesAtOnce?: boolean;
 }) => {
   const notesKind = conversationNotesKind(scene);
   const redFlags = scene.redFlags.map((label, index) => ({ target: `flag-${index}`, label }));
@@ -109,7 +112,7 @@ export const ConversationSceneView = ({
           <MessageBubble
             key={`${index}-${message.text}`}
             message={message}
-            startFrame={revealFrame(index, scene.messages.length, narrationFrames)}
+            startFrame={messagesAtOnce ? 0 : revealFrame(index, scene.messages.length, narrationFrames)}
           />
         ))}
       </div>

@@ -1,5 +1,5 @@
 import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile, useVideoConfig } from "remotion";
-import { courseLanguage, findKidsCourse, findVideoCourse, voiceFileName } from "@security-education/course";
+import { courseLanguage, findVideoCourse, voiceFileName } from "@security-education/course";
 import { VIDEO_LABELS } from "./labels.ts";
 import { VideoLanguage } from "./videoLanguage.tsx";
 import type { Course, DialogueScene, Scene } from "@security-education/course";
@@ -13,6 +13,7 @@ import { DramaSceneView } from "./scenes/DramaSceneView.tsx";
 import { SceneShell } from "./scenes/SceneShell.tsx";
 import { SceneView } from "./scenes/SceneView.tsx";
 import { KidsStage } from "./scenes/KidsStage.tsx";
+import { dialogueFor } from "./kidsStage.ts";
 import type { SentenceTimings } from "./subtitles.ts";
 
 /** A course with a drama opens with it; the frame count is computed with the course's own timing. */
@@ -27,7 +28,7 @@ export type CourseVideoProps = {
 };
 
 // The board shrinks toward the top so the characters and their speech bubble fit below it.
-const KIDS_BOARD_SCALE = 0.74;
+const KIDS_BOARD_SCALE = 0.66;
 
 type SoundEffectsProps = { scene: Scene; index: number; narrationFrames: number };
 
@@ -58,23 +59,35 @@ type SceneWithVoiceProps = {
   dialogue?: { scene: DialogueScene; spans: SentenceTimings };
 };
 
+type DialogueBoardProps = {
+  scene: Scene;
+  narrationFrames: number;
+  dialogue: { scene: DialogueScene; spans: SentenceTimings };
+};
+
+/** The board pinned to the top and shrunk, so the characters and a three-line bubble fit below it. */
+const DialogueBoard = ({ scene, narrationFrames, dialogue }: DialogueBoardProps) => (
+  <>
+    <div style={{ marginBottom: "auto", transform: `scale(${KIDS_BOARD_SCALE})`, transformOrigin: "50% 0%" }}>
+      <SceneView scene={scene} narrationFrames={narrationFrames} messagesAtOnce />
+    </div>
+    <KidsStage
+      dialogue={dialogue.scene.dialogue}
+      spans={dialogue.spans[scene.id] ?? []}
+      leadInFrames={SCENE_LEAD_IN_FRAMES}
+    />
+  </>
+);
+
 const SceneWithVoice = ({ course, scene, index, frames, soundEffects, dialogue }: SceneWithVoiceProps) => {
   const narrationFrames = frames - SCENE_LEAD_IN_FRAMES - SCENE_TAIL_FRAMES;
-  const board = <SceneView scene={scene} narrationFrames={narrationFrames} />;
   return (
     <SceneShell courseTitle={course.title} sceneIndex={index} sceneCount={course.scenes.length} frames={frames}>
       {dialogue ? (
-        <div style={{ transform: `scale(${KIDS_BOARD_SCALE})`, transformOrigin: "50% 0%" }}>{board}</div>
+        <DialogueBoard scene={scene} narrationFrames={narrationFrames} dialogue={dialogue} />
       ) : (
-        board
+        <SceneView scene={scene} narrationFrames={narrationFrames} />
       )}
-      {dialogue ? (
-        <KidsStage
-          dialogue={dialogue.scene.dialogue}
-          spans={dialogue.spans[scene.id] ?? []}
-          leadInFrames={SCENE_LEAD_IN_FRAMES}
-        />
-      ) : null}
       <Sequence from={SCENE_LEAD_IN_FRAMES} layout="none">
         <Html5Audio src={staticFile(voiceFileName(course.id, scene.id))} />
       </Sequence>
@@ -90,22 +103,14 @@ const OpeningDrama = ({ courseId, opening }: { courseId: string; opening: DramaO
   return <DramaSceneView drama={drama} manifest={opening.manifest} fps={fps} />;
 };
 
-const dialogueOf = (courseId: string, sceneId: string, spans: SentenceTimings | undefined) => {
-  const scene = findKidsCourse(courseId)?.scenes.find((candidate) => candidate.id === sceneId);
-  return scene && spans ? { scene, spans } : undefined;
-};
-
-const courseScenes = ({
-  course,
-  sceneFrames,
-  soundEffects,
-  dialogueSpans,
-}: {
+type CourseScenesProps = {
   course: Course;
   sceneFrames: number[];
   soundEffects: boolean;
   dialogueSpans?: SentenceTimings;
-}) =>
+};
+
+const courseScenes = ({ course, sceneFrames, soundEffects, dialogueSpans }: CourseScenesProps) =>
   course.scenes.map((scene, index) => (
     <Series.Sequence key={scene.id} durationInFrames={sceneFrames[index] ?? 1}>
       <SceneWithVoice
@@ -114,7 +119,7 @@ const courseScenes = ({
         index={index}
         frames={sceneFrames[index] ?? 1}
         soundEffects={soundEffects}
-        dialogue={dialogueOf(course.id, scene.id, dialogueSpans)}
+        dialogue={dialogueFor(course.id, scene.id, dialogueSpans)}
       />
     </Series.Sequence>
   ));

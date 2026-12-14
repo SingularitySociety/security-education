@@ -9,11 +9,14 @@ const CHARACTER_PX = 300;
 const BOUNCE_PX = 14;
 const BOUNCE_RATE = 0.45;
 const SPEAKING_SCALE = 1.05;
-const BUBBLE_FONT_PX = 42;
+const BUBBLE_FONT_PX = 38;
 
 const SIDES: Record<KidsSpeaker, "left" | "right"> = { marumo: "left", macoro: "right" };
 
-const SPEAKER_COLORS: Record<KidsSpeaker, string> = { marumo: "#6d5ce8", macoro: "#d9822b" };
+// Both names read against the white bubble at 4.5:1 or more.
+const SPEAKER_COLORS: Record<KidsSpeaker, string> = { marumo: "#5b45d6", macoro: "#b45309" };
+
+const SPEAKERS: readonly KidsSpeaker[] = ["marumo", "macoro"];
 
 type CharacterProps = { speaker: KidsSpeaker; src: string; speaking: boolean; frame: number };
 
@@ -66,10 +69,9 @@ export const KidsStage = ({ dialogue, spans, leadInFrames }: KidsStageProps) => 
   const { fps } = useVideoConfig();
   const moment = stageMomentAt(dialogue, spans, (frame - leadInFrames) / fps);
   const line = moment.lineIndex === undefined ? undefined : dialogue[moment.lineIndex];
-  const speakers: KidsSpeaker[] = ["marumo", "macoro"];
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {speakers.map((speaker) => (
+      {SPEAKERS.map((speaker) => (
         <Character
           key={speaker}
           speaker={speaker}
