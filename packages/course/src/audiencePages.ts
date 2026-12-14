@@ -97,6 +97,44 @@ export const audiencePages: readonly AudiencePage[] = [
     shareMessage:
       "無料のセキュリティ研修です。登録なしで、動画と確認テストで進められます。まずは「社員全員で見る」のコースを、順に受講してください。",
   },
+  {
+    id: "developers",
+    title: "開発する人へ：作る・運用する・事故が起きたとき",
+    navLabel: "開発する人へ",
+    tagline: "何を、どの順で受けるか",
+    description:
+      "コードを書く人、サービスを運用する人、両方を兼ねる人のためのコースを、受ける順にまとめました。秘密の扱いと道具の入れ方から始めて、設計、運用の見張り、事故の対応へ進みます。",
+    intro: [
+      "コードに残したAPIキーや、入手先を確かめずに入れたツールは、事故のきっかけになります。記録がないと、事故に気づいたり、原因を調べたりするのが難しくなります。まず全員で作業の基本をそろえ、作るとき・運用するとき・事故が起きたときの順に進んでください。",
+      "どのコースも、動画を見てから、短い確認テストに答えます。無料で、登録はいりません。開発と運用を兼ねている人は、上から順にすべて受けるのがおすすめです。",
+    ],
+    steps: [
+      {
+        heading: "開発する人がまず全員で",
+        note: "キーやパスワードの置き場所、道具の入れ方、コマンドを貼る前の確かめ方です。",
+        courseIds: ["secrets-in-code", "install-sources", "paste-commands"],
+      },
+      {
+        heading: "作るとき",
+        note: "設計の段階で守りを決め、ログイン状態の管理方法を選び、Webアプリ・API・クラウドのよくある穴をふさぎます。",
+        courseIds: ["secure-design", "auth-sessions-tokens", "web-app-security", "api-security", "cloud-basics"],
+      },
+      {
+        heading: "運用するとき",
+        note: "記録を残して見張り、侵入に気づける仕組みを作り、外から見える入口を減らします。",
+        courseIds: ["logging-basics", "intrusion-detection", "exposed-entry-points"],
+      },
+      {
+        heading: "事故が起きたとき",
+        note: "最初の対応、証拠を残した調査、報告と公表です。起きる前に一度見ておくと、慌てずに動けます。",
+        courseIds: ["incident-first-response", "forensics", "incident-reporting"],
+      },
+    ],
+    checklistGroupIds: ["dev-it"],
+    shareHeading: "チームに送る",
+    shareMessage:
+      "開発と運用のセキュリティを、短い動画と確認テストで学べる無料のコースです。登録なしで受けられます。最初の3本から順に見てください。",
+  },
 ];
 
 export const findAudiencePage = (id: string): AudiencePage | undefined => audiencePages.find((page) => page.id === id);
