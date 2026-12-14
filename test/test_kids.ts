@@ -150,15 +150,17 @@ describe("dialogueScene", () => {
 });
 
 describe("lessons for students", () => {
-  it("registers the four pilot lessons, each one found as a video", () => {
-    const pilot = [
+  it("registers every lesson, each one found as a video", () => {
+    const lessons = [
       "kids-elementary-passwords",
       "kids-junior-high-passwords",
       "kids-elementary-strangers",
       "kids-junior-high-strangers",
+      "kids-elementary-photos",
+      "kids-junior-high-photos",
     ];
-    assert.deepEqual(kidsCourses.map((course) => course.id).sort(), [...pilot].sort());
-    pilot.forEach((id) => assert.equal(findVideoCourse(id)?.id, id, id));
+    assert.deepEqual(kidsCourses.map((course) => course.id).sort(), [...lessons].sort());
+    lessons.forEach((id) => assert.equal(findVideoCourse(id)?.id, id, id));
   });
 
   it("each id is made from its grade and topic, and is distinct from every other video", () => {
