@@ -230,7 +230,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       prompt: "プリペイドカードで使いすぎを防ぐには、どうしますか？",
       choices: [
         { id: "a", label: "家で決めた金額で止める" },
-        { id: "b", label: "足りなくなったら追加する" },
+        { id: "b", label: "足りなければ追加する" },
         { id: "c", label: "不足分は親のカードで払う" },
       ],
       correctChoiceId: "a",
