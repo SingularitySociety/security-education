@@ -104,6 +104,25 @@ const cuesForSentence = (
   ).cues;
 };
 
+/** A sentence's cues; with a speaker, every piece starts with the name, and the name counts toward the cue length. */
+const speakerCues = (
+  speaker: string | undefined,
+  sentence: string,
+  startSeconds: number,
+  endSeconds: number,
+  language: CourseLanguage,
+): SubtitleCue[] => {
+  if (speaker === undefined) return cuesForSentence(sentence, startSeconds, endSeconds, language);
+  const prefixed = cuesForSentence(
+    sentence,
+    startSeconds,
+    endSeconds,
+    language,
+    maxCueChars(language) - [...speaker].length,
+  );
+  return prefixed.map((cue) => ({ ...cue, text: `${speaker}${cue.text}` }));
+};
+
 const sceneCues = (scene: SubtitleScene, sceneStartFrame: number, timing: SubtitleTiming): SubtitleCue[] => {
   const spans = timing.sentenceTimings[scene.id];
   if (spans === undefined) throw new Error(`No sentence timings for scene ${scene.id}`);
@@ -115,17 +134,7 @@ const sceneCues = (scene: SubtitleScene, sceneStartFrame: number, timing: Subtit
     if (span === undefined) return [];
     const startSeconds = audioStartSeconds + span.startSeconds;
     const endSeconds = audioStartSeconds + span.endSeconds;
-    const language = timing.language ?? "ja";
-    const speaker = scene.speakers?.[index];
-    if (speaker === undefined) return cuesForSentence(sentence, startSeconds, endSeconds, language);
-    const prefixed = cuesForSentence(
-      sentence,
-      startSeconds,
-      endSeconds,
-      language,
-      maxCueChars(language) - [...speaker].length,
-    );
-    return prefixed.map((cue) => ({ ...cue, text: `${speaker}${cue.text}` }));
+    return speakerCues(scene.speakers?.[index], sentence, startSeconds, endSeconds, timing.language ?? "ja");
   });
 };
 

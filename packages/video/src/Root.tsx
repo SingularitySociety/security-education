@@ -69,7 +69,7 @@ const loadDialogueSpans = async (courseId: string, abortSignal: AbortSignal) => 
   const remake = remakeCommand("voice", courseId);
   const timings = await fetchStaticJson(sentenceTimingsFileName(courseId), abortSignal, remake);
   if (!isSentenceTimings(timings)) throw new Error(`Malformed line timings for ${courseId}`);
-  const problems = dialogueTimingProblems(course.scenes, timings);
+  const problems = dialogueTimingProblems(course.scenes, timings, await loadDurations(courseId, abortSignal));
   if (problems.length > 0)
     throw new Error(`Line timings for ${courseId} do not match the script; run \`${remake}\`.\n${problems.join("\n")}`);
   return timings;

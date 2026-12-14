@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { toWav } from "avatarscript";
-import { voiceFileName, type DialogueScene, type KidsCourse } from "@security-education/course";
-import { joinClips, KIDS_LINE_GAP_SECONDS, voiceRequests, type AudioClip } from "../src/kidsVoice.ts";
+import { voiceFileName, type KidsCourse } from "@security-education/course";
+import { joinClips, KIDS_LINE_GAP_SECONDS, speakScene, type AudioClip, type VoiceRequest } from "../src/kidsVoice.ts";
 import { sentenceTimingsFileName, type SentenceTimings } from "../src/subtitles.ts";
 import { durationsFileName, type VoiceDurations } from "../src/voice.ts";
 import { probeDurationSeconds, runTool } from "./audioTools.ts";
@@ -10,13 +10,10 @@ import { createKotodama } from "./kotodama-tts.ts";
 
 const SAMPLE_RATE_HZ = 48000;
 
-const speakScene = async (scene: DialogueScene, cacheDir: string): Promise<AudioClip[]> => {
-  const clips: AudioClip[] = [];
-  for (const request of voiceRequests(scene)) {
-    clips.push(await createKotodama(request.voice, cacheDir)(request.text, request.emotion));
-  }
-  return clips;
-};
+const kotodamaSpeaker =
+  (cacheDir: string) =>
+  (request: VoiceRequest): Promise<AudioClip> =>
+    createKotodama(request.voice, cacheDir)(request.text, request.emotion);
 
 const writeSceneAudio = async (clips: AudioClip[], wavPath: string, workDir: string) => {
   const joined = joinClips(clips, KIDS_LINE_GAP_SECONDS);
@@ -38,7 +35,7 @@ export const synthesizeKidsCourse = async (course: KidsCourse, { publicDir, work
   const sentenceTimings: SentenceTimings = {};
   for (const scene of course.scenes) {
     const wavPath = path.join(publicDir, voiceFileName(course.id, scene.id));
-    const voice = await writeSceneAudio(await speakScene(scene, cacheDir), wavPath, workDir);
+    const voice = await writeSceneAudio(await speakScene(scene, kotodamaSpeaker(cacheDir)), wavPath, workDir);
     durations[scene.id] = voice.seconds;
     sentenceTimings[scene.id] = voice.spans;
   }

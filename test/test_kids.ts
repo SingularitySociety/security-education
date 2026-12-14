@@ -19,8 +19,14 @@ import {
   type KidsEmotion,
   type KidsSpeaker,
 } from "../packages/course/src/index.ts";
-import { characterImage, dialogueFor, dialogueTimingProblems, stageMomentAt } from "../packages/video/src/kidsStage.ts";
-import { joinClips, KIDS_VOICES, voiceRequests } from "../packages/video/src/kidsVoice.ts";
+import {
+  characterImage,
+  dialogueFor,
+  dialogueSubtitleScene,
+  dialogueTimingProblems,
+  stageMomentAt,
+} from "../packages/video/src/kidsStage.ts";
+import { joinClips, KIDS_VOICES, speakScene, voiceRequests } from "../packages/video/src/kidsVoice.ts";
 import { buildCues, MAX_CUE_CHARS } from "../packages/video/src/subtitles.ts";
 import { parsePublishArgs } from "../packages/video/src/remakeHints.ts";
 import { VIDEO_EDITIONS } from "../packages/video/src/videoEditions.ts";
@@ -229,25 +235,31 @@ describe("dialogueTimingProblems", () => {
   ]);
   const first = { startSeconds: 0, endSeconds: 1 };
   const second = { startSeconds: 1.2, endSeconds: 2 };
-  const good = [first, second];
+  const audio: Record<string, number> = { s: 2 };
+  const problems = (spans: { startSeconds: number; endSeconds: number }[] | undefined, durations = audio) =>
+    dialogueTimingProblems([scene], spans === undefined ? {} : { s: spans }, durations).join();
 
-  it("accepts one timing per line, in order", () => {
-    assert.deepEqual(dialogueTimingProblems([scene], { s: good }), []);
+  it("accepts one timing per line, in order, inside the scene's audio", () => {
+    assert.equal(problems([first, second]), "");
+    assert.equal(problems([first, { startSeconds: 1.2, endSeconds: 2.04 }]), "");
   });
 
-  it("names a missing scene, a wrong count, and lines that overlap or run backwards", () => {
-    assert.match(dialogueTimingProblems([scene], {}).join(), /s: no line timings/);
-    assert.match(dialogueTimingProblems([scene], { s: [] }).join(), /2 lines but 0 timings/);
-    assert.match(dialogueTimingProblems([scene], { s: [first] }).join(), /2 lines but 1 timings/);
-    assert.match(dialogueTimingProblems([scene], { s: [first, second, second] }).join(), /2 lines but 3 timings/);
-    assert.match(dialogueTimingProblems([scene], { s: [second, first] }).join(), /line 2 starts before line 1 ends/);
-    assert.match(
-      dialogueTimingProblems([scene], { s: [first, { startSeconds: 0.5, endSeconds: 2 }] }).join(),
-      /line 2 starts before line 1 ends/,
-    );
+  it("names a missing scene, a wrong count, and lines that overlap, run backwards or end before they start", () => {
+    assert.match(problems(undefined), /s: no line timings/);
+    assert.match(problems([]), /2 lines but 0 timings/);
+    assert.match(problems([first]), /2 lines but 1 timings/);
+    assert.match(problems([first, second, second]), /2 lines but 3 timings/);
+    assert.match(problems([second, first]), /line 2 starts before/);
+    assert.match(problems([first, { startSeconds: 0.5, endSeconds: 2 }]), /line 2 starts before/);
+    assert.match(problems([{ startSeconds: 1, endSeconds: 0.5 }, second]), /line 1 .*ends before it starts/);
   });
 
-  it("finds nothing wrong with the committed lessons' scripts against matching counts", () => {
+  it("names an ordered line that runs past the scene's audio, and a scene with no audio length", () => {
+    assert.match(problems([first, { startSeconds: 60, endSeconds: 65 }]), /ends at 65s, after the 2s audio/);
+    assert.match(problems([first, second], {}), /s: no audio length/);
+  });
+
+  it("finds nothing wrong with the lessons' scripts against matching timings", () => {
     kidsCourses.forEach((course) => {
       const timings = Object.fromEntries(
         course.scenes.map((each) => [
@@ -255,7 +267,58 @@ describe("dialogueTimingProblems", () => {
           each.dialogue.map((_, index) => ({ startSeconds: index, endSeconds: index + 0.5 })),
         ]),
       );
-      assert.deepEqual(dialogueTimingProblems(course.scenes, timings), []);
+      const durations = Object.fromEntries(course.scenes.map((each) => [each.id, each.dialogue.length]));
+      assert.deepEqual(dialogueTimingProblems(course.scenes, timings, durations), []);
+    });
+  });
+});
+
+describe("speakScene", () => {
+  it("asks for every line in order with its speaker's voice, reading and face, and returns the clips in order", async () => {
+    const scene = dialogueScene({ id: "s", kind: "title", title: "t", subtitle: "u" }, [
+      macoro("surprised", "えっ"),
+      marumo("angry", "#9110", "シャープきゅういちいちぜろ"),
+    ]);
+    const asked: string[] = [];
+    const clips = await speakScene(scene, async (request) => {
+      asked.push(`${request.voice}/${request.emotion}/${request.text}`);
+      return { samples: new Float32Array(asked.length), sampleRate: 24000 };
+    });
+    assert.deepEqual(asked, ["Kodama/surprised/えっ", "Mikko/angry/シャープきゅういちいちぜろ"]);
+    assert.deepEqual(
+      clips.map((clip) => clip.samples.length),
+      [1, 2],
+    );
+  });
+});
+
+describe("a lesson's subtitles, from the script through the cue builder", () => {
+  kidsCourses.forEach((course) => {
+    it(`${course.id}: every cue carries the speaker of the line it comes from, continuations included`, () => {
+      const scenes = course.scenes.map(dialogueSubtitleScene);
+      const sentenceTimings = Object.fromEntries(
+        course.scenes.map((each) => [
+          each.id,
+          each.dialogue.map((_, index) => ({ startSeconds: index * 10, endSeconds: index * 10 + 9 })),
+        ]),
+      );
+      const narrationSeconds = Object.fromEntries(course.scenes.map((each) => [each.id, each.dialogue.length * 10]));
+      const cues = buildCues(scenes, { narrationSeconds, sentenceTimings, fps: 30 });
+      const expected = course.scenes.flatMap((each) =>
+        each.dialogue.map((line) => ({ prefix: dialogueSpeakerPrefix(line), text: line.text })),
+      );
+      const rebuilt = expected.map(({ prefix }) => ({ prefix, text: "" }));
+      let lineIndex = -1;
+      let previousEnd = -1;
+      cues.forEach((cue) => {
+        if (cue.startSeconds !== previousEnd) lineIndex += 1;
+        previousEnd = cue.endSeconds;
+        const target = rebuilt[lineIndex];
+        assert.ok(target && cue.text.startsWith(target.prefix), `${cue.text} should start with ${target?.prefix}`);
+        target.text += cue.text.slice(target.prefix.length);
+      });
+      assert.deepEqual(rebuilt, expected);
+      assert.ok(cues.length > expected.length, "some line is long enough to continue over a second cue");
     });
   });
 });

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { KIDS_SPEAKER_NAMES, type DialogueLine, type KidsSpeaker } from "@security-education/course";
-import { characterImage, stageMomentAt } from "../kidsStage.ts";
+import { characterImage, stageMomentAt, type StageMoment } from "../kidsStage.ts";
 import type { SentenceSpan } from "../subtitles.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
 
@@ -18,9 +18,9 @@ const SPEAKER_COLORS: Record<KidsSpeaker, string> = { marumo: "#5b45d6", macoro:
 
 const SPEAKERS: readonly KidsSpeaker[] = ["marumo", "macoro"];
 
-type CharacterProps = { speaker: KidsSpeaker; src: string; speaking: boolean; frame: number };
+type CharacterProps = { speaker: KidsSpeaker; moment: StageMoment; frame: number };
 
-const characterStyle = ({ speaker, speaking, frame }: CharacterProps): CSSProperties => {
+const characterStyle = (speaker: KidsSpeaker, speaking: boolean, frame: number): CSSProperties => {
   const lift = speaking ? Math.abs(Math.sin(frame * BOUNCE_RATE)) * BOUNCE_PX : 0;
   return {
     position: "absolute",
@@ -34,7 +34,12 @@ const characterStyle = ({ speaker, speaking, frame }: CharacterProps): CSSProper
   };
 };
 
-const Character = (props: CharacterProps) => <Img src={staticFile(props.src)} style={characterStyle(props)} />;
+const Character = ({ speaker, moment, frame }: CharacterProps) => (
+  <Img
+    src={staticFile(characterImage(speaker, moment.emotions[speaker]))}
+    style={characterStyle(speaker, moment.speaking === speaker, frame)}
+  />
+);
 
 const bubbleStyle = (speaker: KidsSpeaker): CSSProperties => ({
   ...cardStyle,
@@ -68,17 +73,11 @@ export const KidsStage = ({ dialogue, spans, leadInFrames }: KidsStageProps) => 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const moment = stageMomentAt(dialogue, spans, (frame - leadInFrames) / fps);
-  const line = moment.lineIndex === undefined ? undefined : dialogue[moment.lineIndex];
+  const line = dialogue[moment.lineIndex ?? -1];
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {SPEAKERS.map((speaker) => (
-        <Character
-          key={speaker}
-          speaker={speaker}
-          src={characterImage(speaker, moment.emotions[speaker])}
-          speaking={moment.speaking === speaker}
-          frame={frame}
-        />
+        <Character key={speaker} speaker={speaker} moment={moment} frame={frame} />
       ))}
       {line ? <Bubble line={line} /> : null}
     </AbsoluteFill>
