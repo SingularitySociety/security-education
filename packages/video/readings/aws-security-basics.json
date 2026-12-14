@@ -1,0 +1,132 @@
+{
+  "intro": [
+    "ja /kono<t:この> ɾessɯɴ<t:レッスン> wa<t:は> ‖<t:、> eːdabɯɾʲɯːesɯ<t:エーダブリューエス> o<t:を> tsɯkaɯ<t:使う> kaihatsɯɕa<t:開発者> to<t:と> ‖<t:、> aitiː<t:IT> tantoː<t:担当> no<t:の> çito<t:人> ɲi<t:に> mɯketa<t:向けた> mono<t:もの> desɯ<t:です。> ↘/",
+    "ja /kɯɾaɯdo<t:「クラウド> no<t:の> kihoɴ<t:基本> setteː<t:設定」> de<t:で> atsɯkatta<t:扱った> ‖<t:、> soːsa<t:操作> no<t:の> kiɾokɯ<t:記録> ja<t:や> setteː<t:設定> no<t:の> minaoɕi<t:見直し> o<t:を> ‖<t:、> koko<t:ここ> dewa<t:では> ‖<t:、> eːdabɯɾʲɯːesɯ<t:エーダブリューエス> no<t:の> ɡɯtaitekina<t:具体的な> ɕikɯmi<t:仕組み> de<t:で> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /eːdabɯɾʲɯːesɯ<t:エーダブリューエス> ɲiwa<t:には> ‖<t:、> soːsa<t:操作> no<t:の> kiɾokɯ<t:記録> ‖<t:、> ajaɕii<t:怪しい> ɯɡoki<t:動き> no<t:の> keɴɕɯtsɯ<t:検出> ‖<t:、> dʑakɯteɴ<t:弱点> no<t:の> keɴsa<t:検査> nado<t:など> ‖<t:、> mamoɾɯ<t:守る> tame<t:ため> no<t:の> ɕikɯmi<t:仕組み> ɡa<t:が> joːi<t:用意> saɾete<t:されて> imasɯ<t:います。> ↘/",
+    "ja /tada<t:ただ> ‖<t:、> sono<t:その> oːkɯ<t:多く> wa<t:は> ‖<t:、> dʑibɯɴ<t:自分> de<t:で> jɯːkoː<t:有効> ɲi<t:に> ɕinai<t:しない> to<t:と> ɯɡokimaseɴ<t:動きません。> ↘/",
+    "ja /soɾedzoɾe<t:それぞれ> ɡa<t:が> naɲi<t:何> o<t:を> mamoɾɯ<t:守る> tame<t:ため> no<t:の> mono<t:もの> ka<t:か> ‖<t:、> soɕite<t:そして> ‖<t:、> madzɯ<t:まず> naɲi<t:何> kaɾa<t:から> hadʑimeɾɯ<t:始める> ka<t:か> o<t:を> taɕikamete<t:確かめて> ikimasɯ<t:いきます。> ↘/"
+  ],
+  "why": [
+    "ja /kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> dewa<t:では> ‖<t:、> setteː<t:設定> no<t:の> heŋkoː<t:変更> ja<t:や> ɾoɡɯiɴ<t:ログイン> nado<t:など> ‖<t:、> kanɾi<t:管理> no<t:の> soːsa<t:操作> o<t:を> ‖<t:、> hadʑime<t:初め> kaɾa<t:から> tɕokkiɴ<t:直近> kʲɯːdʑɯːɲitɕibɯɴ<t:90日分> miɾɯ<t:見る> koto<t:こと> ɡa<t:が> dekimasɯ<t:できます。> ↘/",
+    "ja /ippoː<t:一方> de<t:で> ‖<t:、> ajaɕii<t:怪しい> ɯɡoki<t:動き> no<t:の> keɴɕɯtsɯ<t:検出> ja<t:や> ‖<t:、> dʑakɯteɴ<t:弱点> no<t:の> keɴsa<t:検査> wa<t:は> ‖<t:、> jɯːkoː<t:有効> ɲi<t:に> sɯɾɯ<t:する> made<t:まで> ɯɡokimaseɴ<t:動きません。> ↘/",
+    "ja /mata<t:また> ‖<t:、> oːkɯ<t:多く> no<t:の> ɕikɯmi<t:仕組み> wa<t:は> ‖<t:、> toːkʲoː<t:東京> ja<t:や> oːsaka<t:大阪> toitta<t:といった> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> jɯːkoː<t:有効> ɲi<t:に> ɕimasɯ<t:します。> ↘/",
+    "ja /tsɯkatte<t:使って> inai<t:いない> ɾiːdʑoɴ<t:リージョン> de<t:で> ‖<t:、> ɕiɾanai<t:知らない> ɯtɕi<t:うち> ɲi<t:に> saːbaː<t:サーバー> ɡa<t:が> tsɯkɯɾaɾeɾɯ<t:作られる> koto<t:こと> mo<t:も> aɾɯ<t:ある> node<t:ので> ‖<t:、> hoka<t:ほか> no<t:の> ɾiːdʑoɴ<t:リージョン> mo<t:も> wasɯɾedzɯ<t:忘れず> ɲi<t:に> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /oːkɯ<t:多く> wa<t:は> tsɯkatta<t:使った> bɯɴ<t:分> dake<t:だけ> ɾʲoːkiɴ<t:料金> ɡa<t:が> kakaɾɯ<t:かかる> node<t:ので> ‖<t:、> ɕijoː<t:試用> kikaɴ<t:期間> to<t:と> ɾʲoːkiɴ<t:料金> o<t:を> ‖<t:、> koːɕiki<t:公式> no<t:の> ɕiɾʲoː<t:資料> de<t:で> taɕikamete<t:確かめて> kaɾa<t:から> jɯːkoː<t:有効> ɲi<t:に> ɕimasɯ<t:します。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> dono<t:どの> ɕikɯmi<t:仕組み> mo<t:も> ‖<t:、> ɕiɾase<t:知らせ> o<t:を> ɯketotte<t:受け取って> ɯɡokɯ<t:動く> çito<t:人> ɡa<t:が> ite<t:いて> ‖<t:、> hadʑimete<t:はじめて> jakɯ<t:役> ɲi<t:に> tatɕimasɯ<t:立ちます。> ↘/"
+  ],
+  "map": [
+    "ja /kono<t:この> nanatsɯ<t:七つ> no<t:の> ɕikɯmi<t:仕組み> o<t:を> ‖<t:、> jakɯwaɾi<t:役割> de<t:で> wakete<t:分けて> mimaɕoː<t:みましょう。> ↘/",
+    "ja /madzɯ<t:まず> ‖<t:、> kiɾokɯ<t:記録> sɯɾɯ<t:する> ɕikɯmi<t:仕組み。> ↘/",
+    "ja /daɾe<t:誰> ɡa<t:が> donna<t:どんな> soːsa<t:操作> o<t:を> ɕita<t:した> ka<t:か> o<t:を> nokosɯ<t:残す> kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> to<t:と> ‖<t:、> setteː<t:設定> ɡa<t:が> doː<t:どう> kawatta<t:変わった> ka<t:か> o<t:を> nokosɯ<t:残す> koɴɸiɡɯ<t:コンフィグ> desɯ<t:です。> ↘/",
+    "ja /tsɯɡi<t:次> ɲi<t:に> ‖<t:、> mitsɯkeɾɯ<t:見つける> ɕikɯmi<t:仕組み。> ↘/",
+    "ja /ajaɕii<t:怪しい> ɯɡoki<t:動き> o<t:を> mitsɯkeɾɯ<t:見つける> ɡaːdodʲɯːtiː<t:ガードデューティー> to<t:と> ‖<t:、> soɸɯtowea<t:ソフトウェア> no<t:の> dʑakɯteɴ<t:弱点> o<t:を> mitsɯkeɾɯ<t:見つける> iɴsɯpekɯtaː<t:インスペクター> desɯ<t:です。> ↘/",
+    "ja /soɾeɾa<t:それら> no<t:の> kekka<t:結果> o<t:を> atsɯmete<t:集めて> ‖<t:、> doɾe<t:どれ> kaɾa<t:から> taioː<t:対応> sɯɾɯ<t:する> ka<t:か> o<t:を> kimejasɯkɯ<t:決めやすく> sɯɾɯ<t:する> no<t:の> ɡa<t:が> ‖<t:、> sekʲɯɾitihabɯ<t:セキュリティハブ> desɯ<t:です。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> webɯ<t:ウェブ> e<t:へ> no<t:の> koːɡeki<t:攻撃> o<t:を> ɸɯseɡɯ<t:防ぐ> waɸɯ<t:ワフ> to<t:と> ‖<t:、> aŋɡoː<t:暗号> no<t:の> kaɡi<t:鍵> o<t:を> kanɾi<t:管理> sɯɾɯ<t:する> keːemɯesɯ<t:ケーエムエス> ɡa<t:が> aɾimasɯ<t:あります。> ↘/"
+  ],
+  "cloudtrail": [
+    "ja /kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> wa<t:は> ‖<t:、> daɾe<t:誰> ɡa<t:が> ‖<t:、> itsɯ<t:いつ> ‖<t:、> doko<t:どこ> kaɾa<t:から> ‖<t:、> donna<t:どんな> soːsa<t:操作> o<t:を> ɕita<t:した> ka<t:か> o<t:を> kiɾokɯ<t:記録> ɕimasɯ<t:します。> ↘/",
+    "ja /keŋɡeɴ<t:権限> no<t:の> heŋkoː<t:変更> ja<t:や> ‖<t:、> kanɾi<t:管理> ɡameɴ<t:画面> e<t:へ> no<t:の> ɾoɡɯiɴ<t:ログイン> toitta<t:といった> ‖<t:、> kanɾi<t:管理> no<t:の> soːsa<t:操作> ɡa<t:が> taiɕoː<t:対象> desɯ<t:です。> ↘/",
+    "ja /ibento<t:イベント> ɾiɾeki<t:履歴> toiɯ<t:という> ɡameɴ<t:画面> dewa<t:では> ‖<t:、> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> ‖<t:、> tɕokkiɴ<t:直近> kʲɯːdʑɯːɲitɕibɯɴ<t:90日分> o<t:を> mɯɾʲoː<t:無料> de<t:で> miɾaɾemasɯ<t:見られます。> ↘/",
+    "ja /soɾe<t:それ> joɾi<t:より> naɡakɯ<t:長く> nokosɯ<t:残す> ɲiwa<t:には> ‖<t:、> ɕoːseki<t:証跡> ‖<t:、> eːɡo<t:英語> de<t:で> toɾeiɾɯ<t:トレイル> to<t:と> jobɯ<t:呼ぶ> setteː<t:設定> o<t:を> tsɯkɯɾi<t:作り> ‖<t:、> kiɾokɯ<t:記録> o<t:を> esɯsɯɾiː<t:エススリー> no<t:の> sɯtoɾeːdʑi<t:ストレージ> ɲi<t:に> okɯɾimasɯ<t:送ります。> ↘/",
+    "ja /kanɾi<t:管理> no<t:の> soːsa<t:操作> no<t:の> kiɾokɯ<t:記録> wa<t:は> ‖<t:、> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> ‖<t:、> saiɕo<t:最初> no<t:の> çitotsɯ<t:一つ> no<t:の> kopiː<t:コピー> o<t:を> mɯɾʲoː<t:無料> de<t:で> esɯsɯɾiː<t:エススリー> ɲi<t:に> okɯɾemasɯ<t:送れます。> ↘/",
+    "ja /onadʑi<t:同じ> kiɾokɯ<t:記録> o<t:を> saɾaɲi<t:さらに> okɯɾɯ<t:送る> to<t:と> ‖<t:、> sono<t:その> bɯɴ<t:分> ɲiwa<t:には> ɾʲoːkiɴ<t:料金> ɡa<t:が> kakaɾimasɯ<t:かかります。> ↘/",
+    "ja /esɯsɯɾiː<t:エススリー> no<t:の> hodzoɴ<t:保存> ɾʲoːkiɴ<t:料金> mo<t:も> kakaɾimasɯ<t:かかります。> ↘/",
+    "ja /ɕoːseki<t:証跡> wa<t:は> ‖<t:、> sɯbete<t:すべて> no<t:の> jɯːkoːna<t:有効な> ɾiːdʑoɴ<t:リージョン> o<t:を> taiɕoː<t:対象> ɲi<t:に> ɕimasɯ<t:します。> ↘/",
+    "ja /ɾoɡɯɸaiɾɯ<t:ログファイル> no<t:の> keɴɕoː<t:検証> mo<t:も> jɯːkoː<t:有効> ɲi<t:に> ɕite<t:して> ‖<t:、> kiɾokɯ<t:記録> ɡa<t:が> ato<t:あと> kaɾa<t:から> kakikaeɾaɾetaɾi<t:書き換えられたり> ‖<t:、> kesaɾetaɾi<t:消されたり> ɕite<t:して> inai<t:いない> ka<t:か> o<t:を> ‖<t:、> taɕikameɾaɾeɾɯ<t:確かめられる> joː<t:よう> ɲi<t:に> ɕite<t:して> okimasɯ<t:おきます。> ↘/",
+    "ja /esɯsɯɾiː<t:エススリー> ɲi<t:に> oita<t:置いた> ɸaiɾɯ<t:ファイル> no<t:の> jomikaki<t:読み書き> nado<t:など> wa<t:は> ‖<t:、> deːtaibento<t:データイベント> to<t:と> jobimasɯ<t:呼びます。> ↘/",
+    "ja /ibento<t:イベント> ɾiɾeki<t:履歴> no<t:の> ɡameɴ<t:画面> ɲiwa<t:には> demaseɴ<t:出ません。> ↘/",
+    "ja /ɕoːseki<t:証跡> ɲi<t:に> nokosɯ<t:残す> ɲiwa<t:には> ‖<t:、> betsɯ<t:別> ɲi<t:に> setteː<t:設定> ɕi<t:し> ‖<t:、> ɾʲoːkiɴ<t:料金> mo<t:も> kakaɾimasɯ<t:かかります。> ↘/"
+  ],
+  "trail-bucket": [
+    "ja /kiɾokɯ<t:記録> wa<t:は> ‖<t:、> okibaɕo<t:置き場所> mo<t:も> mamoɾimasɯ<t:守ります。> ↘/",
+    "ja /esɯsɯɾiː<t:エススリー> de<t:で> ɸaiɾɯ<t:ファイル> o<t:を> iɾete<t:入れて> okɯ<t:おく> baɕo<t:場所> o<t:を> ‖<t:、> baketto<t:バケット> to<t:と> jobimasɯ<t:呼びます。> ↘/",
+    "ja /ɕiɲɲɯː<t:侵入> ɕita<t:した> çito<t:人> ɡa<t:が> ‖<t:、> dʑibɯɴ<t:自分> no<t:の> aɕiato<t:足あと> o<t:を> kesɯ<t:消す> tame<t:ため> ɲi<t:に> ‖<t:、> kiɾokɯ<t:記録> o<t:を> tometaɾi<t:止めたり> ‖<t:、> keɕitaɾi<t:消したり> sɯɾɯ<t:する> koto<t:こと> ɡa<t:が> aɾɯ<t:ある> kaɾa<t:から> desɯ<t:です。> ↘/",
+    "ja /ɯe<t:上> no<t:の> abɯnai<t:危ない> ɾeː<t:例> wa<t:は> ‖<t:、> toːkʲoː<t:東京> ɾiːdʑoɴ<t:リージョン> dake<t:だけ> o<t:を> kiɾokɯ<t:記録> ɕi<t:し> ‖<t:、> baketto<t:バケット> wa<t:は> ‖<t:、> kaihatsɯɕa<t:開発者> no<t:の> daɾe<t:誰> demo<t:でも> keseɾɯ<t:消せる> dʑoːtai<t:状態> desɯ<t:です。> ↘/",
+    "ja /ɕita<t:下> no<t:の> joːɲi<t:ように> ‖<t:、> sɯbete<t:すべて> no<t:の> ɾiːdʑoɴ<t:リージョン> o<t:を> kiɾokɯ<t:記録> ɕi<t:し> ‖<t:、> kiɾokɯ<t:記録> seɴjoː<t:専用> no<t:の> baketto<t:バケット> wa<t:は> koːkai<t:公開> sedzɯ<t:せず> ‖<t:、> keseɾɯ<t:消せる> çito<t:人> o<t:を> ɕiboɾimasɯ<t:絞ります。> ↘/",
+    "ja /ɸɯkɯsɯː<t:複数> no<t:の> akaɯnto<t:アカウント> o<t:を> tsɯkaɯ<t:使う> soɕiki<t:組織> dewa<t:では> ‖<t:、> kiɾokɯ<t:記録> o<t:を> hokaɴ<t:保管> sɯɾɯ<t:する> akaɯnto<t:アカウント> o<t:を> wake<t:分け> ‖<t:、> soko<t:そこ> ɲi<t:に> atsɯmemasɯ<t:集めます。> ↘/",
+    "ja /koː<t:こう> sɯɾɯ<t:する> to<t:と> ‖<t:、> apɯɾi<t:アプリ> o<t:を> ɯɡokaɕite<t:動かして> iɾɯ<t:いる> akaɯnto<t:アカウント> ɡa<t:が> nottoɾaɾete<t:乗っ取られて> mo<t:も> ‖<t:、> kiɾokɯ<t:記録> o<t:を> kesaɾeɲikɯkɯ<t:消されにくく> naɾimasɯ<t:なります。> ↘/",
+    "ja /ɕoːseki<t:証跡> ɡa<t:が> tomeɾaɾetaɾi<t:止められたり> ‖<t:、> setteː<t:設定> ɡa<t:が> kaeɾaɾetaɾi<t:変えられたり> ɕitaɾa<t:したら> ‖<t:、> kidzɯkeɾɯ<t:気づける> joː<t:よう> ɲi<t:に> mo<t:も> ɕite<t:して> okimasɯ<t:おきます。> ↘/"
+  ],
+  "config": [
+    "ja /koɴɸiɡɯ<t:コンフィグ> wa<t:は> ‖<t:、> saːbaː<t:サーバー> ja<t:や> sɯtoɾeːdʑi<t:ストレージ> ‖<t:、> nettowaːkɯ<t:ネットワーク> nado<t:など> no<t:の> setteː<t:設定> to<t:と> ‖<t:、> sono<t:その> heŋkoː<t:変更> no<t:の> ɾiɾeki<t:履歴> o<t:を> nokoɕimasɯ<t:残します。> ↘/",
+    "ja /kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> o<t:を> miɾeba<t:見れば> ‖<t:、> daɾe<t:誰> ɡa<t:が> donna<t:どんな> soːsa<t:操作> o<t:を> ɕita<t:した> ka<t:か> ɡa<t:が> wakaɾimasɯ<t:分かります。> ↘/",
+    "ja /koɴɸiɡɯ<t:コンフィグ> o<t:を> miɾeba<t:見れば> ‖<t:、> setteː<t:設定> ɡa<t:が> doː<t:どう> kawatta<t:変わった> ka<t:か> ɡa<t:が> wakaɾimasɯ<t:分かります。> ↘/",
+    "ja /ɾɯːɾɯ<t:ルール> o<t:を> kimete<t:決めて> okɯ<t:おく> to<t:と> ‖<t:、> sɯtoɾeːdʑi<t:ストレージ> ɡa<t:が> koːkai<t:公開> saɾete<t:されて> iɾɯ<t:いる> toitta<t:といった> ‖<t:、> kimeta<t:決めた> setteː<t:設定> kaɾa<t:から> hadzɯɾeta<t:外れた> mono<t:もの> o<t:を> mitsɯkeɾaɾemasɯ<t:見つけられます。> ↘/",
+    "ja /dʑibɯntatɕi<t:自分たち> de<t:で> ɾiɾeki<t:履歴> o<t:を> nokosɯ<t:残す> ɲiwa<t:には> ‖<t:、> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> ‖<t:、> naɲi<t:何> o<t:を> ‖<t:、> dono<t:どの> kɯɾai<t:くらい> no<t:の> çindo<t:頻度> de<t:で> kiɾokɯ<t:記録> sɯɾɯ<t:する> ka<t:か> o<t:を> setteː<t:設定> ɕimasɯ<t:します。> ↘/",
+    "ja /setteː<t:設定> no<t:の> kiɾokɯ<t:記録> no<t:の> keɴsɯː<t:件数> ja<t:や> ‖<t:、> ɾɯːɾɯ<t:ルール> no<t:の> çoːka<t:評価> no<t:の> kaisɯː<t:回数> nado<t:など> ɲi<t:に> oːdʑite<t:応じて> ‖<t:、> ɾʲoːkiɴ<t:料金> ɡa<t:が> kakaɾimasɯ<t:かかります。> ↘/"
+  ],
+  "guardduty": [
+    "ja /ɡaːdodʲɯːtiː<t:ガードデューティー> wa<t:は> ‖<t:、> soːsa<t:操作> no<t:の> kiɾokɯ<t:記録> ‖<t:、> tsɯːɕiɴ<t:通信> no<t:の> kiɾokɯ<t:記録> ‖<t:、> namae<t:名前> no<t:の> toiawase<t:問い合わせ> no<t:の> kiɾokɯ<t:記録> nado<t:など> kaɾa<t:から> ‖<t:、> ajaɕii<t:怪しい> ɯɡoki<t:動き> o<t:を> mitsɯkemasɯ<t:見つけます。> ↘/",
+    "ja /tatoeba<t:たとえば> ‖<t:、> ɸɯdaɴ<t:ふだん> to<t:と> tɕiɡaɯ<t:違う> baɕo<t:場所> kaɾa<t:から> no<t:の> soːsa<t:操作> ja<t:や> ‖<t:、> aŋɡoːɕisaɴ<t:暗号資産> no<t:の> saikɯtsɯ<t:採掘> ɲi<t:に> kaŋkeː<t:関係> sɯɾɯ<t:する> tsɯːɕiɴ<t:通信> desɯ<t:です。> ↘/",
+    "ja /sono<t:その> tame<t:ため> no<t:の> kiɾokɯ<t:記録> o<t:を> ‖<t:、> dʑibɯɴ<t:自分> de<t:で> betsɯ<t:別> ɲi<t:に> joːi<t:用意> sɯɾɯ<t:する> çitsɯjoː<t:必要> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /kihoɴ<t:基本> no<t:の> keɴɕɯtsɯ<t:検出> kinoː<t:機能> wa<t:は> ‖<t:、> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> ‖<t:、> hadʑimete<t:初めて> jɯːkoː<t:有効> ɲi<t:に> ɕita<t:した> toki<t:とき> kaɾa<t:から> saɲdʑɯːɲitɕikaɴ<t:30日間> ‖<t:、> mɯɾʲoː<t:無料> de<t:で> tamesemasɯ<t:試せます。> ↘/",
+    "ja /sono<t:その> aida<t:間> ɲi<t:に> ‖<t:、> dono<t:どの> kɯɾai<t:くらい> no<t:の> ɾʲoːkiɴ<t:料金> ɲi<t:に> naɾisoː<t:なりそう> ka<t:か> mo<t:も> taɕikameɾaɾemasɯ<t:確かめられます。> ↘/",
+    "ja /eːdabɯɾʲɯːesɯ<t:エーダブリューエス> wa<t:は> ‖<t:、> sɯbete<t:すべて> no<t:の> ɾiːdʑoɴ<t:リージョン> de<t:で> jɯːkoː<t:有効> ɲi<t:に> sɯɾɯ<t:する> joː<t:よう> sɯsɯmete<t:勧めて> imasɯ<t:います。> ↘/",
+    "ja /mitsɯkatta<t:見つかった> mono<t:もの> ɲiwa<t:には> ‖<t:、> ɕiŋkokɯsa<t:深刻さ> o<t:を> aɾawasɯ<t:表す> ‖<t:、> ɕiŋkokɯdo<t:深刻度> ɡa<t:が> tsɯkimasɯ<t:付きます。> ↘/",
+    "ja /ɕiŋkokɯdo<t:深刻度> no<t:の> takai<t:高い> mono<t:もの> kaɾa<t:から> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /tantoːɕa<t:担当者> ɲi<t:に> meːɾɯ<t:メール> nado<t:など> de<t:で> ɕiɾaseɾɯ<t:知らせる> ɲiwa<t:には> ‖<t:、> ibentobɯɾiddʑi<t:イベントブリッジ> to<t:と> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> nado<t:など> o<t:を> tsɯkatte<t:使って> ‖<t:、> tsɯːtɕi<t:通知> o<t:を> setteː<t:設定> ɕimasɯ<t:します。> ↘/",
+    "ja /dʑissai<t:実際> ɲi<t:に> todokɯ<t:届く> koto<t:こと> mo<t:も> taɕikamete<t:確かめて> okimaɕoː<t:おきましょう。> ↘/"
+  ],
+  "inspector": [
+    "ja /iɴsɯpekɯtaː<t:インスペクター> wa<t:は> ‖<t:、> iːɕiːtsɯː<t:イーシーツー> no<t:の> saːbaː<t:サーバー> ‖<t:、> iːɕiːaːɾɯ<t:イーシーアール> ɲi<t:に> oita<t:置いた> kontena<t:コンテナ> no<t:の> imeːdʑi<t:イメージ> ‖<t:、> ɾamɯda<t:ラムダ> no<t:の> kaɴsɯː<t:関数> nado<t:など> o<t:を> keɴsa<t:検査> ɕimasɯ<t:します。> ↘/",
+    "ja /sɯdeɲi<t:すでに> ɕiɾaɾete<t:知られて> iɾɯ<t:いる> soɸɯtowea<t:ソフトウェア> no<t:の> dʑakɯteɴ<t:弱点> ‖<t:、> dzeːdʑakɯseː<t:脆弱性> o<t:を> mitsɯkemasɯ<t:見つけます。> ↘/",
+    "ja /iːɕiːtsɯː<t:イーシーツー> dewa<t:では> ‖<t:、> intaːnetto<t:インターネット> nado<t:など> kaɾa<t:から> ‖<t:、> doko<t:どこ> made<t:まで> tsɯːɕiɴ<t:通信> ɡa<t:が> todokɯ<t:届く> ka<t:か> mo<t:も> ɕiɾabemasɯ<t:調べます。> ↘/",
+    "ja /keːdzokɯtekina<t:継続的な> keɴsa<t:検査> no<t:の> taiɕoː<t:対象> ɲi<t:に> natte<t:なって> iɾɯ<t:いる> mono<t:もの> wa<t:は> ‖<t:、> soɸɯtowea<t:ソフトウェア> ɡa<t:が> kawatta<t:変わった> toki<t:とき> ja<t:や> ‖<t:、> kaŋkeː<t:関係> sɯɾɯ<t:する> ataɾaɕii<t:新しい> dzeːdʑakɯseː<t:脆弱性> ɡa<t:が> koːçoː<t:公表> saɾeta<t:された> toki<t:とき> ɲi<t:に> ‖<t:、> keɴsa<t:検査> ɕinaoɕimasɯ<t:し直します。> ↘/",
+    "ja /tada<t:ただ> ‖<t:、> mitsɯketa<t:見つけた> dake<t:だけ> dewa<t:では> naoɾimaseɴ<t:直りません。> ↘/",
+    "ja /mitsɯkatta<t:見つかった> dʑakɯteɴ<t:弱点> wa<t:は> ‖<t:、> daɾe<t:誰> ɡa<t:が> ‖<t:、> itsɯ<t:いつ> madeɲi<t:までに> naosɯ<t:直す> ka<t:か> o<t:を> kimete<t:決めて> ‖<t:、> taioː<t:対応> ɕimasɯ<t:します。> ↘/"
+  ],
+  "security-hub": [
+    "ja /ɕikɯmi<t:仕組み> o<t:を> ɸɯjasɯ<t:増やす> to<t:と> ‖<t:、> mitsɯkatta<t:見つかった> mono<t:もの> no<t:の> ɕiɾase<t:知らせ> ɡa<t:が> ‖<t:、> atɕikotɕi<t:あちこち> ɲi<t:に> detekimasɯ<t:出てきます。> ↘/",
+    "ja /sekʲɯɾitihabɯ<t:セキュリティハブ> wa<t:は> ‖<t:、> ɡaːdodʲɯːtiː<t:ガードデューティー> ja<t:や> iɴsɯpekɯtaː<t:インスペクター> nado<t:など> no<t:の> kekka<t:結果> o<t:を> ikkaɕo<t:一か所> ɲi<t:に> atsɯme<t:集め> ‖<t:、> kaŋkeː<t:関係> no<t:の> aɾɯ<t:ある> mono<t:もの> o<t:を> mɯsɯbitsɯkete<t:結び付けて> ‖<t:、> doko<t:どこ> ɡa<t:が> abɯnai<t:危ない> ka<t:か> o<t:を> ɕimeɕimasɯ<t:示します。> ↘/",
+    "ja /ɲiseɲɲidʑɯːɡoneɴ<t:2025年> dʑɯːɲiɡatsɯ<t:12月> ɲi<t:に> ‖<t:、> ataɾaɕii<t:新しい> sekʲɯɾitihabɯ<t:セキュリティハブ> no<t:の> ippaɴ<t:一般> teːkʲoː<t:提供> ɡa<t:が> hadʑimaɾimaɕita<t:始まりました。> ↘/",
+    "ja /soɾe<t:それ> made<t:まで> no<t:の> saːbisɯ<t:サービス> wa<t:は> ‖<t:、> sekʲɯɾitihabɯ<t:セキュリティハブ> ‖<t:、> ɕiːesɯpiːemɯ<t:シーエスピーエム> toiɯ<t:という> namae<t:名前> de<t:で> ‖<t:、> setteː<t:設定> o<t:を> kidʑɯɴ<t:基準> to<t:と> teɾaɕiawasete<t:照らし合わせて> teŋkeɴ<t:点検> sɯɾɯ<t:する> kinoː<t:機能> nado<t:など> o<t:を> ɯkemotte<t:受け持って> imasɯ<t:います。> ↘/",
+    "ja /eːdabɯɾʲɯːesɯ<t:エーダブリューエス> wa<t:は> ‖<t:、> ɾʲoːhoː<t:両方> o<t:を> tsɯkaɯ<t:使う> joː<t:よう> sɯsɯmete<t:勧めて> imasɯ<t:います。> ↘/",
+    "ja /ɾʲoːhoː<t:両方> o<t:を> jɯːkoː<t:有効> ɲi<t:に> sɯɾɯ<t:する> to<t:と> ‖<t:、> teŋkeɴ<t:点検> ɲi<t:に> çitsɯjoːna<t:必要な> koɴɸiɡɯ<t:コンフィグ> no<t:の> kiɾokɯ<t:記録> wa<t:は> ‖<t:、> dʑidoː<t:自動> de<t:で> hadʑimaɾimasɯ<t:始まります。> ↘/"
+  ],
+  "waf-kms": [
+    "ja /waɸɯ<t:ワフ> wa<t:は> ‖<t:、> webɯapɯɾi<t:ウェブアプリ> ɲi<t:に> todokɯ<t:届く> mae<t:前> ɲi<t:に> ‖<t:、> akɯsesɯ<t:アクセス> no<t:の> nakami<t:中身> o<t:を> ɕiɾabeɾɯ<t:調べる> ɕikɯmi<t:仕組み> desɯ<t:です。> ↘/",
+    "ja /kɯɾaɯdoɸɯɾonto<t:クラウドフロント> ja<t:や> ‖<t:、> apɯɾikeːɕoɴ<t:アプリケーション> ɾoːdobaɾaɴsaː<t:ロードバランサー> ɲi<t:に> setteː<t:設定> ɕimasɯ<t:します。> ↘/",
+    "ja /jokɯ<t:よく> aɾɯ<t:ある> koːɡeki<t:攻撃> o<t:を> mitsɯkeɾɯ<t:見つける> tame<t:ため> ɲi<t:に> ‖<t:、> aɾakadʑime<t:あらかじめ> joːi<t:用意> saɾeta<t:された> ‖<t:、> maneːdʑidoɾɯːɾɯ<t:マネージドルール> ɡa<t:が> tsɯkaemasɯ<t:使えます。> ↘/",
+    "ja /mata<t:また> ‖<t:、> ɾeːtobeːsɯ<t:レートベース> no<t:の> ɾɯːɾɯ<t:ルール> o<t:を> tsɯkaɯ<t:使う> to<t:と> ‖<t:、> tatoeba<t:たとえば> ‖<t:、> onadʑi<t:同じ> aipiːadoɾesɯ<t:アイピーアドレス> kaɾa<t:から> midʑikai<t:短い> dʑikaɴ<t:時間> ɲi<t:に> taiɾʲoː<t:大量> ɲi<t:に> kɯɾɯ<t:来る> akɯsesɯ<t:アクセス> o<t:を> seːɡeɴ<t:制限> dekimasɯ<t:できます。> ↘/",
+    "ja /tada<t:ただ> ‖<t:、> waɸɯ<t:ワフ> o<t:を> tsɯkatte<t:使って> ite<t:いて> mo<t:も> ‖<t:、> apɯɾi<t:アプリ> no<t:の> dzeːdʑakɯseː<t:脆弱性> wa<t:は> naosɯ<t:直す> çitsɯjoː<t:必要> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /keːemɯesɯ<t:ケーエムエス> wa<t:は> ‖<t:、> deːta<t:データ> o<t:を> aŋɡoːka<t:暗号化> sɯɾɯ<t:する> tame<t:ため> no<t:の> kaɡi<t:鍵> o<t:を> tsɯkɯtte<t:作って> kanɾi<t:管理> sɯɾɯ<t:する> ɕikɯmi<t:仕組み> desɯ<t:です。> ↘/",
+    "ja /kaɡi<t:鍵> o<t:を> tsɯkaeɾɯ<t:使える> çito<t:人> wa<t:は> ‖<t:、> kiːpoɾiɕiː<t:キーポリシー> nado<t:など> de<t:で> ɕiboɾimasɯ<t:絞ります。> ↘/",
+    "ja /kaɡi<t:鍵> o<t:を> tsɯkatta<t:使った> soːsa<t:操作> wa<t:は> ‖<t:、> kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> ɲi<t:に> kiɾokɯ<t:記録> saɾemasɯ<t:されます。> ↘/",
+    "ja /dʑibɯntatɕi<t:自分たち> de<t:で> kanɾi<t:管理> sɯɾɯ<t:する> kaɡi<t:鍵> o<t:を> sakɯdʑo<t:削除> sɯɾɯ<t:する> to<t:と> ‖<t:、> sono<t:その> kaɡi<t:鍵> ɡa<t:が> çitsɯjoːna<t:必要な> deːta<t:データ> o<t:を> ‖<t:、> ɲido<t:二度> to<t:と> moto<t:元> ɲi<t:に> modosenakɯ<t:戻せなく> naɾimasɯ<t:なります。> ↘/",
+    "ja /sakɯdʑo<t:削除> o<t:を> jojakɯ<t:予約> sɯɾɯ<t:する> toki<t:とき> wa<t:は> ‖<t:、> nanoka<t:7日> kaɾa<t:から> saɲdʑɯːɲitɕi<t:30日> no<t:の> matɕidʑikaɴ<t:待ち時間> o<t:を> ɕiteː<t:指定> ɕimasɯ<t:します。> ↘/",
+    "ja /iɾanakɯ<t:要らなく> natta<t:なった> joːɲi<t:ように> miete<t:見えて> mo<t:も> ‖<t:、> madzɯ<t:まず> ‖<t:、> tsɯkatte<t:使って> iɾɯ<t:いる> saːbisɯ<t:サービス> ja<t:や> ‖<t:、> ɸɯɾɯi<t:古い> bakkɯappɯ<t:バックアップ> o<t:を> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /sono<t:その> ɯe<t:うえ> de<t:で> ‖<t:、> ittaɴ<t:いったん> mɯkoː<t:無効> ɲi<t:に> ɕite<t:して> ‖<t:、> eːkʲoː<t:影響> ɡa<t:が> nai<t:ない> ka<t:か> o<t:を> mimasɯ<t:見ます。> ↘/"
+  ],
+  "first-steps": [
+    "ja /tɕiːsana<t:小さな> tɕiːmɯ<t:チーム> de<t:で> hadʑimeɾɯ<t:始める> dʑɯmbaɴ<t:順番> no<t:の> ɾeː<t:例> desɯ<t:です。> ↘/",
+    "ja /madzɯ<t:まず> ‖<t:、> eːdabɯɾʲɯːesɯ<t:エーダブリューエス> no<t:の> akaɯnto<t:アカウント> de<t:で> ‖<t:、> mottomo<t:最も> tsɯjoi<t:強い> keŋɡeɴ<t:権限> o<t:を> motsɯ<t:持つ> ‖<t:、> ɾɯːtojɯːdzaː<t:ルートユーザー> o<t:を> mamoɾimasɯ<t:守ります。> ↘/",
+    "ja /tajoːsoɲiɴɕoː<t:多要素認証> wa<t:は> çissɯ<t:必須> desɯ<t:です。> ↘/",
+    "ja /ɸɯdaɴ<t:普段> no<t:の> saɡʲoː<t:作業> ɲiwa<t:には> tsɯkawadzɯ<t:使わず> ‖<t:、> akɯsesɯkiː<t:アクセスキー> mo<t:も> tsɯkɯɾimaseɴ<t:作りません。> ↘/",
+    "ja /tsɯɡi<t:次> ɲi<t:に> ‖<t:、> ɕiɾase<t:知らせ> o<t:を> ɯketoɾɯ<t:受け取る> tantoːɕa<t:担当者> to<t:と> ɾenɾakɯsaki<t:連絡先> o<t:を> kime<t:決め> ‖<t:、> omowanɯ<t:思わぬ> seːkʲɯː<t:請求> ɲi<t:に> kidzɯkeɾɯ<t:気づける> joː<t:よう> ‖<t:、> josaɴ<t:予算> no<t:の> tsɯːtɕi<t:通知> o<t:を> setteː<t:設定> ɕimasɯ<t:します。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> sɯbete<t:すべて> no<t:の> jɯːkoːna<t:有効な> ɾiːdʑoɴ<t:リージョン> o<t:を> taiɕoː<t:対象> ɲi<t:に> ɕita<t:した> ɕoːseki<t:証跡> o<t:を> tsɯkɯɾi<t:作り> ‖<t:、> kiɾokɯ<t:記録> o<t:を> esɯsɯɾiː<t:エススリー> ɲi<t:に> nokoɕimasɯ<t:残します。> ↘/",
+    "ja /ɡaːdodʲɯːtiː<t:ガードデューティー> mo<t:も> ‖<t:、> tsɯkaeɾɯ<t:使える> sɯbete<t:すべて> no<t:の> ɾiːdʑoɴ<t:リージョン> de<t:で> jɯːkoː<t:有効> ɲi<t:に> ɕi<t:し> ‖<t:、> tsɯːtɕi<t:通知> ɡa<t:が> todokɯ<t:届く> koto<t:こと> o<t:を> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /tsɯdzɯite<t:続いて> ‖<t:、> sekʲɯɾitihabɯ<t:セキュリティハブ> to<t:と> ɕiːesɯpiːemɯ<t:シーエスピーエム> de<t:で> setteː<t:設定> o<t:を> teŋkeɴ<t:点検> ɕi<t:し> ‖<t:、> iɴsɯpekɯtaː<t:インスペクター> de<t:で> dʑakɯteɴ<t:弱点> o<t:を> saɡaɕimasɯ<t:探します。> ↘/",
+    "ja /koːkai<t:公開> sɯɾɯ<t:する> webɯapɯɾi<t:ウェブアプリ> ja<t:や> ‖<t:、> mamoɾitai<t:守りたい> deːta<t:データ> ɲi<t:に> awasete<t:合わせて> ‖<t:、> waɸɯ<t:ワフ> ja<t:や> keːemɯesɯ<t:ケーエムエス> o<t:を> tsɯkaimasɯ<t:使います。> ↘/",
+    "ja /eːdabɯɾʲɯːesɯ<t:エーダブリューエス> ɡa<t:が> koːkai<t:公開> ɕite<t:して> iɾɯ<t:いる> ‖<t:、> sɯtaːtoappɯ<t:スタートアップ> mɯke<t:向け> no<t:の> sekʲɯɾiti<t:セキュリティ> no<t:の> kidʑɯɴ<t:基準> mo<t:も> ‖<t:、> saŋkoː<t:参考> ɲi<t:に> naɾimasɯ<t:なります。> ↘/"
+  ],
+  "alert-chat": [
+    "ja /dojoːbi<t:土曜日> no<t:の> joɾɯ<t:夜> ‖<t:、> aɾakadʑime<t:あらかじめ> setteː<t:設定> ɕite<t:して> oita<t:おいた> tsɯːtɕi<t:通知> ɡa<t:が> ‖<t:、> tantoːɕa<t:担当者> ɲi<t:に> todokimaɕita<t:届きました。> ↘/",
+    "ja /ɡaːdodʲɯːtiː<t:ガードデューティー> ɡa<t:が> ‖<t:、> tsɯkatte<t:使って> inai<t:いない> kaiɡai<t:海外> no<t:の> ɾiːdʑoɴ<t:リージョン> de<t:で> ‖<t:、> aŋɡoːɕisaɴ<t:暗号資産> ɲi<t:に> kaŋkeː<t:関係> sɯɾɯ<t:する> tsɯːɕiɴ<t:通信> o<t:を> mitsɯkemaɕita<t:見つけました。> ↘/",
+    "ja /ɕiŋkokɯdo<t:深刻度> no<t:の> takai<t:高い> keɴɕɯtsɯ<t:検出> desɯ<t:です。> ↘/",
+    "ja /ɕiɾabete<t:調べて> miɾɯ<t:みる> to<t:と> ‖<t:、> oboe<t:覚え> no<t:の> nai<t:ない> saːbaː<t:サーバー> ɡa<t:が> nandai<t:何台> mo<t:も> ɯɡoite<t:動いて> imasɯ<t:います。> ↘/",
+    "ja /nɯsɯmaɾeta<t:盗まれた> ɲiɴɕoː<t:認証> dʑoːhoː<t:情報> de<t:で> saːbaː<t:サーバー> ɡa<t:が> tsɯkɯɾaɾe<t:作られ> ‖<t:、> aŋɡoːɕisaɴ<t:暗号資産> no<t:の> saikɯtsɯ<t:採掘> ɲi<t:に> tsɯkawaɾete<t:使われて> iɾɯ<t:いる> no<t:の> kamo<t:かも> ɕiɾemaseɴ<t:しれません。> ↘/",
+    "ja /daɾeka<t:誰か> no<t:の> tesɯto<t:テスト> kamo<t:かも> ɕiɾenai<t:しれない> ‖<t:、> to<t:と> ɕɯːake<t:週明け> made<t:まで> matsɯ<t:待つ> to<t:と> ‖<t:、> sono<t:その> aida<t:間> ɲi<t:に> ‖<t:、> çiɡai<t:被害> mo<t:も> seːkʲɯː<t:請求> mo<t:も> ɸɯete<t:増えて> ikimasɯ<t:いきます。> ↘/",
+    "ja /sɯɡɯ<t:すぐ> ɲi<t:に> sekiɲiɴɕa<t:責任者> ɲi<t:に> ɕiɾase<t:知らせ> ‖<t:、> kiɾokɯ<t:記録> o<t:を> nokoɕimasɯ<t:残します。> ↘/",
+    "ja /kɯɾaɯdotoɾeiɾɯ<t:クラウドトレイル> de<t:で> ‖<t:、> dono<t:どの> ɲiɴɕoː<t:認証> dʑoːhoː<t:情報> ɡa<t:が> tsɯkawaɾeta<t:使われた> ka<t:か> o<t:を> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /kaiɕa<t:会社> no<t:の> tedʑɯɴ<t:手順> ɲi<t:に> sotte<t:沿って> ‖<t:、> tantoːɕa<t:担当者> to<t:と> iɕɕo<t:一緒> ɲi<t:に> ‖<t:、> sono<t:その> ɲiɴɕoː<t:認証> dʑoːhoː<t:情報> no<t:の> akɯjoː<t:悪用> o<t:を> tome<t:止め> ‖<t:、> ɸɯseː<t:不正> ɲi<t:に> tsɯkɯɾaɾeta<t:作られた> saːbaː<t:サーバー> ɲi<t:に> mo<t:も> taiɕo<t:対処> ɕimasɯ<t:します。> ↘/"
+  ],
+  "summary": [
+    "ja /matome<t:まとめ> desɯ<t:です。> ↘/",
+    "ja /eːdabɯɾʲɯːesɯ<t:エーダブリューエス> ɲiwa<t:には> ‖<t:、> mamoɾɯ<t:守る> tame<t:ため> no<t:の> ɕikɯmi<t:仕組み> ɡa<t:が> joːi<t:用意> saɾete<t:されて> imasɯ<t:います> ɡa<t:が> ‖<t:、> oːkɯ<t:多く> wa<t:は> dʑibɯɴ<t:自分> de<t:で> ‖<t:、> ɾiːdʑoɴ<t:リージョン> ɡoto<t:ごと> ɲi<t:に> jɯːkoː<t:有効> ɲi<t:に> ɕimasɯ<t:します。> ↘/",
+    "ja /madzɯ<t:まず> ‖<t:、> ɾɯːtojɯːdzaː<t:ルートユーザー> o<t:を> mamoɾi<t:守り> ‖<t:、> ɕiɾase<t:知らせ> o<t:を> ɯketoɾɯ<t:受け取る> çito<t:人> o<t:を> kimemasɯ<t:決めます。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> sɯbete<t:すべて> no<t:の> jɯːkoːna<t:有効な> ɾiːdʑoɴ<t:リージョン> no<t:の> soːsa<t:操作> o<t:を> kiɾokɯ<t:記録> ɕi<t:し> ‖<t:、> kiɾokɯ<t:記録> no<t:の> okibaɕo<t:置き場所> mo<t:も> mamoɾimasɯ<t:守ります。> ↘/",
+    "ja /ɡaːdodʲɯːtiː<t:ガードデューティー> de<t:で> ajaɕii<t:怪しい> ɯɡoki<t:動き> o<t:を> ‖<t:、> iɴsɯpekɯtaː<t:インスペクター> de<t:で> dʑakɯteɴ<t:弱点> o<t:を> mitsɯke<t:見つけ> ‖<t:、> sekʲɯɾitihabɯ<t:セキュリティハブ> de<t:で> ‖<t:、> doɾe<t:どれ> kaɾa<t:から> taioː<t:対応> sɯɾɯ<t:する> ka<t:か> o<t:を> kimemasɯ<t:決めます。> ↘/",
+    "ja /ɾʲoːkiɴ<t:料金> wa<t:は> ‖<t:、> jɯːkoː<t:有効> ɲi<t:に> sɯɾɯ<t:する> mae<t:前> ɲi<t:に> koːɕiki<t:公式> no<t:の> ɕiɾʲoː<t:資料> de<t:で> taɕikamemasɯ<t:確かめます。> ↘/",
+    "ja /kono<t:この> ato<t:あと> ‖<t:、> kakɯɲiɴ<t:確認> tesɯto<t:テスト> ɲi<t:に> sɯsɯnde<t:進んで> kɯdasai<t:ください。> ↘/"
+  ]
+}
