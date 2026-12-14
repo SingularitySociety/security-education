@@ -43,9 +43,9 @@ export const englishSmishingCourse: Course = {
       id: "example",
       kind: "sms",
       sms: {
-        sender: "+1 (555) 010-0187",
-        text: "SwiftShip Delivery: We tried to deliver your package, but no one was home. Please schedule a new delivery at the link below.",
-        linkUrl: "https://swiftship-redelivery.example/r?id=8812",
+        sender: "(202) 555-0187",
+        text: "Example Courier: We tried to deliver your package, but no one was home. Please schedule a new delivery at the link below.",
+        linkUrl: "https://example-courier-redelivery.example/r?id=8812",
       },
       redFlags: [
         { target: "sender", label: "Sent from a number you don't know" },
@@ -53,20 +53,18 @@ export const englishSmishingCourse: Course = {
         { target: "link", label: "A link that is not the official domain" },
       ],
       narration:
-        "A very common example is a fake missed delivery notice. First, it comes from a number you don't know. Scammers can fake the number or the sender name, so you can't judge by the number alone. Next, it is about a package you don't remember ordering. Last, look at the domain in the link. The domain is the part of a web address that shows who owns the site. It is like the name on a mailbox. In this example, it is not the delivery company's official domain. If you open the link, you see a site that looks real. It asks for your username, your password, or your card number.",
+        "Now let's look at a different fake text, a missed delivery notice. This kind is very common. First, it comes from a number you don't know. Scammers can fake the number or the sender name, so you can't judge by the number alone. Next, it is about a package you don't remember ordering. But even if you are expecting one, like Jessica, the text can still be fake. Last, look at the link's web address. The main part of it is called the domain. Here, the address is under a domain that is not the delivery company's known one. Compare it with the address you already know, from the official app or your bookmark. If you open the link, you see a site that looks real. It asks for your username, your password, or your card number.",
     },
     {
       id: "pretexts",
       kind: "points",
       heading: "Common excuses scammers use",
       points: [
-        "A missed delivery or a package on hold",
-        "An unpaid toll or an overdue bill",
+        "A missed delivery, an unpaid toll, or an overdue bill",
         "A fraud alert from your bank or card",
         "A prize, a gift card, or expiring reward points",
         'A "wrong number" text that starts a chat',
-        '"Send me the code we just texted you"',
-        '"Please install this app"',
+        "A request for a texted code, or to install an app",
       ],
       narration:
         "Scammers use many excuses. A missed delivery. An unpaid toll or bill. A fraud alert from your bank. A prize, a gift card, or reward points about to expire. Some start with a wrong number text to get you chatting. Some ask for a code that was texted to you. And some try to get you to install an app, so they can misuse your phone and your information.",
@@ -103,7 +101,6 @@ export const englishSmishingCourse: Course = {
       heading: "Habits that protect you",
       points: [
         "Don't tap links in texts. Use the official app or a bookmark",
-        "Expecting a package? Check the tracking number yourself",
         "Get apps only from the official app store or your company",
         "Forward scam texts to 7726 (SPAM) or tap Report Junk",
         "Entered info? Change passwords. Call your bank and carrier",
@@ -117,23 +114,23 @@ export const englishSmishingCourse: Course = {
       kind: "flow",
       heading: "If you installed a fake app",
       steps: [
-        { label: "Stop", detail: "Turn on airplane mode and turn off Wi-Fi", tone: "danger" },
+        { label: "Stop", detail: "Airplane mode on, and make sure Wi-Fi is off", tone: "danger" },
         {
           label: "Call",
           detail: "Use another phone to call your carrier, or your IT team",
           tone: "safe",
         },
-        { label: "Save", detail: "Take screenshots of the text, the app, and the time", tone: "safe" },
+        { label: "Save", detail: "Photograph the screen with another device, or write it down", tone: "safe" },
         { label: "Change", detail: "Ask before deleting or resetting. New passwords elsewhere", tone: "safe" },
       ],
       narration:
-        "Tricks that get you to install a fake app mostly target Android phones. But on an iPhone too, you can still type your details into a fake page. If you did install an app, take these steps in order. First, stop. Turn on airplane mode, and turn off Wi-Fi too. Airplane mode cuts off all of your phone's connections at once. This stops your phone from sending scam texts to other people. Next, call. For a personal phone, use another phone, like a family member's, and call your phone company. Ask if there are charges or sent texts you didn't make. If you typed in your card number, call your bank too. Use the number on the back of your card. For a work phone, don't try to fix it yourself. Tell your company's help desk right away. Third, save. Resetting the phone may erase the text and other clues. So first, take screenshots of the text, the app name, and the date and time. Last, change. Ask your phone company whether to delete the app or fully reset the phone, which is safer. Then use a different, safe device to change your passwords to long, strong ones. If you lost money, report it at ReportFraud.ftc.gov. If you gave away personal details like your Social Security number, go to identity theft dot gov for a recovery plan. You will learn more in the lesson on protecting your phone's apps and payments.",
+        "Tricks that get you to install a fake app mostly target Android phones. But on an iPhone too, you can still type your details into a fake page. If you did install an app, take these steps in order. First, stop. Turn on airplane mode, and make sure Wi-Fi is off too. Your phone may keep Wi-Fi on in airplane mode, because it remembers your settings. This stops your phone from sending scam texts to other people. Next, call. For a personal phone, use another phone, like a family member's, and call your phone company. Ask if there are charges or sent texts you didn't make. If you typed in your card number, call your bank too. Use the number on the back of your card. For a work phone, don't try to fix it yourself. Tell your company's help desk right away. Third, save. A reset erases everything on the phone, including any screenshots you took on it. So before a reset, use another device to take photos of the screen, or write down the text, the app name, and the date and time. On a work phone, follow your IT team's instructions. Last, change. Ask your phone company whether to delete the app or fully reset the phone, which is safer. Then use a different, safe device to change your passwords to long, strong ones. If you lost money, report it at ReportFraud.ftc.gov. If you gave away personal details like your Social Security number, go to identity theft dot gov for a recovery plan. After that, check your phone bill and card statements closely for the next few weeks.",
     },
     {
       id: "fake-gov-app",
       kind: "sms",
       sms: {
-        sender: "+1 (555) 010-0128",
+        sender: "(202) 555-0128",
         text: "Tax Refund Center: Your tax refund of $1,284.50 is on hold. Install our secure app below to claim it today.",
         linkUrl: "https://tax-refund-center.example/app",
       },
@@ -164,12 +161,12 @@ export const englishSmishingCourse: Course = {
       heading: 'Swapped QR codes and fake "refund" requests',
       points: [
         "A fake sticker over a real QR code sends your payment away",
-        "After scanning, check the name and amount before you pay",
+        "Pay in the official app or at the machine, not by sticker",
         '"We\'ll refund you by app" turns out to be you sending money',
         "You never send money to get a refund. Stop and get help",
       ],
       narration:
-        "You also need to watch out for QR codes. A QR code is a square pattern. When you scan it with your phone's camera, it opens a web page or a payment screen. The FTC has warned that scammers stick their own QR codes on top of real ones, for example on parking pay stations. Scanning the fake code takes you to a fake site that steals your money or your details. After you scan a code, check the business name and the amount before you pay. If anything looks wrong, don't pay. Pay with the official app or at the machine instead, or ask a staff member. If you run a business, check the QR codes at your counter from time to time. There is another trick too. Someone says, the item you ordered is out of stock, so we will refund you through a payment app. They send you a QR code or a link and tell you which numbers to type in. When you follow along, you are actually sending them money. You never need to send money yourself to get a refund. If someone says this, it is a scam. Stop right away. If you already sent money, save screenshots of the chat. Contact the payment app through its official app or website, and tell your bank. Then report it at ReportFraud.ftc.gov. You will learn more in the lessons on real-time phishing and on phone apps and payments.",
+        "You also need to watch out for QR codes. A QR code is a square pattern. When you scan it with your phone's camera, it opens a web page or a payment screen. The FTC has warned that scammers stick their own QR codes on top of real ones, for example on parking pay stations. Scanning the fake code takes you to a fake site that steals your money or your details. Checking the name and the amount on the page is not enough, because fake pages copy them. So don't scan QR stickers on parking meters or signs. Pay through the official app or the machine itself, or type in the web address you already know. If you do scan a code, check the web address before you enter anything. If you run a business, check the QR codes at your counter from time to time. There is another trick too. Someone says, the item you ordered is out of stock, so we will refund you through a payment app. They send you a QR code or a link and tell you which numbers to type in. When you follow along, you are actually sending them money. You never need to send money yourself to get a refund. If someone says this, it is a scam. Stop right away. If you already sent money, save screenshots of the chat. Contact the payment app through its official app or website, and tell your bank. Then report it at ReportFraud.ftc.gov. When in doubt, stop and ask someone you trust.",
     },
     {
       id: "summary",
@@ -187,7 +184,7 @@ export const englishSmishingCourse: Course = {
       sample: {
         kind: "sms",
         sms: {
-          sender: "+1 (555) 010-0142",
+          sender: "(202) 555-0142",
           text: "Sample Power: Your electric bill is past due. Pay today or your power will be shut off tonight.",
           linkUrl: "https://sample-power-billpay.example/",
         },
@@ -282,14 +279,14 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "It is in the same thread as real alerts, so it is real" },
         {
           id: "b",
-          label: "Sender names can be faked, and the link is owned by security-check.example. Use the bank's app",
+          label: "Sender names can be faked, and the link is not on the bank's known domain. Use the bank's app",
         },
         { id: "c", label: 'It says "now," so open the link first to see what\'s going on' },
         { id: "d", label: 'The link has "sample-bank" in it, so it is safe' },
       ],
       correctChoiceId: "b",
       explanation:
-        "The sender name on a text can be faked, and a fake can even show up next to real messages. Read the link's domain from the right. The owner is security-check.example.",
+        "The sender name on a text can be faked, and a fake can even show up next to real messages. Read the link's domain from the right. It is under security-check.example, not an address you know for the bank. Compare it with the address you already know, or just open the bank's official app.",
     },
     {
       id: "q7",
@@ -325,7 +322,7 @@ export const englishSmishingCourse: Course = {
       sample: {
         kind: "sms",
         sms: {
-          sender: "+1 (555) 010-0163",
+          sender: "(202) 555-0163",
           text: "Congrats! You've won a $750 gift card. To claim it, just pay a small $4.95 processing fee.",
           linkUrl: "https://prize-claim-now.example/get",
         },
@@ -402,16 +399,16 @@ export const englishSmishingCourse: Course = {
     {
       id: "q14",
       prompt:
-        'Say the courier "SwiftShip Delivery" uses the official domain swiftship.example. Which web address is official?',
+        'Say the courier "Example Courier" uses the official domain example-courier.example. Which web address is under that domain?',
       choices: [
-        { id: "a", label: "https://swiftship.example.redelivery-check.example/" },
-        { id: "b", label: "https://www.swiftship.example/tracking" },
-        { id: "c", label: "https://swiftship-tracking.example/" },
-        { id: "d", label: "https://www.swiftship-example.example/" },
+        { id: "a", label: "https://example-courier.example.redelivery-check.example/" },
+        { id: "b", label: "https://www.example-courier.example/tracking" },
+        { id: "c", label: "https://example-courier-tracking.example/" },
+        { id: "d", label: "https://www.example-courier-example.example/" },
       ],
       correctChoiceId: "b",
       explanation:
-        "Read a domain from the right. Only www.swiftship.example is official. The owner of swiftship.example.redelivery-check.example is redelivery-check.example. The other two are different domains with look-alike names.",
+        "Read a domain from the right. Only www.example-courier.example is under the official domain. The address example-courier.example.redelivery-check.example is under redelivery-check.example. The other two are different domains with look-alike names. A sender name or From address can be faked, so compare the link with the address you already know.",
     },
     {
       id: "q15",
@@ -430,27 +427,27 @@ export const englishSmishingCourse: Course = {
       id: "q16",
       prompt: "You realize an app you installed from a text link is fake. What do you do first?",
       choices: [
-        { id: "a", label: "Turn on airplane mode, and turn off Wi-Fi too" },
+        { id: "a", label: "Turn on airplane mode, and make sure Wi-Fi is off too" },
         { id: "b", label: "Open the app to see what it can do" },
         { id: "c", label: "Keep using it for now to see what happens" },
         { id: "d", label: "Reply to the text and ask to cancel" },
       ],
       correctChoiceId: "a",
       explanation:
-        "First, cut off the connection. This stops your phone from sending scam texts and stops your information from being sent out.",
+        "First, cut off the connection. Your phone may keep Wi-Fi on in airplane mode, so check that it is off. This stops your phone from sending scam texts and stops your information from being sent out.",
     },
     {
       id: "q17",
       prompt: "You decide to reset a phone that has a fake app on it. What should you do before the reset?",
       choices: [
-        { id: "a", label: "Take screenshots of the text, the app name, and the date and time" },
+        { id: "a", label: "Use another device to photograph the text, app name, and time, or write them down" },
         { id: "b", label: "Install the fake app again" },
         { id: "c", label: "Delete all the texts you got" },
         { id: "d", label: "Install the same app on a family member's phone to test it" },
       ],
       correctChoiceId: "a",
       explanation:
-        "A reset may erase the text and other clues. Take screenshots first, so you can use them when you get help or file a report.",
+        "A reset erases everything on the phone, including screenshots you took on it. Save the clues somewhere else first, so you can use them when you get help or file a report. At work, follow your IT team's instructions.",
     },
     {
       id: "q18",
@@ -459,14 +456,14 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Reset it yourself and keep quiet so you don't get in trouble" },
         {
           id: "b",
-          label: "Turn on airplane mode, don't try to fix it, and tell your company's help desk now",
+          label: "Airplane mode on, make sure Wi-Fi is off, don't fix it yourself, and tell your help desk now",
         },
         { id: "c", label: "Just delete the app. No need to report it" },
         { id: "d", label: "Forward the text to a coworker to see if it happens to them too" },
       ],
       correctChoiceId: "b",
       explanation:
-        "On a work phone, don't try to fix it yourself. Report it to your help desk right away. The sooner you tell them, the easier it is to stop the damage across the company.",
+        "On a work phone, turn on airplane mode and make sure Wi-Fi is off. Don't try to fix it yourself. Report it to your help desk right away. The sooner you tell them, the easier it is to stop the damage across the company.",
     },
     {
       id: "q19",
@@ -474,7 +471,7 @@ export const englishSmishingCourse: Course = {
       sample: {
         kind: "sms",
         sms: {
-          sender: "+1 (555) 010-0175",
+          sender: "(202) 555-0175",
           text: "Tax Refund Center: You have a pending refund. To receive it, install the secure refund app below.",
           linkUrl: "https://refund-claim-portal.example/app",
         },
@@ -483,7 +480,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "You'll get money back, so install the app from the link" },
         {
           id: "b",
-          label: "The IRS doesn't text you about refunds. Don't open the link or install the app",
+          label: "The IRS doesn't start contact by text about refunds. Don't open the link or install the app",
         },
         { id: "c", label: "Install the app, but only enter your name and bank account number" },
         { id: "d", label: "Reply to the text and ask if it is real" },
@@ -536,7 +533,7 @@ export const englishSmishingCourse: Course = {
       ],
       correctChoiceId: "a",
       explanation:
-        "A fake app can send scam texts from your phone to other people. Turn on airplane mode, and use another phone to call your phone company.",
+        "A fake app can send scam texts from your phone to other people. Turn on airplane mode, make sure Wi-Fi is off, and use another phone to call your phone company.",
     },
     {
       id: "q23",
@@ -557,7 +554,7 @@ export const englishSmishingCourse: Course = {
       sample: {
         kind: "sms",
         sms: {
-          sender: "+1 (555) 010-0194",
+          sender: "(202) 555-0194",
           text: "State Toll Services: You have an unpaid toll of $6.99. Pay by today to avoid a $50 late fee.",
           linkUrl: "https://toll-payment-notice.example/pay",
         },

@@ -47,9 +47,31 @@ describe("splitEnglishSentence", () => {
   it("breaks after a comma before breaking between words", () => {
     assert.deepEqual(splitEnglishSentence("First, stop. Then think about it carefully.", 20), [
       "First, stop.",
-      "Then think about it",
-      "carefully.",
+      "Then think about",
+      "it carefully.",
     ]);
+  });
+
+  it("splits into cues of about even length, with no tiny last cue", () => {
+    const sentence =
+      "If a caller says you missed jury duty and must pay a bond today to avoid arrest, hang up and call the court yourself.";
+    const chunks = splitEnglishSentence(sentence);
+    assert.equal(chunks.join(" "), sentence);
+    const lengths = chunks.map((chunk) => chunk.length);
+    assert.ok(Math.min(...lengths) >= 25, lengths.join(","));
+    lengths.forEach((length) => assert.ok(length <= ENGLISH_MAX_CUE_CHARS));
+  });
+
+  it("joins a short last cue to the one before when both fit", () => {
+    const chunks = splitEnglishSentence(
+      "Stop and think before you tap any link in a text, even one from a friend, ok?",
+      60,
+    );
+    assert.equal(chunks.length, 2);
+    assert.ok(
+      chunks.every((chunk) => chunk.length >= 25),
+      chunks.join(" | "),
+    );
   });
 
   it("never cuts a word, even one longer than the limit", () => {

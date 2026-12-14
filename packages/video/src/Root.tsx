@@ -4,6 +4,7 @@ import { findVideoCourse, videoCourses } from "@security-education/course";
 import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts";
 import { findDrama } from "./dramas/index.ts";
+import { remakeCommand } from "./remakeHints.ts";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
 import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
 
@@ -28,13 +29,17 @@ const fetchStaticJson = async (fileName: string, abortSignal: AbortSignal, makeW
 };
 
 const loadDurations = async (courseId: string, abortSignal: AbortSignal) => {
-  const durations = await fetchStaticJson(durationsFileName(courseId), abortSignal, "yarn video:voice");
+  const durations = await fetchStaticJson(durationsFileName(courseId), abortSignal, remakeCommand("voice", courseId));
   if (!isVoiceDurations(durations)) throw new Error(`Malformed narration durations for ${courseId}`);
   return durations;
 };
 
 const loadDramaManifest = async (courseId: string, abortSignal: AbortSignal) => {
-  const manifest = await fetchStaticJson(dramaManifestFileName(courseId), abortSignal, "yarn video:drama");
+  const manifest = await fetchStaticJson(
+    dramaManifestFileName(courseId),
+    abortSignal,
+    remakeCommand("drama", courseId),
+  );
   if (!isDramaManifest(manifest)) throw new Error(`Malformed drama manifest for ${courseId}`);
   return manifest;
 };
@@ -45,7 +50,7 @@ const loadSceneFrames = async (courseId: string, abortSignal: AbortSignal): Prom
   const durations = await loadDurations(course.id, abortSignal);
   const narrationSeconds = course.scenes.map((scene) => durations[scene.id] ?? 0);
   if (narrationSeconds.some((seconds) => seconds === 0)) {
-    throw new Error(`Narration missing for some scenes of ${course.id}. Run \`yarn video:voice\`.`);
+    throw new Error(`Narration missing for some scenes of ${course.id}. Run \`${remakeCommand("voice", course.id)}\`.`);
   }
   return narrationSeconds.map((seconds) => sceneFramesFor(seconds, VIDEO_FPS));
 };

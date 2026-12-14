@@ -1,6 +1,6 @@
 import type { CourseLanguage } from "@security-education/course";
 import type { DramaManifest } from "./drama.ts";
-import { splitEnglishSentence } from "./englishText.ts";
+import { ENGLISH_MAX_CUE_CHARS, splitEnglishSentence } from "./englishText.ts";
 import { VIDEO_LABELS } from "./labels.ts";
 import { SCENE_LEAD_IN_FRAMES, sceneFramesFor, type VoiceDurations } from "./voice.ts";
 
@@ -73,8 +73,10 @@ const cutLongPieces = (pieces: string[], maxChars: number): string[] =>
     return Array.from({ length: count }, (_, i) => chars.slice(i * maxChars, (i + 1) * maxChars).join(""));
   });
 
-const cueTexts = (sentence: string, language: CourseLanguage): string[] =>
-  language === "en" ? splitEnglishSentence(sentence) : splitSentence(sentence);
+const maxCueChars = (language: CourseLanguage): number => (language === "en" ? ENGLISH_MAX_CUE_CHARS : MAX_CUE_CHARS);
+
+const cueTexts = (sentence: string, language: CourseLanguage, maxChars: number): string[] =>
+  language === "en" ? splitEnglishSentence(sentence, maxChars) : splitSentence(sentence, maxChars);
 
 // Within one sentence, each chunk gets time in proportion to its length.
 const cuesForSentence = (
@@ -82,8 +84,9 @@ const cuesForSentence = (
   startSeconds: number,
   endSeconds: number,
   language: CourseLanguage,
+  maxChars: number = maxCueChars(language),
 ): SubtitleCue[] => {
-  const chunks = cueTexts(sentence, language);
+  const chunks = cueTexts(sentence, language, maxChars);
   const totalChars = chunks.reduce((sum, chunk) => sum + [...chunk].length, 0);
   const secondsPerChar = (endSeconds - startSeconds) / totalChars;
   return chunks.reduce<{ cues: SubtitleCue[]; offsetChars: number }>(
@@ -139,8 +142,15 @@ export const dramaCues = (
 ): SubtitleCue[] => [
   ...manifest.lines.flatMap((line) => {
     const label = speakerLabels[line.speaker];
-    const text = label === undefined ? line.text : `${label}${VIDEO_LABELS[language].speakerSeparator}${line.text}`;
-    return cuesForSentence(text, line.startSeconds, line.endSeconds, language);
+    if (label === undefined) return cuesForSentence(line.text, line.startSeconds, line.endSeconds, language);
+    const prefix = `${label}${VIDEO_LABELS[language].speakerSeparator}`;
+    // Japanese subtitles already published time the name with the line; keep them as they are.
+    if (language === "ja")
+      return cuesForSentence(`${prefix}${line.text}`, line.startSeconds, line.endSeconds, language);
+    // The name is not spoken, so it takes no time: it rides on the line's first cue, which leaves room for it.
+    const room = maxCueChars(language) - [...prefix].length;
+    const cues = cuesForSentence(line.text, line.startSeconds, line.endSeconds, language, room);
+    return cues.map((cue, index) => (index === 0 ? { ...cue, text: `${prefix}${cue.text}` } : cue));
   }),
   ...manifest.narration.flatMap((line) => cuesForSentence(line.text, line.startSeconds, line.endSeconds, language)),
 ];

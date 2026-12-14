@@ -1,6 +1,14 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { courses, draftCourses, drawQuiz, shuffled, QUIZ_QUESTION_COUNT } from "../packages/course/src/index.ts";
+import {
+  courseLanguage,
+  courses,
+  draftCourses,
+  englishCourses,
+  drawQuiz,
+  shuffled,
+  QUIZ_QUESTION_COUNT,
+} from "../packages/course/src/index.ts";
 import type { QuizQuestion, RandomSource } from "../packages/course/src/index.ts";
 
 const POOL_SIZE_PER_DRAW = 3;
@@ -44,7 +52,7 @@ describe("shuffled", () => {
 });
 
 describe("drawQuiz", () => {
-  [...courses, ...draftCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
     const pool = course.questionPool;
 
     it(`${course.id}: draws distinct questions from the pool with the same choices`, () => {
@@ -98,14 +106,19 @@ describe("drawQuiz", () => {
 });
 
 describe("question pools", () => {
-  [...courses, ...draftCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
     it(`${course.id}: the pool is large enough that one attempt shows only a fraction of it`, () => {
       assert.ok(course.questionPool.length >= QUIZ_QUESTION_COUNT * POOL_SIZE_PER_DRAW);
     });
 
     it(`${course.id}: explanations never point at a choice by its letter, because choices are shuffled`, () => {
+      // In English a bare "a" is the article, so only phrasing that points at a choice counts there.
+      const pointsAtChoice =
+        courseLanguage(course.id) === "en"
+          ? /\b(?:choice|option|answer)\s+[a-d]\b|\([a-d]\)/i
+          : /(?<![A-Za-z0-9./-])[a-d](?![A-Za-z0-9./-])/;
       course.questionPool.forEach((question) => {
-        assert.doesNotMatch(question.explanation, /(?<![A-Za-z0-9./-])[a-d](?![A-Za-z0-9./-])/, question.id);
+        assert.doesNotMatch(question.explanation, pointsAtChoice, question.id);
       });
     });
   });

@@ -12,11 +12,11 @@ export const englishSmishingDrama: Drama = {
   courseId: "en-smishing",
   channel: "message",
   caption: "Reenactment (fictional)",
-  caller: { name: "+1 (555) 010-0187", detail: "Text claiming to be a delivery company" },
+  caller: { name: "(202) 555-0187", detail: "Text claiming to be a delivery company" },
   actors: [
     {
       id: "sender",
-      label: "Sender posing as a courier",
+      label: "Fake courier",
       avatarUrl: `${AVATARS}/seiya`,
       side: "left",
       voices: { elevenlabs: VOICE_BRIAN, kotodama: KOTODAMA_SENDER },
@@ -32,13 +32,13 @@ export const englishSmishingDrama: Drama = {
   lines: [
     {
       speaker: "sender",
-      text: "SwiftShip Delivery: We tried to deliver your package today, but no one was home.",
+      text: "Example Courier: We missed you today. Your package is on hold.",
       emotion: "neutral",
     },
     { speaker: "taylor", text: "A package? Maybe it's the thing I ordered online yesterday.", emotion: "neutral" },
     {
       speaker: "sender",
-      text: "To schedule a new delivery, tap here: swiftship-redelivery.example",
+      text: "To book a new delivery, tap: example-courier-redelivery.example",
       emotion: "neutral",
     },
     { speaker: "taylor", text: "Let me tap it. Oh, it's the delivery company's page.", emotion: "happy" },

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   courses,
   draftCourses,
+  englishCourses,
   isQuizComplete,
   scoreQuiz,
   toScorePercent,
@@ -20,7 +21,7 @@ const wrongChoiceOf = (question: QuizQuestion): string => {
 };
 
 describe("course data", () => {
-  [...courses, ...draftCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
     it(`${course.id}: every correctChoiceId points at an existing choice`, () => {
       course.questionPool.forEach((question) => {
         assert.ok(

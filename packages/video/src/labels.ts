@@ -1,4 +1,4 @@
-import type { CourseLanguage } from "@security-education/course";
+import { REVIEW_LABELS, type CourseLanguage, type ReviewLabels } from "@security-education/course";
 import type { DramaChannel } from "./drama.ts";
 import { theme } from "./theme.ts";
 
@@ -8,9 +8,10 @@ export type VideoLabels = {
   brand: string;
   messageFrom: (speaker: string) => string;
   dramaStop: string;
-  passwordStatus: { leaked: string; reused: string; guessed: string };
+  passwordStatus: ReviewLabels["passwordStatus"];
+  notes: ReviewLabels["notes"];
   channel: { phone: string; chat: string; video: string };
-  urlVerdict: { safe: string; fake: string };
+  urlVerdict: ReviewLabels["urlVerdict"];
   speakerSeparator: string;
   callStatus: Record<DramaChannel, { arriving: string; ongoing: string }>;
   callerLine: (name: string, detail: string) => string;
@@ -23,9 +24,10 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     brand: "セキュリティ教育",
     messageFrom: (speaker) => `${speaker}からのメッセージ`,
     dramaStop: "ちょっと待って！",
-    passwordStatus: { leaked: "漏えい", reused: "同じパスワードで突破", guessed: "推測で突破" },
+    passwordStatus: REVIEW_LABELS.ja.passwordStatus,
+    notes: REVIEW_LABELS.ja.notes,
     channel: { phone: "通話中", chat: "チャット", video: "ビデオ通話" },
-    urlVerdict: { safe: "公式", fake: "偽物" },
+    urlVerdict: REVIEW_LABELS.ja.urlVerdict,
     speakerSeparator: "：",
     callStatus: {
       phone: { arriving: "着信中", ongoing: "通話中" },
@@ -40,9 +42,10 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     brand: "Scam awareness",
     messageFrom: (speaker) => `Message from ${speaker}`,
     dramaStop: "Wait!",
-    passwordStatus: { leaked: "Leaked", reused: "Reused and broken", guessed: "Guessed" },
+    passwordStatus: REVIEW_LABELS.en.passwordStatus,
+    notes: REVIEW_LABELS.en.notes,
     channel: { phone: "On a call", chat: "Chat", video: "Video call" },
-    urlVerdict: { safe: "Official", fake: "Fake" },
+    urlVerdict: REVIEW_LABELS.en.urlVerdict,
     speakerSeparator: ": ",
     callStatus: {
       phone: { arriving: "Incoming call", ongoing: "On a call" },

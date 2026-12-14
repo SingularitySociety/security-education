@@ -4,9 +4,12 @@ import {
   CONVERSATION_EXAMPLE_HEADINGS,
   CONVERSATION_NOTES_HEADINGS,
   courses,
+  courseLanguage,
+  englishCourses,
   draftCourses,
   EMAIL_EXAMPLE_HEADING,
   SMS_EXAMPLE_HEADING,
+  REVIEW_LABELS,
   toReviewSection,
   toReviewSections,
 } from "../packages/course/src/index.ts";
@@ -316,9 +319,9 @@ describe("toReviewSections", () => {
     assert.deepEqual(toReviewSections([]), []);
   });
 
-  [...courses, ...draftCourses].forEach((course) => {
+  [...courses, ...draftCourses, ...englishCourses].forEach((course) => {
     it(`${course.id}: every scene converts, in order, with a heading and its narration`, () => {
-      const sections = toReviewSections(course.scenes);
+      const sections = toReviewSections(course.scenes, courseLanguage(course.id));
       assert.deepEqual(
         sections.map((section) => section.sceneId),
         course.scenes.map((scene) => scene.id),
@@ -330,7 +333,7 @@ describe("toReviewSections", () => {
     });
 
     it(`${course.id}: every URL and password row gets a label`, () => {
-      toReviewSections(course.scenes).forEach(({ body }) => {
+      toReviewSections(course.scenes, courseLanguage(course.id)).forEach(({ body }) => {
         if (body.kind === "urls") body.urls.forEach((row) => assert.ok(row.url && row.verdictLabel));
         if (body.kind === "passwords") body.rows.forEach((row) => assert.ok(row.password && row.statusLabel));
       });
@@ -342,5 +345,23 @@ describe("toReviewSections", () => {
         assert.equal(new Set(itemKeys).size, itemKeys.length, sceneId);
       });
     });
+  });
+});
+
+describe("English review sections", () => {
+  const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
+  englishCourses.forEach((course) => {
+    it(`${course.id}: no Japanese in headings, labels or notes`, () => {
+      toReviewSections(course.scenes, "en").forEach((section) =>
+        assert.doesNotMatch(JSON.stringify(section), JAPANESE, section.sceneId),
+      );
+    });
+  });
+
+  it("keeps the Japanese headings by default", () => {
+    const sms = englishCourses.flatMap((course) => course.scenes).find((scene) => scene.kind === "sms");
+    assert.ok(sms);
+    assert.equal(toReviewSections([sms])[0]?.heading, SMS_EXAMPLE_HEADING);
+    assert.equal(toReviewSections([sms], "en")[0]?.heading, REVIEW_LABELS.en.smsExample);
   });
 });

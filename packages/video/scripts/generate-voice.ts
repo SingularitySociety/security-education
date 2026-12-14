@@ -112,6 +112,7 @@ const synthesizeAll = async (targets: readonly Course[], workDir: string): Promi
   for (const course of japanese) {
     if (katarite) await synthesizeCourse(katarite, course, workDir);
   }
+  if (english.length === 0) return;
   const narrator = englishNarrator(ttsCacheDir);
   for (const course of english) {
     await synthesizeEnglishCourse(narrator, course, publicDir, workDir);

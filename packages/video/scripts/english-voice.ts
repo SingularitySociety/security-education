@@ -18,11 +18,22 @@ const TTS_TIMEOUT_MS = 90_000;
 export const englishNarrator = (cacheDir: string): TextToSpeech =>
   createTts({ provider: "elevenlabs", voice: ENGLISH_NARRATOR_VOICE, model: ENGLISH_NARRATION_MODEL, cacheDir });
 
-export const speakEnglish = async (tts: TextToSpeech, text: string, previousText?: string): Promise<Speech> =>
+/** `context` names the course and scene or line, so a failed request says which one to make again. */
+export const speakEnglish = async (
+  tts: TextToSpeech,
+  text: string,
+  previousText: string | undefined,
+  context: string,
+): Promise<Speech> =>
   withTimeout(
     tts.synthesize({ text, lang: "en", emotion: "neutral", previousText }),
     TTS_TIMEOUT_MS,
-    `elevenlabs "${text}"`,
+    `${context}: "${text}"`,
+  ).then(
+    (speech) => speech,
+    (error: unknown) => {
+      throw new Error(`${context} failed (${tts.provider}): ${String(error)}`, { cause: error });
+    },
   );
 
 const joinWithGaps = (speeches: readonly Speech[], gapSeconds: number): Float32Array => {
@@ -38,11 +49,17 @@ const joinWithGaps = (speeches: readonly Speech[], gapSeconds: number): Float32A
 };
 
 /** One scene's narration, sentence by sentence, with each sentence's place in the audio. */
-const synthesizeScene = async (tts: TextToSpeech, narration: string, wavPath: string, workDir: string) => {
+const synthesizeScene = async (
+  tts: TextToSpeech,
+  narration: string,
+  wavPath: string,
+  workDir: string,
+  context: string,
+) => {
   const sentences = englishSentences(narration);
   const speeches: Speech[] = [];
   for (const [index, sentence] of sentences.entries()) {
-    speeches.push(await speakEnglish(tts, sentence, sentences[index - 1]));
+    speeches.push(await speakEnglish(tts, sentence, sentences[index - 1], `${context} sentence ${index}`));
   }
   const sampleRate = speeches[0]?.sampleRate ?? SAMPLE_RATE_HZ;
   const rawPath = path.join(workDir, `${path.basename(wavPath)}.raw.wav`);
@@ -70,6 +87,7 @@ export const synthesizeEnglishCourse = async (
       scene.narration,
       path.join(publicDir, voiceFileName(course.id, scene.id)),
       workDir,
+      `${course.id}/${scene.id}`,
     );
     durations[scene.id] = voice.seconds;
     sentenceTimings[scene.id] = voice.spans;

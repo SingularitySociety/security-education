@@ -2,7 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { courses, subtitleFileName, videoDurationSeconds } from "../packages/course/src/index.ts";
+import { courseLanguage, subtitleFileName, videoCourses, videoDurationSeconds } from "../packages/course/src/index.ts";
+import { ENGLISH_MAX_CUE_CHARS } from "../packages/video/src/englishText.ts";
 import type { SubtitleFormat } from "../packages/course/src/index.ts";
 import { formatSrt, formatVtt, MAX_CUE_CHARS } from "../packages/video/src/subtitles.ts";
 import type { SubtitleCue } from "../packages/video/src/subtitles.ts";
@@ -39,11 +40,12 @@ const assertCuesMoveForward = (courseId: string, cues: readonly SubtitleCue[]): 
     assert.ok(cue.startSeconds >= previousEnd, `${courseId} cue ${index + 1} starts before the previous one ends`);
     assert.ok(cue.endSeconds > cue.startSeconds, `${courseId} cue ${index + 1} is empty in time`);
     assert.ok(cue.text.trim().length > 0, `${courseId} cue ${index + 1} has no text`);
-    assert.ok([...cue.text].length <= MAX_CUE_CHARS, `${courseId} cue ${index + 1} is too long`);
+    const maxChars = courseLanguage(courseId) === "en" ? ENGLISH_MAX_CUE_CHARS : MAX_CUE_CHARS;
+    assert.ok([...cue.text].length <= maxChars, `${courseId} cue ${index + 1} is too long`);
   });
 
 describe("committed subtitle files", () => {
-  courses.forEach((course) => {
+  videoCourses.forEach((course) => {
     it(`${course.id}: SRT is well formed and the VTT carries the same cues`, () => {
       const srt = readSubtitle(course.id, "srt");
       const cues = parseSrt(srt);

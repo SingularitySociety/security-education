@@ -12,6 +12,7 @@ import {
   videoCourses,
 } from "@security-education/course";
 import { englishSentences } from "../src/englishText.ts";
+import { remakeCommand } from "../src/remakeHints.ts";
 import type { Course } from "@security-education/course";
 import { isCourseReadings, originalTextOf, readingsFileName } from "../src/readings.ts";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "../src/drama.ts";
@@ -35,7 +36,7 @@ const webPublicDir = fileURLToPath(new URL("../../web/public/", import.meta.url)
 const readJson = async <T>(
   filePath: string,
   isExpected: (value: unknown) => value is T,
-  makeWith = "yarn video:voice",
+  makeWith: string,
 ): Promise<T> => {
   const text = await readFile(filePath, "utf8").catch((error: unknown) => {
     throw new Error(`Cannot read ${filePath}; run \`${makeWith}\` first`, { cause: error });
@@ -48,7 +49,11 @@ const readJson = async <T>(
 const subtitleScenes = async (course: Course): Promise<SubtitleScene[]> => {
   if (courseLanguage(course.id) === "en")
     return course.scenes.map((scene) => ({ id: scene.id, sentences: englishSentences(scene.narration) }));
-  const readings = await readJson(path.join(packageDir, readingsFileName(course.id)), isCourseReadings);
+  const readings = await readJson(
+    path.join(packageDir, readingsFileName(course.id)),
+    isCourseReadings,
+    "yarn workspace @security-education/video readings:check",
+  );
   return course.scenes.map((scene) => ({ id: scene.id, sentences: (readings[scene.id] ?? []).map(originalTextOf) }));
 };
 
@@ -57,7 +62,7 @@ const openingOf = async (courseId: string): Promise<{ cues: SubtitleCue[]; first
   const drama = findDrama(courseId);
   if (!drama) return { cues: [], firstFrame: 0 };
   const manifestPath = path.join(voicePublicDir, dramaManifestFileName(courseId));
-  const manifest = await readJson(manifestPath, isDramaManifest, `yarn video:drama ${courseId} --kotodama`);
+  const manifest = await readJson(manifestPath, isDramaManifest, remakeCommand("drama", courseId));
   const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.label]));
   return {
     cues: dramaCues(manifest, labels, courseLanguage(courseId)),
@@ -66,10 +71,15 @@ const openingOf = async (courseId: string): Promise<{ cues: SubtitleCue[]; first
 };
 
 const writeSubtitles = async (course: Course): Promise<void> => {
-  const narrationSeconds = await readJson(path.join(voicePublicDir, durationsFileName(course.id)), isVoiceDurations);
+  const narrationSeconds = await readJson(
+    path.join(voicePublicDir, durationsFileName(course.id)),
+    isVoiceDurations,
+    remakeCommand("voice", course.id),
+  );
   const sentenceTimings = await readJson(
     path.join(voicePublicDir, sentenceTimingsFileName(course.id)),
     isSentenceTimings,
+    remakeCommand("voice", course.id),
   );
   const opening = await openingOf(course.id);
   const timing = { narrationSeconds, sentenceTimings, fps: VIDEO_FPS, language: courseLanguage(course.id) };

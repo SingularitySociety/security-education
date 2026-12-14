@@ -16,6 +16,7 @@ import {
 import type { Course } from "@security-education/course";
 import { r2Bucket, type CommandRunner } from "../src/r2Bucket.ts";
 import { assertNoNodeDebug } from "../src/nodeDebug.ts";
+import { parsePublishArgs, remakeCommand, type VideoEdition } from "../src/remakeHints.ts";
 import { publishVideos, type VideoBucket } from "../src/publishVideos.ts";
 import type { LocalVideo } from "../src/publishPlan.ts";
 
@@ -68,29 +69,31 @@ const sha256Of = async (filePath: string): Promise<string> => {
 const localVideo = async (courseId: string): Promise<LocalVideo> => {
   const filePath = path.join(webPublicDir, videoFileName(courseId));
   const info = await stat(filePath).catch((error: unknown) => {
-    throw new Error(`${filePath} is missing. Run \`yarn video:render\` first.`, { cause: error });
+    throw new Error(`${filePath} is missing. Run \`${remakeCommand("render", courseId)}\` first.`, { cause: error });
   });
   if (!info.isFile() || info.size === 0) throw new Error(`${filePath} is not a rendered video`);
   return { name: path.basename(filePath), digest: await sha256Of(filePath), filePath };
 };
 
 // Each language has its own tag, so English videos can be published again without touching the Japanese ones.
-const editions: readonly { tag: string; courses: readonly Course[] }[] = [
-  { tag: VIDEO_RELEASE_TAG, courses },
-  { tag: ENGLISH_VIDEO_TAG, courses: englishCourses },
-];
+const EDITIONS: Record<VideoEdition, { tag: string; tagSetting: string; courses: readonly Course[] }> = {
+  ja: { tag: VIDEO_RELEASE_TAG, tagSetting: "VIDEO_RELEASE_TAG", courses },
+  en: { tag: ENGLISH_VIDEO_TAG, tagSetting: "ENGLISH_VIDEO_TAG", courses: englishCourses },
+};
 
-const publishEdition = async (bucket: VideoBucket, tag: string, editionCourses: readonly Course[]): Promise<void> => {
+const publishEdition = async (bucket: VideoBucket, edition: VideoEdition): Promise<void> => {
+  const { tag, tagSetting, courses: editionCourses } = EDITIONS[edition];
   const local = await Promise.all(editionCourses.map((course) => localVideo(course.id)));
-  await publishVideos({ bucket, tag }, local);
+  await publishVideos({ bucket, tag, tagSetting }, local);
   console.log(`${tag}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`);
 };
 
 const main = async (): Promise<void> => {
   assertNoNodeDebug(process.env.NODE_DEBUG);
+  const editions = parsePublishArgs(process.argv.slice(2));
   const bucket = configuredBucket();
   for (const edition of editions) {
-    await publishEdition(bucket, edition.tag, edition.courses);
+    await publishEdition(bucket, edition);
   }
 };
 

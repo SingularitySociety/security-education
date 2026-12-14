@@ -14,6 +14,7 @@ import {
   videoCourses,
   videoUrl,
 } from "../packages/course/src/index.ts";
+import { englishSentences } from "../packages/video/src/englishText.ts";
 
 describe("courseLanguage", () => {
   it("reads English only from the en- prefix", () => {
@@ -77,5 +78,45 @@ describe("selectCourses", () => {
   it("stops on an id it does not know", () => {
     assert.throws(() => selectCourses(["a", "zzz"], [a], [a]), /Unknown course id: zzz/);
     assert.throws(() => selectCourses([""], [a], [a]), /Unknown course id/);
+  });
+});
+
+// English words run longer than Japanese, so an English slide holds fewer items and shorter ones to stay on screen.
+const ENGLISH_MAX_ITEMS_PER_SLIDE = 5;
+const ENGLISH_MAX_POINT_CHARS = 60;
+
+describe("English slides fit on screen", () => {
+  englishCourses.forEach((course) => {
+    it(`${course.id}: at most ${ENGLISH_MAX_ITEMS_PER_SLIDE} short points or steps a slide`, () => {
+      course.scenes.forEach((scene) => {
+        const items =
+          scene.kind === "points"
+            ? scene.points
+            : scene.kind === "flow"
+              ? scene.steps.flatMap((step) => [step.label, step.detail])
+              : [];
+        const itemCount = scene.kind === "flow" ? scene.steps.length : items.length;
+        assert.ok(itemCount <= ENGLISH_MAX_ITEMS_PER_SLIDE, `${scene.id}: ${itemCount}`);
+        items.forEach((item) => assert.ok(item.length <= ENGLISH_MAX_POINT_CHARS, `${scene.id}: ${item}`));
+      });
+    });
+  });
+});
+
+describe("English narration splits into sentences where a reader would", () => {
+  it("does not split inside a web address or a dollar amount", () => {
+    assert.deepEqual(englishSentences("Go to ReportFraud.ftc.gov. It costs $2.50 a month."), [
+      "Go to ReportFraud.ftc.gov.",
+      "It costs $2.50 a month.",
+    ]);
+  });
+
+  it("would split after an abbreviation, so narration spells those out", () => {
+    assert.deepEqual(englishSentences("Ask Dr. Lee."), ["Ask Dr.", "Lee."]);
+    englishCourses.forEach((course) =>
+      course.scenes.forEach((scene) =>
+        assert.doesNotMatch(scene.narration, /\b(?:Dr|Mr|Mrs|Ms|St|e\.g|i\.e|etc|U\.S)\.\s/, scene.id),
+      ),
+    );
   });
 });

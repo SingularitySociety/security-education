@@ -1,5 +1,4 @@
 import {
-  CONVERSATION_NOTES_HEADINGS,
   conversationNotesKind,
   type ConversationMessage,
   type ConversationNotesKind,
@@ -118,7 +117,7 @@ export const ConversationSceneView = ({
         <RedFlagList
           redFlags={redFlags}
           startFrames={flagStartFrames}
-          heading={CONVERSATION_NOTES_HEADINGS[notesKind]}
+          notesKind={notesKind}
           color={NOTES_COLORS[notesKind]}
         />
       </div>

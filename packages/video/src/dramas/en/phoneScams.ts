@@ -16,7 +16,7 @@ export const englishPhoneScamsDrama: Drama = {
   actors: [
     {
       id: "caller",
-      label: "Caller claiming to be a deputy",
+      label: "Caller posing as a deputy",
       avatarUrl: `${AVATARS}/ken`,
       side: "left",
       voices: { elevenlabs: VOICE_BRIAN, kotodama: KOTODAMA_CALLER },
@@ -55,9 +55,10 @@ export const englishPhoneScamsDrama: Drama = {
     { speaker: "linda", text: "Okay... What do I need to do?", emotion: "sad" },
     {
       speaker: "caller",
-      text: "Pay a twenty-five-hundred-dollar bond at a Bitcoin machine. Stay on the line. You'll get it back after court.",
+      text: "Pay a twenty-five-hundred-dollar bond at a Bitcoin machine today.",
       emotion: "neutral",
     },
+    { speaker: "caller", text: "Stay on the line with me. You'll get it back after court.", emotion: "neutral" },
     { speaker: "linda", text: "All right... I'll go right now...", emotion: "sad" },
   ],
   narration: [
@@ -67,8 +68,8 @@ export const englishPhoneScamsDrama: Drama = {
       reading: "This is a scam. The caller is only pretending to be a deputy.",
     },
     {
-      text: "Real police never ask you to pay a fine or bond over the phone.",
-      reading: "Real police never ask you to pay a fine or bond over the phone.",
+      text: "Real police do not call to threaten arrest and demand payment to avoid it.",
+      reading: "Real police do not call to threaten arrest and demand payment to avoid it.",
     },
     {
       text: "Let's look at how to spot it, together.",

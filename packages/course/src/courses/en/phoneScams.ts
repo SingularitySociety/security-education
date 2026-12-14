@@ -94,13 +94,13 @@ export const englishPhoneScamsCourse: Course = {
         { from: "them", text: "Pay your bond at a Bitcoin ATM today, and stay on the line with me." },
       ],
       redFlags: [
-        "Police don't question you on a video call",
+        "Police don't call to demand a bond to stop an arrest",
         "A badge or warrant on screen is easy to fake",
         '"Tell no one" cuts you off from help',
         "Demands payment by Bitcoin ATM or gift cards",
       ],
       narration:
-        "On the video call, a person in uniform holds up a badge and a warrant. But anything on a screen can be faked. Next, they tell you to keep it secret, even from your family and your bank. They may even tell you what to say if a bank teller asks questions. That way, no one can warn you. Finally, they tell you to pay a fine or a bond right away. They want gift cards, a wire transfer, Zelle, or cash at a cryptocurrency ATM. Cryptocurrency is digital money, like Bitcoin, that is almost impossible to get back. Real police never handle things this way.",
+        "On the video call, a person in uniform holds up a badge and a warrant. But anything on a screen can be faked. Next, they tell you to keep it secret, even from your family and your bank. They may even tell you what to say if a bank teller asks questions. That way, no one can warn you. Finally, they tell you to pay a fine or a bond right away. They want gift cards, a wire transfer, Zelle, or cash at a cryptocurrency ATM. Cryptocurrency is digital money, like Bitcoin, that is almost impossible to get back. Real police do not call to threaten arrest and demand payment to avoid it.",
     },
     {
       id: "real-police",
@@ -108,12 +108,12 @@ export const englishPhoneScamsCourse: Course = {
       heading: "Real police don't do this",
       points: [
         "No calls or texts demanding payment to avoid arrest",
-        "No badges or warrants shown on video or by text",
-        "No gift cards, crypto, wire transfers, or Zelle",
-        "Caller ID alone can't prove who is calling",
+        "A badge, uniform, or caller ID on screen proves nothing",
+        "No gift cards, crypto, wire, or Zelle to avoid arrest",
+        "Hang up and call a number you look up yourself",
       ],
       narration:
-        "Remember this. Real police and courts do not call to demand money to stop an arrest. They do not show you a badge or a warrant on a video call, or send pictures of them by text. They never ask you to pay with gift cards, cryptocurrency, a wire transfer, or Zelle. Scammers often fake the caller ID of a real police department. So the name or number on your screen does not prove anything. If something feels wrong, hang up. Then look up the non-emergency number for your local police or the court yourself, and call it. If you are in danger, or someone is at your door right now, call 911.",
+        "Remember this. Real police and courts do not call to demand money to stop an arrest. A badge, a uniform, or a warrant shown on a screen cannot prove who someone is. They never ask you to pay with gift cards, cryptocurrency, a wire transfer, or Zelle to avoid arrest. Scammers often fake the caller ID of a real police department. So the name or number on your screen does not prove anything. If something feels wrong, hang up. Then look up the non-emergency number for your local police or the court yourself, and call it. If you are in danger right now, call 911.",
     },
     {
       id: "bank-call",
@@ -155,7 +155,7 @@ export const englishPhoneScamsCourse: Course = {
         { target: "link", label: "The link asks for your online banking login" },
       ],
       narration:
-        "Here is an example of the email that arrives after the call. The domain is the part of an email address after the at sign. It shows who owns the address. This sender's domain includes the bank's name, but it is not the bank's real domain. Check the real domain somewhere other than the email, like the bank's official website, your contract, or your company's records. The message rushes you. It says payments will stop if you do not renew today. The link goes to a fake site that asks for your online banking user name and password, and also your one-time passcode. That is the short code that works only once. With those, the scammers send money out of the company's account. An email that comes right after a phone call can look very real, so be extra careful.",
+        "Here is an example of the email that arrives after the call. The domain is the part of an email address after the at sign. But the From address you see can be faked, so it does not prove who sent the email. This sender's domain includes the bank's name, but it is not the domain you already know for the bank. Check the real domain somewhere other than the email, like the bank's official website, your contract, or your company's records. To be sure, call the bank at a number you look up yourself. The message rushes you. It says payments will stop if you do not renew today. The link goes to a fake site that asks for your online banking user name and password, and also your one-time passcode. That is the short code that works only once. With those, the scammers send money out of the company's account. An email that comes right after a phone call can look very real, so be extra careful.",
     },
     {
       id: "remote-tool",
@@ -234,10 +234,10 @@ export const englishPhoneScamsCourse: Course = {
       kind: "flow",
       heading: "If you allowed remote access: stop and tell",
       steps: [
-        { label: "1. Hang up", detail: "Stop following the caller's directions", tone: "danger" },
-        { label: "2. Go offline", detail: "Turn off Wi-Fi or unplug the network cable", tone: "safe" },
+        { label: "Hang up", detail: "Stop following the caller's directions", tone: "danger" },
+        { label: "Go offline", detail: "Turn off Wi-Fi or unplug the network cable", tone: "safe" },
         {
-          label: "3. Tell someone",
+          label: "Tell someone",
           detail: "At work: IT. At home: your bank, card company, police",
           tone: "safe",
         },
@@ -250,16 +250,13 @@ export const englishPhoneScamsCourse: Course = {
       kind: "flow",
       heading: "If you allowed remote access: save, change, restore",
       steps: [
-        { label: "4. Save", detail: "Warning screen, caller's number, app name, receipts", tone: "safe" },
-        { label: "5. Change", detail: "Change passwords that may have been seen, on another device", tone: "safe" },
-        {
-          label: "6. Restore",
-          detail: "Remove the app. Need help? AARP helpline 877-908-3360",
-          tone: "safe",
-        },
+        { label: "Save", detail: "Warning screen, caller's number, app name, receipts", tone: "safe" },
+        { label: "Change", detail: "Change passwords that may have been seen, on another device", tone: "safe" },
+        { label: "Restore", detail: "Remove the app and run a security scan", tone: "safe" },
+        { label: "AARP helpline: 877-908-3360", detail: "Free help if you are not sure what to do", tone: "safe" },
       ],
       narration:
-        "Four, save the evidence. Take photos or notes of the warning screen, the caller's number, the app's name, and your receipts. They will help when you report it. Five, change your passwords. Any password that may have been seen during remote access should be changed from a different device. Also check for charges you did not make. If you gave out personal information, like your Social Security number, the FTC's identity theft website can give you a recovery plan. Six, restore your computer. At home, remove the app you installed, and run a security scan, or ask a trusted repair shop for help. If you are not sure what to do, call the free AARP Fraud Watch Network Helpline. Another lesson covers what to do after you have been fooled.",
+        "First, save the evidence. Take photos or notes of the warning screen, the caller's number, the app's name, and your receipts. They will help when you report it. Next, change your passwords. Any password that may have been seen during remote access should be changed from a different device. Also check for charges you did not make. If you gave out personal information, like your Social Security number, the FTC's identity theft website can give you a recovery plan. Then restore your computer. At home, remove the app you installed, and run a security scan, or ask a trusted repair shop for help. If you are not sure what to do, call the free AARP Fraud Watch Network Helpline. Its number is on the screen. The sooner you act, the less harm the scammers can do.",
     },
     {
       id: "securities-sms",
@@ -272,10 +269,10 @@ export const englishPhoneScamsCourse: Course = {
       redFlags: [
         { target: "sender", label: "The sender name can be faked" },
         { target: "text", label: 'Scares you: "trading is limited"' },
-        { target: "link", label: "A fake site owned by login-check.example" },
+        { target: "link", label: "The link is under login-check.example, not your brokerage" },
       ],
       narration:
-        "Last, the brokerage account takeover. An email or text that looks like it is from your brokerage leads you to a fake login page, and steals your user name and password. Once they are in your account, the scammers can sell your stocks without asking you, and use the money in ways you never agreed to. Financial regulators warn about this too. The sender name can be faked. And if you read the link's domain from the right, you will see it does not belong to the brokerage.",
+        "Last, the brokerage account takeover. An email or text that looks like it is from your brokerage leads you to a fake login page, and steals your user name and password. Once they are in your account, the scammers can sell your stocks without asking you, and use the money in ways you never agreed to. Financial regulators warn about this too. The sender name can be faked. And if you read the link's domain from the right, you will see it is not the address you know from your bookmark or the official app. To be sure, call the brokerage at a number you look up yourself.",
     },
     {
       id: "securities-defense",
@@ -330,16 +327,16 @@ export const englishPhoneScamsCourse: Course = {
     {
       id: "q2",
       prompt:
-        'A caller claiming to be a deputy says, "I\'ll question you on a video call through a messaging app." Which statement is true?',
+        "A caller claiming to be a deputy says there is a warrant for your arrest, and offers to show you his badge on a video call. What should you do?",
       choices: [
-        { id: "a", label: "Police often question people on video calls these days" },
-        { id: "b", label: "If they show a badge on screen, it must be real" },
-        { id: "c", label: "Real police don't question people on messaging app video calls" },
+        { id: "a", label: "A badge and uniform on video prove the caller is real" },
+        { id: "b", label: "If caller ID shows the sheriff, it must be real" },
+        { id: "c", label: "Hang up and call the sheriff at a number you look up yourself" },
         { id: "d", label: "It's fine to go along as long as you record it" },
       ],
       correctChoiceId: "c",
       explanation:
-        "Real police do not contact you or question you through messaging apps or video calls, and they do not show badges or warrants that way. Anything on a screen is easy to fake.",
+        "A badge, a uniform, or caller ID on a screen cannot prove who someone is, because all of them are easy to fake. Hang up and call the agency at a number you look up yourself, not one the caller gives you.",
     },
     {
       id: "q3",
@@ -367,7 +364,7 @@ export const englishPhoneScamsCourse: Course = {
       ],
       correctChoiceId: "d",
       explanation:
-        "No real police department or court asks you to pay by gift card, cryptocurrency, wire transfer, or Zelle. Once a caller asks for money like this, treat it as a scam. If you are being pushed to pay right now, ask someone you trust for help.",
+        "A caller who demands that you pay by phone, gift card, cryptocurrency, wire transfer, or Zelle to avoid arrest is a scammer. Real court payments are made through official channels you look up yourself. If you are being pushed to pay right now, ask someone you trust for help.",
     },
     {
       id: "q5",
@@ -409,7 +406,7 @@ export const englishPhoneScamsCourse: Course = {
       ],
       correctChoiceId: "c",
       explanation:
-        "A call followed by an email makes the email seem real. A domain with the bank's name in it is not always the bank's. Compare it with the domain you found outside the email, such as on your contract or the official website.",
+        "A call followed by an email makes the email seem real. The From address can be faked, and a domain with the bank's name in it is not always the bank's. Compare it with the domain you already know, such as from your contract or the official website, and call the bank at a number you look up yourself.",
     },
     {
       id: "q7",
@@ -486,7 +483,7 @@ export const englishPhoneScamsCourse: Course = {
       ],
       correctChoiceId: "c",
       explanation:
-        "The sender name in a text can be faked. Read the link's domain from the right, and you will see the owner is login-check.example. Check for yourself through the official app or website.",
+        "The sender name in a text can be faked. Read the link's domain from the right, and you will see it is under login-check.example, not the address you know for your brokerage. Log in only from a bookmark or the official app, or call a number you look up yourself.",
     },
     {
       id: "q12",

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { iconFor, iconForLanguage } from "../packages/video/src/iconRules.ts";
 import { VIDEO_LABELS } from "../packages/video/src/labels.ts";
 import { dramaCues } from "../packages/video/src/subtitles.ts";
+import { ENGLISH_MAX_CUE_CHARS } from "../packages/video/src/englishText.ts";
 import { callStatus } from "../packages/video/src/drama.ts";
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
@@ -56,6 +57,46 @@ describe("video labels", () => {
     const japanese = dramaCues(manifest, { a: "相手" });
     assert.equal(japanese[0]?.text, "相手：Hi.");
   });
+
+  const longLine = (text: string) => ({
+    durationSeconds: 10,
+    stopSeconds: 10,
+    tracks: {},
+    lines: [{ speaker: "a", text, startSeconds: 0, endSeconds: 8, audio: "x" }],
+    narration: [],
+  });
+
+  it("times English cues by the spoken words only, with the name on the first cue", () => {
+    const text =
+      "Pay a twenty-five-hundred-dollar bond at a Bitcoin machine today and stay on the line with me, or a deputy comes to your door before the end of the day.";
+    const withName = dramaCues(longLine(text), { a: "Caller posing as a deputy" }, "en");
+    assert.ok(withName.length > 1);
+    const spoken = withName.map((cue) => cue.text.replace(/^Caller posing as a deputy: /u, ""));
+    assert.ok(withName[0]?.text.startsWith("Caller posing as a deputy: "));
+    assert.deepEqual(
+      spoken.slice(1),
+      withName.slice(1).map((cue) => cue.text),
+    );
+    assert.equal(spoken.join(" "), text);
+    const totalChars = spoken.reduce((sum, chunk) => sum + chunk.length, 0);
+    withName.forEach((cue, index) =>
+      assert.ok(
+        Math.abs(cue.endSeconds - cue.startSeconds - (8 * (spoken[index] ?? "").length) / totalChars) < 1e-9,
+        cue.text,
+      ),
+    );
+    withName.forEach((cue) => assert.ok(cue.text.length <= ENGLISH_MAX_CUE_CHARS, cue.text));
+  });
+
+  it("keeps Japanese drama cues as published, with the name timed as part of the line", () => {
+    const text = "今日中に保釈金を払わないと、警察があなたの家に行くことになります。いいですね。";
+    const cues = dramaCues(longLine(text), { a: "警察官を名乗る相手" });
+    assert.equal(cues.map((cue) => cue.text).join(""), `警察官を名乗る相手：${text}`);
+    const totalChars = cues.reduce((sum, cue) => sum + [...cue.text].length, 0);
+    cues.forEach((cue) =>
+      assert.ok(Math.abs(cue.endSeconds - cue.startSeconds - (8 * [...cue.text].length) / totalChars) < 1e-9, cue.text),
+    );
+  });
 });
 
 describe("drama call status", () => {
@@ -66,6 +107,6 @@ describe("drama call status", () => {
     (["phone", "video", "message"] as const).forEach((channel) =>
       [true, false].forEach((arriving) => assert.doesNotMatch(callStatus(channel, arriving, "en"), JAPANESE)),
     );
-    assert.equal(VIDEO_LABELS.en.callerLine("+1 (555) 010-0187", "Text"), "+1 (555) 010-0187 (Text)");
+    assert.equal(VIDEO_LABELS.en.callerLine("(202) 555-0187", "Text"), "(202) 555-0187 (Text)");
   });
 });

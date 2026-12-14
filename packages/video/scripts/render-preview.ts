@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { courses } from "@security-education/course";
+import { videoCourses } from "@security-education/course";
 import { firstSecondsEndFrame } from "../src/drama.ts";
 import { VIDEO_FPS } from "../src/voice.ts";
 import { withBundle } from "./bundle.ts";
@@ -65,7 +65,7 @@ const main = async (): Promise<void> => {
   const firstSeconds = firstSecondsOf(args);
   const requested = args.filter((arg, index) => !arg.startsWith("--") && args[index - 1] !== "--first");
   if (requested.length === 0) throw new Error("Name the course(s) to preview, e.g. yarn video:preview phone-scams");
-  const unknown = requested.filter((id) => !courses.some((course) => course.id === id));
+  const unknown = requested.filter((id) => !videoCourses.some((course) => course.id === id));
   if (unknown.length > 0) throw new Error(`Unknown course: ${unknown.join(", ")}`);
   await mkdir(outDir, { recursive: true });
   await withBundle(async (serveUrl) => {
