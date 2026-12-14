@@ -197,7 +197,7 @@ export const awsSecurityBasicsCourse: Course = {
       prompt: "AWS の守りの仕組みについて、正しいものはどれですか。",
       choices: [
         { id: "a", label: "一つのリージョンで有効にすれば、全リージョンに反映される" },
-        { id: "b", label: "多くの仕組みは、リージョンごとに自分で有効にする" },
+        { id: "b", label: "多くはリージョンごとに有効にする" },
         { id: "c", label: "検出の仕組みは、初めから動いている" },
         { id: "d", label: "検出の仕組みは、試用期間が終わっても料金はかからない" },
       ],
@@ -212,7 +212,7 @@ export const awsSecurityBasicsCourse: Course = {
         { id: "a", label: "管理の操作を、全リージョンまとめて90日分見られる" },
         { id: "b", label: "管理の操作を、リージョンごとに1年分見られる" },
         { id: "c", label: "管理の操作を、リージョンごとに90日分見られる" },
-        { id: "d", label: "S3 のファイルの読み書きも、初めから表示される" },
+        { id: "d", label: "管理の操作を、全リージョンまとめて1年分見られる" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -222,7 +222,7 @@ export const awsSecurityBasicsCourse: Course = {
       id: "q3",
       prompt: "使っていないリージョンも含め、CloudTrail の管理の操作を、90日より長く自動で残すには、どうしますか。",
       choices: [
-        { id: "a", label: "全リージョンを対象に証跡を作り、S3 に送る" },
+        { id: "a", label: "全リージョンを対象に証跡を作り、記録を S3 に送る" },
         { id: "b", label: "イベント履歴の保存期間を、1年に延ばす" },
         { id: "c", label: "よく使う東京リージョンだけを対象に証跡を作る" },
         { id: "d", label: "GuardDuty を有効にして、記録を預ける" },
@@ -249,7 +249,7 @@ export const awsSecurityBasicsCourse: Course = {
       prompt: "CloudTrail のログファイルの検証を有効にする目的はどれですか。",
       choices: [
         { id: "a", label: "記録の量を減らして、料金を下げるため" },
-        { id: "b", label: "送られた後の書き換えや削除を確かめるため" },
+        { id: "b", label: "記録が届いた後の書き換えや削除を確かめるため" },
         { id: "c", label: "記録を暗号化して、見られる人を絞るため" },
         { id: "d", label: "記録が削除されるのを、あらかじめ防ぐため" },
       ],
@@ -262,7 +262,7 @@ export const awsSecurityBasicsCourse: Course = {
       prompt: "AWS Config の説明として、正しいものはどれですか。",
       choices: [
         { id: "a", label: "Web アプリへの攻撃を、届く前に止める" },
-        { id: "b", label: "設定の変更を記録し、ルール違反を見つける" },
+        { id: "b", label: "設定を記録し、違反を見つける" },
         { id: "c", label: "サーバーのソフトウェアの脆弱性を調べる" },
         { id: "d", label: "誰がどの操作をしたかを、90日分だけ記録する" },
       ],
@@ -289,7 +289,7 @@ export const awsSecurityBasicsCourse: Course = {
       choices: [
         { id: "a", label: "通信の記録を、自分で作って渡す必要がある" },
         { id: "b", label: "使っている一つのリージョンだけで有効にする" },
-        { id: "c", label: "利用できる全リージョンでの有効化が勧められる" },
+        { id: "c", label: "利用できる全リージョンでの有効化を AWS が勧めている" },
         { id: "d", label: "有効にすると、担当者のメールに必ず知らせが届く" },
       ],
       correctChoiceId: "c",
@@ -301,7 +301,7 @@ export const awsSecurityBasicsCourse: Course = {
       prompt: "普段使っていないリージョンで、GuardDuty を有効にしなかった場合の心配はどれですか。",
       choices: [
         { id: "a", label: "そのリージョンの GuardDuty の利用料が上がる" },
-        { id: "b", label: "不正なサーバーが作られても気づきにくい" },
+        { id: "b", label: "不正なサーバーに気づきにくい" },
         { id: "c", label: "使っているリージョンの検出も止まる" },
         { id: "d", label: "そのリージョンの CloudTrail の記録も止まる" },
       ],
@@ -328,7 +328,7 @@ export const awsSecurityBasicsCourse: Course = {
       choices: [
         { id: "a", label: "担当者に転送し、次の定期点検で期限を決める" },
         { id: "b", label: "担当と期限を決めて、すぐに更新して直す" },
-        { id: "c", label: "検査し直して、結果が出るまで対応を待つ" },
+        { id: "c", label: "すぐ再検査し、再検出されたら更新する" },
         { id: "d", label: "記録に残ったので、終わりにする" },
       ],
       correctChoiceId: "b",
@@ -353,7 +353,7 @@ export const awsSecurityBasicsCourse: Course = {
       prompt: "AWS WAF について、正しいものはどれですか。",
       choices: [
         { id: "a", label: "入れておけば、アプリの脆弱性は直さなくてよい" },
-        { id: "b", label: "ルールに従い、攻撃や大量の通信を防ぐ" },
+        { id: "b", label: "ルールで攻撃や大量の通信を防ぐ" },
         { id: "c", label: "暗号の鍵を作り、使える人を管理する" },
         { id: "d", label: "サーバーの中のソフトウェアの弱点を調べる" },
       ],
@@ -365,7 +365,7 @@ export const awsSecurityBasicsCourse: Course = {
       id: "q14",
       prompt: "KMS で自分たちが管理する暗号化の鍵が、要らなくなったように見えます。どうしますか。",
       choices: [
-        { id: "a", label: "利用記録がなければ、削除を予約する" },
+        { id: "a", label: "利用記録がなければ、すぐ無効にする" },
         { id: "b", label: "使い道を調べ、まず無効にして影響を見る" },
         { id: "c", label: "新しい鍵を作り、古い鍵の削除をすぐ予約する" },
         { id: "d", label: "今のアプリで使っていなければ、削除を予約する" },
@@ -393,7 +393,7 @@ export const awsSecurityBasicsCourse: Course = {
         "土曜の夜、GuardDuty から、使っていないリージョンのサーバーが暗号資産に関係する通信をしているという、深刻度の高い通知が来ました。どうしますか。",
       choices: [
         { id: "a", label: "関係者全員の返事を待ってから、責任者に報告する" },
-        { id: "b", label: "予算の通知を設定し、超えた時点で報告する" },
+        { id: "b", label: "すぐ報告し、予算の通知を設定して様子を見る" },
         { id: "c", label: "サーバーだけを止めて、調べるのは終わりにする" },
         { id: "d", label: "すぐ報告し、記録を残して認証情報の悪用を止める" },
       ],
