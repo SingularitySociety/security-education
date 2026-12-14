@@ -80,7 +80,7 @@ describe("video labels", () => {
       { speaker: "b", text: "Yes.", startSeconds: 4.5, endSeconds: 4.8, audio: "y" },
       { speaker: "a", text: "Okay.", startSeconds: 5.6, endSeconds: 5.9, audio: "z" },
     ],
-    narration: [{ text: "Hang up.", reading: "Hang up.", startSeconds: 6.1, endSeconds: 7 }],
+    narration: [{ text: "Hang up.", startSeconds: 6.1, endSeconds: 7, audio: "narration.wav" }],
   };
 
   it("gives each English line exactly one cue, never split by time", () => {
@@ -103,7 +103,7 @@ describe("video labels", () => {
   });
 
   it("stops on an English line too long for one cue, instead of splitting it", () => {
-    const long = { ...twoLines, lines: [{ ...twoLines.lines[0], text: "word ".repeat(30).trim() }] };
+    const long = longLine("word ".repeat(30).trim());
     assert.throws(() => dramaCues(long, { a: "Caller" }, "en"), /too long for one subtitle/);
   });
 

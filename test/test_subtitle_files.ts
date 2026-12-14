@@ -102,7 +102,12 @@ describe("committed English drama subtitles are readable", () => {
     const drama = findDrama(course.id);
     if (drama === undefined) return;
     it(`${course.id}: one cue per line, at a readable pace`, () => {
+      const names = new Map(drama.actors.map((actor) => [actor.id, actor.captionName ?? actor.label]));
       const cues = parseSrt(readSubtitle(course.id, "srt")).slice(0, drama.lines.length);
+      assert.deepEqual(
+        cues.map((cue) => cue.text),
+        drama.lines.map((line) => `${names.get(line.speaker) ?? ""}: ${line.text}`),
+      );
       cues.forEach((cue) => {
         const charsPerSecond = cue.text.length / (cue.endSeconds - cue.startSeconds);
         assert.ok(
