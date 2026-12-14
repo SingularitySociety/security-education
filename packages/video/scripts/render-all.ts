@@ -3,7 +3,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { withBundle } from "./bundle.ts";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { courses, isVideoDurations, videoFileName, withVideoDuration } from "@security-education/course";
+import {
+  courses,
+  isVideoDurations,
+  selectCourses,
+  videoCourses,
+  videoFileName,
+  withVideoDuration,
+} from "@security-education/course";
 
 const PROGRESS_LOG_STEP_PERCENT = 20;
 const PERCENT_SCALE = 100;
@@ -52,8 +59,7 @@ const renderCourse = async (serveUrl: string, courseId: string): Promise<void> =
 };
 
 const main = async (): Promise<void> => {
-  const requested = process.argv.slice(2);
-  const targets = courses.filter((course) => requested.length === 0 || requested.includes(course.id));
+  const targets = selectCourses(process.argv.slice(2), courses, videoCourses);
   await withBundle(async (serveUrl) => {
     for (const course of targets) {
       await renderCourse(serveUrl, course.id);

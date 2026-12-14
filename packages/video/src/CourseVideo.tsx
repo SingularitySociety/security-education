@@ -1,5 +1,7 @@
 import { AbsoluteFill, Html5Audio, Sequence, Series, staticFile, useVideoConfig } from "remotion";
-import { findCourse, voiceFileName } from "@security-education/course";
+import { courseLanguage, findVideoCourse, voiceFileName } from "@security-education/course";
+import { VIDEO_LABELS } from "./labels.ts";
+import { VideoLanguage } from "./videoLanguage.tsx";
 import type { Course, Scene } from "@security-education/course";
 import type { DramaManifest } from "./drama.ts";
 import { findDrama } from "./dramas/index.ts";
@@ -84,19 +86,24 @@ const courseScenes = ({
   ));
 
 export const CourseVideo = ({ courseId, sceneFrames, drama }: CourseVideoProps) => {
-  const course = findCourse(courseId);
+  const course = findVideoCourse(courseId);
   if (!course) throw new Error(`Unknown course: ${courseId}`);
+  const language = courseLanguage(courseId);
   return (
-    <AbsoluteFill style={{ backgroundColor: theme.background, fontFamily: theme.fontFamily, color: theme.text }}>
-      <Backdrop />
-      <Series>
-        {drama ? (
-          <Series.Sequence durationInFrames={drama.frames}>
-            <OpeningDrama courseId={courseId} opening={drama} />
-          </Series.Sequence>
-        ) : null}
-        {courseScenes({ course, sceneFrames, soundEffects: drama !== undefined })}
-      </Series>
-    </AbsoluteFill>
+    <VideoLanguage language={language}>
+      <AbsoluteFill
+        style={{ backgroundColor: theme.background, fontFamily: VIDEO_LABELS[language].fontFamily, color: theme.text }}
+      >
+        <Backdrop />
+        <Series>
+          {drama ? (
+            <Series.Sequence durationInFrames={drama.frames}>
+              <OpeningDrama courseId={courseId} opening={drama} />
+            </Series.Sequence>
+          ) : null}
+          {courseScenes({ course, sceneFrames, soundEffects: drama !== undefined })}
+        </Series>
+      </AbsoluteFill>
+    </VideoLanguage>
   );
 };

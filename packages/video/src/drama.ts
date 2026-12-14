@@ -57,7 +57,7 @@ export const DRAMA_TIMING = {
   tailSeconds: 1.2,
 } as const;
 
-const placeInSequence = (lengthsSeconds: readonly number[], firstStartSeconds: number, gapSeconds: number) =>
+export const placeInSequence = (lengthsSeconds: readonly number[], firstStartSeconds: number, gapSeconds: number) =>
   lengthsSeconds.reduce<{ spans: TimedSpan[]; nextStartSeconds: number }>(
     ({ spans, nextStartSeconds }, lengthSeconds) => {
       const span = { startSeconds: nextStartSeconds, endSeconds: nextStartSeconds + lengthSeconds };

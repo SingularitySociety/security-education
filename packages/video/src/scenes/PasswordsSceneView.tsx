@@ -3,15 +3,13 @@ import { cardStyle, theme } from "../theme.ts";
 import { revealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
+import { useLabels } from "../videoLanguage.tsx";
 
-const statusStyle = {
-  leaked: { label: "漏えい", color: theme.danger },
-  reused: { label: "同じパスワードで突破", color: theme.warning },
-  guessed: { label: "推測で突破", color: theme.warning },
-} as const;
+const statusColor = { leaked: theme.danger, reused: theme.warning, guessed: theme.warning } as const;
 
 const PasswordRowView = ({ row, startFrame }: { row: PasswordRow; startFrame: number }) => {
-  const status = statusStyle[row.status];
+  const labels = useLabels();
+  const statusLabel = labels.passwordStatus[row.status];
   return (
     <div
       style={{
@@ -39,14 +37,14 @@ const PasswordRowView = ({ row, startFrame }: { row: PasswordRow; startFrame: nu
           ...usePop(startFrame),
           flex: "none",
           color: theme.onColor,
-          backgroundColor: status.color,
+          backgroundColor: statusColor[row.status],
           borderRadius: 12,
           padding: "8px 20px",
           fontSize: 30,
           fontWeight: 800,
         }}
       >
-        {status.label}
+        {statusLabel}
       </div>
     </div>
   );

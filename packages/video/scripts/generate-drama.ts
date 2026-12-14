@@ -1,9 +1,7 @@
-import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { avatarAspect, compileTimeline, createTts, loadAvatar, render, toWav } from "avatarscript";
 import type { TextToSpeech } from "avatarscript";
 import { openKatarite, writeWav } from "yomiscript";
@@ -18,13 +16,14 @@ import {
   type VoiceProvider,
   type DramaManifest,
 } from "../src/drama.ts";
-import { dramas } from "../src/dramas/index.ts";
+import { dramas, findDrama } from "../src/dramas/index.ts";
+import { courseLanguage, type CourseLanguage } from "@security-education/course";
+import { englishNarrator, speakEnglish } from "./english-voice.ts";
 import { NARRATION_TEMPO } from "../src/voice.ts";
 import { withTimeout } from "../src/withTimeout.ts";
 import { createKotodama } from "./kotodama-tts.ts";
 import { assertNoNodeDebug } from "../src/nodeDebug.ts";
-
-const run = promisify(execFile);
+import { probeDurationSeconds, runTool } from "./audioTools.ts";
 
 const SAMPLE_RATE_HZ = 48000;
 const AVATAR_HEIGHT_PX = 820;
@@ -42,41 +41,19 @@ type SpokenLine = { file: string; seconds: number };
 type ActorLine = SpokenLine & { speech: ActorSpeech };
 type Speak = (text: string, emotion: DramaEmotion, previousText: string | undefined) => Promise<ActorSpeech>;
 
-const runTool = async (command: string, args: string[]): Promise<string> => {
-  try {
-    const { stdout } = await run(command, args);
-    return stdout;
-  } catch (error) {
-    throw new Error(`${command} failed (${args.join(" ")}): ${String(error)}`, { cause: error });
-  }
-};
-
-const probeDurationSeconds = async (wavPath: string): Promise<number> => {
-  const stdout = await runTool("ffprobe", [
-    "-v",
-    "error",
-    "-show_entries",
-    "format=duration",
-    "-of",
-    "csv=p=0",
-    wavPath,
-  ]);
-  const seconds = Number.parseFloat(stdout.trim());
-  if (!Number.isFinite(seconds)) throw new Error(`ffprobe returned no duration for ${wavPath}`);
-  return seconds;
-};
-
 const fromAvatarScript =
-  (tts: TextToSpeech, provider: TtsProvider): Speak =>
+  (tts: TextToSpeech, provider: TtsProvider, lang: CourseLanguage): Speak =>
   async (text, emotion, previousText) =>
-    withTimeout(tts.synthesize({ text, lang: "ja", emotion, previousText }), TTS_TIMEOUT_MS, `${provider} "${text}"`);
+    withTimeout(tts.synthesize({ text, lang, emotion, previousText }), TTS_TIMEOUT_MS, `${provider} "${text}"`);
 
-const speakerFor = (actor: DramaActor, provider: TtsProvider): Speak => {
+const speakerFor = (actor: DramaActor, provider: TtsProvider, lang: CourseLanguage): Speak => {
   switch (provider) {
     case "mock":
-      return fromAvatarScript(createTts({ provider: "mock" }), provider);
-    case "elevenlabs":
-      return fromAvatarScript(createTts({ provider, voice: actor.voices.elevenlabs, cacheDir: ttsCacheDir }), provider);
+      return fromAvatarScript(createTts({ provider: "mock" }), provider, lang);
+    case "elevenlabs": {
+      const tts = createTts({ provider, voice: actor.voices.elevenlabs, cacheDir: ttsCacheDir });
+      return fromAvatarScript(tts, provider, lang);
+    }
     case "kotodama": {
       const speak = createKotodama(actor.voices.kotodama, ttsCacheDir);
       return async (text, emotion) => speak(text, emotion);
@@ -91,7 +68,8 @@ const actorOf = (drama: Drama, id: string): DramaActor => {
 };
 
 const speakActorLines = async (drama: Drama, outDir: string, provider: TtsProvider): Promise<ActorLine[]> => {
-  const engines = new Map(drama.actors.map((actor) => [actor.id, speakerFor(actor, provider)]));
+  const lang = courseLanguage(drama.courseId);
+  const engines = new Map(drama.actors.map((actor) => [actor.id, speakerFor(actor, provider, lang)]));
   const spoken: ActorLine[] = [];
   for (const [index, line] of drama.lines.entries()) {
     const engine = engines.get(actorOf(drama, line.speaker).id);
@@ -110,7 +88,23 @@ const slowDown = async (rawPath: string, wavPath: string): Promise<void> => {
   await runTool("ffmpeg", args);
 };
 
+const speakEnglishNarration = async (drama: Drama, outDir: string, workDir: string): Promise<SpokenLine[]> => {
+  const narrator = englishNarrator(ttsCacheDir);
+  const spoken: SpokenLine[] = [];
+  for (const [index, line] of drama.narration.entries()) {
+    const speech = await speakEnglish(narrator, line.text, drama.narration[index - 1]?.text);
+    const rawPath = path.join(workDir, `narration-${index}.raw.wav`);
+    await writeFile(rawPath, toWav(speech));
+    const file = `narration-${index}.wav`;
+    const wavPath = path.join(outDir, file);
+    await runTool("ffmpeg", ["-y", "-loglevel", "error", "-i", rawPath, "-ar", String(SAMPLE_RATE_HZ), wavPath]);
+    spoken.push({ file, seconds: await probeDurationSeconds(wavPath) });
+  }
+  return spoken;
+};
+
 const speakNarration = async (drama: Drama, outDir: string, workDir: string): Promise<SpokenLine[]> => {
+  if (courseLanguage(drama.courseId) === "en") return speakEnglishNarration(drama, outDir, workDir);
   const katarite = await openKatarite("kokoro");
   const spoken: SpokenLine[] = [];
   for (const [index, line] of drama.narration.entries()) {
@@ -225,6 +219,18 @@ const makeDrama = async (drama: Drama, provider: TtsProvider, workDir: string): 
   console.log(`${drama.courseId}: drama ${layout.durationSeconds.toFixed(1)}s (${provider})`);
 };
 
+// English dramas use paid voices, so they are made only when named; Kotodama speaks only Japanese.
+const selectDramas = (requested: readonly string[]): Drama[] => {
+  if (requested.length === 0) return [...dramas];
+  const targets = requested.map((courseId) => findDrama(courseId));
+  const unknown = requested.filter((_, index) => targets[index] === undefined);
+  if (unknown.length > 0) throw new Error(`No drama for: ${unknown.join(", ")}`);
+  return targets.filter((drama) => drama !== undefined);
+};
+
+const providerFor = (drama: Drama, requested: TtsProvider): TtsProvider =>
+  requested === "kotodama" && courseLanguage(drama.courseId) === "en" ? "elevenlabs" : requested;
+
 const main = async (): Promise<void> => {
   assertNoNodeDebug(process.env.NODE_DEBUG);
   const args = process.argv.slice(2);
@@ -234,11 +240,11 @@ const main = async (): Promise<void> => {
       ? "kotodama"
       : "elevenlabs";
   const requested = args.filter((arg) => !arg.startsWith("--"));
-  const targets = dramas.filter((drama) => requested.length === 0 || requested.includes(drama.courseId));
+  const targets = selectDramas(requested);
   const workDir = await mkdtemp(path.join(tmpdir(), "security-drama-"));
   try {
     for (const drama of targets) {
-      await makeDrama(drama, provider, workDir);
+      await makeDrama(drama, providerFor(drama, provider), workDir);
     }
   } finally {
     await rm(workDir, { recursive: true, force: true });

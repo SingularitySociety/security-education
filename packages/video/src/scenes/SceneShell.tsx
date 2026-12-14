@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { cardStyle, theme, tint } from "../theme.ts";
+import { useLabels } from "../videoLanguage.tsx";
 
 const FADE_FRAMES = 12;
 const ENTER_SCALE = 0.97;
@@ -23,17 +24,20 @@ const ShieldIcon = () => (
   </svg>
 );
 
-const Header = ({ courseTitle }: { courseTitle: string }) => (
-  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26 }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 14, fontWeight: 800, color: theme.text }}>
-      <ShieldIcon />
-      セキュリティ教育
+const Header = ({ courseTitle }: { courseTitle: string }) => {
+  const labels = useLabels();
+  return (
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, fontWeight: 800, color: theme.text }}>
+        <ShieldIcon />
+        {labels.brand}
+      </div>
+      <div style={{ ...cardStyle, borderRadius: 999, padding: "10px 26px", color: theme.textMuted, fontWeight: 600 }}>
+        {courseTitle}
+      </div>
     </div>
-    <div style={{ ...cardStyle, borderRadius: 999, padding: "10px 26px", color: theme.textMuted, fontWeight: 600 }}>
-      {courseTitle}
-    </div>
-  </div>
-);
+  );
+};
 
 const Progress = ({ sceneIndex, sceneCount }: { sceneIndex: number; sceneCount: number }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 24, color: theme.textMuted }}>

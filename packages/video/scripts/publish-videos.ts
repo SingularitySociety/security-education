@@ -6,7 +6,14 @@ import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { courses, VIDEO_RELEASE_TAG, videoFileName } from "@security-education/course";
+import {
+  courses,
+  ENGLISH_VIDEO_TAG,
+  englishCourses,
+  VIDEO_RELEASE_TAG,
+  videoFileName,
+} from "@security-education/course";
+import type { Course } from "@security-education/course";
 import { r2Bucket, type CommandRunner } from "../src/r2Bucket.ts";
 import { assertNoNodeDebug } from "../src/nodeDebug.ts";
 import { publishVideos, type VideoBucket } from "../src/publishVideos.ts";
@@ -67,13 +74,24 @@ const localVideo = async (courseId: string): Promise<LocalVideo> => {
   return { name: path.basename(filePath), digest: await sha256Of(filePath), filePath };
 };
 
+// Each language has its own tag, so English videos can be published again without touching the Japanese ones.
+const editions: readonly { tag: string; courses: readonly Course[] }[] = [
+  { tag: VIDEO_RELEASE_TAG, courses },
+  { tag: ENGLISH_VIDEO_TAG, courses: englishCourses },
+];
+
+const publishEdition = async (bucket: VideoBucket, tag: string, editionCourses: readonly Course[]): Promise<void> => {
+  const local = await Promise.all(editionCourses.map((course) => localVideo(course.id)));
+  await publishVideos({ bucket, tag }, local);
+  console.log(`${tag}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`);
+};
+
 const main = async (): Promise<void> => {
   assertNoNodeDebug(process.env.NODE_DEBUG);
-  const local = await Promise.all(courses.map((course) => localVideo(course.id)));
-  await publishVideos({ bucket: configuredBucket(), tag: VIDEO_RELEASE_TAG }, local);
-  console.log(
-    `${VIDEO_RELEASE_TAG}: all ${local.length} videos are published. Commit the tag with the durations and subtitles.`,
-  );
+  const bucket = configuredBucket();
+  for (const edition of editions) {
+    await publishEdition(bucket, edition.tag, edition.courses);
+  }
 };
 
 await main();

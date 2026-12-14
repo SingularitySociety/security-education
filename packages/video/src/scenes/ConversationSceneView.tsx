@@ -11,13 +11,12 @@ import { useFadeUp, usePop } from "./motion.ts";
 import { Icon } from "./Icon.tsx";
 import type { IconName } from "../iconRules.ts";
 import { RedFlagList, redFlagStartFrames } from "./RedFlags.tsx";
+import { useLabels } from "../videoLanguage.tsx";
 
 const PHONE_WIDTH_PX = 640;
 const PHONE_HEIGHT_PX = 780;
 
 const NOTES_COLORS: Record<ConversationNotesKind, string> = { redFlags: theme.danger, keyPoints: theme.accent };
-
-const channelLabel = { phone: "通話中", chat: "チャット", video: "ビデオ通話" } as const;
 
 const bubbleStyle = {
   them: { alignSelf: "flex-start", backgroundColor: "#e5e7eb", color: theme.paperText },
@@ -64,14 +63,17 @@ const ContactAvatar = ({ scene }: { scene: ConversationScene }) => (
   </div>
 );
 
-const ContactHeader = ({ scene }: { scene: ConversationScene }) => (
-  <div style={{ textAlign: "center", borderBottom: "2px solid #d1d5db", paddingBottom: 12 }}>
-    <ContactAvatar scene={scene} />
-    <div style={{ fontSize: 24, color: "#6b7280" }}>{channelLabel[scene.channel]}</div>
-    <div style={{ fontSize: 30, fontWeight: 800, marginTop: 2 }}>{scene.contactName}</div>
-    <div style={{ fontSize: 24, color: "#6b7280", marginTop: 4 }}>{scene.contactDetail}</div>
-  </div>
-);
+const ContactHeader = ({ scene }: { scene: ConversationScene }) => {
+  const labels = useLabels();
+  return (
+    <div style={{ textAlign: "center", borderBottom: "2px solid #d1d5db", paddingBottom: 12 }}>
+      <ContactAvatar scene={scene} />
+      <div style={{ fontSize: 24, color: "#6b7280" }}>{labels.channel[scene.channel]}</div>
+      <div style={{ fontSize: 30, fontWeight: 800, marginTop: 2 }}>{scene.contactName}</div>
+      <div style={{ fontSize: 24, color: "#6b7280", marginTop: 4 }}>{scene.contactDetail}</div>
+    </div>
+  );
+};
 
 export const ConversationSceneView = ({
   scene,

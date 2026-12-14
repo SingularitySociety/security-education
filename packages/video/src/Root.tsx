@@ -1,6 +1,6 @@
 import { Composition, staticFile } from "remotion";
 import type { CalculateMetadataFunction } from "remotion";
-import { courses, findCourse } from "@security-education/course";
+import { findVideoCourse, videoCourses } from "@security-education/course";
 import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts";
 import { findDrama } from "./dramas/index.ts";
@@ -40,7 +40,7 @@ const loadDramaManifest = async (courseId: string, abortSignal: AbortSignal) => 
 };
 
 const loadSceneFrames = async (courseId: string, abortSignal: AbortSignal): Promise<number[]> => {
-  const course = findCourse(courseId);
+  const course = findVideoCourse(courseId);
   if (!course) throw new Error(`Unknown course: ${courseId}`);
   const durations = await loadDurations(course.id, abortSignal);
   const narrationSeconds = course.scenes.map((scene) => durations[scene.id] ?? 0);
@@ -77,7 +77,7 @@ const CourseComposition = ({ courseId }: { courseId: string }) => (
 
 export const Root = () => (
   <>
-    {courses.map((course) => (
+    {videoCourses.map((course) => (
       <CourseComposition key={course.id} courseId={course.id} />
     ))}
     <Composition

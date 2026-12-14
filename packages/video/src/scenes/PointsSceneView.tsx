@@ -4,7 +4,8 @@ import { revealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
-import { iconFor } from "../iconRules.ts";
+import { iconForLanguage } from "../iconRules.ts";
+import { useLanguage } from "../videoLanguage.tsx";
 
 const NumberBadge = ({ number, startFrame }: { number: number; startFrame: number }) => (
   <div
@@ -46,22 +47,25 @@ const PointRow = ({
   startFrame: number;
   number: number;
   layout: PointLayout;
-}) => (
-  <div
-    style={{
-      ...cardStyle,
-      ...useFadeUp(startFrame),
-      display: "flex",
-      alignItems: "center",
-      gap: 36,
-      padding: layout.padding,
-    }}
-  >
-    <NumberBadge number={number} startFrame={startFrame} />
-    <IconTile name={iconFor(text)} size={layout.iconSize} />
-    <div style={{ fontSize: layout.fontSize, lineHeight: 1.35, fontWeight: 600 }}>{text}</div>
-  </div>
-);
+}) => {
+  const language = useLanguage();
+  return (
+    <div
+      style={{
+        ...cardStyle,
+        ...useFadeUp(startFrame),
+        display: "flex",
+        alignItems: "center",
+        gap: 36,
+        padding: layout.padding,
+      }}
+    >
+      <NumberBadge number={number} startFrame={startFrame} />
+      <IconTile name={iconForLanguage(language, text)} size={layout.iconSize} />
+      <div style={{ fontSize: layout.fontSize, lineHeight: 1.35, fontWeight: 600 }}>{text}</div>
+    </div>
+  );
+};
 
 export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene; narrationFrames: number }) => {
   const layout = layoutFor(scene.points.length);

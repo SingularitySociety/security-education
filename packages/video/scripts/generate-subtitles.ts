@@ -1,7 +1,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { courses, isSafeReleaseTag, subtitleFileName, VIDEO_RELEASE_TAG } from "@security-education/course";
+import {
+  courseLanguage,
+  courses,
+  ENGLISH_VIDEO_TAG,
+  isSafeReleaseTag,
+  selectCourses,
+  subtitleFileName,
+  VIDEO_RELEASE_TAG,
+  videoCourses,
+} from "@security-education/course";
+import { englishSentences } from "../src/englishText.ts";
 import type { Course } from "@security-education/course";
 import { isCourseReadings, originalTextOf, readingsFileName } from "../src/readings.ts";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "../src/drama.ts";
@@ -36,6 +46,8 @@ const readJson = async <T>(
 };
 
 const subtitleScenes = async (course: Course): Promise<SubtitleScene[]> => {
+  if (courseLanguage(course.id) === "en")
+    return course.scenes.map((scene) => ({ id: scene.id, sentences: englishSentences(scene.narration) }));
   const readings = await readJson(path.join(packageDir, readingsFileName(course.id)), isCourseReadings);
   return course.scenes.map((scene) => ({ id: scene.id, sentences: (readings[scene.id] ?? []).map(originalTextOf) }));
 };
@@ -47,7 +59,10 @@ const openingOf = async (courseId: string): Promise<{ cues: SubtitleCue[]; first
   const manifestPath = path.join(voicePublicDir, dramaManifestFileName(courseId));
   const manifest = await readJson(manifestPath, isDramaManifest, `yarn video:drama ${courseId} --kotodama`);
   const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.label]));
-  return { cues: dramaCues(manifest, labels), firstFrame: dramaFrames(manifest.durationSeconds, VIDEO_FPS) };
+  return {
+    cues: dramaCues(manifest, labels, courseLanguage(courseId)),
+    firstFrame: dramaFrames(manifest.durationSeconds, VIDEO_FPS),
+  };
 };
 
 const writeSubtitles = async (course: Course): Promise<void> => {
@@ -57,7 +72,7 @@ const writeSubtitles = async (course: Course): Promise<void> => {
     isSentenceTimings,
   );
   const opening = await openingOf(course.id);
-  const timing = { narrationSeconds, sentenceTimings, fps: VIDEO_FPS };
+  const timing = { narrationSeconds, sentenceTimings, fps: VIDEO_FPS, language: courseLanguage(course.id) };
   const cues = [...opening.cues, ...buildCues(await subtitleScenes(course), timing, opening.firstFrame)];
   const srtPath = path.join(webPublicDir, subtitleFileName(course.id, "srt"));
   await mkdir(path.dirname(srtPath), { recursive: true });
@@ -67,10 +82,9 @@ const writeSubtitles = async (course: Course): Promise<void> => {
 };
 
 const main = async (): Promise<void> => {
-  if (!isSafeReleaseTag(VIDEO_RELEASE_TAG))
-    throw new Error(`VIDEO_RELEASE_TAG "${VIDEO_RELEASE_TAG}" is not a safe tag`);
-  const requested = process.argv.slice(2);
-  const targets = courses.filter((course) => requested.length === 0 || requested.includes(course.id));
+  const unsafe = [VIDEO_RELEASE_TAG, ENGLISH_VIDEO_TAG].filter((tag) => !isSafeReleaseTag(tag));
+  if (unsafe.length > 0) throw new Error(`Not a safe video tag: ${unsafe.join(", ")}`);
+  const targets = selectCourses(process.argv.slice(2), courses, videoCourses);
   for (const course of targets) {
     await writeSubtitles(course);
   }

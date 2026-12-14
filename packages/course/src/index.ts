@@ -72,6 +72,9 @@ import { consentPhishingCourse } from "./courses/consentPhishing.ts";
 import { otIotSitesCourse } from "./courses/otIotSites.ts";
 import { payrollTakeoverCourse } from "./courses/payrollTakeover.ts";
 import type { Course } from "./types.ts";
+import { englishPhoneScamsCourse } from "./courses/en/phoneScams.ts";
+import { englishSmishingCourse } from "./courses/en/smishing.ts";
+import { courseLanguage } from "./language.ts";
 import { audiencePages } from "./audiencePages.ts";
 import { courseCategories } from "./categories.ts";
 import { checklistGroups } from "./checklist.ts";
@@ -92,6 +95,8 @@ export * from "./checklistProgress.ts";
 export * from "./sitePages.ts";
 export * from "./audiencePages.ts";
 export * from "./pageHtml.ts";
+export * from "./language.ts";
+export * from "./selectCourses.ts";
 
 export const courses: readonly Course[] = [
   passwordsCourse,
@@ -174,6 +179,18 @@ export const draftCourses: readonly Course[] = [];
 
 export const findCourse = (courseId: string): Course | undefined => courses.find((course) => course.id === courseId);
 
+// The US edition of the scam courses. Kept out of `courses`, so the Japanese site and its videos do not change.
+export const englishCourses: readonly Course[] = [englishSmishingCourse, englishPhoneScamsCourse];
+
+export const findEnglishCourse = (courseId: string): Course | undefined =>
+  englishCourses.find((course) => course.id === courseId);
+
+/** Every course that gets a video, in either language. */
+export const videoCourses: readonly Course[] = [...courses, ...englishCourses];
+
+export const findVideoCourse = (courseId: string): Course | undefined =>
+  videoCourses.find((course) => course.id === courseId);
+
 export const voiceFileName = (courseId: string, sceneId: string): string => `voice/${courseId}/${sceneId}.wav`;
 
 export const videoFileName = (courseId: string): string => `videos/${courseId}.mp4`;
@@ -183,6 +200,12 @@ export const videoFileName = (courseId: string): string => `videos/${courseId}.m
 // subtitles and durations, so a publish never replaces a file in use.
 export const VIDEO_RELEASE_TAG = "videos-2026-12-14";
 
+// English videos are rendered on their own schedule, so they get their own tag.
+export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-14";
+
+export const videoTagFor = (courseId: string): string =>
+  courseLanguage(courseId) === "en" ? ENGLISH_VIDEO_TAG : VIDEO_RELEASE_TAG;
+
 // One URL path segment (`#`, `?` or `/` would cut or move the address), and lowercase so two tags cannot share one
 // subtitle folder on a case-insensitive disk.
 const SAFE_RELEASE_TAG = /^[a-z0-9][a-z0-9._-]*$/;
@@ -191,14 +214,14 @@ export const isSafeReleaseTag = (tag: string): boolean => SAFE_RELEASE_TAG.test(
 
 export const VIDEO_BASE_URL = "https://security-videos.receptron.org/";
 
-export const videoUrl = (courseId: string): string => `${VIDEO_BASE_URL}${VIDEO_RELEASE_TAG}/${courseId}.mp4`;
+export const videoUrl = (courseId: string): string => `${VIDEO_BASE_URL}${videoTagFor(courseId)}/${courseId}.mp4`;
 
 export type SubtitleFormat = "srt" | "vtt";
 
 // Subtitles sit under the batch's tag so a tab opened before a deploy, still playing the earlier batch's video, keeps
 // loading that batch's cues. Earlier batches' folders stay committed for those tabs.
 export const subtitleFileName = (courseId: string, format: SubtitleFormat): string =>
-  `subtitles/${VIDEO_RELEASE_TAG}/${courseId}.${format}`;
+  `subtitles/${videoTagFor(courseId)}/${courseId}.${format}`;
 
 export const sitePages = (): SitePage[] =>
   buildSitePages({

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { callStatus, senderOf, type Drama, type DramaActor, type DramaManifest } from "../drama.ts";
 import { dramaSoundCues, SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
+import { useLabels } from "../videoLanguage.tsx";
 
 const STOP_FADE_FRAMES = 6;
 const CAPTION_FONT_PX = 46;
@@ -103,17 +104,20 @@ const messageStyle: CSSProperties = {
 
 type CaptionLine = { speaker: string; text: string; isMessage: boolean };
 
-const Caption = ({ speaker, text, isMessage }: CaptionLine) => (
-  <div style={isMessage ? messageStyle : captionStyle}>
-    {speaker ? (
-      <span style={{ color: theme.textMuted, marginRight: 18 }}>
-        {isMessage ? `${speaker}からのメッセージ` : speaker}
-      </span>
-    ) : null}
-    {isMessage ? <br /> : null}
-    {text}
-  </div>
-);
+const Caption = ({ speaker, text, isMessage }: CaptionLine) => {
+  const labels = useLabels();
+  return (
+    <div style={isMessage ? messageStyle : captionStyle}>
+      {speaker ? (
+        <span style={{ color: theme.textMuted, marginRight: 18 }}>
+          {isMessage ? labels.messageFrom(speaker) : speaker}
+        </span>
+      ) : null}
+      {isMessage ? <br /> : null}
+      {text}
+    </div>
+  );
+};
 
 const stopBoxStyle: CSSProperties = {
   marginTop: -160,
@@ -129,13 +133,14 @@ const stopBoxStyle: CSSProperties = {
 
 const StopOverlay = ({ fromFrame }: { fromFrame: number }) => {
   const frame = useCurrentFrame();
+  const labels = useLabels();
   const opacity = interpolate(frame, [fromFrame, fromFrame + STOP_FADE_FRAMES], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   return (
     <AbsoluteFill style={{ opacity, justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
-      <div style={stopBoxStyle}>ちょっと待って！</div>
+      <div style={stopBoxStyle}>{labels.dramaStop}</div>
     </AbsoluteFill>
   );
 };
