@@ -5,6 +5,7 @@ import {
   courses,
   dialogueScene,
   findKidsCourse,
+  findVideoCourse,
   KIDS_VIDEO_TAG,
   kidsCourseId,
   kidsCourses,
@@ -119,6 +120,17 @@ describe("stageMomentAt", () => {
     });
   });
 
+  it("starts a line exactly at its start, and stops the talking exactly at its end", () => {
+    assert.deepEqual(
+      [0, 1, 1.5].map((seconds) => stageMomentAt(lines, spans, seconds)),
+      [
+        { lineIndex: 0, speaking: "marumo", emotions: { marumo: "happy", macoro: "neutral" } },
+        { lineIndex: 0, speaking: undefined, emotions: { marumo: "happy", macoro: "neutral" } },
+        { lineIndex: 1, speaking: "macoro", emotions: { marumo: "happy", macoro: "surprised" } },
+      ],
+    );
+  });
+
   it("copes with no lines or no timings", () => {
     assert.equal(stageMomentAt([], [], 1).lineIndex, undefined);
     assert.equal(stageMomentAt(lines, [], 1).speaking, undefined);
@@ -138,6 +150,17 @@ describe("dialogueScene", () => {
 });
 
 describe("lessons for students", () => {
+  it("registers the four pilot lessons, each one found as a video", () => {
+    const pilot = [
+      "kids-elementary-passwords",
+      "kids-junior-high-passwords",
+      "kids-elementary-strangers",
+      "kids-junior-high-strangers",
+    ];
+    assert.deepEqual(kidsCourses.map((course) => course.id).sort(), [...pilot].sort());
+    pilot.forEach((id) => assert.equal(findVideoCourse(id)?.id, id, id));
+  });
+
   it("each id is made from its grade and topic, and is distinct from every other video", () => {
     kidsCourses.forEach((course) => assert.equal(course.id, kidsCourseId(course.grade, course.topic)));
     assert.equal(new Set(videoCourses.map((course) => course.id)).size, videoCourses.length);
@@ -171,7 +194,9 @@ describe("lessons for students", () => {
     assert.deepEqual(KIDS_VOICES, { marumo: "Mikko", macoro: "Kodama" });
     SPEAKERS.forEach((speaker) => {
       EMOTIONS.forEach((emotion) => {
-        const file = new URL(`../packages/video/public/${characterImage(speaker, emotion)}`, import.meta.url);
+        const image = characterImage(speaker, emotion);
+        assert.equal(image, `kids/characters/${speaker}-${emotion}.png`);
+        const file = new URL(`../packages/video/public/${image}`, import.meta.url);
         assert.ok(existsSync(file), file.pathname);
       });
     });
@@ -344,7 +369,9 @@ describe("dialogueFor", () => {
   const lessonId = kidsCourseId("elementary", "passwords");
 
   it("gives a lesson scene its timings", () => {
-    assert.equal(dialogueFor(lessonId, "intro", timings)?.scene.id, "intro");
+    const found = dialogueFor(lessonId, "intro", timings);
+    assert.equal(found?.scene.id, "intro");
+    assert.equal(found?.spans, timings);
   });
 
   it("gives nothing to an ordinary course, an unknown scene, or a lesson without timings", () => {
