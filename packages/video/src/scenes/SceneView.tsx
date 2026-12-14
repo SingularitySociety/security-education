@@ -9,7 +9,9 @@ import { ConversationSceneView } from "./ConversationSceneView.tsx";
 import { CodeSceneView } from "./CodeSceneView.tsx";
 import { FlowSceneView } from "./FlowSceneView.tsx";
 
-export const SceneView = ({ scene, narrationFrames }: { scene: Scene; narrationFrames: number }) => {
+type SceneViewProps = { scene: Scene; narrationFrames: number; messagesAtOnce?: boolean };
+
+export const SceneView = ({ scene, narrationFrames, messagesAtOnce }: SceneViewProps) => {
   switch (scene.kind) {
     case "title":
       return <TitleSceneView scene={scene} />;
@@ -24,7 +26,7 @@ export const SceneView = ({ scene, narrationFrames }: { scene: Scene; narrationF
     case "passwords":
       return <PasswordsSceneView scene={scene} narrationFrames={narrationFrames} />;
     case "conversation":
-      return <ConversationSceneView scene={scene} narrationFrames={narrationFrames} />;
+      return <ConversationSceneView scene={scene} narrationFrames={narrationFrames} messagesAtOnce={messagesAtOnce} />;
     case "code":
       return <CodeSceneView scene={scene} narrationFrames={narrationFrames} />;
     case "flow":

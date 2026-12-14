@@ -4,13 +4,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Katarite, Speech } from "@yomiscript/core";
 import { openKatarite, writeWav } from "yomiscript";
-import { courseLanguage, courses, selectCourses, videoCourses, voiceFileName } from "@security-education/course";
+import {
+  courseLanguage,
+  courses,
+  findKidsCourse,
+  selectCourses,
+  videoCourses,
+  voiceFileName,
+} from "@security-education/course";
 import type { Course, Scene } from "@security-education/course";
 import { durationsFileName, NARRATION_TEMPO, type VoiceDurations } from "../src/voice.ts";
 import { isCourseReadings, readingProblem, readingsFileName, type CourseReadings } from "../src/readings.ts";
 import { sentenceTimingsFileName, type SentenceSpan, type SentenceTimings } from "../src/subtitles.ts";
 import { probeDurationSeconds, runTool } from "./audioTools.ts";
 import { englishNarrator, synthesizeEnglishCourse } from "./english-voice.ts";
+import { synthesizeKidsCourse } from "./kids-voice.ts";
 import { assertNoNodeDebug } from "../src/nodeDebug.ts";
 
 const SAMPLE_RATE_HZ = 48000;
@@ -105,9 +113,18 @@ const synthesizeCourse = async (katarite: Katarite, course: Course, workDir: str
 
 const readingsFor = (readings: CourseReadings, scene: Scene): string[] => readings[scene.id] ?? [];
 
+const synthesizeKids = async (targets: readonly Course[], workDir: string): Promise<void> => {
+  for (const target of targets) {
+    const course = findKidsCourse(target.id);
+    if (course) await synthesizeKidsCourse(course, { publicDir, workDir, cacheDir: ttsCacheDir });
+  }
+};
+
 const synthesizeAll = async (targets: readonly Course[], workDir: string): Promise<void> => {
-  const japanese = targets.filter((course) => courseLanguage(course.id) === "ja");
-  const english = targets.filter((course) => courseLanguage(course.id) === "en");
+  await synthesizeKids(targets, workDir);
+  const narrated = targets.filter((course) => !findKidsCourse(course.id));
+  const japanese = narrated.filter((course) => courseLanguage(course.id) === "ja");
+  const english = narrated.filter((course) => courseLanguage(course.id) === "en");
   const katarite = japanese.length > 0 ? await openKatarite("kokoro") : undefined;
   for (const course of japanese) {
     if (katarite) await synthesizeCourse(katarite, course, workDir);
@@ -119,7 +136,7 @@ const synthesizeAll = async (targets: readonly Course[], workDir: string): Promi
   }
 };
 
-// English courses are read by a paid voice, so they are made only when named.
+// English courses and the lessons for students are read by paid voices, so they are made only when named.
 const main = async (): Promise<void> => {
   assertNoNodeDebug(process.env.NODE_DEBUG);
   const targets = selectCourses(process.argv.slice(2), courses, videoCourses);

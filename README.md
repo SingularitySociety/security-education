@@ -109,6 +109,11 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
   - 英語版を作り直して公開する順番：`packages/course/src/index.ts` の `ENGLISH_VIDEO_TAG` を新しくする → `yarn video:voice <英語版の ID…>` → `yarn video:drama <英語版の ID…>` → `yarn video:sfx`（効果音がまだ無いとき） → `yarn video:render <英語版の ID…>` → `yarn video:subtitles <英語版の全 ID>` → `yarn video:publish en`。タグを変えると英語版の動画はすべて新しいタグから再生されるので、字幕は変えなかった講座の分も新しいタグに書き出す
   - 英語のドラマの字幕は、台詞 1 つを字幕 1 つにして時間で割らない（割ると声とずれる）。名前は短い字幕用の名前（`captionName`）で出し、名前と台詞が字幕 1 つ（84 字）に収まらない台詞は字幕を作るときに止まる。短い台詞は、次の台詞の前までの間に読める長さだけ残す
   - 英語のナレーションは `.`・`!`・`?` の後ろで文に分けて読み上げと字幕の時刻を決めるので、`Dr.` や `e.g.` のような略語は書かない（`yarn test` が見つける）。画面に収まるよう、英語の箇条書きと手順は 1 枚に 5 つまで、1 項目 60 字まで
+- 小中学生向け：`packages/course/src/courses/kids/` に、マルモ（先生）とマコロ（生徒）の掛け合いで進む講座がある（ID は `kids-<elementary|junior-high>-<話題>`）。日本語の `courses` には入らず、このサイトには出ない（ページは ss_website の `/learn/kids/`）。場面ごとに `dialogue`（話し手・表情・台詞）を持ち、`narration` は台詞から作る。動画は R2 の `KIDS_VIDEO_TAG` の下、字幕は `packages/web/public/subtitles/<KIDS_VIDEO_TAG>/`
+  - 声は Kotodama（`KOTODAMA_API_KEY`）。マルモは `Mikko`、マコロは `Kodama`（`packages/video/src/kidsVoice.ts`）。台詞の表情が話し方になる。読み間違える台詞には `reading` で読みを書く。有料の声なので、`yarn video:voice` は ID を名指ししたときだけ作る。キャッシュは英語版と同じ所
+  - 表情の絵は `packages/video/public/kids/characters/<marumo|macoro>-<表情>.png`（元の絵から Gemini で作った六つ）。動画では、話している方が弾み、それぞれ自分の最後の台詞の表情を保つ
+  - 字幕は台詞ごとに声の時刻を使う。長い台詞を分けた字幕にも、頭に話し手の名前（`マルモ：`）が付く。会話の画面のメッセージは、二人がすぐに話題にするので最初から全部出す
+  - 作り直して公開する順番：`KIDS_VIDEO_TAG` を新しくする → `yarn video:voice <ID…>` → `yarn video:render <ID…>` → `yarn video:subtitles <全 ID>` → `yarn video:publish kids`
 - 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
@@ -129,7 +134,7 @@ https://singularitysociety.github.io/security-education/
 - 動画を作り直したら：
   1. `VIDEO_RELEASE_TAG` を新しい名前（例：`videos-<日付>`。小文字の英字・数字・`.`・`_`・`-` だけ。大文字と小文字だけが違う名前は、macOS では同じ字幕フォルダになってしまう）に変える
   2. `yarn video:build`（字幕は新しいタグのフォルダに書き出される）
-  3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ（英語版は `yarn video:publish en` で `ENGLISH_VIDEO_TAG` のフォルダに上げる。両方なら `ja en`）、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
+  3. `yarn video:publish` — そのタグのフォルダに全講座の mp4 を上げ（英語版は `yarn video:publish en` で `ENGLISH_VIDEO_TAG` のフォルダに、小中学生向けは `yarn video:publish kids` で `KIDS_VIDEO_TAG` のフォルダに上げる。複数なら `ja en kids` のように並べる）、全部そろったか確かめる。`aws` コマンドと、`packages/video/.env` の `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY`・`R2_BUCKET`（R2 の API トークン。権限は Object Read & Write、対象はこの入れ物だけ）が要る。公開済みのファイルは上書きしない（R2 に「無いときだけ置く」と頼む）。上げるときに R2 が中身を SHA-256 で照合し、最後に全ファイルを照合する。途中で失敗したら、もう一度実行すれば足りない分だけ上げる
   4. タグ・長さ（`packages/course/src/videoDurations.json`）・字幕（`packages/web/public/subtitles/<タグ>/`）を一つの PR で main に入れる。前のタグの字幕フォルダは消さない（公開前から開いていたタブが、前の動画に合う字幕を読み続けられるように）。公開ワークフローが動いた時点で、動画と字幕と長さが一緒に切り替わる。古いタグのフォルダ（と、以前使っていた GitHub の Release）は残しておく。戻すときは、タグと長さを前のものに戻す（R2 に置いたタグに限る。R2 に移す前のタグ `videos` は GitHub の Release にしか無いので、そこまで戻すなら `videoUrl` も Release のアドレスに戻す）。字幕フォルダはどちらも残す（その間に開いたタブが新しいタグの字幕を読むため）
 
 ## 確認

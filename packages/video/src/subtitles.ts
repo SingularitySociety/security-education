@@ -10,7 +10,8 @@ export type SentenceTimings = Record<string, SentenceSpan[]>;
 
 export type SubtitleCue = { startSeconds: number; endSeconds: number; text: string };
 
-export type SubtitleScene = { id: string; sentences: string[] };
+// `speakers` names who says each sentence; every cue of that sentence starts with it, so a split line keeps its speaker.
+export type SubtitleScene = { id: string; sentences: string[]; speakers?: string[] };
 
 export type SubtitleTiming = {
   narrationSeconds: VoiceDurations;
@@ -103,6 +104,25 @@ const cuesForSentence = (
   ).cues;
 };
 
+/** A sentence's cues; with a speaker, every piece starts with the name, and the name counts toward the cue length. */
+const speakerCues = (
+  speaker: string | undefined,
+  sentence: string,
+  startSeconds: number,
+  endSeconds: number,
+  language: CourseLanguage,
+): SubtitleCue[] => {
+  if (speaker === undefined) return cuesForSentence(sentence, startSeconds, endSeconds, language);
+  const prefixed = cuesForSentence(
+    sentence,
+    startSeconds,
+    endSeconds,
+    language,
+    maxCueChars(language) - [...speaker].length,
+  );
+  return prefixed.map((cue) => ({ ...cue, text: `${speaker}${cue.text}` }));
+};
+
 const sceneCues = (scene: SubtitleScene, sceneStartFrame: number, timing: SubtitleTiming): SubtitleCue[] => {
   const spans = timing.sentenceTimings[scene.id];
   if (spans === undefined) throw new Error(`No sentence timings for scene ${scene.id}`);
@@ -113,7 +133,8 @@ const sceneCues = (scene: SubtitleScene, sceneStartFrame: number, timing: Subtit
     const span = spans[index];
     if (span === undefined) return [];
     const startSeconds = audioStartSeconds + span.startSeconds;
-    return cuesForSentence(sentence, startSeconds, audioStartSeconds + span.endSeconds, timing.language ?? "ja");
+    const endSeconds = audioStartSeconds + span.endSeconds;
+    return speakerCues(scene.speakers?.[index], sentence, startSeconds, endSeconds, timing.language ?? "ja");
   });
 };
 
