@@ -211,7 +211,7 @@ export const kidsElementaryPhotosCourse: KidsCourse = {
     },
     {
       id: "q5",
-      prompt: "だれでも見られるところに、「いま、〇〇公園にいるよ」と書きました。どうなることがありますか？",
+      prompt: "だれでも見られるところに、「いま、〇〇公園にいるよ」と書きました。どんなことに気をつけますか？",
       choices: [
         { id: "a", label: "知らない人にも、いる場所が分かる" },
         { id: "b", label: "友だちにだけ、こっそり伝わる" },
