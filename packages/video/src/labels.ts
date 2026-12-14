@@ -1,4 +1,5 @@
 import type { CourseLanguage } from "@security-education/course";
+import type { DramaChannel } from "./drama.ts";
 import { theme } from "./theme.ts";
 
 export type VideoLabels = {
@@ -11,6 +12,8 @@ export type VideoLabels = {
   channel: { phone: string; chat: string; video: string };
   urlVerdict: { safe: string; fake: string };
   speakerSeparator: string;
+  callStatus: Record<DramaChannel, { arriving: string; ongoing: string }>;
+  callerLine: (name: string, detail: string) => string;
 };
 
 export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
@@ -24,6 +27,12 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     channel: { phone: "通話中", chat: "チャット", video: "ビデオ通話" },
     urlVerdict: { safe: "公式", fake: "偽物" },
     speakerSeparator: "：",
+    callStatus: {
+      phone: { arriving: "着信中", ongoing: "通話中" },
+      video: { arriving: "ビデオ通話の着信", ongoing: "ビデオ通話中" },
+      message: { arriving: "新着メッセージ", ongoing: "メッセージのやりとり" },
+    },
+    callerLine: (name, detail) => `${name}（${detail}）`,
   },
   en: {
     fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
@@ -35,5 +44,11 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     channel: { phone: "On a call", chat: "Chat", video: "Video call" },
     urlVerdict: { safe: "Official", fake: "Fake" },
     speakerSeparator: ": ",
+    callStatus: {
+      phone: { arriving: "Incoming call", ongoing: "On a call" },
+      video: { arriving: "Incoming video call", ongoing: "On a video call" },
+      message: { arriving: "New message", ongoing: "Texting" },
+    },
+    callerLine: (name, detail) => `${name} (${detail})`,
   },
 };

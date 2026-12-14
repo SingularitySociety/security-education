@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { callStatus, senderOf, type Drama, type DramaActor, type DramaManifest } from "../drama.ts";
 import { dramaSoundCues, SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
-import { useLabels } from "../videoLanguage.tsx";
+import { useLabels, useLanguage } from "../videoLanguage.tsx";
 
 const STOP_FADE_FRAMES = 6;
 const CAPTION_FONT_PX = 46;
@@ -35,14 +35,18 @@ const callStatusStyle = (arriving: boolean): CSSProperties => ({
   fontWeight: 700,
 });
 
-const CallBanner = ({ drama, arriving }: { drama: Drama; arriving: boolean }) => (
-  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
-    <span style={callerPillStyle}>{drama.caption}</span>
-    <span style={callStatusStyle(arriving)}>
-      {callStatus(drama.channel, arriving)} {drama.caller.name}（{drama.caller.detail}）
-    </span>
-  </div>
-);
+const CallBanner = ({ drama, arriving }: { drama: Drama; arriving: boolean }) => {
+  const language = useLanguage();
+  const labels = useLabels();
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30 }}>
+      <span style={callerPillStyle}>{drama.caption}</span>
+      <span style={callStatusStyle(arriving)}>
+        {callStatus(drama.channel, arriving, language)} {labels.callerLine(drama.caller.name, drama.caller.detail)}
+      </span>
+    </div>
+  );
+};
 
 type ActorPanelProps = { actor: DramaActor; track: string | undefined; speaking: boolean; stopped: boolean };
 

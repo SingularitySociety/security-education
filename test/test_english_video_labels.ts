@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { iconFor, iconForLanguage } from "../packages/video/src/iconRules.ts";
 import { VIDEO_LABELS } from "../packages/video/src/labels.ts";
 import { dramaCues } from "../packages/video/src/subtitles.ts";
+import { callStatus } from "../packages/video/src/drama.ts";
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 
@@ -54,5 +55,17 @@ describe("video labels", () => {
     assert.equal(english[0]?.text, "Caller: Hi.");
     const japanese = dramaCues(manifest, { a: "相手" });
     assert.equal(japanese[0]?.text, "相手：Hi.");
+  });
+});
+
+describe("drama call status", () => {
+  it("speaks the course's language", () => {
+    assert.equal(callStatus("phone", true, "en"), "Incoming call");
+    assert.equal(callStatus("message", false, "en"), "Texting");
+    assert.equal(callStatus("phone", true), "着信中");
+    (["phone", "video", "message"] as const).forEach((channel) =>
+      [true, false].forEach((arriving) => assert.doesNotMatch(callStatus(channel, arriving, "en"), JAPANESE)),
+    );
+    assert.equal(VIDEO_LABELS.en.callerLine("+1 (555) 010-0187", "Text"), "+1 (555) 010-0187 (Text)");
   });
 });

@@ -1,0 +1,747 @@
+1
+00:00:01,200 --> 00:00:03,379
+Sender posing as a courier: SwiftShip Delivery:
+
+2
+00:00:03,379 --> 00:00:06,160
+We tried to deliver your package today, but no one was home.
+
+3
+00:00:06,760 --> 00:00:08,403
+Jessica Taylor (office worker): A package?
+
+4
+00:00:08,403 --> 00:00:10,280
+Maybe it's the thing I ordered online yesterday.
+
+5
+00:00:10,880 --> 00:00:14,458
+Sender posing as a courier: To schedule a new delivery, tap here:
+
+6
+00:00:14,458 --> 00:00:16,000
+swiftship-redelivery.example
+
+7
+00:00:16,600 --> 00:00:20,280
+Jessica Taylor (office worker): Let me tap it. Oh, it's the delivery company's page.
+
+8
+00:00:20,880 --> 00:00:22,312
+Sender posing as a courier:
+
+9
+00:00:22,312 --> 00:00:25,600
+Please enter your card number to pay the $1.99 redelivery fee.
+
+10
+00:00:26,200 --> 00:00:28,760
+Jessica Taylor (office worker): A fee? Well, it's only two bucks.
+
+11
+00:00:29,360 --> 00:00:33,280
+Sender posing as a courier: Thank you! Next, please install our tracking app.
+
+12
+00:00:33,880 --> 00:00:37,000
+Jessica Taylor (office worker): An app too? Ugh, what a hassle.
+
+13
+00:00:37,600 --> 00:00:40,080
+Sender posing as a courier: Without the app, we can't deliver your package.
+
+14
+00:00:40,680 --> 00:00:44,760
+Jessica Taylor (office worker): Oh no, I need that package. Okay, I'll install it.
+
+15
+00:00:45,360 --> 00:00:47,840
+Sender posing as a courier: Tap the button below to allow the install.
+
+16
+00:00:48,440 --> 00:00:51,640
+Jessica Taylor (office worker): So I just tap Allow? Okay, here goes.
+
+17
+00:00:52,890 --> 00:00:54,376
+Wait! Stop right there.
+
+18
+00:00:54,776 --> 00:00:58,073
+This is a fake text pretending to be from a delivery company.
+
+19
+00:00:58,473 --> 00:01:01,306
+The link does not go to the company's official website.
+
+20
+00:01:01,706 --> 00:01:03,935
+Let's look at where she could have spotted it.
+
+21
+00:01:05,567 --> 00:01:09,607
+In this lesson, you will learn about scams that come by text message.
+
+22
+00:01:09,957 --> 00:01:11,350
+This is called smishing.
+
+23
+00:01:11,700 --> 00:01:14,440
+A text message only needs your phone number to reach you.
+
+24
+00:01:14,790 --> 00:01:17,344
+It shows up in the messages app on your phone.
+
+25
+00:01:17,694 --> 00:01:21,642
+The word smishing joins SMS, which means text message, with phishing.
+
+26
+00:01:21,992 --> 00:01:25,945
+Phishing is a scam where someone pretends to be a real company to steal your
+
+27
+00:01:25,945 --> 00:01:27,193
+passwords or your money.
+
+28
+00:01:27,543 --> 00:01:29,354
+Here is what you will learn.
+
+29
+00:01:29,704 --> 00:01:31,515
+How fake texts reach you.
+
+30
+00:01:31,865 --> 00:01:34,002
+How to tell a fake from the real thing.
+
+31
+00:01:34,352 --> 00:01:38,717
+Tricks that pretend to be the IRS, and what to watch for with QR codes.
+
+32
+00:01:39,067 --> 00:01:40,971
+Signs that you may have been scammed.
+
+33
+00:01:41,321 --> 00:01:44,479
+And what to do if you tapped a link or installed an app.
+
+34
+00:01:44,829 --> 00:01:47,104
+First, let's look at one person's story.
+
+35
+00:01:48,333 --> 00:01:49,727
+This is Jessica's story.
+
+36
+00:01:50,077 --> 00:01:51,098
+It is made up.
+
+37
+00:01:51,448 --> 00:01:54,328
+One evening, a text pops up on Jessica's phone.
+
+38
+00:01:54,678 --> 00:01:58,764
+It says, we tried to deliver your package, but no one was home.
+
+39
+00:01:59,114 --> 00:02:01,343
+Below that is a line of blue text.
+
+40
+00:02:01,693 --> 00:02:02,901
+This is called a link.
+
+41
+00:02:03,251 --> 00:02:05,666
+When you tap it, another web page opens.
+
+42
+00:02:06,016 --> 00:02:09,545
+Jessica had just ordered something online, so she tapped the link.
+
+43
+00:02:09,895 --> 00:02:14,539
+The page that opened looked just like the delivery company's site, but it was fake.
+
+44
+00:02:14,889 --> 00:02:18,929
+It asked for a small redelivery fee, so she typed in her card number.
+
+45
+00:02:19,279 --> 00:02:22,066
+Then it told her to install an app, and she did.
+
+46
+00:02:22,416 --> 00:02:26,177
+A few days later, charges she did not make showed up on her card.
+
+47
+00:02:26,527 --> 00:02:29,732
+Then a friend told her, I got a weird text from you.
+
+48
+00:02:30,082 --> 00:02:31,707
+That first text was a fake.
+
+49
+00:02:32,057 --> 00:02:34,704
+It only pretended to come from a delivery company.
+
+50
+00:02:35,054 --> 00:02:37,980
+Let's go step by step and see where she could have caught it.
+
+51
+00:02:39,200 --> 00:02:41,801
+Why are fake texts so hard to spot?
+
+52
+00:02:42,151 --> 00:02:46,934
+With just a list of phone numbers, scammers can text huge numbers of people at once.
+
+53
+00:02:47,284 --> 00:02:51,138
+The messages are short, so you can't see much about where a link really goes.
+
+54
+00:02:51,488 --> 00:02:54,553
+And fake texts land right next to real alerts.
+
+55
+00:02:54,903 --> 00:02:56,854
+That makes them hard to tell apart.
+
+56
+00:02:58,067 --> 00:03:01,271
+A very common example is a fake missed delivery notice.
+
+57
+00:03:01,621 --> 00:03:03,804
+First, it comes from a number you don't know.
+
+58
+00:03:04,154 --> 00:03:06,639
+Scammers can fake the number or the sender name,
+
+59
+00:03:06,639 --> 00:03:08,658
+so you can't judge by the number alone.
+
+60
+00:03:09,008 --> 00:03:12,491
+Next, it is about a package you don't remember ordering.
+
+61
+00:03:12,841 --> 00:03:15,349
+Last, look at the domain in the link.
+
+62
+00:03:15,699 --> 00:03:19,925
+The domain is the part of a web address that shows who owns the site.
+
+63
+00:03:20,275 --> 00:03:22,365
+It is like the name on a mailbox.
+
+64
+00:03:22,715 --> 00:03:26,616
+In this example, it is not the delivery company's official domain.
+
+65
+00:03:26,966 --> 00:03:29,845
+If you open the link, you see a site that looks real.
+
+66
+00:03:30,195 --> 00:03:34,143
+It asks for your username, your password, or your card number.
+
+67
+00:03:35,367 --> 00:03:36,992
+Scammers use many excuses.
+
+68
+00:03:37,342 --> 00:03:38,550
+A missed delivery.
+
+69
+00:03:38,900 --> 00:03:40,432
+An unpaid toll or bill.
+
+70
+00:03:40,782 --> 00:03:42,361
+A fraud alert from your bank.
+
+71
+00:03:42,711 --> 00:03:46,240
+A prize, a gift card, or reward points about to expire.
+
+72
+00:03:46,590 --> 00:03:49,516
+Some start with a wrong number text to get you chatting.
+
+73
+00:03:49,866 --> 00:03:52,467
+Some ask for a code that was texted to you.
+
+74
+00:03:52,817 --> 00:03:55,208
+And some try to get you to install an app,
+
+75
+00:03:55,208 --> 00:03:58,111
+so they can misuse your phone and your information.
+
+76
+00:03:59,333 --> 00:04:03,088
+If you open the link and type in your details, your username, password,
+
+77
+00:04:03,088 --> 00:04:04,674
+and card number can be stolen.
+
+78
+00:04:05,024 --> 00:04:07,764
+Scammers may also add charges to your phone bill.
+
+79
+00:04:08,114 --> 00:04:10,890
+Some phone companies let you pay for things that way,
+
+80
+00:04:10,890 --> 00:04:12,619
+and it is called carrier billing.
+
+81
+00:04:12,969 --> 00:04:15,105
+Apps also have permissions.
+
+82
+00:04:15,455 --> 00:04:19,170
+A permission is a setting that lets an app use parts of your phone.
+
+83
+00:04:19,520 --> 00:04:23,653
+If you give a fake app wide permissions, it can steal your information.
+
+84
+00:04:24,003 --> 00:04:27,347
+It can even send the same scam text from your phone to other people.
+
+85
+00:04:28,567 --> 00:04:31,167
+There are signs that you may have been scammed.
+
+86
+00:04:31,517 --> 00:04:35,093
+There are charges you don't recognize on your phone bill or your card.
+
+87
+00:04:35,443 --> 00:04:38,694
+There are sent texts in your messages app that you didn't write.
+
+88
+00:04:39,044 --> 00:04:41,412
+A friend says, I got a weird text from you.
+
+89
+00:04:41,762 --> 00:04:44,920
+There is an app on your phone that you don't remember installing.
+
+90
+00:04:45,270 --> 00:04:47,732
+Your usual password no longer works.
+
+91
+00:04:48,082 --> 00:04:50,775
+If even one of these is true, don't ignore it.
+
+92
+00:04:51,125 --> 00:04:54,004
+Act right away, using the steps that come next.
+
+93
+00:04:55,233 --> 00:04:56,952
+Here is how to protect yourself.
+
+94
+00:04:57,302 --> 00:04:59,949
+As a rule, don't tap links in texts.
+
+95
+00:05:00,299 --> 00:05:03,178
+Check things in the official app, or with a bookmark.
+
+96
+00:05:03,528 --> 00:05:07,522
+A bookmark is a page you save in your web browser so you can open it later.
+
+97
+00:05:07,872 --> 00:05:09,816
+Even if you are expecting a package,
+
+98
+00:05:09,816 --> 00:05:12,841
+check the tracking number on the official site yourself.
+
+99
+00:05:13,191 --> 00:05:15,806
+Get apps only from the official app store,
+
+100
+00:05:15,806 --> 00:05:18,671
+or from a place your company tells you to use.
+
+101
+00:05:19,021 --> 00:05:21,111
+Keep your phone and apps up to date.
+
+102
+00:05:21,461 --> 00:05:23,086
+Report scam texts.
+
+103
+00:05:23,436 --> 00:05:26,780
+You can forward them to seven seven two six, which spells SPAM.
+
+104
+00:05:27,130 --> 00:05:29,591
+Many phones also have a Report Junk button.
+
+105
+00:05:29,941 --> 00:05:31,427
+Don't reply to the text.
+
+106
+00:05:31,777 --> 00:05:35,214
+If you typed in your details, change your passwords right away.
+
+107
+00:05:35,564 --> 00:05:37,514
+Call your bank and your phone company.
+
+108
+00:05:37,864 --> 00:05:42,044
+If it was a work phone or work information, tell your company's help desk too.
+
+109
+00:05:42,394 --> 00:05:46,852
+If you installed an app, stop using it and call your phone company right away.
+
+110
+00:05:47,202 --> 00:05:50,174
+On a work phone, tell your IT team too.
+
+111
+00:05:51,400 --> 00:05:56,090
+Tricks that get you to install a fake app mostly target Android phones.
+
+112
+00:05:56,440 --> 00:06:00,341
+But on an iPhone too, you can still type your details into a fake page.
+
+113
+00:06:00,691 --> 00:06:03,710
+If you did install an app, take these steps in order.
+
+114
+00:06:04,060 --> 00:06:05,082
+First, stop.
+
+115
+00:06:05,432 --> 00:06:08,032
+Turn on airplane mode, and turn off Wi-Fi too.
+
+116
+00:06:08,382 --> 00:06:11,958
+Airplane mode cuts off all of your phone's connections at once.
+
+117
+00:06:12,308 --> 00:06:15,884
+This stops your phone from sending scam texts to other people.
+
+118
+00:06:16,234 --> 00:06:17,488
+Next, call.
+
+119
+00:06:17,838 --> 00:06:21,521
+For a personal phone, use another phone, like a family member's,
+
+120
+00:06:21,521 --> 00:06:23,132
+and call your phone company.
+
+121
+00:06:23,482 --> 00:06:26,454
+Ask if there are charges or sent texts you didn't make.
+
+122
+00:06:26,804 --> 00:06:29,869
+If you typed in your card number, call your bank too.
+
+123
+00:06:30,219 --> 00:06:32,309
+Use the number on the back of your card.
+
+124
+00:06:32,659 --> 00:06:35,353
+For a work phone, don't try to fix it yourself.
+
+125
+00:06:35,703 --> 00:06:38,303
+Tell your company's help desk right away.
+
+126
+00:06:38,653 --> 00:06:39,675
+Third, save.
+
+127
+00:06:40,025 --> 00:06:43,322
+Resetting the phone may erase the text and other clues.
+
+128
+00:06:43,672 --> 00:06:48,827
+So first, take screenshots of the text, the app name, and the date and time.
+
+129
+00:06:49,177 --> 00:06:50,477
+Last, change.
+
+130
+00:06:50,827 --> 00:06:54,920
+Ask your phone company whether to delete the app or fully reset the phone,
+
+131
+00:06:54,920 --> 00:06:55,750
+which is safer.
+
+132
+00:06:56,100 --> 00:07:00,883
+Then use a different, safe device to change your passwords to long, strong ones.
+
+133
+00:07:01,233 --> 00:07:05,366
+If you lost money, report it at ReportFraud.ftc.gov.
+
+134
+00:07:05,716 --> 00:07:09,498
+If you gave away personal details like your Social Security number,
+
+135
+00:07:09,498 --> 00:07:12,264
+go to identity theft dot gov for a recovery plan.
+
+136
+00:07:12,614 --> 00:07:16,469
+You will learn more in the lesson on protecting your phone's apps and payments.
+
+137
+00:07:17,700 --> 00:07:21,647
+Some scam texts pretend to come from the government, like the IRS.
+
+138
+00:07:21,997 --> 00:07:24,273
+They say your tax refund is on hold.
+
+139
+00:07:24,623 --> 00:07:27,177
+Then the link asks you to install a special app.
+
+140
+00:07:27,527 --> 00:07:30,824
+Many of these try to get a harmful app onto Android phones.
+
+141
+00:07:31,174 --> 00:07:35,958
+The IRS says it does not start contact by text about a bill or a refund.
+
+142
+00:07:36,308 --> 00:07:41,216
+It also says it does not send texts with links asking you to confirm your personal
+
+143
+00:07:41,216 --> 00:07:41,695
+details.
+
+144
+00:07:42,045 --> 00:07:46,317
+If a text like this says it is from the IRS, it is fake.
+
+145
+00:07:47,533 --> 00:07:51,945
+If you want to use a government app, don't use a link in a text or an ad.
+
+146
+00:07:52,295 --> 00:07:54,963
+Type in the agency's official website yourself,
+
+147
+00:07:54,963 --> 00:07:57,914
+and follow its directions to the official app store.
+
+148
+00:07:58,264 --> 00:07:59,003
+In the store,
+
+149
+00:07:59,003 --> 00:08:03,094
+check that the maker and the app name match what the official site says.
+
+150
+00:08:03,444 --> 00:08:07,577
+If a link tells you to install an app file directly, don't do it.
+
+151
+00:08:07,927 --> 00:08:11,457
+If you already installed one, use the same steps as before.
+
+152
+00:08:11,807 --> 00:08:14,593
+Stop, call, save, and change.
+
+153
+00:08:14,943 --> 00:08:18,147
+If it was a work phone, tell your company's help desk too.
+
+154
+00:08:19,367 --> 00:08:21,689
+You also need to watch out for QR codes.
+
+155
+00:08:22,039 --> 00:08:24,128
+A QR code is a square pattern.
+
+156
+00:08:24,478 --> 00:08:28,751
+When you scan it with your phone's camera, it opens a web page or a payment screen.
+
+157
+00:08:29,101 --> 00:08:34,185
+The FTC has warned that scammers stick their own QR codes on top of real ones,
+
+158
+00:08:34,185 --> 00:08:36,531
+for example on parking pay stations.
+
+159
+00:08:36,881 --> 00:08:41,220
+Scanning the fake code takes you to a fake site that steals your money or your
+
+160
+00:08:41,220 --> 00:08:41,665
+details.
+
+161
+00:08:42,015 --> 00:08:46,473
+After you scan a code, check the business name and the amount before you pay.
+
+162
+00:08:46,823 --> 00:08:48,866
+If anything looks wrong, don't pay.
+
+163
+00:08:49,216 --> 00:08:53,396
+Pay with the official app or at the machine instead, or ask a staff member.
+
+164
+00:08:53,746 --> 00:08:57,693
+If you run a business, check the QR codes at your counter from time to time.
+
+165
+00:08:58,043 --> 00:08:59,576
+There is another trick too.
+
+166
+00:08:59,926 --> 00:09:02,917
+Someone says, the item you ordered is out of stock,
+
+167
+00:09:02,917 --> 00:09:05,498
+so we will refund you through a payment app.
+
+168
+00:09:05,848 --> 00:09:09,842
+They send you a QR code or a link and tell you which numbers to type in.
+
+169
+00:09:10,192 --> 00:09:13,350
+When you follow along, you are actually sending them money.
+
+170
+00:09:13,700 --> 00:09:16,858
+You never need to send money yourself to get a refund.
+
+171
+00:09:17,208 --> 00:09:19,902
+If someone says this, it is a scam.
+
+172
+00:09:20,252 --> 00:09:21,413
+Stop right away.
+
+173
+00:09:21,763 --> 00:09:24,874
+If you already sent money, save screenshots of the chat.
+
+174
+00:09:25,224 --> 00:09:30,100
+Contact the payment app through its official app or website, and tell your bank.
+
+175
+00:09:30,450 --> 00:09:33,237
+Then report it at ReportFraud.ftc.gov.
+
+176
+00:09:33,587 --> 00:09:37,958
+You will learn more in the lessons on real-time phishing and on phone apps and
+
+177
+00:09:37,958 --> 00:09:38,463
+payments.
+
+178
+00:09:39,667 --> 00:09:40,688
+Let's sum up.
+
+179
+00:09:41,038 --> 00:09:44,057
+Fake texts arrive on your phone just like real alerts.
+
+180
+00:09:44,407 --> 00:09:46,961
+As a rule, don't tap links in texts.
+
+181
+00:09:47,311 --> 00:09:50,376
+Check things through the official app or website instead.
+
+182
+00:09:50,726 --> 00:09:54,488
+Get government apps only by following the agency's official website.
+
+183
+00:09:54,838 --> 00:09:56,695
+Never share a texted code.
+
+184
+00:09:57,045 --> 00:09:59,460
+You never need to send money to get a refund.
+
+185
+00:09:59,810 --> 00:10:02,922
+If you installed an app, remember these four steps.
+
+186
+00:10:03,272 --> 00:10:06,058
+Stop, call, save, and change.
+
+187
+00:10:06,408 --> 00:10:08,080
+Now, please go on to the quiz.

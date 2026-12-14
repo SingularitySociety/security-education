@@ -104,6 +104,8 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
 - `yarn workspace @security-education/video readings:check [courseId...]` — 読みの元の文字（`<t:…>`）をつなげたものが台本と一致するか確かめる（`yarn test` でも確かめる）
 - `yarn video:render [courseId...]` — 動画だけ再レンダリング。描き出した長さを `packages/course/src/videoDurations.json` に書き込み、一覧の「動画 ○分○秒」に使う（このファイルもコミットする）
 - `yarn video:subtitles [courseId...]` — ナレーションどおりの字幕を SRT と WebVTT で `packages/web/public/subtitles/<VIDEO_RELEASE_TAG>/` に書き出す（コミットする）。時刻は `yarn video:voice` が書く一文ごとの位置（`voice/<courseId>/sentence-timings.json`）から作るので、先に音声を作っておく。音声は作り直すと波形は変わるが長さは同じなので、公開中の動画にもそのまま合う
+- 英語版（米国向け）：詐欺の講座の一部は、`packages/course/src/courses/en/` に英語版がある（ID は日本語版の ID に `en-` を付けたもの）。日本語の `courses` には入らず、このサイトには出ない（ページは ss_website の `/en/learn/scams/`）。動画は R2 の `ENGLISH_VIDEO_TAG` の下、字幕は `packages/web/public/subtitles/<ENGLISH_VIDEO_TAG>/`
+  - 英語版の声は、ナレーションもドラマも ElevenLabs（`ELEVENLABS_API_KEY`）。有料の声なので、`yarn video:voice` と `yarn video:drama` は ID を名指ししたときだけ英語版を作る（例：`yarn video:voice en-smishing`）。名指しした ID が無ければ止まる
 - 再現ドラマ：詐欺の講座の一部は、冒頭に再現ドラマ（アバターの二人のやりとり）と効果音が入る。台本は `packages/video/src/dramas/`、届き方（`channel`：電話・ビデオ通話・メッセージ）で着信音か通知音か、台詞を吹き出しで見せるかが変わる。ドラマのある講座は、`yarn video:render` の前にドラマを作っておく
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
