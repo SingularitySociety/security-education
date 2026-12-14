@@ -188,7 +188,14 @@ export const courseCategories: readonly CourseCategory[] = [
     id: "developers",
     title: "開発者向け",
     audience: "システムを作る人",
-    courseIds: ["cloud-basics", "web-app-security", "api-security", "secure-design", "auth-sessions-tokens"],
+    courseIds: [
+      "cloud-basics",
+      "aws-security-basics",
+      "web-app-security",
+      "api-security",
+      "secure-design",
+      "auth-sessions-tokens",
+    ],
     upcoming: [],
   },
 ];
