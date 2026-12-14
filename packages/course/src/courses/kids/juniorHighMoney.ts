@@ -227,14 +227,14 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
     },
     {
       id: "q6",
-      prompt: "プリペイドカードを使うと、どんなよいことがありますか？",
+      prompt: "プリペイドカードで使いすぎを防ぐには、どうしますか？",
       choices: [
-        { id: "a", label: "予算を決めやすい" },
-        { id: "b", label: "いくらでも使える" },
-        { id: "c", label: "確率が上がる" },
+        { id: "a", label: "家で決めた金額で止める" },
+        { id: "b", label: "足りなくなったら追加する" },
+        { id: "c", label: "不足分は親のカードで払う" },
       ],
       correctChoiceId: "a",
-      explanation: "使う分だけ先に用意できます。ほかの支払い方法も、親と確認しましょう。",
+      explanation: "決めた金額になったら、今月はそこでおしまいです。不足分の支払いも親と確認しましょう。",
     },
     {
       id: "q7",
@@ -328,7 +328,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
     },
     {
       id: "q15",
-      prompt: "消費者ホットライン188に電話すると、どうなりますか？",
+      prompt: "消費者ホットラインに電話すると、どうなりますか？",
       choices: [
         { id: "a", label: "相談窓口を案内してくれる" },
         { id: "b", label: "ゲームが無料になる" },
