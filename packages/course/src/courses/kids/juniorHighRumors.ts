@@ -6,7 +6,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
   topic: "rumors",
   title: "その情報、だれが言った？",
   summary:
-    "「医者」を名のる人の短い動画を例に、うその情報が広がる仕組み、おすすめに似た話が続くことがあること、ネットの動画は娯楽として見て、情報のもとにするなら作った人を調べること、テレビの報道と娯楽の番組のちがい、肩書きや賞の名前だけで信じず、専門分野や賞の選び方、査読を確かめること、SNSの中で調べても確かめたことにならないこと、元の発表にあたって確かめ、広める前に止まり、まちがえたら広めた相手にすぐ訂正することを学びます。",
+    "「医者」を名のる人の短い動画を例に、うその情報が広がる仕組み、おすすめに似た話が続くことがあること、ネットの動画は娯楽として見て、情報のもとにするなら作った人を調べること、テレビの報道と娯楽の番組のちがい、肩書きや賞の名前だけで信じず、専門分野や賞の選び方、査読を確かめること、SNSで同じ話を見つけただけでは確かめたことにならないこと、元の発表にあたって確かめ、広める前に止まり、まちがえたら広めた相手にすぐ訂正することを学びます。",
   scenes: [
     dialogueScene(
       {
@@ -64,14 +64,14 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
         kind: "points",
         heading: "ネットの動画は、娯楽として見る",
         points: [
-          "うそを言っても、作った人が困らないことが多い",
+          "うそを言っても、作った人が困らないことがある",
           "再生回数が、お金になることもある",
           "情報のもとにするなら、作った人を調べる",
         ],
       },
       [
         macoro("neutral", "でも、本当かどうか分からない話を、どうして動画にするの？"),
-        marumo("neutral", "よく調べずに話す人もいるし、わざとうそを言っても、作った人が困らないことも多いんだ。"),
+        marumo("neutral", "よく調べずに話す人もいるし、わざとうそを言っても、作った人が困らないこともあるんだ。"),
         marumo(
           "neutral",
           "再生回数がお金になることもあるから、おどろく話で、たくさんの人に見てもらおうとする人もいるよ。",
@@ -98,7 +98,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
         macoro("neutral", "じゃあ、テレビのニュースは、どうなの？"),
         marumo(
           "neutral",
-          "テレビの報道では、事実を確かめて伝えるのが基本だ。事実を作り上げることはめったにないし、まちがいが分かれば訂正する決まりもある。",
+          "テレビの報道では、事実を確かめて伝えるのが基本だ。事実を作り上げてはいけないし、まちがいが分かれば訂正する決まりもある。",
         ),
         marumo(
           "neutral",
@@ -156,7 +156,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       [
         macoro("neutral", "同じアプリで調べたら、ほかにも同じことを言っている動画が、たくさんあったよ。"),
         marumo("neutral", "そこが落とし穴なんだ。別々の人が話していても、もとは一つのうわさかもしれない。"),
-        marumo("neutral", "SNSで見た話を、SNSの中で調べても、確かめたことにはならないよ。元の発表を見に行こう。"),
+        marumo("neutral", "SNSで同じ話を見つけただけでは、確かめたことにはならないよ。元の発表を見に行こう。"),
         marumo("neutral", "まず、だれが言っているのか。名前や仕事、ふだんどんなことを発信している人かを調べよう。"),
         marumo("neutral", "次に、元の発表にあたる。学校の話なら学校のお知らせ、地震の話なら気象庁の発表を見るんだ。"),
         macoro("neutral", "じゃあ、あの飲み物の話なら、実際に調べた人の発表をさがすの？"),
@@ -208,7 +208,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
           "おどろく話ほど、まず止まる",
           "動画は娯楽。情報のもとにするなら、作った人を調べる",
           "肩書きや賞の名前だけで、信じない",
-          "SNSの中で調べても、確かめたことにならない。元の発表にあたる",
+          "SNSで同じ話を見つけただけでは、確かめたことにならない。元の発表にあたる",
           "本当か分からないものは、広めない",
         ],
       },
@@ -217,7 +217,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
         macoro("happy", "おどろく話ほど、まず止まる。動画は娯楽。情報のもとにするなら、作った人を調べる。"),
         macoro(
           "happy",
-          "肩書きや賞の名前だけで、信じない。SNSの中で調べても、確かめたことにならないから、元の発表にあたる。",
+          "肩書きや賞の名前だけで、信じない。SNSで同じ話を見つけただけでは、確かめたことにならないから、元の発表にあたる。",
         ),
         macoro("happy", "本当か分からないものは、広めない！"),
         marumo("relaxed", "完ぺきだね。あの飲み物の話も、いっしょに元の研究をさがしてみよう。"),
@@ -241,7 +241,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       prompt: "アプリのおすすめについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "似た動画が続くことがある" },
-        { id: "b", label: "ちがう意見を必ず同じ数だけ見せる" },
+        { id: "b", label: "反対の意見が先に出やすい" },
         { id: "c", label: "正しい動画だけを選んで見せる" },
       ],
       correctChoiceId: "a",
@@ -287,7 +287,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "再生回数がお金になるから" },
         { id: "b", label: "大げさな話ほど、正しいと証明されるから" },
-        { id: "c", label: "動画を作るには、うそを入れる決まりがあるから" },
+        { id: "c", label: "大げさにすると、専門家の推薦を受けやすいから" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -322,7 +322,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "その人の専門分野" },
         { id: "b", label: "その人の動画の再生回数" },
-        { id: "c", label: "その人の名前の長さ" },
+        { id: "c", label: "その人がテレビに出た回数" },
       ],
       correctChoiceId: "a",
       explanation: "専門家は、得意な分野について頼りになる人です。話している内容が、その人の専門かを確かめましょう。",
@@ -333,7 +333,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "賞を出した団体や選び方を見る" },
         { id: "b", label: "有名な名前の賞なら、内容を確かめずに信じる" },
-        { id: "c", label: "賞の名前が長いほど、信じる" },
+        { id: "c", label: "賞をとった回数で決める" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -349,7 +349,7 @@ export const kidsJuniorHighRumorsCourse: KidsCourse = {
       ],
       correctChoiceId: "a",
       explanation:
-        "ほかの専門家が調べ方や説明を読むことを、査読といいます。査読を受けていない論文もあり、論文があるだけでは正しいと決められません。",
+        "ほかの専門家が調べ方や説明に問題がないかを確かめることを、査読といいます。査読を受けていない論文もあり、論文があるだけでは正しいと決められません。",
     },
     {
       id: "q12",
