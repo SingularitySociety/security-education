@@ -145,7 +145,7 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
   questionPool: [
     {
       id: "q1",
-      prompt: "ネットで見つけた絵について、正しいのはどれですか？",
+      prompt: "ネットで見つけた絵について、正しい文をえらぼう。",
       choices: [
         { id: "a", label: "どれにも、作った人がいる" },
         { id: "b", label: "ネットにあれば、だれのものでもない" },
@@ -171,7 +171,7 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
       choices: [
         { id: "a", label: "自由に使ってよいとはかぎらない" },
         { id: "b", label: "見られる絵なら、自由に使ってよい" },
-        { id: "c", label: "見られる絵は、のせてもかまわない" },
+        { id: "c", label: "お金を払えば、何にでも使える" },
       ],
       correctChoiceId: "a",
       explanation: "見られることと、自由に使ってよいことは、ちがいます。",
@@ -233,18 +233,18 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
     },
     {
       id: "q9",
-      prompt: "ミキさんの絵に「名前を書いてね」。ソラさんが使うときに書くのは？",
+      prompt: "動画で先生が話した、絵に名前をそえる例です。だれの名前を書きますか？",
       choices: [
-        { id: "a", label: "ミキさんの名前" },
+        { id: "a", label: "絵をかいた人の名前" },
         { id: "b", label: "絵の題名だけを書く" },
-        { id: "c", label: "ソラさんの名前" },
+        { id: "c", label: "絵を使う人の名前" },
       ],
       correctChoiceId: "a",
-      explanation: "名前を書いてね、とあれば、絵を作ったミキさんの名前を書きます。",
+      explanation: "動画の例では、絵を作った人の名前を書くように、お願いされていました。",
     },
     {
       id: "q10",
-      prompt: "絵を使ってよいか分からないとき、どうしますか？",
+      prompt: "絵のことで、どうしたらよいか分からないとき、どうしますか？",
       choices: [
         { id: "a", label: "おうちの人や先生に聞く" },
         { id: "b", label: "とりあえず使ってみる" },
@@ -255,7 +255,7 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
     },
     {
       id: "q11",
-      prompt: "マコロが自分で書いた作文は、だれのものでしょうか？",
+      prompt: "マコロがひとりで仕上げた作文は、だれのものでしょうか？",
       choices: [
         { id: "a", label: "書いた子のもの" },
         { id: "b", label: "教えた先生のもの" },
@@ -279,7 +279,7 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
       id: "q13",
       prompt: "友だちの絵を使いたいです。どんな返事をもらえば使えますか？",
       choices: [
-        { id: "a", label: "「ページに使っていいよ」" },
+        { id: "a", label: "「ページにのせていいよ」" },
         { id: "b", label: "「絵は見たよ」" },
         { id: "c", label: "「あとで考えるね」" },
       ],

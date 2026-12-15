@@ -263,7 +263,7 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
       prompt: "無断で配られたと知りつつ、まんが一冊を保存することについて、先生の説明は？",
       choices: [
         { id: "a", label: "読むためでも違法になる" },
-        { id: "b", label: "読むだけなら問題ない" },
+        { id: "b", label: "一度だけなら許される" },
         { id: "c", label: "無料なので、問題ない" },
       ],
       correctChoiceId: "a",
@@ -271,7 +271,8 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
     },
     {
       id: "q9",
-      prompt: "海賊版のサイトを、友だちにも使ってもらおうと紹介することについて、正しいのはどれですか？",
+      prompt:
+        "先生が近づかないように言ったサイトを、友だちにも使ってもらおうと紹介することについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "広めることになるので控える" },
         { id: "b", label: "保存しないなら紹介できる" },
@@ -315,7 +316,7 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "引用した文章を、自分の文章と区別するには、どうしますか？",
+      prompt: "レポートで本の一文を引用するとき、先生がすすめた書き方はどれですか？",
       choices: [
         { id: "a", label: "かぎかっこなどで囲む" },
         { id: "b", label: "作者名だけを書く" },
