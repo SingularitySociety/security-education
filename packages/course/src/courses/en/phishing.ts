@@ -529,7 +529,7 @@ export const englishPhishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "An outside domain, time pressure, a password page" },
+        { id: "a", label: "An outside domain, time pressure, a link to log in" },
         { id: "b", label: "Subject in English, a short message, a blue link" },
         { id: "c", label: "Sent on a weekday, polite wording, no signature" },
         { id: "d", label: "Nothing here looks suspicious" },
