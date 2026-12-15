@@ -38,7 +38,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       {
         id: "how",
         kind: "points",
-        heading: "AIの答えは、もっともらしい文",
+        heading: "文章を作る生成AIのしくみ",
         points: [
           "多くは、続きそうな言葉を選んで文を作る",
           "まちがいでも、自信のある口調で答えることがある",
@@ -49,9 +49,10 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       [
         marumo(
           "neutral",
-          "生成AIの多くは、たくさんの文章から学んで、続きそうな言葉を選びながら文を作っているんだ。だから、まちがっていても、自信のある口調で答えることがある。",
-          "生成エーアイの多くは、たくさんの文章から学んで、続きそうな言葉を選びながら文を作っているんだ。だから、まちがっていても、自信のある口調で答えることがある。",
+          "文章を作る生成AIの多くは、たくさんの文章から学んで、続きそうな言葉を選びながら文を作っているんだ。",
+          "文章を作る生成エーアイの多くは、たくさんの文章から学んで、続きそうな言葉を選びながら文を作っているんだ。",
         ),
+        marumo("neutral", "だから、まちがっていても、自信のある口調で答えることがある。"),
         macoro("surprised", "でも、出典まで書いてあったよ。"),
         marumo("neutral", "そこが落とし穴なんだ。ない本や論文を、本物らしい題名で示すことがあるんだよ。"),
         marumo(
@@ -261,7 +262,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
   questionPool: [
     {
       id: "q1",
-      prompt: "生成AIは、どのように文章を作ると先生は説明しましたか？",
+      prompt: "文章を生み出す生成AIの多くは、どんなしくみだと先生は説明しましたか？",
       choices: [
         { id: "a", label: "続きそうな言葉を選びながら文を作る" },
         { id: "b", label: "正しいと確認した文だけをつなげる" },
@@ -286,9 +287,9 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       id: "q3",
       prompt: "AIがあげた本の調べ方で、先生がすすめた方法は？",
       choices: [
-        { id: "a", label: "題名や発行元を手がかりに本をさがす" },
+        { id: "a", label: "題名や発行元を手がかりにさがす" },
         { id: "b", label: "同じAIにもう一度聞くだけ" },
-        { id: "c", label: "AIに何度か聞き、答えの一致で決める" },
+        { id: "c", label: "検索結果の件数だけで決める" },
       ],
       correctChoiceId: "a",
       explanation: "同じAIに聞き直すだけでは、確かめたことにはなりません。題名や発行元で、本物をさがしましょう。",
@@ -297,7 +298,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       id: "q4",
       prompt: "AIが答えた国勢調査の人口を確かめたいとき、元の発表として見るのはどれですか？",
       choices: [
-        { id: "a", label: "役所が出している統計" },
+        { id: "a", label: "国が出している統計" },
         { id: "b", label: "民間サイトの集計" },
         { id: "c", label: "数字を紹介したニュース" },
       ],
@@ -321,7 +322,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       choices: [
         { id: "a", label: "学んだ文章の思いこみが出ることがある" },
         { id: "b", label: "機械なので、いつも公平に答える" },
-        { id: "c", label: "多くの文章で学ぶので、かたよらない" },
+        { id: "c", label: "質問の長さだけでかたよりが決まる" },
       ],
       correctChoiceId: "a",
       explanation: "AIが学んだ文章にかたよりがあると、答えにも出ることがあります。機械だから公平とはかぎりません。",
@@ -339,7 +340,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
     },
     {
       id: "q8",
-      prompt: "つらいことがあって、夜中にAIに話を聞いてもらっています。正しいのはどれですか？",
+      prompt: "つらいことがあって、夜中にAIに話を聞いてもらっています。マルモ先生がすすめたのはどれですか？",
       choices: [
         { id: "a", label: "信頼できる大人にも話してみる" },
         { id: "b", label: "AIに話せば、それで十分" },
@@ -363,7 +364,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
     },
     {
       id: "q10",
-      prompt: "生成AIのサービスを使う前に、確かめることはどれですか？",
+      prompt: "生成AIのサービスを使う前の行動や考え方で、正しいのはどれですか？",
       choices: [
         { id: "a", label: "親と利用できる年齢の決まりを見る" },
         { id: "b", label: "友だちが使っていれば、確かめなくていい" },
@@ -388,9 +389,9 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       id: "q12",
       prompt: "レポートの準備でAIを使うとき、考える練習になる頼み方はどれですか？",
       choices: [
-        { id: "a", label: "分からない言葉の説明を頼む" },
+        { id: "a", label: "分からない言葉の意味を聞く" },
         { id: "b", label: "レポートを全部書いてもらう" },
-        { id: "c", label: "AIの文を、少し直して出す" },
+        { id: "c", label: "提出する結論を決めてもらう" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -402,7 +403,7 @@ export const kidsJuniorHighAiCourse: KidsCourse = {
       choices: [
         { id: "a", label: "利用した目的と方法を記す" },
         { id: "b", label: "使ったことは書かない" },
-        { id: "c", label: "少しなら書かない" },
+        { id: "c", label: "利用した日だけを書く" },
       ],
       correctChoiceId: "a",
       explanation: "AIを使ったときは、何にどう使ったかを書いておきましょう。",

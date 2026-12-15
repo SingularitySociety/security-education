@@ -303,7 +303,7 @@ export const kidsElementaryAiCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おうちの人や先生に聞く" },
         { id: "b", label: "AIの答えを、そのまま信じる" },
-        { id: "c", label: "答えの長さだけで決めてしまう" },
+        { id: "c", label: "むずかしい言葉があれば信じる" },
       ],
       correctChoiceId: "a",
       explanation: "分からないときは、おうちの人や先生に聞きましょう。いっしょに調べてもらいましょう。",
@@ -324,7 +324,7 @@ export const kidsElementaryAiCourse: KidsCourse = {
       prompt: "AIに、自分の学校の名前を書いてもいいですか？",
       choices: [
         { id: "a", label: "学校の名前は、書かない" },
-        { id: "b", label: "クラスまで書かなければ、書いていい" },
+        { id: "b", label: "学校の名前は、あとで消せばいい" },
         { id: "c", label: "学校の名前だけなら、書いていい" },
       ],
       correctChoiceId: "a",
@@ -345,7 +345,7 @@ export const kidsElementaryAiCourse: KidsCourse = {
       id: "q9",
       prompt: "友だちから聞いたひみつを、AIに相談してもいいですか？",
       choices: [
-        { id: "a", label: "人のひみつは、書きこまない" },
+        { id: "a", label: "その話は、書きこまない" },
         { id: "b", label: "名前を消せば、いい" },
         { id: "c", label: "こまっているなら、いい" },
       ],
@@ -358,7 +358,7 @@ export const kidsElementaryAiCourse: KidsCourse = {
       choices: [
         { id: "a", label: "書いたことが残ることもある" },
         { id: "b", label: "会話を閉じれば、どのAIでも消える" },
-        { id: "c", label: "どのAIでも、すぐに消える" },
+        { id: "c", label: "どのAIでも、みんなに見える" },
       ],
       correctChoiceId: "a",
       explanation: "AIの種類や設定によっては、書いたことが残ったり、AIをよくするために使われたりすることがあります。",
@@ -399,7 +399,7 @@ export const kidsElementaryAiCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "AIで作った写真や声について、正しいのはどれですか？",
+      prompt: "AIで作った写真や声、動画について、正しいのはどれですか？",
       choices: [
         { id: "a", label: "本物そっくりなことがある" },
         { id: "b", label: "にせものはすぐ分かる" },
