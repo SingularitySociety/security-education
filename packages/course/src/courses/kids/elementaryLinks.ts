@@ -270,7 +270,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "あやしいページに名前やパスワードを書いてしまいました。おうちの人が、どの情報を守ればいいか分かるのはどれですか？",
+      prompt:
+        "あやしいページに名前やパスワードを書いてしまいました。おうちの人が、どの情報を守ればいいか分かるのはどれですか？",
       choices: [
         { id: "a", label: "何を入れたか" },
         { id: "b", label: "いつ届いたか" },
