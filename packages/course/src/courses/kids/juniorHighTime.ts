@@ -374,7 +374,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "夜のチャットについて、先生がグループにすすめた取り決めはどれですか？",
+      prompt: "夜のチャットについて、先生がグループにすすめたルールはどれですか？",
       choices: [
         { id: "a", label: "送信を休む時間を、みんなで決める" },
         { id: "b", label: "夜中でも、すぐに返事をするようにする" },

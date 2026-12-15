@@ -263,7 +263,7 @@ export const kidsElementaryTimeCourse: KidsCourse = {
     },
     {
       id: "q6",
-      prompt: "ねる前に画面を見ると、どうなることがあるとマルモ先生は言いましたか？",
+      prompt: "ねる前の画面について、マルモ先生が話したのはどれですか？",
       choices: [
         { id: "a", label: "ねむりにくくなることがある" },
         { id: "b", label: "ぐっすりねむれる" },
