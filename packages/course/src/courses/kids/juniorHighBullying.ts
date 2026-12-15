@@ -334,7 +334,7 @@ export const kidsJuniorHighBullyingCourse: KidsCourse = {
       choices: [
         { id: "a", label: "時間をおいてから、読み返す" },
         { id: "b", label: "気持ちが変わる前に、送る" },
-        { id: "c", label: "言いたいことを足して、すぐ送る" },
+        { id: "c", label: "書き足して、すぐ送る" },
       ],
       correctChoiceId: "a",
       explanation: "おこっているときは、すぐに送らないことが大切です。時間をおくと、ちがって見えることがあります。",
@@ -344,7 +344,7 @@ export const kidsJuniorHighBullyingCourse: KidsCourse = {
       prompt: "悪口を見たけれど、こわくて、その場で何も言えませんでした。どう考えればいいですか？",
       choices: [
         { id: "a", label: "その場で言えなくても、あとで大人に相談できる" },
-        { id: "b", label: "その場で注意できなかった自分も、悪口を書いた人と同じだ" },
+        { id: "b", label: "その場で注意できなかった自分も、同じく悪い" },
         { id: "c", label: "その場で言えなかったら、もう相談できない" },
       ],
       correctChoiceId: "a",

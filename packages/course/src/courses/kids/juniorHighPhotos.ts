@@ -280,8 +280,8 @@ export const kidsJuniorHighPhotosCourse: KidsCourse = {
       prompt: "位置を共有するアプリについて、よい使い方はどれですか？",
       choices: [
         { id: "a", label: "だれに見せているか、ときどき見直す" },
-        { id: "b", label: "フォロワー全員に見せる" },
-        { id: "c", label: "一度設定したら、二度と見ない" },
+        { id: "b", label: "フォロワー全員に、いつでも見せておく" },
+        { id: "c", label: "一度設定したら、そのあとは二度と見ない" },
       ],
       correctChoiceId: "a",
       explanation: "いまいる場所は、とても大事な情報です。見せる相手を見直して、知らない人に見せないようにしましょう。",
@@ -325,8 +325,8 @@ export const kidsJuniorHighPhotosCourse: KidsCourse = {
       prompt: "友だちが写った写真を投稿したいとき、どうしますか？",
       choices: [
         { id: "a", label: "投稿していいか聞いて、返事を待つ" },
-        { id: "b", label: "投稿してから、あとで伝える" },
-        { id: "c", label: "友だちの名前もタグで付ける" },
+        { id: "b", label: "先に投稿してから、あとで本人に伝える" },
+        { id: "c", label: "投稿して、友だちの名前もタグで付けておく" },
       ],
       correctChoiceId: "a",
       explanation: "友だちが写った写真は、本人がいいよと言ってから投稿しましょう。名前や学校も出さないようにします。",
@@ -359,7 +359,7 @@ export const kidsJuniorHighPhotosCourse: KidsCourse = {
       prompt: "投稿を消してほしいとき、サービスの中で使えるものはどれですか？",
       choices: [
         { id: "a", label: "通報や、削除をお願いするところ" },
-        { id: "b", label: "同じ写真を、もっとのせる機能" },
+        { id: "b", label: "同じ写真を、もっとたくさんのせる機能" },
         { id: "c", label: "アカウントの名前を変える機能" },
       ],
       correctChoiceId: "a",

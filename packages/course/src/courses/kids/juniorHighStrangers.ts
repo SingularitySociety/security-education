@@ -186,7 +186,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "立ち止まる合図。行かずに、信頼できる大人に話す" },
         { id: "b", label: "特別な友だちだと思われているので、うれしい" },
-        { id: "c", label: "秘密を守るのが友だちなので、だれにも言わない" },
+        { id: "c", label: "秘密を守るのが本当の友だちなので、だれにも言わない" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -208,8 +208,8 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       prompt: "「自分も送るから、写真を送って」と言われました。どうしますか？",
       choices: [
         { id: "a", label: "送らない。一度送った写真は取り消せない" },
-        { id: "b", label: "相手が先に送ってくれたら送る" },
-        { id: "c", label: "顔をかくせば送ってよい" },
+        { id: "b", label: "相手が先に自分の写真を送ってくれたら、送る" },
+        { id: "c", label: "顔をスタンプでかくせば、写真を送ってもよい" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -221,7 +221,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "払わずに、やりとりを残して、信頼できる大人に話す" },
         { id: "b", label: "払えば終わるので、すぐに払う" },
-        { id: "c", label: "やりとりを全部消して、なかったことにする" },
+        { id: "c", label: "やりとりを全部消して、最初からなかったことにしておく" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -256,7 +256,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "秘密にせず、いっしょに信頼できる大人に話しに行く" },
         { id: "b", label: "約束なので、だれにも言わない" },
-        { id: "c", label: "自分が相手に言い返して、やめさせる" },
+        { id: "c", label: "友だちのかわりに、自分が相手に言い返して、やめさせる" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -301,8 +301,8 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       prompt: "脅されたとき、お金を払うとどうなりますか？",
       choices: [
         { id: "a", label: "脅しは、まず終わらない" },
-        { id: "b", label: "すぐに終わる" },
-        { id: "c", label: "写真が全部消える" },
+        { id: "b", label: "一度払えば、すぐに終わる" },
+        { id: "c", label: "相手の持っている写真が全部消える" },
       ],
       correctChoiceId: "a",
       explanation: "払っても、脅しはまず終わりません。言われたとおりにせず、大人に相談しましょう。",
@@ -312,8 +312,8 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       prompt: "脅されたときのやりとりは、どうしますか？",
       choices: [
         { id: "a", label: "消さずに、画面を保存しておく" },
-        { id: "b", label: "すぐに全部消す" },
-        { id: "c", label: "相手に送り返す" },
+        { id: "b", label: "見たくないので、すぐに全部消す" },
+        { id: "c", label: "同じ言葉を、そのまま相手に送り返す" },
       ],
       correctChoiceId: "a",
       explanation: "やりとりは、何があったかを伝える大事な手がかりです。消さずに残しましょう。",
@@ -345,7 +345,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       prompt: "相談できる大人は、だれですか？",
       choices: [
         { id: "a", label: "おうちの人、先生、スクールカウンセラー" },
-        { id: "b", label: "SNSで知り合った人" },
+        { id: "b", label: "SNSで知り合った、なんでも話せる仲のよい人" },
         { id: "c", label: "脅してきた相手" },
       ],
       correctChoiceId: "a",

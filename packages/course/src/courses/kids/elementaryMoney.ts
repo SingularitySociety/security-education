@@ -206,7 +206,7 @@ export const kidsElementaryMoneyCourse: KidsCourse = {
       prompt: "ガチャについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "ほしいものが出るとはかぎらない" },
-        { id: "b", label: "1回で、かならずほしいものが出る" },
+        { id: "b", label: "1回で、かならず出る" },
         { id: "c", label: "お金をつかえば、かならず出る" },
       ],
       correctChoiceId: "a",
@@ -229,7 +229,7 @@ export const kidsElementaryMoneyCourse: KidsCourse = {
       prompt: "「無料であげるから、IDとパスワードを入れて」と言われたら、どうなることがありますか？",
       choices: [
         { id: "a", label: "アカウントをとられる" },
-        { id: "b", label: "アイテムが、かならずもらえる" },
+        { id: "b", label: "アイテムがもらえる" },
         { id: "c", label: "ゲームが強くなる" },
       ],
       correctChoiceId: "a",
@@ -240,7 +240,7 @@ export const kidsElementaryMoneyCourse: KidsCourse = {
       prompt: "あやしい合図は、どれですか？",
       choices: [
         { id: "a", label: "IDやパスワードを聞く" },
-        { id: "b", label: "ゲームのルールを教えてくれる" },
+        { id: "b", label: "ルールを教えてくれる" },
         { id: "c", label: "「楽しいね」と言う" },
       ],
       correctChoiceId: "a",
@@ -273,8 +273,8 @@ export const kidsElementaryMoneyCourse: KidsCourse = {
       prompt: "まちがえて、ゲームで買い物をしてしまいました。どうしますか？",
       choices: [
         { id: "a", label: "すぐに、おうちの人に話す" },
-        { id: "b", label: "おこられないように、かくす" },
-        { id: "c", label: "もう一度買って、ごまかす" },
+        { id: "b", label: "おこられるので、かくす" },
+        { id: "c", label: "買いなおして、ごまかす" },
       ],
       correctChoiceId: "a",
       explanation: "まちがえて買ったら、すぐに、おうちの人に話しましょう。かくさないことが、いちばん大事です。",
@@ -284,8 +284,8 @@ export const kidsElementaryMoneyCourse: KidsCourse = {
       prompt: "まちがえて買ったことを、早く話すとよいのはなぜですか？",
       choices: [
         { id: "a", label: "買ったところに相談できるから" },
-        { id: "b", label: "早く話しても、何もかわらないから" },
-        { id: "c", label: "話すと、ゲームができなくなるから" },
+        { id: "b", label: "何もかわらないから" },
+        { id: "c", label: "ゲームができなくなるから" },
       ],
       correctChoiceId: "a",
       explanation: "早く話すと、おうちの人が、買ったものを確かめたり、買ったところに相談したりできます。",
