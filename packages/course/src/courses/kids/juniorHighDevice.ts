@@ -116,6 +116,7 @@ export const kidsJuniorHighDeviceCourse: KidsCourse = {
           "待ち合わせの場所が分かる",
           "内緒にしたいことも見えてしまう",
         ],
+        notesKind: "keyPoints",
       },
       [
         marumo("neutral", "マコロのスマホの、ロック画面を見てみよう。これは作り話だよ。"),
@@ -250,7 +251,7 @@ export const kidsJuniorHighDeviceCourse: KidsCourse = {
     },
     {
       id: "q4",
-      prompt: "スマホを友だちに使ってもらうとき、先生がすすめた方法は？",
+      prompt: "友だちにスマホをかすとき、先生がすすめた方法は？",
       choices: [
         { id: "a", label: "使う画面を開いて、目の前で使ってもらう" },
         { id: "b", label: "ロックを外して、友だちにあずける" },
@@ -283,11 +284,11 @@ export const kidsJuniorHighDeviceCourse: KidsCourse = {
     },
     {
       id: "q7",
-      prompt: "パスコードを入力するところを、見られたかもしれません。どうしますか？",
+      prompt: "パスコードがほかの人に知られたかもしれません。どうしますか？",
       choices: [
         { id: "a", label: "パスコードを変える" },
-        { id: "b", label: "次から人の少ない所で打てば、変えなくてもよい" },
-        { id: "c", label: "パスコードはそのまま使い続ける" },
+        { id: "b", label: "次から人の少ない所で打てば、パスコードは変えなくてよい" },
+        { id: "c", label: "画面の明るさだけを下げる" },
       ],
       correctChoiceId: "a",
       explanation: "見られたかもと思ったら、早めにパスコードを変えましょう。",
@@ -340,7 +341,7 @@ export const kidsJuniorHighDeviceCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "ロック中に届いた文を画面に表示させないために、どの設定を選びますか？",
+      prompt: "ロック画面の通知について、先生が親と確かめるように言った設定はどれですか？",
       choices: [
         { id: "a", label: "通知に内容を出さない設定" },
         { id: "b", label: "通知音だけ消す設定" },
@@ -362,7 +363,7 @@ export const kidsJuniorHighDeviceCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "スマホを探す機能について、今のうちにできる備えはどれですか？",
+      prompt: "スマホを探す機能について、先生がすすめた備えはどれですか？",
       choices: [
         { id: "a", label: "親といっしょに設定を確かめる" },
         { id: "b", label: "操作方法だけ覚える" },

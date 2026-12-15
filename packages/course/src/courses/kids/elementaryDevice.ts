@@ -207,7 +207,7 @@ export const kidsElementaryDeviceCourse: KidsCourse = {
       id: "q2",
       prompt: "スマホの中を守るのは、なぜですか？",
       choices: [
-        { id: "a", label: "友だちの情報も入っているから" },
+        { id: "a", label: "友だちの情報も入っていることがあるから" },
         { id: "b", label: "自分の写真があるからだけ" },
         { id: "c", label: "電話番号だけが大切な情報だから" },
       ],
@@ -220,14 +220,14 @@ export const kidsElementaryDeviceCourse: KidsCourse = {
       choices: [
         { id: "a", label: "席を立つときも持っていく" },
         { id: "b", label: "テーブルの上においたままにする" },
-        { id: "c", label: "画面を下にして、テーブルにおく" },
+        { id: "c", label: "いすの下にかくしておく" },
       ],
       correctChoiceId: "a",
       explanation: "のみものを取りに行くときや、トイレに行くときも、スマホは持っていきましょう。",
     },
     {
       id: "q4",
-      prompt: "スマホを少しの間おいていくと、どんな心配があると先生は言いましたか？",
+      prompt: "ファミレスの話で、先生が『ちょっとの間でも』と言ったあとに続くのはどれですか？",
       choices: [
         { id: "a", label: "中を見られたり、使われたりする" },
         { id: "b", label: "音が鳴って、人にめいわくになる" },
@@ -251,7 +251,7 @@ export const kidsElementaryDeviceCourse: KidsCourse = {
       id: "q6",
       prompt: "画面ロックの番号は、だれと考えるとよいですか？",
       choices: [
-        { id: "a", label: "おうちの人と考える" },
+        { id: "a", label: "おうちの人" },
         { id: "b", label: "仲のよい友だち" },
         { id: "c", label: "同じゲームで遊ぶなかま" },
       ],
@@ -304,10 +304,10 @@ export const kidsElementaryDeviceCourse: KidsCourse = {
     },
     {
       id: "q11",
-      prompt: "画面ロックの番号が人に知られたかもしれません。どうしますか？",
+      prompt: "画面ロックの番号がだれかに知られたかもしれません。どうしますか？",
       choices: [
         { id: "a", label: "おうちの人と、番号をかえる" },
-        { id: "b", label: "何も起きなければ、しばらく様子を見る" },
+        { id: "b", label: "通知の音だけを消しておく" },
         { id: "c", label: "番号はかえずに、そのまま使い続ける" },
       ],
       correctChoiceId: "a",
