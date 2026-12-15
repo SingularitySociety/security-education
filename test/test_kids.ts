@@ -174,6 +174,10 @@ describe("lessons for students", () => {
       "kids-junior-high-ai",
       "kids-elementary-time",
       "kids-junior-high-time",
+      "kids-elementary-device",
+      "kids-junior-high-device",
+      "kids-elementary-accounts",
+      "kids-junior-high-accounts",
     ];
     assert.deepEqual(kidsCourses.map((course) => course.id).sort(), [...lessons].sort());
     lessons.forEach((id) => assert.equal(findVideoCourse(id)?.id, id, id));
