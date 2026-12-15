@@ -260,14 +260,14 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
     },
     {
       id: "q8",
-      prompt: "無断で配られたと知りつつ、まんが一冊を保存することについて、先生の説明は？",
+      prompt: "無断で公開されたと知りつつ、サイトからまんが一冊を保存することについて、先生の説明は？",
       choices: [
         { id: "a", label: "読むためでも違法になる" },
         { id: "b", label: "一度だけなら許される" },
         { id: "c", label: "無料なので、問題ない" },
       ],
       correctChoiceId: "a",
-      explanation: "自分で楽しむためでも、海賊版と知って、まんが一冊をまるごとダウンロードするのは違法です。",
+      explanation: "海賊版と知って、サイトからまんが一冊をまるごとダウンロードするのは、自分で楽しむためでも違法です。",
     },
     {
       id: "q9",
