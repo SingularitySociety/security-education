@@ -31,7 +31,7 @@
 - 台本は書く前に Codex で事実と設問を点検し、指摘（再生回数と視聴人数の区別、訂正放送の決まりの書き方、おすすめ表示とエコーチェンバーの区別、相談先、SNSの中だけで確かめない理由など）を反映した
 - 読みは YomiScript で台本と一致させ（`readings:check`）、かなに直した一覧を Codex に点検してもらった（出演者の読みを直した）
 - `yarn test`（読みが台本と一致、問題の数、字幕・動画の長さ・共有画像）、`yarn lint`・`yarn typecheck`・`yarn build`
-- 確認テストの選択肢の長さのテスト（`test/test_quiz_guessing.ts`）が通る
+- 確認テストの選択肢の長さ：`test/test_quiz_guessing.ts` は子ども向けの問題だけを検査するので、今回の3本は同じ計算（`lengthStrategyPassChance`）で別に確かめた。問題文の語が正解だけにくり返されていないかも確かめた
 - 動画を描き出して見て、音声認識で聞く
-- マージの前に、新しいタグ `videos-2026-12-15.1` で全講座の動画を R2 に上げる（`yarn video:publish`）
+- マージの前に、手元の日本語のおとな向けの動画がすべてそろい、既存のものは今のタグ `videos-2026-12-14.2` の配信と一致することを確かめてから、新しいタグ `videos-2026-12-15.1` で全講座の動画を R2 に上げる（`yarn video:publish`）。上げたあと、新しいタグで全講座の配信を確かめる
 - マージ後、ss_website で `yarn upstream:pull security-education` を実行し、講座の掲載と再生を確かめる（別の PR）

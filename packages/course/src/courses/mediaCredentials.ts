@@ -238,7 +238,7 @@ export const mediaCredentialsCourse: Course = {
       choices: [
         { id: "a", label: "取材で確かめた事実にもとづき、正確に伝えること" },
         { id: "b", label: "見た人が驚くように、出来事を大きく見せること" },
-        { id: "c", label: "出演者の意見を、確認された事実と同じように扱うこと" },
+        { id: "c", label: "取材で聞いた話は、裏付けを取らずに伝えること" },
         { id: "d", label: "正確さよりも、いちばん早く伝えることを優先すること" },
       ],
       correctChoiceId: "a",
@@ -343,7 +343,7 @@ export const mediaCredentialsCourse: Course = {
       choices: [
         { id: "a", label: "報道した会社のウェブサイトなどで、訂正のお知らせを探す" },
         { id: "b", label: "訂正は必ず大きく報道されるので、目にしなければないと考える" },
-        { id: "c", label: "そのニュースを広めたSNSの投稿を探して、反応を見る" },
+        { id: "c", label: "そのニュースを広めた投稿の、反応の数だけで判断する" },
         { id: "d", label: "そのニュースについての、知り合いの感想だけを聞いてみる" },
       ],
       correctChoiceId: "a",
