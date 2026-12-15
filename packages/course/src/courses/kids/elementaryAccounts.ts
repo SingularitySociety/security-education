@@ -305,7 +305,7 @@ export const kidsElementaryAccountsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おうちの人や先生" },
         { id: "b", label: "先生ではなく友だちだけ" },
-        { id: "c", label: "仲間の一人だけ" },
+        { id: "c", label: "ゲームの会社だけ" },
       ],
       correctChoiceId: "a",
       explanation: "さそわれたら、おうちの人や先生に話しましょう。",
@@ -326,7 +326,7 @@ export const kidsElementaryAccountsCourse: KidsCourse = {
       id: "q13",
       prompt: "もう人のアカウントに入ってしまったら、いつ話すとよいですか？",
       choices: [
-        { id: "a", label: "できるだけ早いうちに話す" },
+        { id: "a", label: "できるだけ早いうちに" },
         { id: "b", label: "相手が気づいたとき" },
         { id: "c", label: "元にもどせなかったとき" },
       ],

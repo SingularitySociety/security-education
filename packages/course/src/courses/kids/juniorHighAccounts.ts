@@ -297,7 +297,7 @@ export const kidsJuniorHighAccountsCourse: KidsCourse = {
       id: "q9",
       prompt: "動画の中で、ゲームのアカウントを購入した人の例として紹介されたのはどれですか？",
       choices: [
-        { id: "a", label: "売った人に取り返される" },
+        { id: "a", label: "売り手に取り返される" },
         { id: "b", label: "追加料金を請求される" },
         { id: "c", label: "全アイテムが消える" },
       ],
@@ -321,14 +321,14 @@ export const kidsJuniorHighAccountsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "そのまま、中身を見ずにおく" },
         { id: "b", label: "見るだけなら、開いてもよい" },
-        { id: "c", label: "気になる所だけ、ちらっと見る" },
+        { id: "c", label: "持ち主のふりをして返信する" },
       ],
       correctChoiceId: "a",
       explanation: "ロックされていないスマホでも、人のメッセージを勝手に開いて見るのは、やめましょう。",
     },
     {
       id: "q12",
-      prompt: "友だちのメッセージを勝手に読むと、何を傷つけるとマルモ先生は言いましたか？",
+      prompt: "スマホの話で、マルモ先生が『傷つける』と言ったのはどれですか？",
       choices: [
         { id: "a", label: "相手のプライバシー" },
         { id: "b", label: "ゲーム内での相手の評判" },
@@ -339,7 +339,7 @@ export const kidsJuniorHighAccountsCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "友だちのパスワードが見えてしまいました。どうしますか？",
+      prompt: "友だちのパスワードが見えてしまいました。動画で先生がすすめたのはどれですか？",
       choices: [
         { id: "a", label: "本人に変更をすすめる" },
         { id: "b", label: "次に会うまでメモに残す" },
