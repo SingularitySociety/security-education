@@ -1,0 +1,955 @@
+1
+00:00:02,600 --> 00:00:07,560
+Fake agent: Jessica, I can see you now. This is Special Agent Cole, FBI.
+
+2
+00:00:07,910 --> 00:00:10,470
+Jessica: Okay... Are you really with the FBI?
+
+3
+00:00:10,820 --> 00:00:14,020
+Fake agent: I'm showing you my badge and ID. Can you see them?
+
+4
+00:00:14,370 --> 00:00:16,130
+Jessica: They... look real.
+
+5
+00:00:16,480 --> 00:00:19,080
+Fake agent: And this is the warrant for your arrest.
+
+6
+00:00:19,310 --> 00:00:21,710
+Jessica: A warrant? I haven't done anything!
+
+7
+00:00:22,060 --> 00:00:25,210
+Fake agent: To clear your name, you'll need to cooperate fully.
+
+8
+00:00:25,290 --> 00:00:28,440
+Fake agent: First, hold your driver's license up to the camera.
+
+9
+00:00:28,760 --> 00:00:31,160
+Jessica: Um, okay... Like this?
+
+10
+00:00:31,510 --> 00:00:36,630
+Fake agent: This case is sealed. Don't tell your family, your boss, or the bank.
+
+11
+00:00:36,980 --> 00:00:39,380
+Jessica: I understand. I won't tell anyone.
+
+12
+00:00:39,730 --> 00:00:43,680
+Fake agent: Now move your savings into the safe government account I'll give you.
+
+13
+00:00:43,680 --> 00:00:46,590
+Fake agent: Once you're cleared, every dollar comes right back.
+
+14
+00:00:46,590 --> 00:00:48,540
+Jessica: All right... I'll send it now.
+
+15
+00:00:49,600 --> 00:00:50,993
+Wait! Stop right there.
+
+16
+00:00:51,393 --> 00:00:55,666
+This is a scam. The caller is only pretending to be an FBI agent.
+
+17
+00:00:56,066 --> 00:00:58,343
+Don't show your ID to an unexpected caller.
+
+18
+00:00:58,343 --> 00:01:02,474
+A real government agent won't tell you to transfer your money for safekeeping.
+
+19
+00:01:02,874 --> 00:01:04,964
+Let's look at how to spot it, together.
+
+20
+00:01:06,567 --> 00:01:10,543
+In this lesson, you will learn how scammers pretend to be the police or
+
+21
+00:01:10,543 --> 00:01:14,183
+a government agency to steal your money and personal information.
+
+22
+00:01:14,533 --> 00:01:18,604
+They may say they are a detective, a sheriff's deputy,
+
+23
+00:01:18,604 --> 00:01:22,072
+an FBI agent, or someone from Social Security,
+
+24
+00:01:22,072 --> 00:01:26,747
+the IRS, or the Federal Trade Commission, also called the FTC.
+
+25
+00:01:27,096 --> 00:01:30,440
+The FTC calls these government impersonation scams.
+
+26
+00:01:30,790 --> 00:01:32,369
+You will learn three things.
+
+27
+00:01:32,719 --> 00:01:35,784
+First, how these scams reach you, and how they play out.
+
+28
+00:01:36,134 --> 00:01:38,363
+Second, how to recognize an impersonator.
+
+29
+00:01:38,713 --> 00:01:41,403
+Third, what to do when something feels wrong,
+
+30
+00:01:41,403 --> 00:01:45,168
+and what to do if you already sent money or shared information.
+
+31
+00:01:45,518 --> 00:01:47,794
+Let's start with one person's story.
+
+32
+00:01:49,000 --> 00:01:50,579
+This is Jessica's story.
+
+33
+00:01:50,929 --> 00:01:52,090
+It is made up.
+
+34
+00:01:52,440 --> 00:01:54,112
+Jessica is in her thirties.
+
+35
+00:01:54,462 --> 00:01:56,412
+One afternoon, her cell phone rang.
+
+36
+00:01:56,762 --> 00:01:59,224
+The number looked like it came from a nearby city.
+
+37
+00:01:59,574 --> 00:02:01,849
+The caller said he was a federal agent.
+
+38
+00:02:02,199 --> 00:02:06,425
+But scammers can fake caller ID to show any name or number they want.
+
+39
+00:02:06,775 --> 00:02:10,908
+Caller ID is the name or number that shows on your phone when someone calls.
+
+40
+00:02:11,258 --> 00:02:15,020
+The caller said a bank account in her name had been used to launder money.
+
+41
+00:02:15,370 --> 00:02:18,574
+Money laundering means hiding where money from a crime came from.
+
+42
+00:02:18,924 --> 00:02:21,624
+Then he said he would explain everything on a video
+
+43
+00:02:21,624 --> 00:02:24,218
+call, and asked her to switch to a messaging app.
+
+44
+00:02:24,568 --> 00:02:27,293
+On the video call, a man in uniform held up a badge
+
+45
+00:02:27,293 --> 00:02:29,538
+and an arrest warrant with her name on it.
+
+46
+00:02:29,888 --> 00:02:33,742
+An arrest warrant is a court order that allows police to arrest someone.
+
+47
+00:02:34,092 --> 00:02:38,225
+He told her not to tell anyone, and to move her savings to clear her name.
+
+48
+00:02:38,575 --> 00:02:39,968
+Jessica was scared.
+
+49
+00:02:40,318 --> 00:02:43,569
+But she hung up, looked up her local police department's
+
+50
+00:02:43,569 --> 00:02:46,123
+non-emergency number herself, and called it.
+
+51
+00:02:46,473 --> 00:02:48,703
+She learned that this is a common scam.
+
+52
+00:02:49,053 --> 00:02:51,700
+This kind of scam can reach anyone with a phone.
+
+53
+00:02:52,900 --> 00:02:55,779
+These scams are not just a problem for older people.
+
+54
+00:02:56,129 --> 00:03:01,220
+In twenty twenty-four, Federal Trade Commission data showed that adults eighteen
+
+55
+00:03:01,220 --> 00:03:05,993
+to fifty-nine were more likely than adults sixty and older to report losing
+
+56
+00:03:05,993 --> 00:03:09,876
+money to fraud overall, after accounting for population size.
+
+57
+00:03:10,226 --> 00:03:14,288
+In a separate analysis, the FTC found that older adults were much
+
+58
+00:03:14,288 --> 00:03:18,413
+more likely to report losses of over a hundred thousand dollars to
+
+59
+00:03:18,413 --> 00:03:21,975
+scammers impersonating businesses or government agencies.
+
+60
+00:03:22,325 --> 00:03:25,779
+The scammers pretend to be people we are taught to trust,
+
+61
+00:03:25,779 --> 00:03:28,021
+like the police, the courts, the FBI,
+
+62
+00:03:28,021 --> 00:03:30,870
+the IRS, or the Social Security Administration.
+
+63
+00:03:31,220 --> 00:03:34,378
+So whatever your age, expect that you could be a target.
+
+64
+00:03:35,600 --> 00:03:37,829
+Here's one way this scam can play out.
+
+65
+00:03:38,179 --> 00:03:40,567
+You get a call from someone who says they are
+
+66
+00:03:40,567 --> 00:03:42,637
+with the police or a government agency.
+
+67
+00:03:42,987 --> 00:03:45,692
+Partway through, they hand you to someone else,
+
+68
+00:03:45,692 --> 00:03:47,822
+like a federal agent or a supervisor,
+
+69
+00:03:47,822 --> 00:03:49,721
+to make the story seem more real.
+
+70
+00:03:50,071 --> 00:03:53,833
+Next, they move you to a video call or chat on a messaging app.
+
+71
+00:03:54,183 --> 00:03:58,223
+There, they show you a badge and a warrant, and tell you to keep everything secret.
+
+72
+00:03:58,573 --> 00:04:01,870
+Finally, they ask for money or personal information.
+
+73
+00:04:02,220 --> 00:04:05,193
+They may say it is to protect your money, or to clear your name.
+
+74
+00:04:05,543 --> 00:04:08,979
+At any point, hang up and stop following their instructions.
+
+75
+00:04:09,329 --> 00:04:12,029
+If you've already shared information or sent money,
+
+76
+00:04:12,029 --> 00:04:14,252
+take the recovery steps we'll cover later.
+
+77
+00:04:15,467 --> 00:04:17,742
+Here is an example of a first call.
+
+78
+00:04:18,092 --> 00:04:20,275
+The caller says he is a detective.
+
+79
+00:04:20,625 --> 00:04:25,501
+He says the police arrested a group of criminals, and they named you as one of them.
+
+80
+00:04:25,851 --> 00:04:29,055
+He says an account in your name was used to launder money.
+
+81
+00:04:29,405 --> 00:04:31,412
+When you say you know nothing about it,
+
+82
+00:04:31,412 --> 00:04:34,653
+he says he will transfer you to the federal agent on your case.
+
+83
+00:04:35,003 --> 00:04:38,533
+Each new person makes it feel more like a real investigation.
+
+84
+00:04:38,883 --> 00:04:42,446
+The FBI has warned that scammers impersonate law enforcement
+
+85
+00:04:42,446 --> 00:04:45,059
+and claim your identity was used in a crime.
+
+86
+00:04:45,409 --> 00:04:48,706
+They often fake real phone numbers and names on caller ID.
+
+87
+00:04:49,056 --> 00:04:51,982
+So the number on your screen does not prove anything.
+
+88
+00:04:52,332 --> 00:04:53,772
+You can hang up right now.
+
+89
+00:04:55,000 --> 00:04:57,740
+The first call does not always come from the police.
+
+90
+00:04:58,090 --> 00:05:01,944
+It can be a recording that says it is from the Social Security Administration.
+
+91
+00:05:02,294 --> 00:05:05,541
+It says your Social Security number has been suspended,
+
+92
+00:05:05,541 --> 00:05:08,610
+and tells you to press one to speak with an officer.
+
+93
+00:05:08,960 --> 00:05:12,329
+If you press it, a person says your number was used in
+
+94
+00:05:12,329 --> 00:05:15,323
+crimes, and offers to connect you to the police.
+
+95
+00:05:15,673 --> 00:05:19,223
+The FTC says the real Social Security Administration won't
+
+96
+00:05:19,223 --> 00:05:22,406
+threaten you or suspend your Social Security number.
+
+97
+00:05:22,756 --> 00:05:25,729
+A robocall is a call that plays a recorded message.
+
+98
+00:05:26,079 --> 00:05:29,713
+If an unexpected recorded call claims your Social Security
+
+99
+00:05:29,713 --> 00:05:32,534
+number is suspended, don't press any numbers.
+
+100
+00:05:32,884 --> 00:05:33,580
+Hang up.
+
+101
+00:05:33,930 --> 00:05:37,856
+You can report Social Security scams to the Social Security
+
+102
+00:05:37,856 --> 00:05:40,850
+Inspector General at O I G dot S S A dot gov.
+
+103
+00:05:42,067 --> 00:05:43,992
+The caller says that on a video call,
+
+104
+00:05:43,992 --> 00:05:45,918
+you won't have to come to the office,
+
+105
+00:05:45,918 --> 00:05:48,104
+and asks you to switch to a messaging app.
+
+106
+00:05:48,454 --> 00:05:51,442
+To confirm who you are, he asks you to hold your
+
+107
+00:05:51,442 --> 00:05:54,305
+driver's license or other ID up to the camera.
+
+108
+00:05:54,655 --> 00:05:59,160
+Then he asks where you work, which bank you use, and your account number.
+
+109
+00:05:59,510 --> 00:06:01,041
+He says the case is sealed,
+
+110
+00:06:01,041 --> 00:06:04,386
+and if you tell your family or your bank, it will hurt you.
+
+111
+00:06:04,736 --> 00:06:09,009
+Some scammers keep you on the line for hours, so you have no chance to ask anyone.
+
+112
+00:06:09,359 --> 00:06:12,666
+The FBI warns about impersonators who call or text,
+
+113
+00:06:12,666 --> 00:06:16,882
+accuse you of a crime, and demand money or sensitive information.
+
+114
+00:06:17,232 --> 00:06:21,040
+Don't give an unexpected caller your ID or banking details.
+
+115
+00:06:21,390 --> 00:06:25,616
+Anything you share could be used for the next demand, or to steal your identity.
+
+116
+00:06:26,833 --> 00:06:29,480
+Sometimes they send a link to a fake website.
+
+117
+00:06:29,830 --> 00:06:34,242
+You type in your name and date of birth, and a warrant with your name on it appears.
+
+118
+00:06:34,592 --> 00:06:37,054
+Seeing your own name can make it feel real.
+
+119
+00:06:37,404 --> 00:06:40,195
+But it is easy for a fake site to copy the name
+
+120
+00:06:40,195 --> 00:06:42,512
+you type into a document on the screen.
+
+121
+00:06:42,862 --> 00:06:46,196
+An unexpected message asking you to enter personal information
+
+122
+00:06:46,196 --> 00:06:48,992
+to view an arrest warrant is a serious warning sign.
+
+123
+00:06:49,342 --> 00:06:51,571
+Don't open the link or type anything.
+
+124
+00:06:51,921 --> 00:06:55,636
+Find the agency's official website yourself and contact it directly.
+
+125
+00:06:56,867 --> 00:06:58,864
+In the end, they want your money.
+
+126
+00:06:59,214 --> 00:07:00,914
+They say your money is not safe,
+
+127
+00:07:00,914 --> 00:07:03,997
+and that you must move it to a safe account to protect it.
+
+128
+00:07:04,347 --> 00:07:08,605
+The FTC warns that when people think they are fixing a problem rather than
+
+129
+00:07:08,605 --> 00:07:12,288
+sending money to a stranger, they can lose everything they have.
+
+130
+00:07:12,638 --> 00:07:14,868
+The caller may coach you step by step,
+
+131
+00:07:14,868 --> 00:07:17,567
+to open a new account or send a bank transfer,
+
+132
+00:07:17,567 --> 00:07:21,322
+and even tell you what to say if the bank teller asks questions.
+
+133
+00:07:21,672 --> 00:07:25,920
+Some scammers tell you to withdraw cash and hand it to a courier,
+
+134
+00:07:25,920 --> 00:07:29,056
+buy gold, or put cash into a cryptocurrency ATM.
+
+135
+00:07:29,406 --> 00:07:31,868
+Cryptocurrency is a form of digital money.
+
+136
+00:07:32,218 --> 00:07:35,654
+They may promise to return everything when the case is closed.
+
+137
+00:07:36,004 --> 00:07:37,676
+Don't believe that promise.
+
+138
+00:07:38,026 --> 00:07:39,623
+If you've already sent money,
+
+139
+00:07:39,623 --> 00:07:42,763
+acting quickly may improve your chances of recovering it.
+
+140
+00:07:43,113 --> 00:07:45,574
+We will cover the steps later in this lesson.
+
+141
+00:07:46,800 --> 00:07:49,029
+Here's how to recognize an impersonator.
+
+142
+00:07:49,379 --> 00:07:52,102
+A real government agency won't tell you to move your
+
+143
+00:07:52,102 --> 00:07:54,302
+savings to a safe account to protect them.
+
+144
+00:07:54,652 --> 00:07:58,646
+Don't trust a caller who threatens to arrest you unless you pay immediately.
+
+145
+00:07:58,996 --> 00:08:01,462
+A badge, an ID card, or a warrant shown on a
+
+146
+00:08:01,462 --> 00:08:03,872
+screen doesn't prove who you're talking to.
+
+147
+00:08:04,222 --> 00:08:08,309
+The IRS normally contacts you first by mail about taxes you owe.
+
+148
+00:08:08,659 --> 00:08:11,724
+It never asks for or accepts gift cards as payment.
+
+149
+00:08:12,074 --> 00:08:16,625
+Federal courts say most contact with prospective jurors is by mail.
+
+150
+00:08:16,975 --> 00:08:21,386
+They won't require you to give sensitive information over the phone or by email.
+
+151
+00:08:21,736 --> 00:08:24,997
+If you're worried that a notice or a case might be real,
+
+152
+00:08:24,997 --> 00:08:29,538
+contact the agency or court promptly using information you find independently.
+
+153
+00:08:29,888 --> 00:08:33,464
+Don't ignore a genuine notice or miss a deadline while you check.
+
+154
+00:08:34,667 --> 00:08:39,450
+If you or someone else may be in immediate danger, call nine one one first.
+
+155
+00:08:39,800 --> 00:08:42,261
+Otherwise, hang up or end the video call.
+
+156
+00:08:42,611 --> 00:08:44,748
+Don't call a number the caller gives you.
+
+157
+00:08:45,098 --> 00:08:48,032
+Look up the agency's official number yourself,
+
+158
+00:08:48,032 --> 00:08:50,903
+or call your local police non-emergency line.
+
+159
+00:08:51,253 --> 00:08:55,154
+It is okay to talk to someone even if the caller told you to keep it secret.
+
+160
+00:08:55,503 --> 00:08:58,151
+And be honest about anything you already shared,
+
+161
+00:08:58,151 --> 00:09:01,680
+like your account number, so they can help you protect yourself.
+
+162
+00:09:02,900 --> 00:09:05,176
+You can also get ready before a call comes.
+
+163
+00:09:05,526 --> 00:09:08,522
+The FTC says many cell phones have settings that
+
+164
+00:09:08,522 --> 00:09:11,145
+let you block calls from specific numbers.
+
+165
+00:09:11,495 --> 00:09:14,955
+Your phone company may also offer call-blocking tools,
+
+166
+00:09:14,955 --> 00:09:17,903
+so check its website or call customer service.
+
+167
+00:09:18,253 --> 00:09:20,901
+A call-blocking app is another good option.
+
+168
+00:09:21,251 --> 00:09:26,127
+These tools won't stop every scam call, because scammers can fake caller ID.
+
+169
+00:09:26,477 --> 00:09:29,124
+So talk with your family and friends ahead of time.
+
+170
+00:09:29,474 --> 00:09:32,760
+Agree that if a caller threatens arrest unless you pay,
+
+171
+00:09:32,760 --> 00:09:35,210
+or tells you to move money to protect it,
+
+172
+00:09:35,210 --> 00:09:38,437
+you'll hang up and verify the situation independently.
+
+173
+00:09:38,787 --> 00:09:43,106
+That way, even if a caller tells you to keep quiet, you'll know what to do.
+
+174
+00:09:44,333 --> 00:09:46,609
+If you already sent money, act fast.
+
+175
+00:09:46,959 --> 00:09:49,560
+The sooner you act, the better your chances.
+
+176
+00:09:49,910 --> 00:09:54,136
+If you or someone else may be in immediate danger, call nine one one first.
+
+177
+00:09:54,486 --> 00:09:56,436
+Stop all contact with the scammer.
+
+178
+00:09:56,786 --> 00:09:59,758
+Don't send any more money or hand over any valuables.
+
+179
+00:10:00,108 --> 00:10:02,941
+If a courier is coming, don't meet or confront them.
+
+180
+00:10:03,291 --> 00:10:06,495
+Contact local police immediately and tell them what's happening.
+
+181
+00:10:06,845 --> 00:10:09,678
+Contact the company you used to pay immediately.
+
+182
+00:10:10,028 --> 00:10:12,970
+For a bank transfer, call your bank or credit union
+
+183
+00:10:12,970 --> 00:10:15,508
+and ask whether it can reverse the transfer.
+
+184
+00:10:15,858 --> 00:10:19,016
+If you used a payment app or wire transfer service,
+
+185
+00:10:19,016 --> 00:10:21,059
+contact that company immediately.
+
+186
+00:10:21,409 --> 00:10:24,188
+If the app was linked to your bank account or
+
+187
+00:10:24,188 --> 00:10:26,843
+card, contact your bank or card issuer too.
+
+188
+00:10:27,193 --> 00:10:29,272
+If you used a credit or debit card,
+
+189
+00:10:29,272 --> 00:10:32,301
+call the issuer and ask about disputing the charge.
+
+190
+00:10:32,651 --> 00:10:37,063
+For a credit card billing error, ask immediately where to send a written dispute.
+
+191
+00:10:37,413 --> 00:10:41,047
+To protect your rights, make sure it reaches the issuer within sixty
+
+192
+00:10:41,047 --> 00:10:44,147
+days after the first statement showing the error was sent.
+
+193
+00:10:44,497 --> 00:10:47,183
+If you used a gift card, contact the issuer,
+
+194
+00:10:47,183 --> 00:10:50,235
+ask it to freeze and refund any remaining balance,
+
+195
+00:10:50,235 --> 00:10:52,066
+and keep the card and receipt.
+
+196
+00:10:52,416 --> 00:10:55,807
+Cryptocurrency transfers usually can't be reversed.
+
+197
+00:10:56,157 --> 00:10:59,593
+Contact the exchange or ATM operator immediately anyway.
+
+198
+00:10:59,943 --> 00:11:02,404
+Ask about a refund and any deadlines.
+
+199
+00:11:02,754 --> 00:11:05,169
+Keep your receipt and report the fraud promptly.
+
+200
+00:11:05,519 --> 00:11:08,203
+If you sent cash through the United States mail,
+
+201
+00:11:08,203 --> 00:11:10,999
+contact the Postal Inspection Service immediately.
+
+202
+00:11:11,349 --> 00:11:13,209
+If you used a delivery company,
+
+203
+00:11:13,209 --> 00:11:16,690
+contact that company and ask whether it can stop delivery.
+
+204
+00:11:17,040 --> 00:11:20,894
+Getting money back is often hard, and it may not all come back.
+
+205
+00:11:21,244 --> 00:11:24,206
+Then file a report with your local police,
+
+206
+00:11:24,206 --> 00:11:28,366
+and report it to the FTC at Report Fraud dot F T C dot gov,
+
+207
+00:11:28,366 --> 00:11:30,904
+and to the FBI at I C three dot gov.
+
+208
+00:11:31,254 --> 00:11:35,294
+Save your call logs, the account names they used, messages, and receipts.
+
+209
+00:11:35,644 --> 00:11:38,523
+Don't delete them, and don't reply to the scammers.
+
+210
+00:11:39,733 --> 00:11:43,263
+Even if you didn't send money, act if you shared information.
+
+211
+00:11:43,613 --> 00:11:46,098
+If you gave out your bank account number,
+
+212
+00:11:46,098 --> 00:11:49,068
+your online banking password, or a one-time code,
+
+213
+00:11:49,068 --> 00:11:52,947
+call your bank right away and tell them exactly what you shared.
+
+214
+00:11:53,297 --> 00:11:55,889
+Use a trusted device to change the password,
+
+215
+00:11:55,889 --> 00:11:59,955
+sign out other devices, and check for transactions or account changes
+
+216
+00:11:59,955 --> 00:12:01,192
+you didn't authorize.
+
+217
+00:12:01,542 --> 00:12:05,489
+Follow your bank's instructions about locking or replacing the account.
+
+218
+00:12:05,839 --> 00:12:09,528
+If you gave out your Social Security number or showed your ID,
+
+219
+00:12:09,528 --> 00:12:13,038
+visit Identity Theft dot gov for steps to protect yourself.
+
+220
+00:12:13,388 --> 00:12:15,257
+If your identity has been misused,
+
+221
+00:12:15,257 --> 00:12:18,171
+you can report it there and get a free recovery plan.
+
+222
+00:12:18,521 --> 00:12:22,840
+If someone contacts you and offers to get your money back for a fee, say no.
+
+223
+00:12:23,190 --> 00:12:28,252
+The FTC says government agencies will never ask for money to help you get a refund.
+
+224
+00:12:28,602 --> 00:12:30,571
+If you are not sure what to do,
+
+225
+00:12:30,571 --> 00:12:34,128
+you can call the free AARP Fraud Watch Network Helpline.
+
+226
+00:12:34,478 --> 00:12:36,150
+Its number is on the screen.
+
+227
+00:12:36,500 --> 00:12:37,893
+Don't handle it alone.
+
+228
+00:12:38,243 --> 00:12:40,658
+Talk with your family or someone you trust.
+
+229
+00:12:41,008 --> 00:12:44,008
+If you shared company account or business information,
+
+230
+00:12:44,008 --> 00:12:46,952
+report it to your company's security team right away.
+
+231
+00:12:48,167 --> 00:12:49,281
+Let's review.
+
+232
+00:12:49,631 --> 00:12:54,925
+A video call, a badge, or a warrant on a screen doesn't prove a caller is genuine.
+
+233
+00:12:55,275 --> 00:12:59,300
+If someone demands secrecy, pressures you to pay to avoid arrest,
+
+234
+00:12:59,300 --> 00:13:02,396
+or tells you to move your savings to protect them,
+
+235
+00:13:02,396 --> 00:13:05,306
+hang up and verify the situation independently.
+
+236
+00:13:05,656 --> 00:13:07,040
+If you already sent money,
+
+237
+00:13:07,040 --> 00:13:10,393
+contact your bank or payment company right away, and report it.
+
+238
+00:13:10,743 --> 00:13:12,694
+People of any age are targeted.
+
+239
+00:13:13,044 --> 00:13:14,576
+Now, go on to the quiz.
