@@ -269,7 +269,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "アプリの使用中のみ許す" },
         { id: "b", label: "次に使うときのために、常に許す" },
-        { id: "c", label: "アプリを閉じたあとも、ずっと許す" },
+        { id: "c", label: "現在地を表示したいときも許さない" },
       ],
       correctChoiceId: "a",
       explanation: "位置情報は、アプリを使っている間だけ許す、という選び方ができることが多いです。",
