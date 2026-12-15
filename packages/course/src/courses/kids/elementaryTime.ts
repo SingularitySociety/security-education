@@ -263,7 +263,7 @@ export const kidsElementaryTimeCourse: KidsCourse = {
     },
     {
       id: "q6",
-      prompt: "ねる前に画面を見るとき、マルモ先生が気をつけようと話したのはどれですか？",
+      prompt: "ねる前に画面を見ると、どうなることがあるとマルモ先生は言いましたか？",
       choices: [
         { id: "a", label: "ねむりにくくなることがある" },
         { id: "b", label: "ぐっすりねむれる" },
@@ -330,7 +330,7 @@ export const kidsElementaryTimeCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "夜、友だちから「読んだのに返事ないじゃん」と来ました。もう、ねる時間です。どうしますか？",
+      prompt: "夜、友だちから「読んだのに返事ないじゃん」と来ました。ねる時間です。どうしますか？",
       choices: [
         { id: "a", label: "あしたにして、もう休む" },
         { id: "b", label: "おそくまで返事をする" },
@@ -354,7 +354,7 @@ export const kidsElementaryTimeCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "決めたルールを、守れない日がありました。どう考えますか？",
+      prompt: "決めたルールを、守れない日がありました。どうしますか？",
       choices: [
         { id: "a", label: "自分をせめず、うまくいくやり方を考え直す" },
         { id: "b", label: "守れなかったので、ルールはなくす" },

@@ -162,7 +162,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
         redFlags: [
           "返事は、次の日でもいい",
           "寝ると伝えて、会話を終えていい",
-          "読んだのに返事がない、と相手をせかさない",
+          "返事がなくても、相手をせかさない",
           "夜は送らない時間を、みんなで決める",
         ],
         notesKind: "keyPoints",
@@ -260,7 +260,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
     },
     {
       id: "q3",
-      prompt: "毎日開くと特典があるゲームの工夫について、先生が話したのはどれですか？",
+      prompt: "毎日開くと特典がもらえるゲームの工夫について、先生が話したのはどれですか？",
       choices: [
         { id: "a", label: "休むともったいなく感じることがある" },
         { id: "b", label: "実力がついたと知らせる" },
@@ -271,7 +271,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
     },
     {
       id: "q4",
-      prompt: "使いすぎについて、動画で話していたことはどれですか？",
+      prompt: "使いすぎについて、動画で紹介されたのはどれですか？",
       choices: [
         { id: "a", label: "勉強や運動、人と話す時間が減りやすくなる" },
         { id: "b", label: "使いすぎても、一晩寝れば必ず元にもどる" },
@@ -332,7 +332,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
       choices: [
         { id: "a", label: "寝室の外の、決めた場所で充電する" },
         { id: "b", label: "目覚ましに使うので、まくらもとに置く" },
-        { id: "c", label: "寝室の、手の届く場所で充電する" },
+        { id: "c", label: "寝室の高い場所に置いて充電する" },
       ],
       correctChoiceId: "a",
       explanation: "夜は寝室に持ちこまず、居間など、決めた場所で充電しましょう。",
@@ -362,11 +362,11 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "夜、友だちに送ったメッセージに既読がつきました。この表示から分かることは？",
+      prompt: "夜、友だちに送ったメッセージに既読がつきました。この表示について、正しいのはどれですか？",
       choices: [
         { id: "a", label: "今すぐ返せるかは分からない" },
-        { id: "b", label: "最後まで読んだこと" },
-        { id: "c", label: "返事ができるのに、後回しにしたこと" },
+        { id: "b", label: "最後まで読んだと分かる" },
+        { id: "c", label: "返事を後回しにしたと分かる" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -378,7 +378,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
       choices: [
         { id: "a", label: "送信を休む時間を、みんなで決める" },
         { id: "b", label: "夜中でも、すぐに返事をするようにする" },
-        { id: "c", label: "夜は、読んだ人だけはすぐに返事をする" },
+        { id: "c", label: "夜の連絡は、音声だけで送ることにする" },
       ],
       correctChoiceId: "a",
       explanation: "夜は送らない時間をグループで決めておくと、安心して寝られる人もいます。",
@@ -389,7 +389,7 @@ export const kidsJuniorHighTimeCourse: KidsCourse = {
       choices: [
         { id: "a", label: "こういうときこそ、睡眠を削らない" },
         { id: "b", label: "睡眠より夜の勉強を優先する" },
-        { id: "c", label: "睡眠は後回しにする" },
+        { id: "c", label: "睡眠は週末にまとめてとる" },
       ],
       correctChoiceId: "a",
       explanation:
