@@ -121,7 +121,7 @@ describe("video labels", () => {
 describe("drama call status", () => {
   it("speaks the course's language", () => {
     assert.equal(callStatus("phone", true, "en"), "Incoming call");
-    assert.equal(callStatus("message", false, "en"), "Texting");
+    assert.equal(callStatus("message", false, "en"), "Messaging");
     assert.equal(callStatus("phone", true), "着信中");
     (["phone", "video", "message"] as const).forEach((channel) =>
       [true, false].forEach((arriving) => assert.doesNotMatch(callStatus(channel, arriving, "en"), JAPANESE)),

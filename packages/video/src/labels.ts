@@ -54,7 +54,7 @@ export const VIDEO_LABELS: Record<CourseLanguage, VideoLabels> = {
     callStatus: {
       phone: { arriving: "Incoming call", ongoing: "On a call" },
       video: { arriving: "Incoming video call", ongoing: "On a video call" },
-      message: { arriving: "New message", ongoing: "Texting" },
+      message: { arriving: "New message", ongoing: "Messaging" },
     },
     callerLine: (name, detail) => `${name} (${detail})`,
   },

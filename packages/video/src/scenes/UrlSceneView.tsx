@@ -1,9 +1,9 @@
 import type { UrlPart, UrlScene } from "@security-education/course";
 import { cardStyle, theme } from "../theme.ts";
-import { revealFrame } from "../reveal.ts";
+import { urlRowRevealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
-import { useLabels } from "../videoLanguage.tsx";
+import { useLabels, useLanguage } from "../videoLanguage.tsx";
 
 type UrlRow = UrlScene["urls"][number];
 
@@ -57,6 +57,7 @@ const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: num
 
 export const UrlSceneView = ({ scene, narrationFrames }: { scene: UrlScene; narrationFrames: number }) => {
   const layout = layoutFor(scene.urls.length);
+  const language = useLanguage();
   return (
     <div>
       <Heading text={scene.heading} fontSize={76} marginBottom={layout.headingMargin} />
@@ -66,7 +67,7 @@ export const UrlSceneView = ({ scene, narrationFrames }: { scene: UrlScene; narr
             key={row.parts.map((part) => part.text).join("")}
             row={row}
             padding={layout.rowPadding}
-            startFrame={revealFrame(index + 1, scene.urls.length + 1, narrationFrames)}
+            startFrame={urlRowRevealFrame(language, index, scene.urls.length, narrationFrames)}
           />
         ))}
       </div>
