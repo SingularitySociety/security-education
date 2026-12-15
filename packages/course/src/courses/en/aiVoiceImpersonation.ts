@@ -216,7 +216,11 @@ export const englishAiVoiceImpersonationCourse: Course = {
           detail: "Contact the account provider and secure the account",
           tone: "safe",
         },
-        { label: "Report it and get help", detail: "FTC, FBI, police. AARP helpline 877-908-3360", tone: "safe" },
+        {
+          label: "AARP helpline: 877-908-3360",
+          detail: "Report to the FTC, FBI, or police and get help",
+          tone: "safe",
+        },
       ],
       narration:
         "If you already sent money, act fast. If someone is threatening you or your family right now, call nine one one immediately. For other threats, contact local police promptly. Then contact the company you used to pay. That could be your bank, the wire transfer company, the gift card company, or the cryptocurrency platform. Tell them it was a scam, and ask if they can stop or reverse the payment. Getting money back is often hard, but the sooner you call, the better your chances. Next, stop all contact with the scammer. Don't reply, and don't pay anything more, even if they promise to return your money. Save the evidence. Keep your call logs, messages, voice clips, receipts, and gift cards. If you shared a password or a one-time code, contact the company that runs the affected account immediately. Use a trusted device to change your password, sign out of your account on other devices, and check for changes or transactions you didn't make. If a bank or card account is involved, call the number on the back of your card right away. Then report it to the FTC at Report Fraud dot F T C dot gov, and to the FBI at I C three dot gov. At work, tell your security team and your bank right away. If you are not sure what to do, you can call the free AARP Fraud Watch Network Helpline. Its number is on the screen.",

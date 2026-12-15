@@ -529,7 +529,7 @@ export const englishPhishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "An outside domain, time pressure, a log-on request" },
+        { id: "a", label: "An outside domain, time pressure, a password page" },
         { id: "b", label: "Subject in English, a short message, a blue link" },
         { id: "c", label: "Sent on a weekday, polite wording, no signature" },
         { id: "d", label: "Nothing here looks suspicious" },
@@ -571,9 +571,9 @@ export const englishPhishingCourse: Course = {
       },
       choices: [
         { id: "a", label: 'The domain uses the letters "r" and "n" to imitate "m"' },
-        { id: "b", label: "The domain is example-bank.example, so it's really from the bank" },
-        { id: "c", label: 'The name says "Customer Support," so it is real' },
-        { id: "d", label: "The subject is polite, so it is real" },
+        { id: "b", label: "The domain uses the number 1 in place of a lowercase l" },
+        { id: "c", label: "The domain adds the word login after the bank's name" },
+        { id: "d", label: "The bank's name appears only before the @ sign" },
       ],
       correctChoiceId: "a",
       explanation:
