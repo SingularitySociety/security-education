@@ -311,7 +311,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
       id: "q15",
       prompt: "アプリについて、きょうのやくそくに合うのはどれですか？",
       choices: [
-        { id: "a", label: "入れる前に、おうちの人に聞く" },
+        { id: "a", label: "お店でも、本物かたしかめる" },
         { id: "b", label: "にている名前なら、どれでも同じ" },
         { id: "c", label: "きょかは、ぜんぶゆるす" },
       ],
