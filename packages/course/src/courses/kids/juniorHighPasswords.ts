@@ -273,7 +273,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おうちの人と相談して、パスワード管理の機能を使う" },
         { id: "b", label: "全部、同じパスワードにする" },
-        { id: "c", label: "SNSのプロフィールに、全部のパスワードをメモしておく" },
+        { id: "c", label: "忘れたときのために、全部のパスワードを友だちに預ける" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -342,7 +342,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "スマホの画面ロックをかけておく" },
         { id: "b", label: "パスワードを、SNSの下書きにメモしておく" },
-        { id: "c", label: "スマホを、たのまれたらだれにでも貸す" },
+        { id: "c", label: "スマホを貸すときは、先に画面ロックを外しておく" },
       ],
       correctChoiceId: "a",
       explanation: "スマホを開けられると、保存したパスワードも見られてしまいます。画面ロックをかけておきましょう。",
@@ -364,7 +364,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "パスワードがそのまま相手に届く" },
         { id: "b", label: "入力しただけなので、とくに何も起きない" },
-        { id: "c", label: "ログインしたことで、アカウントが強くなる" },
+        { id: "c", label: "本物のサービスが入力を止めてくれる" },
       ],
       correctChoiceId: "a",
       explanation: "本物そっくりの画面に入力すると、パスワードがそのまま相手に送られてしまいます。",
@@ -374,7 +374,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "乗っ取られたとき、ほかの端末をログアウトさせるのは、なぜですか？",
       choices: [
         { id: "a", label: "入りこんだ人を、アカウントから追い出すため" },
-        { id: "b", label: "スマホの電池の減りを、できるだけおさえるため" },
+        { id: "b", label: "ほかの端末に保存されたパスワードを消すため" },
         { id: "c", label: "通知を止めるため" },
       ],
       correctChoiceId: "a",

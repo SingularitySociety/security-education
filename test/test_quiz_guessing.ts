@@ -5,6 +5,7 @@ import {
   LENGTH_STRATEGIES,
   lengthStrategyPassChance,
   minimumCorrectToPass,
+  labelWidth,
   strategyHitChance,
 } from "../packages/course/src/quizGuessing.ts";
 
@@ -40,6 +41,21 @@ describe("strategyHitChance", () => {
   it("counts characters, not UTF-16 units", () => {
     assert.equal(strategyHitChance(question("q", "𠮷𠮷", "あああ", "あ"), "middle"), 1);
   });
+
+  it("counts Latin letters and digits as half the width of kana", () => {
+    assert.equal(strategyHitChance(question("q", "IDとパス", "あああああ", "ああああああ"), "shortest"), 1);
+    assert.equal(strategyHitChance(question("q", "ＩＤとパス", "あああああ", "ああああああ"), "shortest"), 1 / 2);
+  });
+});
+
+describe("labelWidth", () => {
+  it("counts kana and kanji as two and ASCII or halfwidth katakana as one", () => {
+    assert.equal(labelWidth("あ漢"), 4);
+    assert.equal(labelWidth("ID 12"), 5);
+    assert.equal(labelWidth("ｱｲ"), 2);
+    assert.equal(labelWidth("ＩＤ"), 4);
+    assert.equal(labelWidth(""), 0);
+  });
 });
 
 describe("minimumCorrectToPass", () => {
@@ -71,6 +87,19 @@ describe("lengthStrategyPassChance", () => {
 
   it("is zero for an empty pool", () => {
     assert.equal(lengthStrategyPassChance([], "middle"), 0);
+  });
+
+  it("draws the whole pool when it is smaller than the quiz", () => {
+    const sure = (index: number) => question(`q${index}`, "あああ", "あ", "ああ");
+    const miss = (index: number) => question(`q${index}`, "あ", "ああ", "あああ");
+    assert.equal(lengthStrategyPassChance([0, 1, 2].map(sure).concat(miss(3)), "longest"), 0);
+    assert.equal(lengthStrategyPassChance([0, 1, 2, 3].map(sure), "longest"), 1);
+  });
+
+  it("clamps the question count the way drawing does", () => {
+    const sure = Array.from({ length: 4 }, (_, index) => question(`q${index}`, "あああ", "あ", "ああ"));
+    assert.equal(lengthStrategyPassChance(sure, "longest", -1), 0);
+    assert.equal(lengthStrategyPassChance(sure, "longest", 1.5), 1);
   });
 });
 

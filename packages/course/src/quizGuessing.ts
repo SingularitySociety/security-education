@@ -5,7 +5,17 @@ import type { QuizQuestion } from "./types.ts";
 export type LengthStrategy = "shortest" | "middle" | "longest";
 export const LENGTH_STRATEGIES: readonly LengthStrategy[] = ["shortest", "middle", "longest"];
 
-const labelLength = (label: string): number => [...label].length;
+const ASCII_LIMIT = 0x80;
+const HALFWIDTH_KATAKANA = { first: 0xff61, last: 0xff9f };
+const NARROW_WIDTH = 1;
+const WIDE_WIDTH = 2;
+
+const isNarrow = (codePoint: number): boolean =>
+  codePoint < ASCII_LIMIT || (codePoint >= HALFWIDTH_KATAKANA.first && codePoint <= HALFWIDTH_KATAKANA.last);
+
+// Measured as displayed: Latin letters and digits look half as long as kana and kanji beside them.
+export const labelWidth = (label: string): number =>
+  [...label].reduce((width, char) => width + (isNarrow(char.codePointAt(0) ?? 0) ? NARROW_WIDTH : WIDE_WIDTH), 0);
 
 const targetLength = (lengths: readonly number[], strategy: LengthStrategy): number => {
   const sorted = [...lengths].sort((left, right) => left - right);
@@ -15,9 +25,9 @@ const targetLength = (lengths: readonly number[], strategy: LengthStrategy): num
 
 // Ties are broken at random, so a tie with the key earns a share rather than a sure hit.
 export const strategyHitChance = (question: QuizQuestion, strategy: LengthStrategy): number => {
-  const lengths = question.choices.map((choice) => labelLength(choice.label));
+  const lengths = question.choices.map((choice) => labelWidth(choice.label));
   const target = targetLength(lengths, strategy);
-  const tied = question.choices.filter((choice) => labelLength(choice.label) === target);
+  const tied = question.choices.filter((choice) => labelWidth(choice.label) === target);
   return tied.some((choice) => choice.id === question.correctChoiceId) ? 1 / tied.length : 0;
 };
 
@@ -42,24 +52,22 @@ const subsets = (size: number, pick: number, start = 0): number[][] =>
         subsets(size, pick - 1, first + 1).map((rest) => [first, ...rest]),
       );
 
-// Averaged over every equally likely draw, as drawQuiz picks questions uniformly.
+const drawPassChance = (hitChances: readonly number[], draw: readonly number[], needed: number): number =>
+  passChance(
+    draw.map((index) => hitChances[index] ?? 0),
+    needed,
+  );
+
+// Averaged over every equally likely draw, as drawQuiz picks questions uniformly; the count is clamped as drawQuiz's slice does.
 export const lengthStrategyPassChance = (
   pool: readonly QuizQuestion[],
   strategy: LengthStrategy,
   questionCount: number = QUIZ_QUESTION_COUNT,
 ): number => {
-  const drawSize = Math.min(questionCount, pool.length);
+  const drawSize = pool.slice(0, Math.max(0, questionCount)).length;
   const hitChances = pool.map((question) => strategyHitChance(question, strategy));
   const draws = subsets(pool.length, drawSize);
   const needed = minimumCorrectToPass(drawSize);
-  const total = draws.reduce(
-    (sum, draw) =>
-      sum +
-      passChance(
-        draw.map((index) => hitChances[index] ?? 0),
-        needed,
-      ),
-    0,
-  );
-  return draws.length === 0 ? 0 : total / draws.length;
+  const total = draws.reduce((sum, draw) => sum + drawPassChance(hitChances, draw, needed), 0);
+  return total / draws.length;
 };

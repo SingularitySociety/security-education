@@ -278,7 +278,7 @@ export const kidsElementaryPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "あわてさせる、あやしいメッセージかもしれない" },
         { id: "b", label: "急がないと、そんをする" },
-        { id: "c", label: "今日だけのとくべつなチャンスなので、すぐに返事を送る" },
+        { id: "c", label: "今日だけのとくべつなメッセージだから、すぐに返事をする" },
       ],
       correctChoiceId: "a",
       explanation: "あわてさせて考える時間をなくすのは、パスワードをぬすむ人がよく使う手です。",
@@ -310,8 +310,8 @@ export const kidsElementaryPasswordsCourse: KidsCourse = {
       prompt: "こまったことが起きたとき、早く話すとよいのは、なぜですか？",
       choices: [
         { id: "a", label: "早く話せば、パスワードを変えて守れるから" },
-        { id: "b", label: "話すと、ごほうびに新しいゲームがもらえるから" },
-        { id: "c", label: "早く話さなくても、こまることは何もないから" },
+        { id: "b", label: "早く話せば、なくしたアイテムが全部もどるから" },
+        { id: "c", label: "早く話せば、それだけでパスワードが変わるから" },
       ],
       correctChoiceId: "a",
       explanation: "早く話すほど、パスワードを変えるなどして、守れることがふえます。",

@@ -302,7 +302,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "脅しは、まず終わらない" },
         { id: "b", label: "一度払えば、すぐに終わる" },
-        { id: "c", label: "相手の持っている写真が全部消える" },
+        { id: "c", label: "相手が約束どおり写真を消してくれる" },
       ],
       correctChoiceId: "a",
       explanation: "払っても、脅しはまず終わりません。言われたとおりにせず、大人に相談しましょう。",
@@ -313,7 +313,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "消さずに、画面を保存しておく" },
         { id: "b", label: "見たくないので、すぐに全部消す" },
-        { id: "c", label: "同じ言葉を、そのまま相手に送り返す" },
+        { id: "c", label: "相手に消すように言って、自分も消す" },
       ],
       correctChoiceId: "a",
       explanation: "やりとりは、何があったかを伝える大事な手がかりです。消さずに残しましょう。",
@@ -345,7 +345,7 @@ export const kidsJuniorHighStrangersCourse: KidsCourse = {
       prompt: "相談できる大人は、だれですか？",
       choices: [
         { id: "a", label: "おうちの人、先生、スクールカウンセラー" },
-        { id: "b", label: "SNSで知り合った、なんでも話せる仲のよい人" },
+        { id: "b", label: "SNSで知り合ったばかりで、年も名前も知らない人" },
         { id: "c", label: "脅してきた相手" },
       ],
       correctChoiceId: "a",

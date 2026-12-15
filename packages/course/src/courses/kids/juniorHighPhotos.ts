@@ -359,7 +359,7 @@ export const kidsJuniorHighPhotosCourse: KidsCourse = {
       prompt: "投稿を消してほしいとき、サービスの中で使えるものはどれですか？",
       choices: [
         { id: "a", label: "通報や、削除をお願いするところ" },
-        { id: "b", label: "同じ写真を、もっとたくさんのせる機能" },
+        { id: "b", label: "相手の投稿を自分の画面で非表示にする機能" },
         { id: "c", label: "アカウントの名前を変える機能" },
       ],
       correctChoiceId: "a",

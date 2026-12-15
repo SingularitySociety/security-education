@@ -344,7 +344,7 @@ export const kidsJuniorHighBullyingCourse: KidsCourse = {
       prompt: "悪口を見たけれど、こわくて、その場で何も言えませんでした。どう考えればいいですか？",
       choices: [
         { id: "a", label: "その場で言えなくても、あとで大人に相談できる" },
-        { id: "b", label: "その場で注意できなかった自分も、同じく悪い" },
+        { id: "b", label: "その場で注意できなかった自分も同じくらい悪い" },
         { id: "c", label: "その場で言えなかったら、もう相談できない" },
       ],
       correctChoiceId: "a",
