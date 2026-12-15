@@ -99,6 +99,8 @@ import { kidsElementaryTimeCourse } from "./courses/kids/elementaryTime.ts";
 import { kidsJuniorHighTimeCourse } from "./courses/kids/juniorHighTime.ts";
 import { kidsElementaryDeviceCourse } from "./courses/kids/elementaryDevice.ts";
 import { kidsJuniorHighDeviceCourse } from "./courses/kids/juniorHighDevice.ts";
+import { kidsElementaryAccountsCourse } from "./courses/kids/elementaryAccounts.ts";
+import { kidsJuniorHighAccountsCourse } from "./courses/kids/juniorHighAccounts.ts";
 import type { KidsCourse } from "./kids.ts";
 import { courseLanguage } from "./language.ts";
 import { audiencePages } from "./audiencePages.ts";
@@ -239,6 +241,8 @@ export const kidsCourses: readonly KidsCourse[] = [
   kidsJuniorHighTimeCourse,
   kidsElementaryDeviceCourse,
   kidsJuniorHighDeviceCourse,
+  kidsElementaryAccountsCourse,
+  kidsJuniorHighAccountsCourse,
 ];
 
 export const findKidsCourse = (courseId: string): KidsCourse | undefined =>
@@ -263,7 +267,7 @@ export const VIDEO_RELEASE_TAG = "videos-2026-12-14.2";
 export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-14.4";
 
 // The lessons for students are rendered on their own schedule too.
-export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.10";
+export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.11";
 
 export const videoTagFor = (courseId: string): string => {
   if (findKidsCourse(courseId)) return KIDS_VIDEO_TAG;
