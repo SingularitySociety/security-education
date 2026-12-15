@@ -295,7 +295,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       id: "q15",
       prompt: "あやしいメッセージが来たとき、どうしますか？",
       choices: [
-        { id: "a", label: "おさずにおうちの人に話す" },
+        { id: "a", label: "おさずに大人に見てもらう" },
         { id: "b", label: "少し待ってからおしてみる" },
         { id: "c", label: "名前をたしかめてからおす" },
       ],

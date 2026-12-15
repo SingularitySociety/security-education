@@ -200,7 +200,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       id: "q3",
       prompt: "にせのページで、アカウントを乗っ取るためにねらわれる情報はどれですか？",
       choices: [
-        { id: "a", label: "IDとパスワード" },
+        { id: "a", label: "ＩＤとパスワード" },
         { id: "b", label: "希望する配達時間" },
         { id: "c", label: "荷物の受け取り先" },
       ],
