@@ -80,6 +80,9 @@ import { englishPhoneScamsCourse } from "./courses/en/phoneScams.ts";
 import { englishPhishingCourse } from "./courses/en/phishing.ts";
 import { englishFakeBillingCourse } from "./courses/en/fakeBilling.ts";
 import { englishAiVoiceImpersonationCourse } from "./courses/en/aiVoiceImpersonation.ts";
+import { englishInvestmentRomanceScamsCourse } from "./courses/en/investmentRomanceScams.ts";
+import { englishFakeJobOffersCourse } from "./courses/en/fakeJobOffers.ts";
+import { englishFakePoliceCourse } from "./courses/en/fakePolice.ts";
 import { englishSmishingCourse } from "./courses/en/smishing.ts";
 import { kidsElementaryPasswordsCourse } from "./courses/kids/elementaryPasswords.ts";
 import { kidsElementaryStrangersCourse } from "./courses/kids/elementaryStrangers.ts";
@@ -225,6 +228,9 @@ export const englishCourses: readonly Course[] = [
   englishPhishingCourse,
   englishFakeBillingCourse,
   englishAiVoiceImpersonationCourse,
+  englishInvestmentRomanceScamsCourse,
+  englishFakeJobOffersCourse,
+  englishFakePoliceCourse,
 ];
 
 export const findEnglishCourse = (courseId: string): Course | undefined =>
@@ -279,7 +285,7 @@ export const videoFileName = (courseId: string): string => `videos/${courseId}.m
 export const VIDEO_RELEASE_TAG = "videos-2026-12-15.1";
 
 // English videos are rendered on their own schedule, so they get their own tag.
-export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.1";
+export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.2";
 
 // The lessons for students are rendered on their own schedule too.
 export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.11";
