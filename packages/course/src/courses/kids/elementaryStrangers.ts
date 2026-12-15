@@ -170,8 +170,8 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       prompt: "ゲームで知り合った人が「同い年だよ」と言っています。本当に同い年ですか？",
       choices: [
         { id: "a", label: "本当かどうかは、分からない" },
-        { id: "b", label: "そう言っているので、本当" },
-        { id: "c", label: "やさしいので、本当" },
+        { id: "b", label: "本人がそう言っているので、本当" },
+        { id: "c", label: "やさしく話してくれるので、本当" },
       ],
       correctChoiceId: "a",
       explanation: "ネットでは、名前も年も写真も、うそがつけます。会ったことのない人は、知らない人だと考えましょう。",
@@ -192,8 +192,8 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       prompt: "「顔が見たいな。写真を送って」と言われました。どうしますか？",
       choices: [
         { id: "a", label: "送らずに、おうちの人に話す" },
-        { id: "b", label: "顔だけなら送る" },
-        { id: "c", label: "友だちの写真を送る" },
+        { id: "b", label: "顔だけがうつった写真なら送る" },
+        { id: "c", label: "自分のかわりに、友だちの写真を送る" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -204,8 +204,8 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       prompt: "キケンの合図は、どれですか？",
       choices: [
         { id: "a", label: "「おうちの人にはないしょね」" },
-        { id: "b", label: "「今日も楽しかったね」" },
-        { id: "c", label: "「また明日遊ぼう」" },
+        { id: "b", label: "「今日もいっしょに遊べて、楽しかったね」" },
+        { id: "c", label: "「また明日、同じ時間に遊ぼうね」" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -229,7 +229,7 @@ export const kidsElementaryStrangersCourse: KidsCourse = {
       choices: [
         { id: "a", label: "消さないで、おうちの人に見せる" },
         { id: "b", label: "こわいので、すぐに全部消す" },
-        { id: "c", label: "言い返す" },
+        { id: "c", label: "相手に、もっと強い言葉で言い返しておく" },
       ],
       correctChoiceId: "a",
       explanation: "メッセージは、何があったかを伝える大事なものです。消さないで、おうちの人に見せましょう。",

@@ -211,7 +211,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "いくつものサービスで、同じパスワードを使っています。何が危ないですか？",
       choices: [
         { id: "a", label: "一つのサービスからもれると、ほかのサービスにも入られる" },
-        { id: "b", label: "同じなら、おぼえやすいので安全になる" },
+        { id: "b", label: "同じパスワードなら、おぼえやすいので、かえって安全になる" },
         { id: "c", label: "危ないことは何もない" },
       ],
       correctChoiceId: "a",
@@ -235,7 +235,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "二段階認証の確認コードを「運営です。確認のため教えてください」と聞かれました。どうしますか？",
       choices: [
         { id: "a", label: "だれにも教えない" },
-        { id: "b", label: "運営なら教える" },
+        { id: "b", label: "運営なら、確認のために教える" },
         { id: "c", label: "友だちに相談して、半分だけ教える" },
       ],
       correctChoiceId: "a",
@@ -273,7 +273,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おうちの人と相談して、パスワード管理の機能を使う" },
         { id: "b", label: "全部、同じパスワードにする" },
-        { id: "c", label: "SNSのプロフィールにメモしておく" },
+        { id: "c", label: "忘れたときのために、全部のパスワードを友だちに預ける" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -284,7 +284,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "アカウントが乗っ取られたかもしれません。まず何をしますか？",
       choices: [
         { id: "a", label: "すぐおうちの人に話し、パスワードを変える" },
-        { id: "b", label: "はずかしいので、だれにも言わない" },
+        { id: "b", label: "はずかしいので、乗っ取られたことはだれにも言わない" },
         { id: "c", label: "新しいアカウントを作って、古いのは放っておく" },
       ],
       correctChoiceId: "a",
@@ -308,8 +308,8 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "自分が何もしていなくても、パスワードがもれることはありますか？",
       choices: [
         { id: "a", label: "ある。サービスの会社からもれることがある" },
-        { id: "b", label: "ない。自分が教えなければもれない" },
-        { id: "c", label: "ない。パスワードは暗号なので" },
+        { id: "b", label: "ない。自分がだれにも教えなければ、もれることはない" },
+        { id: "c", label: "ない。パスワードは暗号になっているので、もれない" },
       ],
       correctChoiceId: "a",
       explanation: "会社のシステムがねらわれて、多くの人のパスワードが一度にもれることがあります。",
@@ -330,7 +330,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "二段階認証をオンにすると、何がよいですか？",
       choices: [
         { id: "a", label: "パスワードがもれても、それだけでは入られにくくなる" },
-        { id: "b", label: "パスワードがいらなくなる" },
+        { id: "b", label: "ログインのたびに、パスワードを入力しなくてもすむようになる" },
         { id: "c", label: "アカウントが消えなくなる" },
       ],
       correctChoiceId: "a",
@@ -341,8 +341,8 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "パスワード管理の機能を使うとき、あわせてやっておくことは、どれですか？",
       choices: [
         { id: "a", label: "スマホの画面ロックをかけておく" },
-        { id: "b", label: "パスワードをSNSにメモする" },
-        { id: "c", label: "スマホをだれにでも貸す" },
+        { id: "b", label: "パスワードを、SNSの下書きにメモしておく" },
+        { id: "c", label: "スマホを貸すときは、先に画面ロックを外しておく" },
       ],
       correctChoiceId: "a",
       explanation: "スマホを開けられると、保存したパスワードも見られてしまいます。画面ロックをかけておきましょう。",
@@ -353,7 +353,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "SNSなどから分かり、当てられやすいから" },
         { id: "b", label: "長すぎるから" },
-        { id: "c", label: "打ちにくいから" },
+        { id: "c", label: "スマホで入力するときに、打ちにくくて時間がかかるから" },
       ],
       correctChoiceId: "a",
       explanation: "名前や誕生日、好きなキャラクターは、SNSを見れば分かることがあります。",
@@ -363,8 +363,8 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "偽のログイン画面に入力すると、どうなりますか？",
       choices: [
         { id: "a", label: "パスワードがそのまま相手に届く" },
-        { id: "b", label: "何も起きない" },
-        { id: "c", label: "アカウントが強くなる" },
+        { id: "b", label: "入力しただけなので、とくに何も起きない" },
+        { id: "c", label: "本物のサービスが入力を止めてくれる" },
       ],
       correctChoiceId: "a",
       explanation: "本物そっくりの画面に入力すると、パスワードがそのまま相手に送られてしまいます。",
@@ -374,7 +374,7 @@ export const kidsJuniorHighPasswordsCourse: KidsCourse = {
       prompt: "乗っ取られたとき、ほかの端末をログアウトさせるのは、なぜですか？",
       choices: [
         { id: "a", label: "入りこんだ人を、アカウントから追い出すため" },
-        { id: "b", label: "スマホの電池を長持ちさせるため" },
+        { id: "b", label: "ほかの端末に保存されたパスワードを消すため" },
         { id: "c", label: "通知を止めるため" },
       ],
       correctChoiceId: "a",

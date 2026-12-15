@@ -187,7 +187,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       choices: [
         { id: "a", label: "やめにくくなること" },
         { id: "b", label: "確率が上がること" },
-        { id: "c", label: "お金が戻ってくること" },
+        { id: "c", label: "値段が上がること" },
       ],
       correctChoiceId: "a",
       explanation: "期間限定やあと少しと思うと、やめにくくなります。",
@@ -219,7 +219,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       prompt: "使いすぎを防ぐのに役立つ設定はどれですか？",
       choices: [
         { id: "a", label: "親の許可がいる設定" },
-        { id: "b", label: "画面を明るくする設定" },
+        { id: "b", label: "支払い方法の保存設定" },
         { id: "c", label: "通知を増やす設定" },
       ],
       correctChoiceId: "a",
@@ -296,7 +296,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       prompt: "親のカードで使ったとき、購入の記録で見ることはどれですか？",
       choices: [
         { id: "a", label: "日時、内容、金額" },
-        { id: "b", label: "ゲームのランキング" },
+        { id: "b", label: "カードの残高" },
         { id: "c", label: "フレンドの数" },
       ],
       correctChoiceId: "a",
@@ -307,7 +307,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       prompt: "未成年が親の同意なしに買ったものについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "原則取り消せるが、例外もある" },
-        { id: "b", label: "いつでも、必ず取り消せる" },
+        { id: "b", label: "買った当日なら取り消せるが、次の日は無理" },
         { id: "c", label: "取り消すことは、ぜったいにできない" },
       ],
       correctChoiceId: "a",
@@ -332,7 +332,7 @@ export const kidsJuniorHighMoneyCourse: KidsCourse = {
       choices: [
         { id: "a", label: "相談窓口を案内してくれる" },
         { id: "b", label: "ゲームが無料になる" },
-        { id: "c", label: "課金が自動で取り消される" },
+        { id: "c", label: "電話だけで取り消せる" },
       ],
       correctChoiceId: "a",
       explanation:
