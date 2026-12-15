@@ -213,7 +213,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
       prompt: "ストアで選ぶときに、確かめるとよいことはどれですか？",
       choices: [
         { id: "a", label: "作った会社と、その会社のアプリ" },
-        { id: "b", label: "アイコンと紹介画面が本物に似ているか" },
+        { id: "b", label: "アイコンと紹介画面の見た目だけ" },
         { id: "c", label: "検索結果の上のほうに出てくるかどうか" },
       ],
       correctChoiceId: "a",
@@ -276,7 +276,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
     },
     {
       id: "q11",
-      prompt: "連絡先の利用を許すと、どんなことがあり得ますか？",
+      prompt: "連絡先の利用を許すとき、動画で注意していたことはどれですか？",
       choices: [
         { id: "a", label: "友だちの名前や番号も見られる" },
         { id: "b", label: "自分の情報だけが見られる" },

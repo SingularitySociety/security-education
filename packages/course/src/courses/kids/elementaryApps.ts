@@ -275,7 +275,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "使わなくなったアプリを消すのは、なぜですか？",
+      prompt: "使わなくなったアプリをそのままにしておくと、なぜ心配なのですか？",
       choices: [
         { id: "a", label: "前のきょかが残ることがあるから" },
         { id: "b", label: "使わないと、きょかが勝手にふえるから" },
@@ -298,7 +298,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "広告がたくさん出たり、電池がすぐへったりします。どうしますか？",
+      prompt: "広告がたくさん出たり、電池がどんどんへったりします。どうしますか？",
       choices: [
         { id: "a", label: "すぐに、おうちの人に話す" },
         { id: "b", label: "広告を閉じて使う" },
