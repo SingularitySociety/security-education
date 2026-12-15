@@ -20,6 +20,9 @@ import { shoppingSiteScamsDrama } from "./shoppingSiteScams.ts";
 import { smishingDrama } from "./smishing.ts";
 import { supportDeskIdentityDrama } from "./supportDeskIdentity.ts";
 import { englishPhoneScamsDrama } from "./en/phoneScams.ts";
+import { englishPhishingDrama } from "./en/phishing.ts";
+import { englishFakeBillingDrama } from "./en/fakeBilling.ts";
+import { englishAiVoiceImpersonationDrama } from "./en/aiVoiceImpersonation.ts";
 import { englishSmishingDrama } from "./en/smishing.ts";
 
 export const dramas: Drama[] = [
@@ -45,7 +48,13 @@ export const dramas: Drama[] = [
   supportDeskIdentityDrama,
 ];
 
-export const englishDramas: readonly Drama[] = [englishSmishingDrama, englishPhoneScamsDrama];
+export const englishDramas: readonly Drama[] = [
+  englishSmishingDrama,
+  englishPhoneScamsDrama,
+  englishPhishingDrama,
+  englishFakeBillingDrama,
+  englishAiVoiceImpersonationDrama,
+];
 
 const allDramas: readonly Drama[] = [...dramas, ...englishDramas];
 

@@ -74,6 +74,9 @@ import { otIotSitesCourse } from "./courses/otIotSites.ts";
 import { payrollTakeoverCourse } from "./courses/payrollTakeover.ts";
 import type { Course } from "./types.ts";
 import { englishPhoneScamsCourse } from "./courses/en/phoneScams.ts";
+import { englishPhishingCourse } from "./courses/en/phishing.ts";
+import { englishFakeBillingCourse } from "./courses/en/fakeBilling.ts";
+import { englishAiVoiceImpersonationCourse } from "./courses/en/aiVoiceImpersonation.ts";
 import { englishSmishingCourse } from "./courses/en/smishing.ts";
 import { kidsElementaryPasswordsCourse } from "./courses/kids/elementaryPasswords.ts";
 import { kidsElementaryStrangersCourse } from "./courses/kids/elementaryStrangers.ts";
@@ -210,7 +213,13 @@ export const draftCourses: readonly Course[] = [];
 export const findCourse = (courseId: string): Course | undefined => courses.find((course) => course.id === courseId);
 
 // The US edition of the scam courses. Kept out of `courses`, so the Japanese site and its videos do not change.
-export const englishCourses: readonly Course[] = [englishSmishingCourse, englishPhoneScamsCourse];
+export const englishCourses: readonly Course[] = [
+  englishSmishingCourse,
+  englishPhoneScamsCourse,
+  englishPhishingCourse,
+  englishFakeBillingCourse,
+  englishAiVoiceImpersonationCourse,
+];
 
 export const findEnglishCourse = (courseId: string): Course | undefined =>
   englishCourses.find((course) => course.id === courseId);
@@ -264,7 +273,7 @@ export const videoFileName = (courseId: string): string => `videos/${courseId}.m
 export const VIDEO_RELEASE_TAG = "videos-2026-12-14.2";
 
 // English videos are rendered on their own schedule, so they get their own tag.
-export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-14.4";
+export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.1";
 
 // The lessons for students are rendered on their own schedule too.
 export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.11";
