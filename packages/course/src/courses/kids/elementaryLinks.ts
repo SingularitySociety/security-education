@@ -141,8 +141,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "「プレゼントに当たりました。ここをおしてね」というメッセージが来ました。まず、どうしますか？",
       choices: [
         { id: "a", label: "おさずに大人に見せる" },
-        { id: "b", label: "返事でたしかめる" },
-        { id: "c", label: "受け取り方だけ見てみる" },
+        { id: "b", label: "返事をしてたしかめる" },
+        { id: "c", label: "受け取り方を見てみる" },
       ],
       correctChoiceId: "a",
       explanation: "リンクをおさずに、おうちの人に見せましょう。",
@@ -152,8 +152,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "おうぼしていないのに「当たった」と来ました。正しいのはどれですか？",
       choices: [
         { id: "a", label: "あやしいと考える" },
-        { id: "b", label: "本当だと考える" },
-        { id: "c", label: "早く受け取ろうと考える" },
+        { id: "b", label: "本当だと思いこむ" },
+        { id: "c", label: "すぐに受け取ろう" },
       ],
       correctChoiceId: "a",
       explanation: "おうぼしていないのに当たったというのは、へんです。あやしいメッセージの合図です。",
@@ -163,8 +163,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "あやしいメッセージが「きょうじゅうに」といそがせるのは、なぜですか？",
       choices: [
         { id: "a", label: "考える時間をなくすため" },
-        { id: "b", label: "予定を知らせるため" },
-        { id: "c", label: "おうぼのしめ切りを教えるため" },
+        { id: "b", label: "次の予定を知らせるため" },
+        { id: "c", label: "おうぼの日を教えるため" },
       ],
       correctChoiceId: "a",
       explanation: "あせらせて、考える時間をなくすためです。",
@@ -174,7 +174,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "知っているお店の名前で、メッセージが来ました。正しいのはどれですか？",
       choices: [
         { id: "a", label: "にせもののこともある" },
-        { id: "b", label: "知っている名前なので、本物" },
+        { id: "b", label: "名前が同じなら本物だ" },
         { id: "c", label: "名前があればあんしん" },
       ],
       correctChoiceId: "a",
@@ -185,8 +185,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "あやしいリンクをおしたとき、気をつけることはどれですか？",
       choices: [
         { id: "a", label: "にせもののページに行くことがある" },
-        { id: "b", label: "いつも本物のお店のページだけが開く" },
-        { id: "c", label: "おしただけで当選が決まる" },
+        { id: "b", label: "いつでも本物のお店だけにつながる" },
+        { id: "c", label: "おしただけでプレゼントがもらえる" },
       ],
       correctChoiceId: "a",
       explanation: "おすと、にせもののページに行くことがあります。",
@@ -197,7 +197,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "返事をしない" },
         { id: "b", label: "いいえと返す" },
-        { id: "c", label: "名前を書いて返事をする" },
+        { id: "c", label: "名前だけ返す" },
       ],
       correctChoiceId: "a",
       explanation: "あやしいメッセージには、返事をしないようにしましょう。",
@@ -219,7 +219,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おうちの人に見せる" },
         { id: "b", label: "送り主に本当か聞く" },
-        { id: "c", label: "友だちに先におしてもらう" },
+        { id: "c", label: "友だちにおさせよう" },
       ],
       correctChoiceId: "a",
       explanation: "分からないときは、おうちの人に見せましょう。",
@@ -230,7 +230,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "「もらえますよ」" },
         { id: "b", label: "「お知らせです」" },
-        { id: "c", label: "「予定がかわりました」" },
+        { id: "c", label: "「またあしたね」" },
       ],
       correctChoiceId: "a",
       explanation: "「もらえる」とよろこばせて、リンクをおさせようとするのは、あやしい合図です。",
@@ -252,7 +252,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "すぐに話す" },
         { id: "b", label: "あした話す" },
-        { id: "c", label: "だまっておく" },
+        { id: "c", label: "だまってる" },
       ],
       correctChoiceId: "a",
       explanation: "すぐに、おうちの人に話しましょう。早く話すほど、守れることがふえます。",
@@ -262,8 +262,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "リンクをおしてしまったら、どうしておうちの人に話すとよいのですか？",
       choices: [
         { id: "a", label: "守れることがふえるから" },
-        { id: "b", label: "ページが消えるから" },
-        { id: "c", label: "話せば入れたものが元にもどるから" },
+        { id: "b", label: "ページが消えていくから" },
+        { id: "c", label: "入れたものが消えるから" },
       ],
       correctChoiceId: "a",
       explanation: "早く話すほど、おうちの人といっしょにできることがふえます。",
@@ -273,8 +273,8 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "名前やパスワードを入れてしまったとき、おうちの人に伝えることはどれですか？",
       choices: [
         { id: "a", label: "何を入れたか" },
-        { id: "b", label: "時間だけ" },
-        { id: "c", label: "届いたメッセージの名前だけ" },
+        { id: "b", label: "時間と日だけ" },
+        { id: "c", label: "送り主名だけ" },
       ],
       correctChoiceId: "a",
       explanation: "何を入れたかを伝えると、おうちの人が守るためにできることを考えられます。",
@@ -285,7 +285,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "受け取りのリンク" },
         { id: "b", label: "返事を書くところ" },
-        { id: "c", label: "送り主の名前のところ" },
+        { id: "c", label: "送り主の名前の所" },
       ],
       correctChoiceId: "a",
       explanation: "あやしいメッセージは、リンクをおさせようとします。",
