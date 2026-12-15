@@ -181,7 +181,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "設定を変えずにやめる" },
         { id: "b", label: "今だけ設定を変える" },
-        { id: "c", label: "あとで設定を戻す" },
+        { id: "c", label: "ずっと許可する" },
       ],
       correctChoiceId: "a",
       explanation: "ストア以外から入れるために設定の変更を求められたら、そこでやめて、親といっしょに確かめましょう。",
@@ -254,7 +254,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
     },
     {
       id: "q9",
-      prompt: "動画を見るだけのアプリが、連絡先の権限を求めてきました。どうしますか？",
+      prompt: "動画を見るだけのアプリが、連絡先を使ってよいか聞いてきました。どうしますか？",
       choices: [
         { id: "a", label: "関係ないので、許さない" },
         { id: "b", label: "公式ストアのアプリなら許す" },
@@ -280,7 +280,7 @@ export const kidsJuniorHighAppsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "友だちの名前や番号も見られる" },
         { id: "b", label: "自分の情報だけが見られる" },
-        { id: "c", label: "友だちの情報はかくされる" },
+        { id: "c", label: "連絡先が全部消えてしまう" },
       ],
       correctChoiceId: "a",
       explanation: "許した範囲によっては、友だちの名前や電話番号もアプリから見られることがあります。",

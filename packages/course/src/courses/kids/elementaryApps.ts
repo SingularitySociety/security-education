@@ -233,9 +233,9 @@ export const kidsElementaryAppsCourse: KidsCourse = {
       id: "q8",
       prompt: "数字のボタンをおして計算するだけのアプリが、マイクと場所を使ってよいか聞いてきました。どうしますか？",
       choices: [
-        { id: "a", label: "計算には関係ないので、きょかしない" },
-        { id: "b", label: "聞かれたものは、ぜんぶきょかする" },
-        { id: "c", label: "計算できないので、きょかする" },
+        { id: "a", label: "計算には関係ないので、ゆるさない" },
+        { id: "b", label: "聞かれたものは、ぜんぶゆるす" },
+        { id: "c", label: "計算できないので、ゆるす" },
       ],
       correctChoiceId: "a",
       explanation: "ボタンをおして計算するだけなら、マイクや場所を使う必要はありません。",
@@ -246,7 +246,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "写真をとるために、カメラは必要だ" },
         { id: "b", label: "カメラを使うアプリは、どれも安全だ" },
-        { id: "c", label: "写真をとるには、場所のきょかも必要だ" },
+        { id: "c", label: "写真をとるには、場所の情報も必要だ" },
       ],
       correctChoiceId: "a",
       explanation: "写真をとるアプリなら、カメラは使います。使いたいことに関係あるかどうかで考えましょう。",
