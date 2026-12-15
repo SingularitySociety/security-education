@@ -275,7 +275,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "使わなくなったアプリをそのままにしておくと、なぜ心配なのですか？",
+      prompt: "アプリを使わない日が続いても、きょかに気をつけるのはなぜですか？",
       choices: [
         { id: "a", label: "前のきょかが残ることがあるから" },
         { id: "b", label: "使わないと、きょかが勝手にふえるから" },
