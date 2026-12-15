@@ -98,7 +98,7 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
         macoro("surprised", "ただで見られるって、聞いたことがある。"),
         marumo(
           "neutral",
-          "海賊版だと知りながら、まんがを一冊まるごと保存したり、曲をダウンロードしたりするのは、自分で楽しむためでも、違法になるんだ。",
+          "海賊版だと知りながら、サイトから、まんがを一冊まるごと保存したり、曲をダウンロードしたりするのは、自分で楽しむためでも、違法になるんだ。",
         ),
         marumo("neutral", "広めたり、リンクを友だちに教えたりもしないでおこう。"),
         macoro("neutral", "見るだけでも、危ないことはあるの？"),
@@ -182,7 +182,7 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
   questionPool: [
     {
       id: "q1",
-      prompt: "作品を作った人が、その使い方を決められる権利はどれですか？",
+      prompt: "先生が、曲や画像、文章などの作品を守るきまりとして紹介したのはどれですか？",
       choices: [
         { id: "a", label: "著作権" },
         { id: "b", label: "肖像権" },
