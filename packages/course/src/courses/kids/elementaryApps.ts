@@ -235,7 +235,7 @@ export const kidsElementaryAppsCourse: KidsCourse = {
       choices: [
         { id: "a", label: "計算には関係ないので、ゆるさない" },
         { id: "b", label: "聞かれたものは、ぜんぶゆるす" },
-        { id: "c", label: "計算できないので、ゆるす" },
+        { id: "c", label: "計算のために場所だけゆるす" },
       ],
       correctChoiceId: "a",
       explanation: "ボタンをおして計算するだけなら、マイクや場所を使う必要はありません。",
