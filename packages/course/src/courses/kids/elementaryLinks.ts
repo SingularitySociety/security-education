@@ -141,7 +141,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "「プレゼントに当たりました。ここをおしてね」というメッセージが来ました。まず、どうしますか？",
       choices: [
         { id: "a", label: "おさずに大人に見せる" },
-        { id: "b", label: "送り主に本当か聞いてみる" },
+        { id: "b", label: "返事でたしかめる" },
         { id: "c", label: "受け取り方だけ見てみる" },
       ],
       correctChoiceId: "a",
@@ -152,7 +152,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "おうぼしていないのに「当たった」と来ました。正しいのはどれですか？",
       choices: [
         { id: "a", label: "あやしいと考える" },
-        { id: "b", label: "運がよかったと考える" },
+        { id: "b", label: "本当だと考える" },
         { id: "c", label: "早く受け取ろうと考える" },
       ],
       correctChoiceId: "a",
@@ -163,7 +163,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "あやしいメッセージが「きょうじゅうに」といそがせるのは、なぜですか？",
       choices: [
         { id: "a", label: "考える時間をなくすため" },
-        { id: "b", label: "受け取りの予定を知らせるため" },
+        { id: "b", label: "予定を知らせるため" },
         { id: "c", label: "おうぼのしめ切りを教えるため" },
       ],
       correctChoiceId: "a",
@@ -175,7 +175,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "にせもののこともある" },
         { id: "b", label: "知っている名前なので、本物" },
-        { id: "c", label: "名前があれば、あんしん" },
+        { id: "c", label: "名前があればあんしん" },
       ],
       correctChoiceId: "a",
       explanation: "知っているお店や会社の名前でも、にせもののことがあります。",
@@ -196,7 +196,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "あやしいメッセージに、返事をしてもいいですか？",
       choices: [
         { id: "a", label: "返事をしない" },
-        { id: "b", label: "「いりません」と返事をする" },
+        { id: "b", label: "いいえと返す" },
         { id: "c", label: "名前を書いて返事をする" },
       ],
       correctChoiceId: "a",
@@ -206,7 +206,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       id: "q7",
       prompt: "あやしいリンクをおした先で、名前とすきな色を聞かれました。どうしますか？",
       choices: [
-        { id: "a", label: "何も入れずにとじる" },
+        { id: "a", label: "何も入れずにすぐとじる" },
         { id: "b", label: "すきな色だけ入れてみる" },
         { id: "c", label: "名前だけ入れて先に進む" },
       ],
@@ -228,18 +228,18 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       id: "q9",
       prompt: "気もちをよろこばせて、リンクをおさせようとする言葉はどれですか？",
       choices: [
-        { id: "a", label: "「当たりました」" },
-        { id: "b", label: "「お知らせがあります」" },
+        { id: "a", label: "「もらえますよ」" },
+        { id: "b", label: "「お知らせです」" },
         { id: "c", label: "「予定がかわりました」" },
       ],
       correctChoiceId: "a",
-      explanation: "「当たりました」とよろこばせて、リンクをおさせようとするのは、あやしい合図です。",
+      explanation: "「もらえる」とよろこばせて、リンクをおさせようとするのは、あやしい合図です。",
     },
     {
       id: "q10",
       prompt: "リンクをおしてしまいました。まず、どうしますか？",
       choices: [
-        { id: "a", label: "何も入れずにとじる" },
+        { id: "a", label: "何も入れずページをとじる" },
         { id: "b", label: "送り主の名前を入れてみる" },
         { id: "c", label: "受け取り方だけ先に調べる" },
       ],
@@ -251,7 +251,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "リンクをおしてしまったことを、おうちの人に話すのはいつですか？",
       choices: [
         { id: "a", label: "すぐに話す" },
-        { id: "b", label: "あしたになってから" },
+        { id: "b", label: "あした話す" },
         { id: "c", label: "だまっておく" },
       ],
       correctChoiceId: "a",
@@ -259,10 +259,10 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q12",
-      prompt: "リンクをおしてしまったら、どうして早く話すとよいのですか？",
+      prompt: "リンクをおしてしまったら、どうしておうちの人に話すとよいのですか？",
       choices: [
         { id: "a", label: "守れることがふえるから" },
-        { id: "b", label: "話せばページが自動で消えるから" },
+        { id: "b", label: "ページが消えるから" },
         { id: "c", label: "話せば入れたものが元にもどるから" },
       ],
       correctChoiceId: "a",
@@ -273,7 +273,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       prompt: "名前やパスワードを入れてしまったとき、おうちの人に伝えることはどれですか？",
       choices: [
         { id: "a", label: "何を入れたか" },
-        { id: "b", label: "リンクをおした時間だけ" },
+        { id: "b", label: "時間だけ" },
         { id: "c", label: "届いたメッセージの名前だけ" },
       ],
       correctChoiceId: "a",
@@ -294,7 +294,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       id: "q15",
       prompt: "あやしいメッセージが来たとき、どうしますか？",
       choices: [
-        { id: "a", label: "おさずに相談する" },
+        { id: "a", label: "おさずにおうちの人に話す" },
         { id: "b", label: "少し待ってからおしてみる" },
         { id: "c", label: "名前をたしかめてからおす" },
       ],

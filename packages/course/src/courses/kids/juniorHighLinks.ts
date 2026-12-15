@@ -121,9 +121,9 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
         heading: "入力してしまったら",
         steps: [
           { label: "すぐに親に話す", detail: "何を入れたか伝える", tone: "safe" },
-          { label: "カード番号なら", detail: "すぐにカード会社に連絡する", tone: "safe" },
-          { label: "パスワードなら", detail: "公式アプリや公式サイトですぐに変える", tone: "safe" },
-          { label: "使い回していたら", detail: "ほかのサービスも別々のものに変える", tone: "safe" },
+          { label: "カード会社にすぐ連絡", detail: "すぐにカード会社に連絡する", tone: "safe" },
+          { label: "パスワードをすぐ変更", detail: "公式アプリや公式サイトですぐに変える", tone: "safe" },
+          { label: "使い回しも別々に変更", detail: "ほかのサービスも別々のものに変える", tone: "safe" },
         ],
       },
       [
@@ -180,7 +180,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "開かずに親に聞く" },
         { id: "b", label: "リンク先で配達日を確認する" },
-        { id: "c", label: "返信して荷物の番号を聞く" },
+        { id: "c", label: "返信して聞く" },
       ],
       correctChoiceId: "a",
       explanation: "メッセージのリンクは開かず、公式アプリや親に聞くなど、別の方法で確かめましょう。",
@@ -190,7 +190,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "メッセージの送り主の名前について、正しいのはどれですか？",
       choices: [
         { id: "a", label: "会社名はまねできる" },
-        { id: "b", label: "会社名は本人しか表示できない" },
+        { id: "b", label: "会社しか書けない" },
         { id: "c", label: "前と同じ名前なら信用できる" },
       ],
       correctChoiceId: "a",
@@ -201,7 +201,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "にせのページで、アカウントを乗っ取るためにねらわれる情報はどれですか？",
       choices: [
         { id: "a", label: "IDとパスワード" },
-        { id: "b", label: "配達を希望する曜日と時間" },
+        { id: "b", label: "希望の配達時間" },
         { id: "c", label: "荷物の大きさと受け取り場所" },
       ],
       correctChoiceId: "a",
@@ -213,7 +213,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "『アカウントが止まります』" },
         { id: "b", label: "『配達の日にちを確認してください』" },
-        { id: "c", label: "『プレゼントに当選しました』" },
+        { id: "c", label: "『当選しました』" },
       ],
       correctChoiceId: "a",
       explanation: "アカウントが止まります、と不安にさせて、ログインさせようとする手口があります。",
@@ -223,7 +223,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "友だちのアカウントから「これ見て」とリンクが来ました。正しいのはどれですか？",
       choices: [
         { id: "a", label: "乗っ取りの可能性がある" },
-        { id: "b", label: "本人の名前なら信用できる" },
+        { id: "b", label: "名前が合えば安全だ" },
         { id: "c", label: "以前のやり取りがあれば安全だ" },
       ],
       correctChoiceId: "a",
@@ -233,7 +233,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       id: "q6",
       prompt: "リンクのアドレスの見た目について、正しいのはどれですか？",
       choices: [
-        { id: "a", label: "見た目だけでは難しい" },
+        { id: "a", label: "見た目だけでは分からない" },
         { id: "b", label: "会社名が入っていれば本物" },
         { id: "c", label: "いつもと似た文字なら安全" },
       ],
@@ -257,7 +257,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "公式アプリで確かめる" },
         { id: "b", label: "届いたリンクの画面で確かめる" },
-        { id: "c", label: "送り主に返信して確かめる" },
+        { id: "c", label: "返信して確かめる" },
       ],
       correctChoiceId: "a",
       explanation: "公式アプリや、前もってお気に入りに入れた公式サイトから確かめましょう。",
@@ -266,7 +266,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       id: "q9",
       prompt: "友だちから、いつもとちがう感じのリンクが来ました。どうしますか？",
       choices: [
-        { id: "a", label: "電話で本人に聞く" },
+        { id: "a", label: "電話で本人に送ったか確かめる" },
         { id: "b", label: "同じアカウントに返信して聞く" },
         { id: "c", label: "リンク先を開いて内容を調べる" },
       ],
@@ -277,7 +277,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       id: "q10",
       prompt: "にせのページにパスワードを入れてしまいました。まず、どうしますか？",
       choices: [
-        { id: "a", label: "すぐに親に話す" },
+        { id: "a", label: "すぐに親に伝える" },
         { id: "b", label: "だれにも言わない" },
         { id: "c", label: "もう一度入れ直す" },
       ],
@@ -286,11 +286,11 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
     },
     {
       id: "q11",
-      prompt: "パスワードを変えるときは、どこから変えますか？",
+      prompt: "にせのページに入力したパスワードを変えます。どこから始めますか？",
       choices: [
         { id: "a", label: "公式のアプリやページ" },
         { id: "b", label: "メッセージのリンク" },
-        { id: "c", label: "届いたメッセージの変更用リンク" },
+        { id: "c", label: "あやしい通知の変更用リンク" },
       ],
       correctChoiceId: "a",
       explanation: "パスワードは、公式のアプリやページから変えましょう。",
@@ -300,7 +300,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "同じパスワードをほかのサービスでも使っていました。どうしますか？",
       choices: [
         { id: "a", label: "それぞれ別のものに変える" },
-        { id: "b", label: "全部を同じ新しいものに変える" },
+        { id: "b", label: "全部同じものに変える" },
         { id: "c", label: "入力したサービスの分だけ変える" },
       ],
       correctChoiceId: "a",
@@ -311,7 +311,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "二段階認証を設定すると、どうなりますか？",
       choices: [
         { id: "a", label: "不正ログインを防ぎやすくなる" },
-        { id: "b", label: "同じパスワードを使い回せるようになる" },
+        { id: "b", label: "使い回しても安全になる" },
         { id: "c", label: "にせのページが自動で開かなくなる" },
       ],
       correctChoiceId: "a",
@@ -319,10 +319,10 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "にせのページにカード番号を入れたら、親といっしょにすぐにすることはどれですか？",
+      prompt: "にせのページにカード番号を入れてしまいました。どうしますか？",
       choices: [
         { id: "a", label: "カード会社に連絡する" },
-        { id: "b", label: "次の利用明細が届くまで待つ" },
+        { id: "b", label: "明細を待つ" },
         { id: "c", label: "メッセージの送り主に取り消しを頼む" },
       ],
       correctChoiceId: "a",
@@ -333,7 +333,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
       prompt: "にせの不在通知を送る人のねらいは何ですか？",
       choices: [
         { id: "a", label: "リンクを開かせること" },
-        { id: "b", label: "荷物の受け取り忘れを防ぐこと" },
+        { id: "b", label: "再配達を減らすこと" },
         { id: "c", label: "配達の時間を知らせること" },
       ],
       correctChoiceId: "a",
