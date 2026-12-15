@@ -236,7 +236,7 @@ export const kidsElementaryCopyrightCourse: KidsCourse = {
       prompt: "動画で先生が話した、絵に名前をそえる例です。だれの名前を書きますか？",
       choices: [
         { id: "a", label: "絵をかいた人の名前" },
-        { id: "b", label: "絵の題名だけを書く" },
+        { id: "b", label: "クラスの代表の名前" },
         { id: "c", label: "絵を使う人の名前" },
       ],
       correctChoiceId: "a",

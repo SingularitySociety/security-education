@@ -271,8 +271,7 @@ export const kidsJuniorHighCopyrightCourse: KidsCourse = {
     },
     {
       id: "q9",
-      prompt:
-        "先生が近づかないように言ったサイトを、友だちにも使ってもらおうと紹介することについて、正しいのはどれですか？",
+      prompt: "無断で配信された作品のページを、友だちにも使ってもらおうと紹介することについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "広めることになるので控える" },
         { id: "b", label: "保存しないなら紹介できる" },
