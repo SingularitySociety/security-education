@@ -92,8 +92,8 @@ export const kidsJuniorHighAccountsCourse: KidsCourse = {
         kind: "points",
         heading: "これも、しない",
         points: [
-          "パスワードを推測して、試さない",
-          "「ログインできる」「アイテム無限」のツールを使わない",
+          "人のパスワードを推測して、試さない",
+          "「他人のアカウントに入れる」「アイテム無限」のツールを使わない",
           "人のパスワードを、送ったり投稿したりしない",
           "アカウントの売り買いをしない",
         ],
@@ -339,7 +339,7 @@ export const kidsJuniorHighAccountsCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "友だちのパスワードが見えてしまいました。動画で先生がすすめたのはどれですか？",
+      prompt: "友だちのパスワードが見えてしまいました。動画で先生が教えた対応はどれですか？",
       choices: [
         { id: "a", label: "本人に変更をすすめる" },
         { id: "b", label: "次に会うまでメモに残す" },
