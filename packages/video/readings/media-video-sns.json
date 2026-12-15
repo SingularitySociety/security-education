@@ -1,0 +1,85 @@
+{
+  "intro": [
+    "ja /kono<t:この> ɾessɯɴ<t:レッスン> de<t:で> wa<t:は> ‖<t:、> doːɡa<t:動画> saito<t:サイト> ja<t:や> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> de<t:で> mita<t:見た> dʑoːhoː<t:情報> no<t:の> taɕikamekata<t:確かめ方> o<t:を> manabimasɯ<t:学びます。> ↘/",
+    "ja /manabɯ<t:学ぶ> koto<t:こと> wa<t:は> ‖<t:、> mittsɯ<t:三つ> desɯ<t:です。> ↘/",
+    "ja /çitotsɯme<t:一つめ> wa<t:は> ‖<t:、> naɡaɾete<t:流れて> kita<t:きた> doːɡa<t:動画> ja<t:や> ɕoːto<t:ショート> doːɡa<t:動画> o<t:を> ‖<t:、> madzɯ<t:まず> tanoɕimɯ<t:楽しむ> mono<t:もの> to<t:と> ɕite<t:して> mite<t:見て> ‖<t:、> daidʑi<t:大事> na<t:な> handaɴ<t:判断> ɲi<t:に> tsɯkaɯ<t:使う> mae<t:前> ɲi<t:に> wa<t:は> taɕikameɾɯ<t:確かめる> koto<t:こと。> ↘/",
+    "ja /ɕoːto<t:ショート> doːɡa<t:動画> to<t:と> wa<t:は> ‖<t:、> sɯːdʑɯːbʲoː<t:数十秒> kaɾa<t:から> sɯːɸɯɴ<t:数分> hodo<t:ほど> de<t:で> miɾaɾeɾɯ<t:見られる> ‖<t:、> midʑikai<t:短い> doːɡa<t:動画> no<t:の> koto<t:こと> desɯ<t:です。> ↘/",
+    "ja /ɸɯtatsɯme<t:二つめ> wa<t:は> ‖<t:、> dʑoːhoːɡeɴ<t:情報源> ɲi<t:に> sɯɾɯ<t:する> naɾa<t:なら> ‖<t:、> haɕɕiɴɕa<t:発信者> ɡa<t:が> daɾe<t:だれ> de<t:で> ‖<t:、> nanno<t:何の> semmoɴ<t:専門> de<t:で> ‖<t:、> naɲi<t:何> de<t:で> ɕɯːɲɯː<t:収入> o<t:を> ete<t:得て> iɾɯ<t:いる> ka<t:か> o<t:を> ɕiɾabeɾɯ<t:調べる> koto<t:こと。> ↘/",
+    "ja /mittsɯme<t:三つめ> wa<t:は> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> de<t:で> mita<t:見た> koto<t:こと> o<t:を> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> no<t:の> naka<t:中> dake<t:だけ> de<t:で> taɕikamenai<t:確かめない> koto<t:こと> desɯ<t:です。> ↘/",
+    "ja /saiɡo<t:最後> ɲi<t:に> ‖<t:、> eːai<t:エーアイ> de<t:で> tsɯkɯɾaɾeta<t:作られた> ɡadzoː<t:画像> ja<t:や> doːɡa<t:動画> ɲi<t:に> mo<t:も> ‖<t:、> sɯkoɕi<t:少し> ɸɯɾemasɯ<t:ふれます。> ↘/"
+  ],
+  "short-video": [
+    "ja /koɾe<t:これ> wa<t:は> ‖<t:、> tsɯkɯɾibanaɕi<t:作り話> desɯ<t:です。> ↘/",
+    "ja /ɕokɯba<t:職場> no<t:の> doːɾʲoː<t:同僚> kaɾa<t:から> ‖<t:、> midʑikai<t:短い> doːɡa<t:動画> ɡa<t:が> okɯɾaɾete<t:送られて> kimaɕita<t:きました。> ↘/",
+    "ja /moː<t:もう> çakɯmaŋkai<t:百万回> mo<t:も> saiseː<t:再生> saɾete<t:されて> iɾɯ<t:いる> ‖<t:、> kadzeɡɯsɯɾi<t:かぜ薬> wa<t:は> nomanai<t:飲まない> hoː<t:ほう> ɡa<t:が> iː<t:いい> to<t:と> ‖<t:、> iɕa<t:医者> no<t:の> joːna<t:ような> çito<t:人> ɡa<t:が> itte<t:言って> ita<t:いた> ‖<t:、> to<t:と> no<t:の> koto<t:こと> desɯ<t:です。> ↘/",
+    "ja /demo<t:でも> ‖<t:、> namae<t:名前> wa<t:は> dete<t:出て> imaseɴ<t:いません。> ↘/",
+    "ja /hakɯi<t:白衣> o<t:を> kite<t:着て> ita<t:いた> ‖<t:、> to<t:と> iɯ<t:いう> dake<t:だけ> desɯ<t:です。> ↘/",
+    "ja /saiseːkaisɯː<t:再生回数> ɡa<t:が> oːkɯtemo<t:多くても> ‖<t:、> naɲɲiɴ<t:何人> ɡa<t:が> mita<t:見た> ka<t:か> wa<t:は> ‖<t:、> soɾe<t:それ> dake<t:だけ> de<t:で> wa<t:は> wakaɾimaseɴ<t:分かりません。> ↘/",
+    "ja /hanaɕi<t:話> ɡa<t:が> tadaɕiː<t:正しい> to<t:と> iɯ<t:いう> ɕoːko<t:証拠> ɲi<t:に> mo<t:も> naɾimaseɴ<t:なりません。> ↘/",
+    "ja /hakɯi<t:白衣> wa<t:は> ‖<t:、> daɾe<t:だれ> demo<t:でも> kiɾaɾemasɯ<t:着られます。> ↘/"
+  ],
+  "entertainment": [
+    "ja /naɡaɾete<t:流れて> kita<t:きた> doːɡa<t:動画> ja<t:や> ɕoːto<t:ショート> doːɡa<t:動画> wa<t:は> ‖<t:、> madzɯ<t:まず> tanoɕimɯ<t:楽しむ> mono<t:もの> to<t:と> ɕite<t:して> mite<t:見て> ‖<t:、> daidʑi<t:大事> na<t:な> handaɴ<t:判断> ɲi<t:に> tsɯkaɯ<t:使う> mae<t:前> ɲi<t:に> wa<t:は> taɕikamemaɕoː<t:確かめましょう。> ↘/",
+    "ja /ɲihoɴ<t:日本> no<t:の> teɾebi<t:テレビ> hoːsoː<t:放送> ɲi<t:に> wa<t:は> ‖<t:、> dʑidʑitsɯ<t:事実> to<t:と> tɕiɡaɯ<t:違う> naijoː<t:内容> o<t:を> teːseː<t:訂正> sɯɾɯ<t:する> tame<t:ため> no<t:の> kimaɾi<t:決まり> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /ippaɴ<t:一般> no<t:の> doːɡa<t:動画> toːkoː<t:投稿> ɲi<t:に> wa<t:は> ‖<t:、> hoːsoː<t:放送> to<t:と> onadʑi<t:同じ> teːseː<t:訂正> hoːsoː<t:放送> no<t:の> kimaɾi<t:決まり> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /haɕɕiɴɕa<t:発信者> ɡa<t:が> hoːɾitsɯdʑoː<t:法律上> no<t:の> sekiɲiɴ<t:責任> o<t:を> oɯ<t:負う> koto<t:こと> wa<t:は> aɾimasɯ<t:あります> ɕi<t:し> ‖<t:、> saːbisɯ<t:サービス> ɲi<t:に> jotte<t:よって> wa<t:は> ‖<t:、> teːseː<t:訂正> o<t:を> tsɯketaɾi<t:付けたり> ‖<t:、> kijakɯ<t:規約> ɲi<t:に> haɴsɯɾɯ<t:反する> doːɡa<t:動画> o<t:を> sakɯdʑo<t:削除> ɕitaɾi<t:したり> sɯɾɯ<t:する> ɕikɯmi<t:仕組み> mo<t:も> aɾimasɯ<t:あります。> ↘/",
+    "ja /tada<t:ただ> ‖<t:、> matɕiɡatta<t:まちがった> naijoː<t:内容> ɡa<t:が> ‖<t:、> teːseː<t:訂正> saɾenai<t:されない> mama<t:まま> nokoɾɯ<t:残る> koto<t:こと> mo<t:も> aɾimasɯ<t:あります。> ↘/",
+    "ja /mata<t:また> ‖<t:、> saiseː<t:再生> ɡa<t:が> ɕɯːɲɯː<t:収入> ɲi<t:に> tsɯnaɡaɾɯ<t:つながる> baai<t:場合> ɲi<t:に> wa<t:は> ‖<t:、> mite<t:見て> moɾaɯ<t:もらう> tame<t:ため> ɲi<t:に> ‖<t:、> odoɾokɯ<t:驚く> joːna<t:ような> midaɕi<t:見出し> ja<t:や> ‖<t:、> ikaɾi<t:怒り> o<t:を> sasoɯ<t:さそう> çoːɡeɴ<t:表現> o<t:を> tsɯkaɯ<t:使う> çito<t:人> mo<t:も> imasɯ<t:います。> ↘/",
+    "ja /motɕiɾoɴ<t:もちろん> ‖<t:、> semmoŋka<t:専門家> ɡa<t:が> ‖<t:、> teːneː<t:ていねい> ɲi<t:に> kaisetsɯ<t:解説> ɕite<t:して> iɾɯ<t:いる> jakɯ<t:役> ɲi<t:に> tatsɯ<t:立つ> doːɡa<t:動画> mo<t:も> aɾimasɯ<t:あります。> ↘/",
+    "ja /dakaɾakoso<t:だからこそ> ‖<t:、> ippoɴ<t:一本> dzɯtsɯ<t:ずつ> ‖<t:、> daɾe<t:だれ> ɡa<t:が> haɕɕiɴ<t:発信> ɕite<t:して> iɾɯ<t:いる> ka<t:か> o<t:を> taɕikamemasɯ<t:確かめます。> ↘/"
+  ],
+  "who-posts": [
+    "ja /doːɡa<t:動画> o<t:を> dʑoːhoːɡeɴ<t:情報源> ɲi<t:に> sɯɾɯ<t:する> naɾa<t:なら> ‖<t:、> haɕɕiɴɕa<t:発信者> o<t:を> ɕiɾabemaɕoː<t:調べましょう。> ↘/",
+    "ja /madzɯ<t:まず> ‖<t:、> haɕɕiɴɕa<t:発信者> wa<t:は> daɾe<t:だれ> ka<t:か。> ↘/",
+    "ja /namae<t:名前> ja<t:や> ɕodzokɯ<t:所属> ‖<t:、> keːɾeki<t:経歴> ɡa<t:が> wakaɾɯ<t:分かる> ka<t:か> o<t:を> mimasɯ<t:見ます。> ↘/",
+    "ja /tsɯɡi<t:次> ɲi<t:に> ‖<t:、> nanno<t:何の> semmoɴ<t:専門> ka<t:か。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> ima<t:いま> hanaɕite<t:話して> iɾɯ<t:いる> no<t:の> ɡa<t:が> ‖<t:、> sono<t:その> semmoɴ<t:専門> no<t:の> hanaɕi<t:話> ka<t:か> o<t:を> mimasɯ<t:見ます。> ↘/",
+    "ja /mittsɯme<t:三つめ> wa<t:は> ‖<t:、> naɲi<t:何> de<t:で> ɕɯːɲɯː<t:収入> o<t:を> ete<t:得て> iɾɯ<t:いる> ka<t:か> desɯ<t:です。> ↘/",
+    "ja /doːɡa<t:動画> no<t:の> koːkokɯ<t:広告> no<t:の> hoka<t:ほか> ɲi<t:に> ‖<t:、> ɕoːçiɴ<t:商品> no<t:の> hambai<t:販売> ja<t:や> ‖<t:、> ɕoːçiɴ<t:商品> o<t:を> ɕoːkai<t:紹介> ɕite<t:して> ɯketoɾɯ<t:受け取る> ɕoːkaiɾʲoː<t:紹介料> ‖<t:、> jɯːɾʲoː<t:有料> no<t:の> kaiiɴ<t:会員> nado<t:など> de<t:で> ɕɯːɲɯː<t:収入> o<t:を> ete<t:得て> iɾɯ<t:いる> haɕɕiɴɕa<t:発信者> mo<t:も> imasɯ<t:います。> ↘/",
+    "ja /ɕɯːɲɯː<t:収入> ɡa<t:が> aɾɯ<t:ある> koto<t:こと> dʑitai<t:自体> wa<t:は> ‖<t:、> waɾɯi<t:悪い> koto<t:こと> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /demo<t:でも> ‖<t:、> sɯsɯmete<t:勧めて> iɾɯ<t:いる> ɕoːçiɴ<t:商品> kaɾa<t:から> ɕɯːɲɯː<t:収入> o<t:を> ete<t:得て> iɾɯ<t:いる> naɾa<t:なら> ‖<t:、> sono<t:その> kaŋkeː<t:関係> o<t:を> ɕitta<t:知った> ɯe<t:うえ> de<t:で> ‖<t:、> hoka<t:ほか> no<t:の> ɕiɾʲoː<t:資料> demo<t:でも> taɕikamemaɕoː<t:確かめましょう。> ↘/",
+    "ja /saiɡo<t:最後> ɲi<t:に> ‖<t:、> hanaɕi<t:話> no<t:の> moto<t:元> ɲi<t:に> natta<t:なった> dʑoːhoː<t:情報> ja<t:や> ɕiɾʲoː<t:資料> o<t:を> ɕimeɕite<t:示して> iɾɯ<t:いる> ka<t:か> o<t:を> mimasɯ<t:見ます。> ↘/",
+    "ja /saŋkoː<t:参考> ɲi<t:に> ɕita<t:した> ɾombɯɴ<t:論文> ja<t:や> ɕiɾʲoː<t:資料> ɡa<t:が> kakaɾete<t:書かれて> itaɾa<t:いたら> ‖<t:、> dʑissai<t:実際> ɲi<t:に> sono<t:その> ɕiɾʲoː<t:資料> o<t:を> mite<t:見て> ‖<t:、> hanaɕi<t:話> to<t:と> atte<t:合って> iɾɯ<t:いる> ka<t:か> mo<t:も> taɕikamemasɯ<t:確かめます。> ↘/"
+  ],
+  "echo": [
+    "ja /doːɾʲoː<t:同僚> wa<t:は> ‖<t:、> sono<t:その> doːɡa<t:動画> o<t:を> mita<t:見た> ato<t:あと> ‖<t:、> doː<t:どう> natta<t:なった> deɕoː<t:でしょう> ka<t:か。> ↘/",
+    "ja /koɾe<t:これ> mo<t:も> ‖<t:、> tsɯkɯɾibanaɕi<t:作り話> no<t:の> tsɯdzɯki<t:続き> desɯ<t:です。> ↘/",
+    "ja /doːɡa<t:動画> saito<t:サイト> ja<t:や> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> de<t:で> wa<t:は> ‖<t:、> koɾemade<t:これまで> ɲi<t:に> mita<t:見た> mono<t:もの> ɲi<t:に> tɕikai<t:近い> naijoː<t:内容> ɡa<t:が> ‖<t:、> osɯsɯme<t:おすすめ> ɲi<t:に> deɾɯ<t:出る> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /koː<t:こう> ɕita<t:した> ɕikɯmi<t:仕組み> de<t:で> ‖<t:、> tɕiɡaɯ<t:ちがう> ikeɴ<t:意見> ɡa<t:が> me<t:目> ɲi<t:に> haiɾiɲikɯkɯ<t:入りにくく> naɾɯ<t:なる> dʑoːtai<t:状態> o<t:を> ‖<t:、> ɸiɾɯtaːbabɯɾɯ<t:フィルターバブル> to<t:と> jobimasɯ<t:呼びます。> ↘/",
+    "ja /mata<t:また> ‖<t:、> ɲita<t:似た> ikeɴ<t:意見> no<t:の> çito<t:人> doːɕi<t:どうし> de<t:で> ‖<t:、> onadʑi<t:同じ> hanaɕi<t:話> o<t:を> okɯɾiaɯ<t:送り合う> ɯtɕi<t:うち> ɲi<t:に> ‖<t:、> otaɡai<t:お互い> no<t:の> kaŋɡae<t:考え> ɡa<t:が> tsɯjomaɾɯ<t:強まる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /koɾe<t:これ> ɡa<t:が> ‖<t:、> ekoːtɕembaː<t:エコーチェンバー> desɯ<t:です。> ↘/",
+    "ja /minna<t:みんな> ɡa<t:が> onadʑi<t:同じ> kaŋɡae<t:考え> da<t:だ> to<t:と> ‖<t:、> kaɲdʑite<t:感じて> ɕimaɯ<t:しまう> koto<t:こと> mo<t:も> aɾimasɯ<t:あります。> ↘/"
+  ],
+  "sns-search": [
+    "ja /doːɾʲoː<t:同僚> wa<t:は> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> de<t:で> keɴsakɯ<t:検索> ɕite<t:して> ‖<t:、> onadʑi<t:同じ> koto<t:こと> o<t:を> itte<t:言って> iɾɯ<t:いる> çito<t:人> ɡa<t:が> takɯsaɴ<t:たくさん> ita<t:いた> ‖<t:、> dakaɾa<t:だから> hontoː<t:本当> da<t:だ> to<t:と> omoɯ<t:思う> ‖<t:、> to<t:と> iimasɯ<t:言います。> ↘/",
+    "ja /demo<t:でも> ‖<t:、> sono<t:その> çitotatɕi<t:人たち> wa<t:は> ‖<t:、> minna<t:みんな> onadʑi<t:同じ> doːɡa<t:動画> o<t:を> mite<t:見て> ‖<t:、> toːkoː<t:投稿> ɕite<t:して> ita<t:いた> joː<t:よう> desɯ<t:です。> ↘/",
+    "ja /onadʑi<t:同じ> doːɡa<t:動画> o<t:を> ɕoːkai<t:紹介> sɯɾɯ<t:する> toːkoː<t:投稿> ɡa<t:が> ikɯtsɯ<t:いくつ> attemo<t:あっても> ‖<t:、> betsɯbetsɯ<t:別々> no<t:の> koŋkʲo<t:根拠> ɡa<t:が> mitsɯkatta<t:見つかった> koto<t:こと> ɲi<t:に> wa<t:は> naɾimaseɴ<t:なりません。> ↘/"
+  ],
+  "outside": [
+    "ja /esɯenɯesɯ<t:エスエヌエス> de<t:で> onadʑi<t:同じ> hanaɕi<t:話> o<t:を> nando<t:何度> mitemo<t:見ても> ‖<t:、> soɾe<t:それ> dake<t:だけ> de<t:で> wa<t:は> ‖<t:、> tadaɕiː<t:正しい> to<t:と> taɕikameta<t:確かめた> koto<t:こと> ɲi<t:に> wa<t:は> naɾimaseɴ<t:なりません。> ↘/",
+    "ja /takɯsaɴ<t:たくさん> no<t:の> toːkoː<t:投稿> mo<t:も> ‖<t:、> moto<t:元> o<t:を> tadoɾɯ<t:たどる> to<t:と> çitotsɯ<t:一つ> ‖<t:、> to<t:と> iɯ<t:いう> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /haɕɕiɴ<t:発信> no<t:の> moto<t:もと> o<t:を> tadoɾi<t:たどり> ‖<t:、> esɯenɯesɯ<t:エスエヌエス> no<t:の> soto<t:外> no<t:の> dʑoːhoːɡeɴ<t:情報源> ɲi<t:に> mo<t:も> ataɾimaɕoː<t:あたりましょう。> ↘/",
+    "ja /moto<t:元> no<t:の> happʲoː<t:発表> ja<t:や> ɾombɯɴ<t:論文> nado<t:など> no<t:の> itɕidʑidʑoːhoː<t:一次情報> ‖<t:、> jakɯɕo<t:役所> ja<t:や> koːteki<t:公的> na<t:な> kikaɴ<t:機関> no<t:の> happʲoː<t:発表> ‖<t:、> hoːdoː<t:報道> ‖<t:、> semmoɴ<t:専門> no<t:の> ɡakkai<t:学会> nado<t:など> no<t:の> kaisetsɯ<t:解説> ɲi<t:に> ataɾimaɕoː<t:あたりましょう。> ↘/",
+    "ja /kidʑi<t:記事> no<t:の> ɡameɴ<t:画面> o<t:を> totta<t:撮った> ɡadzoː<t:画像> naɾa<t:なら> ‖<t:、> moto<t:元> no<t:の> kidʑi<t:記事> o<t:を> saɡaɕite<t:探して> ‖<t:、> çidzɯke<t:日付> ja<t:や> naijoː<t:内容> o<t:を> jomimasɯ<t:読みます。> ↘/",
+    "ja /kɯsɯɾi<t:薬> o<t:を> jameɾɯ<t:やめる> ka<t:か> doː<t:どう> ka<t:か> wa<t:は> ‖<t:、> doːɡa<t:動画> dake<t:だけ> de<t:で> kimedzɯ<t:決めず> ‖<t:、> iɕi<t:医師> ja<t:や> jakɯdzaiɕi<t:薬剤師> ɲi<t:に> soːdaɴ<t:相談> ɕite<t:して> kɯdasai<t:ください。> ↘/",
+    "ja /okane<t:お金> no<t:の> koto<t:こと> mo<t:も> ‖<t:、> sono<t:その> bɯɴja<t:分野> no<t:の> semmoŋka<t:専門家> ja<t:や> ‖<t:、> koːteki<t:公的> na<t:な> soːdammadoɡɯtɕi<t:相談窓口> ɲi<t:に> kikimaɕoː<t:聞きましょう。> ↘/"
+  ],
+  "ai-made": [
+    "ja /saiɡo<t:最後> ɲi<t:に> ‖<t:、> eːai<t:エーアイ> de<t:で> tsɯkɯɾaɾeta<t:作られた> ɡadzoː<t:画像> ja<t:や> doːɡa<t:動画> ‖<t:、> koe<t:声> desɯ<t:です。> ↘/",
+    "ja /ima<t:今> wa<t:は> ‖<t:、> hommono<t:本物> sokkɯɾi<t:そっくり> no<t:の> ɡadzoː<t:画像> ja<t:や> doːɡa<t:動画> ‖<t:、> koe<t:声> o<t:を> ‖<t:、> eːai<t:エーアイ> de<t:で> tsɯkɯɾemasɯ<t:作れます。> ↘/",
+    "ja /eːdzoː<t:映像> ja<t:や> ɕaɕiɴ<t:写真> ɡa<t:が> aɾɯ<t:ある> kaɾa<t:から> hontoː<t:本当> ɲi<t:に> atta<t:あった> koto<t:こと> ‖<t:、> to<t:と> wa<t:は> kaɡiɾimaseɴ<t:限りません。> ↘/",
+    "ja /mata<t:また> ‖<t:、> eːai<t:エーアイ> de<t:で> tsɯkɯɾaɾete<t:作られて> inakɯtemo<t:いなくても> ‖<t:、> mɯkaɕi<t:昔> no<t:の> betsɯ<t:別> no<t:の> dekiɡoto<t:出来事> no<t:の> eːdzoː<t:映像> ɡa<t:が> ‖<t:、> ima<t:今> no<t:の> dekiɡoto<t:出来事> to<t:と> ɕite<t:して> tsɯkaimawasaɾeɾɯ<t:使い回される> koto<t:こと> mo<t:も> aɾimasɯ<t:あります。> ↘/",
+    "ja /hatsɯɡeɴ<t:発言> no<t:の> itɕibɯ<t:一部> dake<t:だけ> o<t:を> tsɯkatta<t:使った> doːɡa<t:動画> naɾa<t:なら> ‖<t:、> dzeŋɡo<t:前後> o<t:を> ɸɯkɯmeta<t:含めた> moto<t:元> no<t:の> doːɡa<t:動画> ja<t:や> ‖<t:、> hatsɯɡeɴ<t:発言> no<t:の> kiɾokɯ<t:記録> o<t:を> mimaɕoː<t:見ましょう。> ↘/",
+    "ja /mitame<t:見た目> dake<t:だけ> de<t:で> handaɴ<t:判断> sedzɯ<t:せず> ‖<t:、> daɾe<t:だれ> ɡa<t:が> ‖<t:、> itsɯ<t:いつ> koːkai<t:公開> ɕita<t:した> mono<t:もの> ka<t:か> o<t:を> ɕiɾabemasɯ<t:調べます。> ↘/",
+    "ja /satsɯeː<t:撮影> saɾeta<t:された> ɲitɕidʑi<t:日時> ja<t:や> baɕo<t:場所> ɲi<t:に> tsɯite<t:ついて> mo<t:も> ‖<t:、> moto<t:元> no<t:の> setsɯmeː<t:説明> ja<t:や> ‖<t:、> hoka<t:ほか> no<t:の> hoːdoː<t:報道> nado<t:など> to<t:と> mikɯɾabemaɕoː<t:見比べましょう。> ↘/",
+    "ja /eːai<t:エーアイ> de<t:で> tsɯkɯtta<t:作った> koe<t:声> ja<t:や> kao<t:顔> de<t:で> ‖<t:、> kadzokɯ<t:家族> ja<t:や> dʑoːɕi<t:上司> ɲi<t:に> naɾisɯmasɯ<t:なりすます> teɡɯtɕi<t:手口> ɲi<t:に> mo<t:も> tɕɯːi<t:注意> ɡa<t:が> çitsɯjoː<t:必要> desɯ<t:です。> ↘/"
+  ],
+  "summary": [
+    "ja /matome<t:まとめ> desɯ<t:です。> ↘/",
+    "ja /naɡaɾete<t:流れて> kita<t:きた> doːɡa<t:動画> wa<t:は> ‖<t:、> tanoɕimɯ<t:楽しむ> koto<t:こと> to<t:と> ‖<t:、> daidʑi<t:大事> na<t:な> handaɴ<t:判断> ɲi<t:に> tsɯkaɯ<t:使う> koto<t:こと> o<t:を> wakeɾɯ<t:分ける。> ↘/",
+    "ja /dʑoːhoːɡeɴ<t:情報源> ɲi<t:に> sɯɾɯ<t:する> naɾa<t:なら> ‖<t:、> haɕɕiɴɕa<t:発信者> ɡa<t:が> daɾe<t:だれ> de<t:で> ‖<t:、> nanno<t:何の> semmoɴ<t:専門> de<t:で> ‖<t:、> naɲi<t:何> de<t:で> ɕɯːɲɯː<t:収入> o<t:を> ete<t:得て> iɾɯ<t:いる> ka<t:か> o<t:を> ɕiɾabeɾɯ<t:調べる。> ↘/",
+    "ja /esɯenɯesɯ<t:エスエヌエス> de<t:で> mita<t:見た> koto<t:こと> wa<t:は> ‖<t:、> toːkoː<t:投稿> no<t:の> kadzɯ<t:数> dake<t:だけ> de<t:で> kimedzɯ<t:決めず> ‖<t:、> itɕidʑidʑoːhoː<t:一次情報> ja<t:や> ‖<t:、> soto<t:外> no<t:の> ɕinɾai<t:信頼> dekiɾɯ<t:できる> dʑoːhoːɡeɴ<t:情報源> ɲi<t:に> mo<t:も> atatte<t:あたって> taɕikameɾɯ<t:確かめる。> ↘/",
+    "ja /eːdzoː<t:映像> ja<t:や> ɕaɕiɴ<t:写真> ɡa<t:が> attemo<t:あっても> ‖<t:、> hontoː<t:本当> to<t:と> wa<t:は> kaɡiɾanai<t:限らない。> ↘/",
+    "ja /kono<t:この> ato<t:あと> ‖<t:、> kakɯɲintesɯto<t:確認テスト> ɲi<t:に> sɯsɯnde<t:進んで> kɯdasai<t:ください。> ↘/"
+  ]
+}
