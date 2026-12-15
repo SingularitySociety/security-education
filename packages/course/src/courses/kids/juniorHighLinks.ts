@@ -231,7 +231,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
     },
     {
       id: "q6",
-      prompt: "リンクのアドレスの見た目について、正しいのはどれですか？",
+      prompt: "リンクのアドレスについて、正しいのはどれですか？",
       choices: [
         { id: "a", label: "見た目だけでは分からない" },
         { id: "b", label: "会社名が入っていれば本物" },
@@ -286,7 +286,7 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
     },
     {
       id: "q11",
-      prompt: "にせのページに入力したパスワードを変えます。どこから始めますか？",
+      prompt: "にせのサイトに入力したパスワードを変えます。どこから始めますか？",
       choices: [
         { id: "a", label: "公式のアプリやページ" },
         { id: "b", label: "届いた通知のリンク先" },
@@ -319,10 +319,10 @@ export const kidsJuniorHighLinksCourse: KidsCourse = {
     },
     {
       id: "q14",
-      prompt: "にせのページにカード番号を入れてしまいました。どうしますか？",
+      prompt: "にせのサイトにカード番号を入れてしまいました。どうしますか？",
       choices: [
-        { id: "a", label: "カード会社に連絡する" },
-        { id: "b", label: "次の明細を待ってみる" },
+        { id: "a", label: "親とカード会社に連絡" },
+        { id: "b", label: "カードの明細を待とう" },
         { id: "c", label: "送り主に取消しを頼む" },
       ],
       correctChoiceId: "a",

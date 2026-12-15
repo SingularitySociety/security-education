@@ -142,7 +142,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
       choices: [
         { id: "a", label: "おさずに大人に見せる" },
         { id: "b", label: "返事をしてたしかめる" },
-        { id: "c", label: "受け取り方を見てみる" },
+        { id: "c", label: "受け取りボタンをおす" },
       ],
       correctChoiceId: "a",
       explanation: "リンクをおさずに、おうちの人に見せましょう。",
@@ -193,7 +193,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q6",
-      prompt: "あやしいメッセージに、返事をしてもいいですか？",
+      prompt: "あやしいメッセージが来たとき、送り主にどうしますか？",
       choices: [
         { id: "a", label: "返事をしない" },
         { id: "b", label: "いいえと返す" },
@@ -226,7 +226,7 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q9",
-      prompt: "気もちをよろこばせて、リンクをおさせようとする言葉はどれですか？",
+      prompt: "あやしいメッセージで、読んだ人をよろこばせる言葉はどれですか？",
       choices: [
         { id: "a", label: "「もらえますよ」" },
         { id: "b", label: "「お知らせです」" },
@@ -237,11 +237,11 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q10",
-      prompt: "リンクをおしてしまいました。まず、どうしますか？",
+      prompt: "あやしいメッセージのリンクをおしてしまいました。まず、どうしますか？",
       choices: [
         { id: "a", label: "何も入れずページをとじる" },
         { id: "b", label: "送り主の名前を入れてみる" },
-        { id: "c", label: "受け取り方だけ先に調べる" },
+        { id: "c", label: "そのまま次の画面まで進む" },
       ],
       correctChoiceId: "a",
       explanation: "それ以上、何も入れないで、ページをとじましょう。",
@@ -270,11 +270,11 @@ export const kidsElementaryLinksCourse: KidsCourse = {
     },
     {
       id: "q13",
-      prompt: "名前やパスワードを入れてしまったとき、おうちの人に伝えることはどれですか？",
+      prompt: "あやしいページに名前やパスワードを書いてしまいました。おうちの人が、どの情報を守ればいいか分かるのはどれですか？",
       choices: [
         { id: "a", label: "何を入れたか" },
-        { id: "b", label: "時間と日だけ" },
-        { id: "c", label: "送り主名だけ" },
+        { id: "b", label: "いつ届いたか" },
+        { id: "c", label: "送り主の名前" },
       ],
       correctChoiceId: "a",
       explanation: "何を入れたかを伝えると、おうちの人が守るためにできることを考えられます。",
