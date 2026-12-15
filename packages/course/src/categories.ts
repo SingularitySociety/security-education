@@ -87,6 +87,13 @@ export const courseCategories: readonly CourseCategory[] = [
     upcoming: [],
   },
   {
+    id: "media",
+    title: "ニュースや情報を確かめる",
+    audience: "すべての人",
+    courseIds: ["media-primary-sources", "media-credentials", "media-video-sns"],
+    upcoming: [],
+  },
+  {
     id: "safety",
     title: "身の安全と家族を守る",
     audience: "すべての人・家族・保護者",
