@@ -93,6 +93,7 @@ import { englishRealtimePhishingCourse } from "./courses/en/realtimePhishing.ts"
 import { englishP2pTradeScamsCourse } from "./courses/en/p2pTradeScams.ts";
 import { englishPayrollTakeoverCourse } from "./courses/en/payrollTakeover.ts";
 import { englishFinancialSupportTakeoverCourse } from "./courses/en/financialSupportTakeover.ts";
+import { englishSupportDeskIdentityCourse } from "./courses/en/supportDeskIdentity.ts";
 import { kidsElementaryPasswordsCourse } from "./courses/kids/elementaryPasswords.ts";
 import { kidsElementaryStrangersCourse } from "./courses/kids/elementaryStrangers.ts";
 import { kidsJuniorHighPasswordsCourse } from "./courses/kids/juniorHighPasswords.ts";
@@ -249,6 +250,7 @@ export const englishCourses: readonly Course[] = [
   englishP2pTradeScamsCourse,
   englishPayrollTakeoverCourse,
   englishFinancialSupportTakeoverCourse,
+  englishSupportDeskIdentityCourse,
 ];
 
 export const findEnglishCourse = (courseId: string): Course | undefined =>
