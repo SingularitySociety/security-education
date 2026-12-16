@@ -1,0 +1,955 @@
+1
+00:00:02,600 --> 00:00:05,160
+Caller: Hello. Am I speaking with Linda Harris?
+
+2
+00:00:05,510 --> 00:00:06,910
+Linda: Yes, this is Linda...
+
+3
+00:00:06,980 --> 00:00:10,370
+Caller: This is Deputy Mark Miller with the County Sheriff's Office.
+
+4
+00:00:10,370 --> 00:00:12,320
+Linda: The sheriff? Is something wrong?
+
+5
+00:00:12,640 --> 00:00:16,640
+Caller: Ma'am, stay calm. You missed your jury duty summons last month.
+
+6
+00:00:16,990 --> 00:00:19,390
+Linda: What? I never got any summons!
+
+7
+00:00:19,740 --> 00:00:22,650
+Caller: A judge signed a warrant for your arrest this morning.
+
+8
+00:00:22,650 --> 00:00:25,690
+Linda: Oh no. I've never been in trouble in my life...
+
+9
+00:00:26,040 --> 00:00:30,760
+Caller: I understand. That's why I'm calling first. We can clear this up today.
+
+10
+00:00:31,110 --> 00:00:35,990
+Caller: But this is a sealed court matter. Don't tell your family or the bank.
+
+11
+00:00:36,340 --> 00:00:38,340
+Linda: Okay... What do I need to do?
+
+12
+00:00:38,690 --> 00:00:42,340
+Caller: Pay a twenty-five-hundred-dollar bond at a Bitcoin machine today.
+
+13
+00:00:42,640 --> 00:00:45,890
+Caller: Stay on the line with me. You'll get it back after court.
+
+14
+00:00:46,110 --> 00:00:48,830
+Linda: All right... I'll go right now...
+
+15
+00:00:50,080 --> 00:00:51,566
+Wait! Stop right there.
+
+16
+00:00:51,966 --> 00:00:55,310
+This is a scam. The caller is only pretending to be a deputy.
+
+17
+00:00:55,710 --> 00:00:59,704
+Real police do not call to threaten arrest and demand payment to avoid it.
+
+18
+00:01:00,104 --> 00:01:02,379
+Let's look at how to spot it, together.
+
+19
+00:01:04,000 --> 00:01:07,604
+In this lesson, you will learn how scammers use phone calls
+
+20
+00:01:07,604 --> 00:01:10,780
+and computer screens to steal money and information.
+
+21
+00:01:11,130 --> 00:01:13,220
+This helps at home and at work.
+
+22
+00:01:13,570 --> 00:01:17,703
+The scammers pretend to be the police, your bank, or a computer support team.
+
+23
+00:01:18,053 --> 00:01:19,725
+You will learn three things.
+
+24
+00:01:20,075 --> 00:01:24,022
+First, where these calls and screens come from, and how they reach you.
+
+25
+00:01:24,372 --> 00:01:27,577
+Second, the clues that tell you they are not real.
+
+26
+00:01:27,927 --> 00:01:30,620
+Third, how to hang up and check for yourself,
+
+27
+00:01:30,620 --> 00:01:33,314
+and what to do right away if you were fooled.
+
+28
+00:01:33,664 --> 00:01:35,156
+Scammers go after people,
+
+29
+00:01:35,156 --> 00:01:38,679
+and they also go after company money and company computers.
+
+30
+00:01:39,029 --> 00:01:41,212
+Let's start with one person's story.
+
+31
+00:01:42,433 --> 00:01:43,827
+This is Linda's story.
+
+32
+00:01:44,177 --> 00:01:45,245
+It is made up.
+
+33
+00:01:45,595 --> 00:01:49,171
+One evening, Linda was looking up a recipe on her home computer.
+
+34
+00:01:49,521 --> 00:01:53,050
+Suddenly, a loud alarm went off, and a warning filled the screen.
+
+35
+00:01:53,400 --> 00:01:56,744
+It said, virus detected, call this number now.
+
+36
+00:01:57,094 --> 00:01:59,276
+It looked like it came from Microsoft.
+
+37
+00:01:59,626 --> 00:02:03,667
+A virus is a harmful program that attacks computers and phones.
+
+38
+00:02:04,017 --> 00:02:06,292
+Linda reached for the phone to call the number.
+
+39
+00:02:06,642 --> 00:02:08,871
+But she stopped and asked her son first.
+
+40
+00:02:09,221 --> 00:02:12,704
+Her son showed her how to close the browser, and the warning went away.
+
+41
+00:02:13,054 --> 00:02:16,305
+A browser is the program you use to look at websites.
+
+42
+00:02:16,655 --> 00:02:19,767
+The warning was a fake screen shown by the website she was on.
+
+43
+00:02:20,117 --> 00:02:23,112
+A warning that shows a phone number and pushes
+
+44
+00:02:23,112 --> 00:02:25,782
+you to call right away is a classic scam.
+
+45
+00:02:26,132 --> 00:02:29,949
+If you call, they may have you install a program that lets them control
+
+46
+00:02:29,949 --> 00:02:32,959
+your computer from far away, and then ask you for money.
+
+47
+00:02:34,167 --> 00:02:36,535
+These scams reach you in four main ways.
+
+48
+00:02:36,885 --> 00:02:38,464
+The first is a phone call.
+
+49
+00:02:38,814 --> 00:02:41,382
+Someone calls your cell or home phone and says they
+
+50
+00:02:41,382 --> 00:02:43,597
+are with the police or the sheriff's office.
+
+51
+00:02:43,947 --> 00:02:46,223
+The second is your work phone and email.
+
+52
+00:02:46,573 --> 00:02:49,824
+A caller says they are from the bank, and then an email arrives.
+
+53
+00:02:50,174 --> 00:02:54,353
+The third is a warning screen in your web browser, just like Linda saw.
+
+54
+00:02:54,703 --> 00:02:56,979
+The fourth is a text message to your phone.
+
+55
+00:02:57,329 --> 00:02:59,419
+It claims to come from your brokerage.
+
+56
+00:02:59,769 --> 00:03:02,834
+A brokerage is the company where you buy and sell stocks.
+
+57
+00:03:03,184 --> 00:03:04,391
+Let's look at each one.
+
+58
+00:03:05,600 --> 00:03:07,829
+All these scams follow the same pattern.
+
+59
+00:03:08,179 --> 00:03:10,561
+First, they claim to be someone you trust,
+
+60
+00:03:10,561 --> 00:03:13,055
+like the police, your bank, or tech support.
+
+61
+00:03:13,405 --> 00:03:14,891
+Next, they scare you.
+
+62
+00:03:15,241 --> 00:03:16,356
+You will be arrested.
+
+63
+00:03:16,706 --> 00:03:18,471
+Your account will be frozen.
+
+64
+00:03:18,821 --> 00:03:20,353
+Your files will be lost.
+
+65
+00:03:20,703 --> 00:03:23,397
+Then they keep you on the phone and give you no time to think.
+
+66
+00:03:23,747 --> 00:03:26,353
+Finally, they move you somewhere they control,
+
+67
+00:03:26,353 --> 00:03:28,450
+like a video call on a messaging app,
+
+68
+00:03:28,450 --> 00:03:29,923
+or remote access software.
+
+69
+00:03:30,273 --> 00:03:34,313
+Remote access software lets someone else run your computer from far away.
+
+70
+00:03:34,663 --> 00:03:37,171
+Just knowing this pattern helps you catch a scam.
+
+71
+00:03:38,400 --> 00:03:39,933
+First, the fake police scam.
+
+72
+00:03:40,283 --> 00:03:41,676
+One day, you get a call.
+
+73
+00:03:42,026 --> 00:03:45,462
+Your caller ID says sheriff's office, and the number looks local.
+
+74
+00:03:45,812 --> 00:03:49,806
+But scammers can fake caller ID to show any name or number they want.
+
+75
+00:03:50,156 --> 00:03:54,289
+The caller says you missed jury duty, and a judge signed a warrant for your arrest.
+
+76
+00:03:54,639 --> 00:03:57,844
+Some say your Social Security number was used in a crime.
+
+77
+00:03:58,194 --> 00:04:01,148
+Then they say they will show you their badge on a video
+
+78
+00:04:01,148 --> 00:04:03,674
+call, and ask you to switch to a messaging app.
+
+79
+00:04:04,900 --> 00:04:09,358
+On the video call, a person in uniform holds up a badge and a warrant.
+
+80
+00:04:09,708 --> 00:04:11,798
+But anything on a screen can be faked.
+
+81
+00:04:12,148 --> 00:04:16,235
+Next, they tell you to keep it secret, even from your family and your bank.
+
+82
+00:04:16,585 --> 00:04:20,114
+They may even tell you what to say if a bank teller asks questions.
+
+83
+00:04:20,464 --> 00:04:22,415
+That way, no one can warn you.
+
+84
+00:04:22,765 --> 00:04:26,433
+Finally, they tell you to pay a fine or a bond right away.
+
+85
+00:04:26,783 --> 00:04:32,124
+They want gift cards, a wire transfer, Zelle, or cash at a cryptocurrency ATM.
+
+86
+00:04:32,474 --> 00:04:34,597
+Cryptocurrency is digital money,
+
+87
+00:04:34,597 --> 00:04:38,047
+like Bitcoin, that is almost impossible to get back.
+
+88
+00:04:38,397 --> 00:04:42,623
+Real police do not call to threaten arrest and demand payment to avoid it.
+
+89
+00:04:43,833 --> 00:04:44,855
+Remember this.
+
+90
+00:04:45,205 --> 00:04:49,385
+Real police and courts do not call to demand money to stop an arrest.
+
+91
+00:04:49,735 --> 00:04:54,936
+A badge, a uniform, or a warrant shown on a screen cannot prove who someone is.
+
+92
+00:04:55,286 --> 00:04:58,162
+They never ask you to pay with gift cards,
+
+93
+00:04:58,162 --> 00:05:00,354
+cryptocurrency, a wire transfer,
+
+94
+00:05:00,354 --> 00:05:02,066
+or Zelle to avoid arrest.
+
+95
+00:05:02,416 --> 00:05:06,317
+Scammers often fake the caller ID of a real police department.
+
+96
+00:05:06,667 --> 00:05:09,871
+So the name or number on your screen does not prove anything.
+
+97
+00:05:10,221 --> 00:05:12,125
+If something feels wrong, hang up.
+
+98
+00:05:12,475 --> 00:05:15,147
+Then look up the non-emergency number for your local
+
+99
+00:05:15,147 --> 00:05:17,305
+police or the court yourself, and call it.
+
+100
+00:05:17,655 --> 00:05:20,256
+If you are in danger right now, call 911.
+
+101
+00:05:21,467 --> 00:05:23,928
+Next is a scam that goes after company money.
+
+102
+00:05:24,278 --> 00:05:28,318
+A call comes in to your office from someone who says they are with the bank.
+
+103
+00:05:28,668 --> 00:05:31,826
+It may start with a recording, and then a person comes on.
+
+104
+00:05:32,176 --> 00:05:34,591
+They say your online banking needs an update.
+
+105
+00:05:34,941 --> 00:05:38,238
+Online banking is how you use your bank account on the internet.
+
+106
+00:05:38,588 --> 00:05:40,632
+They ask for your email address.
+
+107
+00:05:40,982 --> 00:05:44,883
+Then they keep you on the phone while you click the link in the email they send.
+
+108
+00:05:45,233 --> 00:05:48,483
+Using a call and an email together gives you no time to check.
+
+109
+00:05:49,700 --> 00:05:52,951
+Here is an example of the email that arrives after the call.
+
+110
+00:05:53,301 --> 00:05:56,830
+The domain is the part of an email address after the at sign.
+
+111
+00:05:57,180 --> 00:06:01,592
+But the From address you see can be faked, so it does not prove who sent the email.
+
+112
+00:06:01,942 --> 00:06:04,480
+This sender's domain includes the bank's name,
+
+113
+00:06:04,480 --> 00:06:07,515
+but it is not the domain you already know for the bank.
+
+114
+00:06:07,865 --> 00:06:10,888
+Check the real domain somewhere other than the email,
+
+115
+00:06:10,888 --> 00:06:12,771
+like the bank's official website,
+
+116
+00:06:12,771 --> 00:06:15,109
+your contract, or your company's records.
+
+117
+00:06:15,459 --> 00:06:18,478
+To be sure, call the bank at a number you look up yourself.
+
+118
+00:06:18,828 --> 00:06:20,407
+The message rushes you.
+
+119
+00:06:20,757 --> 00:06:23,961
+It says payments will stop if you do not renew today.
+
+120
+00:06:24,311 --> 00:06:28,045
+The link goes to a fake site that asks for your online banking
+
+121
+00:06:28,045 --> 00:06:31,417
+user name and password, and also your one-time passcode.
+
+122
+00:06:31,767 --> 00:06:34,460
+That is the short code that works only once.
+
+123
+00:06:34,810 --> 00:06:38,432
+With those, the scammers send money out of the company's account.
+
+124
+00:06:38,782 --> 00:06:41,410
+An email that comes right after a phone call
+
+125
+00:06:41,410 --> 00:06:43,798
+can look very real, so be extra careful.
+
+126
+00:06:45,000 --> 00:06:48,801
+A caller or email from the bank may also ask you to install
+
+127
+00:06:48,801 --> 00:06:52,152
+remote access software, just to verify your account.
+
+128
+00:06:52,502 --> 00:06:56,914
+Once it is installed, they can see your screen and files, and control your computer.
+
+129
+00:06:57,264 --> 00:07:00,747
+They can steal your login details and send money out of your account.
+
+130
+00:07:01,097 --> 00:07:05,555
+Never install remote access software because someone asked you to over the phone.
+
+131
+00:07:05,905 --> 00:07:08,272
+To check if the bank really contacted you,
+
+132
+00:07:08,272 --> 00:07:12,499
+call the number on the back of your card or on the bank's official website.
+
+133
+00:07:12,849 --> 00:07:14,893
+Use a number you looked up yourself.
+
+134
+00:07:16,100 --> 00:07:17,725
+Next, the tech support scam.
+
+135
+00:07:18,075 --> 00:07:20,908
+You are browsing the internet when a loud alarm goes off.
+
+136
+00:07:21,258 --> 00:07:24,277
+A screen pops up saying your computer has a virus.
+
+137
+00:07:24,627 --> 00:07:28,899
+It may show a Microsoft or Apple logo, and say call this number now.
+
+138
+00:07:29,249 --> 00:07:31,060
+It seems like you cannot close it.
+
+139
+00:07:31,410 --> 00:07:34,615
+But most of these warnings are fakes shown by a website.
+
+140
+00:07:34,965 --> 00:07:37,705
+The screen alone does not prove anything is wrong.
+
+141
+00:07:38,055 --> 00:07:40,748
+Its only goal is to make you panic and call.
+
+142
+00:07:41,967 --> 00:07:45,589
+If you call the number, someone says they are from the support center.
+
+143
+00:07:45,939 --> 00:07:48,725
+They scare you by saying you will lose your files.
+
+144
+00:07:49,075 --> 00:07:53,255
+To remove the virus, they say, you must install remote access software.
+
+145
+00:07:53,605 --> 00:07:55,602
+Then they can look through your computer.
+
+146
+00:07:55,952 --> 00:08:00,364
+They may charge you for a fake support plan, or ask you to pay with gift cards.
+
+147
+00:08:00,714 --> 00:08:03,051
+On a work computer, customer information could
+
+148
+00:08:03,051 --> 00:08:05,033
+leak, or the computer could be misused.
+
+149
+00:08:06,233 --> 00:08:09,670
+If a warning screen appears, do not call the number on it.
+
+150
+00:08:10,020 --> 00:08:12,621
+Closing the browser often makes it go away.
+
+151
+00:08:12,971 --> 00:08:15,584
+If it will not close, or you cannot use your
+
+152
+00:08:15,584 --> 00:08:18,079
+computer, disconnect it from the internet.
+
+153
+00:08:18,429 --> 00:08:20,751
+Do not keep trying things on your own.
+
+154
+00:08:21,101 --> 00:08:23,948
+On a work computer, contact your company's computer
+
+155
+00:08:23,948 --> 00:08:26,070
+help desk and follow their directions.
+
+156
+00:08:26,420 --> 00:08:29,393
+Next, let's look at signs that you may already have
+
+157
+00:08:29,393 --> 00:08:31,900
+been scammed, and what to do, step by step.
+
+158
+00:08:33,100 --> 00:08:35,933
+If any of these happened, a scam may be under way.
+
+159
+00:08:36,283 --> 00:08:38,930
+You installed an app because a caller told you to.
+
+160
+00:08:39,280 --> 00:08:43,320
+The mouse pointer or text on your screen moved when you were not touching it.
+
+161
+00:08:43,670 --> 00:08:47,339
+You bought gift cards and read the card numbers to someone on the phone.
+
+162
+00:08:47,689 --> 00:08:52,147
+Your bank or card company sent alerts about payments or logins you did not make.
+
+163
+00:08:52,497 --> 00:08:54,912
+But the alert email itself could be fake.
+
+164
+00:08:55,262 --> 00:08:56,655
+Don't click its links.
+
+165
+00:08:57,005 --> 00:09:00,581
+Check in your usual app, or call a number you looked up yourself.
+
+166
+00:09:00,931 --> 00:09:03,300
+If any of these apply, don't blame yourself.
+
+167
+00:09:03,650 --> 00:09:05,229
+Take the steps that follow.
+
+168
+00:09:06,433 --> 00:09:09,777
+One, hang up the phone, and stop following their directions.
+
+169
+00:09:10,127 --> 00:09:12,495
+Two, disconnect from the internet.
+
+170
+00:09:12,845 --> 00:09:15,678
+Turn off Wi-Fi, or unplug the network cable.
+
+171
+00:09:16,028 --> 00:09:18,768
+This makes it easier to cut off the remote access.
+
+172
+00:09:19,118 --> 00:09:20,558
+Three, tell someone.
+
+173
+00:09:20,908 --> 00:09:23,834
+At work, report it right away using your company's process.
+
+174
+00:09:24,184 --> 00:09:27,603
+Turning the computer off or deleting the app can erase clues,
+
+175
+00:09:27,603 --> 00:09:30,406
+so wait for your help desk to tell you what to do.
+
+176
+00:09:30,757 --> 00:09:33,230
+At home, if you paid by card or gift card,
+
+177
+00:09:33,230 --> 00:09:36,705
+call your card company or the gift card company right away,
+
+178
+00:09:36,705 --> 00:09:38,883
+and ask if they can stop the payment.
+
+179
+00:09:39,233 --> 00:09:40,903
+If money left your bank account,
+
+180
+00:09:40,903 --> 00:09:43,877
+call your bank using the number on the back of your card.
+
+181
+00:09:44,228 --> 00:09:47,189
+Then report it to the police and to the FTC,
+
+182
+00:09:47,189 --> 00:09:50,218
+or the FBI's Internet Crime Complaint Center.
+
+183
+00:09:51,433 --> 00:09:52,780
+First, save the evidence.
+
+184
+00:09:53,130 --> 00:09:55,412
+Take photos or notes of the warning screen,
+
+185
+00:09:55,412 --> 00:09:58,331
+the caller's number, the app's name, and your receipts.
+
+186
+00:09:58,681 --> 00:10:00,400
+They will help when you report it.
+
+187
+00:10:00,750 --> 00:10:02,514
+Next, change your passwords.
+
+188
+00:10:02,864 --> 00:10:05,655
+Any password that may have been seen during remote
+
+189
+00:10:05,655 --> 00:10:08,391
+access should be changed from a different device.
+
+190
+00:10:08,741 --> 00:10:11,295
+Also check for charges you did not make.
+
+191
+00:10:11,645 --> 00:10:13,819
+If you gave out personal information,
+
+192
+00:10:13,819 --> 00:10:17,931
+like your Social Security number, the FTC's identity theft website can
+
+193
+00:10:17,931 --> 00:10:19,400
+give you a recovery plan.
+
+194
+00:10:19,750 --> 00:10:21,469
+Then restore your computer.
+
+195
+00:10:21,819 --> 00:10:23,933
+At home, remove the app you installed,
+
+196
+00:10:23,933 --> 00:10:27,438
+and run a security scan, or ask a trusted repair shop for help.
+
+197
+00:10:27,788 --> 00:10:32,896
+If you are not sure what to do, call the free AARP Fraud Watch Network Helpline.
+
+198
+00:10:33,246 --> 00:10:34,964
+Its number is on the screen.
+
+199
+00:10:35,315 --> 00:10:38,380
+The sooner you act, the less harm the scammers can do.
+
+200
+00:10:39,600 --> 00:10:41,829
+Last, the brokerage account takeover.
+
+201
+00:10:42,179 --> 00:10:46,022
+An email or text that looks like it is from your brokerage leads you
+
+202
+00:10:46,022 --> 00:10:49,470
+to a fake login page, and steals your user name and password.
+
+203
+00:10:49,820 --> 00:10:53,807
+Once they are in your account, the scammers can sell your stocks without
+
+204
+00:10:53,807 --> 00:10:57,018
+asking you, and use the money in ways you never agreed to.
+
+205
+00:10:57,368 --> 00:10:59,783
+Financial regulators warn about this too.
+
+206
+00:11:00,133 --> 00:11:01,944
+The sender name can be faked.
+
+207
+00:11:02,294 --> 00:11:04,915
+And if you read the link's domain from the right,
+
+208
+00:11:04,915 --> 00:11:09,353
+you will see it is not the address you know from your bookmark or the official app.
+
+209
+00:11:09,703 --> 00:11:13,419
+To be sure, call the brokerage at a number you look up yourself.
+
+210
+00:11:14,633 --> 00:11:17,890
+To protect your brokerage and online bank accounts,
+
+211
+00:11:17,890 --> 00:11:20,763
+never log in from a link in an email or text.
+
+212
+00:11:21,113 --> 00:11:23,389
+Use a bookmark or the official app.
+
+213
+00:11:23,739 --> 00:11:26,861
+Turn on multi-factor authentication for logging
+
+214
+00:11:26,861 --> 00:11:29,451
+in, and for trades and withdrawals too.
+
+215
+00:11:29,801 --> 00:11:33,077
+Multi-factor authentication means a second check,
+
+216
+00:11:33,077 --> 00:11:35,885
+besides your password, to prove it is you.
+
+217
+00:11:36,235 --> 00:11:38,464
+If you can use a passkey, switch to it.
+
+218
+00:11:38,814 --> 00:11:41,518
+A passkey lets you log in with your fingerprint
+
+219
+00:11:41,518 --> 00:11:44,108
+or face on your phone, instead of a password.
+
+220
+00:11:44,458 --> 00:11:49,195
+With a passkey, there is far less risk of typing your password into a fake site.
+
+221
+00:11:49,545 --> 00:11:52,202
+And check your account activity from time to time,
+
+222
+00:11:52,202 --> 00:11:54,328
+so you can spot anything you did not do.
+
+223
+00:11:55,533 --> 00:11:58,598
+Three moves work against every one of these scams.
+
+224
+00:11:58,948 --> 00:12:01,781
+One, hang up the phone, or close the screen.
+
+225
+00:12:02,131 --> 00:12:04,732
+Getting out of the scammer's rush matters most.
+
+226
+00:12:05,082 --> 00:12:09,261
+Two, check using a number or official website you look up yourself.
+
+227
+00:12:09,611 --> 00:12:11,748
+Never use the number or link they give you.
+
+228
+00:12:12,098 --> 00:12:14,095
+Three, don't handle it alone.
+
+229
+00:12:14,445 --> 00:12:15,977
+Ask for help right away.
+
+230
+00:12:16,327 --> 00:12:20,878
+When someone tells you not to tell anyone, that is the surest sign of a scam.
+
+231
+00:12:21,228 --> 00:12:24,618
+For work, talk to your company's help desk or security team.
+
+232
+00:12:24,968 --> 00:12:28,916
+For a call from police, call your local non-emergency line yourself.
+
+233
+00:12:30,133 --> 00:12:31,201
+Let's review.
+
+234
+00:12:31,551 --> 00:12:33,605
+Even if they say they are the police,
+
+235
+00:12:33,605 --> 00:12:38,100
+your bank, or tech support, hang up and check with a number you look up yourself.
+
+236
+00:12:38,450 --> 00:12:41,468
+Never install remote access software for a caller.
+
+237
+00:12:41,818 --> 00:12:45,858
+If you already did, go offline and tell someone right away.
+
+238
+00:12:46,208 --> 00:12:47,741
+And don't handle it alone.
+
+239
+00:12:48,091 --> 00:12:49,856
+Now, go on to the quiz.

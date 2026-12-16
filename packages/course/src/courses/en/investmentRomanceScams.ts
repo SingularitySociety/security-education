@@ -214,8 +214,16 @@ export const englishInvestmentRomanceScamsCourse: Course = {
           detail: "Otherwise, stop contact. Don't send more money",
           tone: "danger",
         },
-        { label: "Call your bank now", detail: "Ask them to recall the wire or bank transfer", tone: "safe" },
-        { label: "Paid in crypto? Tell the exchange", detail: "Or the crypto ATM operator you used", tone: "safe" },
+        {
+          label: "Call whoever handled your payment now",
+          detail: "Ask them to recall the wire or bank transfer",
+          tone: "safe",
+        },
+        {
+          label: "Crypto? Call the exchange or ATM operator",
+          detail: "Or the crypto ATM operator you used",
+          tone: "safe",
+        },
         { label: "Report it", detail: "ic3.gov, ReportFraud.ftc.gov, and local police", tone: "safe" },
         { label: "AARP helpline: 877-908-3360", detail: "Free help if you're not sure what to do", tone: "safe" },
       ],
