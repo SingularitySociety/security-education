@@ -1,0 +1,779 @@
+1
+00:00:01,200 --> 00:00:04,560
+Fake CEO: Hi, Lisa. It's Robert. Thanks for getting back to me.
+
+2
+00:00:05,160 --> 00:00:08,600
+Lisa: Hi, Robert. I got your email. Is everything okay?
+
+3
+00:00:09,200 --> 00:00:11,960
+Fake CEO: You're the one who handles vendor payments, right?
+
+4
+00:00:11,960 --> 00:00:13,720
+Lisa: Yes, I handle those.
+
+5
+00:00:14,320 --> 00:00:18,000
+Fake CEO: It's a confidential deal, and a new vendor needs a prepayment.
+
+6
+00:00:18,600 --> 00:00:22,120
+Fake CEO: Please wire it today. I'll text you the account details.
+
+7
+00:00:22,720 --> 00:00:25,440
+Lisa: Today? What about the usual approval?
+
+8
+00:00:26,040 --> 00:00:29,080
+Fake CEO: I'll sign off on it later. This one is urgent.
+
+9
+00:00:29,680 --> 00:00:32,580
+Fake CEO: And keep this between us. No one else knows yet.
+
+10
+00:00:32,920 --> 00:00:35,320
+Lisa: To be safe, could I give you a quick call?
+
+11
+00:00:35,600 --> 00:00:38,350
+Fake CEO: I'm in meetings all day and can't take calls.
+
+12
+00:00:38,680 --> 00:00:41,730
+Fake CEO: Text me a photo of the wire receipt when it's done.
+
+13
+00:00:41,840 --> 00:00:44,720
+Lisa: All right. I'll make an exception and send it now.
+
+14
+00:00:45,970 --> 00:00:47,131
+Wait! Stop right there.
+
+15
+00:00:47,531 --> 00:00:50,550
+This is a scam. The texts are not from the real CEO.
+
+16
+00:00:50,950 --> 00:00:54,144
+Urgency, secrecy, or a new way of contacting
+
+17
+00:00:54,144 --> 00:00:57,265
+you. Any one is a reason to stop and check.
+
+18
+00:00:57,665 --> 00:01:00,312
+Let's look at where Lisa could have spotted it, together.
+
+19
+00:01:01,933 --> 00:01:05,994
+In this lesson, you will learn how scammers pretend to be your
+
+20
+00:01:05,994 --> 00:01:09,596
+CEO, your boss, a coworker, or your company's I T team.
+
+21
+00:01:09,946 --> 00:01:11,906
+They try to get you to send money,
+
+22
+00:01:11,906 --> 00:01:14,961
+buy gift cards, or hand over access to your accounts.
+
+23
+00:01:15,311 --> 00:01:18,538
+The FBI calls one version business email compromise,
+
+24
+00:01:18,538 --> 00:01:23,067
+and it is one of the costliest kinds of online crime reported to the FBI.
+
+25
+00:01:23,417 --> 00:01:26,435
+These scammers don't need to break into a computer system.
+
+26
+00:01:26,785 --> 00:01:28,782
+They count on something good about us.
+
+27
+00:01:29,132 --> 00:01:31,461
+We want to follow instructions from the top,
+
+28
+00:01:31,461 --> 00:01:33,684
+and we want to help a coworker in trouble.
+
+29
+00:01:34,900 --> 00:01:36,525
+Why do people fall for this?
+
+30
+00:01:36,875 --> 00:01:40,126
+First, it's hard to say no to your boss or the CEO.
+
+31
+00:01:40,476 --> 00:01:45,585
+Second, when a message says it's urgent, people act without taking time to check.
+
+32
+00:01:45,935 --> 00:01:50,346
+Third, when they're told to keep it secret, they can't ask anyone for advice.
+
+33
+00:01:50,696 --> 00:01:55,225
+And fourth, when the conversation moves to a channel the company doesn't normally
+
+34
+00:01:55,225 --> 00:01:59,474
+use, like a personal phone number, it skips the usual approvals and records.
+
+35
+00:01:59,824 --> 00:02:02,796
+That makes it harder for anyone else to check or notice.
+
+36
+00:02:03,146 --> 00:02:04,910
+Scammers combine all four.
+
+37
+00:02:06,133 --> 00:02:10,777
+Scammers often use the real name of a company's CEO or another executive.
+
+38
+00:02:11,127 --> 00:02:15,353
+They ask you to switch to texting or a chat app, at a number you don't know.
+
+39
+00:02:15,703 --> 00:02:17,793
+Look closely at the sender's address.
+
+40
+00:02:18,143 --> 00:02:22,973
+In this example, the company's real domain is example corp dot example.
+
+41
+00:02:23,323 --> 00:02:27,410
+The sender's domain is example corp dash office dot example.
+
+42
+00:02:27,760 --> 00:02:31,568
+The name is the CEO's, but the domain is not the company's.
+
+43
+00:02:31,918 --> 00:02:34,193
+The subject says urgent, to rush you.
+
+44
+00:02:34,543 --> 00:02:37,743
+And the email asks you to keep it between the two of you,
+
+45
+00:02:37,743 --> 00:02:40,998
+and to move to a channel the company doesn't normally use.
+
+46
+00:02:41,348 --> 00:02:45,342
+Even a message from the CEO's real address could come from a hacked account.
+
+47
+00:02:45,692 --> 00:02:48,664
+So check any unusual request in another way.
+
+48
+00:02:49,867 --> 00:02:53,489
+Once you text the number, the scammer checks who handles payments.
+
+49
+00:02:53,839 --> 00:02:55,325
+Then comes the request.
+
+50
+00:02:55,675 --> 00:02:58,833
+A new vendor must be prepaid today by wire transfer.
+
+51
+00:02:59,183 --> 00:03:03,316
+A bank wire sends money electronically from one bank account to another.
+
+52
+00:03:03,666 --> 00:03:06,220
+Wire transfers can be hard to reverse.
+
+53
+00:03:06,570 --> 00:03:10,100
+The scammer claims to be in meetings and unable to take calls.
+
+54
+00:03:10,450 --> 00:03:15,512
+This rushes you, blocks the easy way to check, and skips the usual approval steps.
+
+55
+00:03:15,862 --> 00:03:19,555
+Another common version asks you to buy gift cards for clients
+
+56
+00:03:19,555 --> 00:03:22,642
+or staff, and text photos of the codes on the back.
+
+57
+00:03:22,992 --> 00:03:27,311
+Once someone has those codes, the money on the cards can be spent right away.
+
+58
+00:03:27,661 --> 00:03:31,701
+Don't pay a vendor or buy gift cards based on a private text alone.
+
+59
+00:03:32,051 --> 00:03:35,056
+Verify the request through a trusted company channel
+
+60
+00:03:35,056 --> 00:03:37,252
+and follow the usual approval process.
+
+61
+00:03:38,467 --> 00:03:41,857
+Watch for urgency, secrecy, or a switch to a new channel.
+
+62
+00:03:42,207 --> 00:03:44,761
+Any one is a reason to pause and check.
+
+63
+00:03:45,111 --> 00:03:47,805
+Be especially careful when all three appear together.
+
+64
+00:03:48,155 --> 00:03:51,134
+Then check with the person using a contact you already
+
+65
+00:03:51,134 --> 00:03:53,727
+know, like the number in the company directory.
+
+66
+00:03:54,077 --> 00:03:56,864
+Don't use the number or address in the message.
+
+67
+00:03:57,214 --> 00:04:00,047
+And don't judge by whether the person sounds annoyed.
+
+68
+00:04:00,397 --> 00:04:02,955
+Checking through the proper channel is the right
+
+69
+00:04:02,955 --> 00:04:05,087
+thing to do, even if someone gets upset.
+
+70
+00:04:06,300 --> 00:04:09,319
+What about a video meeting where you can see everyone's faces?
+
+71
+00:04:09,669 --> 00:04:13,909
+In twenty twenty-four, Hong Kong authorities reported that an employee
+
+72
+00:04:13,909 --> 00:04:17,846
+authorized transfers totaling about two hundred million Hong Kong
+
+73
+00:04:17,846 --> 00:04:20,814
+dollars, roughly twenty-five million U S dollars.
+
+74
+00:04:21,164 --> 00:04:23,748
+The employee had received an email that appeared to
+
+75
+00:04:23,748 --> 00:04:26,180
+come from the company's chief financial officer.
+
+76
+00:04:26,530 --> 00:04:31,034
+Police said the video conference was prerecorded using deepfake technology.
+
+77
+00:04:31,384 --> 00:04:34,449
+Payment instructions continued in messages afterward.
+
+78
+00:04:34,799 --> 00:04:40,047
+A deepfake is a fake video or voice made with artificial intelligence, or A I.
+
+79
+00:04:40,397 --> 00:04:42,673
+And the more people there are in a meeting,
+
+80
+00:04:42,673 --> 00:04:45,320
+the harder it feels to be the only one who doubts.
+
+81
+00:04:45,670 --> 00:04:48,324
+Even when several familiar people seem to be in
+
+82
+00:04:48,324 --> 00:04:50,639
+a meeting, verify the request separately.
+
+83
+00:04:51,867 --> 00:04:55,071
+What matters is not whether you believe a face or a voice.
+
+84
+00:04:55,421 --> 00:04:57,929
+What matters is checking through set steps.
+
+85
+00:04:58,279 --> 00:05:03,016
+Before you send a payment or change where payments go, follow your company's rules.
+
+86
+00:05:03,366 --> 00:05:05,641
+Check with a source you already have,
+
+87
+00:05:05,641 --> 00:05:10,007
+separate from the message, like a contact on file or a signed contract.
+
+88
+00:05:10,357 --> 00:05:12,818
+At work, don't let one phone call settle it.
+
+89
+00:05:13,168 --> 00:05:15,397
+Get approval from more than one person.
+
+90
+00:05:15,747 --> 00:05:17,831
+If someone says, we're in a hurry,
+
+91
+00:05:17,831 --> 00:05:19,548
+so skip the rules this once,
+
+92
+00:05:19,548 --> 00:05:21,877
+that request is itself a warning sign.
+
+93
+00:05:22,227 --> 00:05:24,224
+The rules are there to protect you.
+
+94
+00:05:25,433 --> 00:05:26,966
+Money isn't the only target.
+
+95
+00:05:27,316 --> 00:05:28,871
+A caller says they're from I T,
+
+96
+00:05:28,871 --> 00:05:31,681
+and that there was a suspicious sign-in on your account.
+
+97
+00:05:32,031 --> 00:05:34,975
+They ask you to approve the prompts that appear on your
+
+98
+00:05:34,975 --> 00:05:37,650
+phone, or to read them the code you just received.
+
+99
+00:05:38,000 --> 00:05:39,759
+That code is a one-time code,
+
+100
+00:05:39,759 --> 00:05:43,155
+a short number sent to prove it's really you signing in.
+
+101
+00:05:43,505 --> 00:05:46,071
+Some attackers send prompt after prompt,
+
+102
+00:05:46,071 --> 00:05:49,728
+until a tired person taps approve just to make them stop.
+
+103
+00:05:50,078 --> 00:05:53,097
+This is called M F A fatigue.
+
+104
+00:05:53,447 --> 00:05:58,602
+M F A stands for multi-factor authentication, the extra step after your password.
+
+105
+00:05:58,952 --> 00:06:02,306
+The Cybersecurity and Infrastructure Security Agency,
+
+106
+00:06:02,306 --> 00:06:04,458
+a United States government agency,
+
+107
+00:06:04,458 --> 00:06:06,800
+recommends ways to defend against it.
+
+108
+00:06:08,000 --> 00:06:10,183
+Here are rules that protect your accounts.
+
+109
+00:06:10,533 --> 00:06:13,412
+Never approve a sign-in prompt you didn't start.
+
+110
+00:06:13,762 --> 00:06:15,898
+If you can deny it, deny it.
+
+111
+00:06:16,248 --> 00:06:18,467
+Then report it to your I T team right away,
+
+112
+00:06:18,467 --> 00:06:20,892
+because someone may already know your password.
+
+113
+00:06:21,242 --> 00:06:25,375
+Never share a one-time code, even with someone who says they're from I T.
+
+114
+00:06:25,725 --> 00:06:29,487
+Real I T staff won't ask for it, or for your password.
+
+115
+00:06:29,837 --> 00:06:32,118
+If someone calls saying they're from I T,
+
+116
+00:06:32,118 --> 00:06:36,014
+hang up, and call the official help desk number your company gave you.
+
+117
+00:06:36,364 --> 00:06:39,492
+Attackers also call the help desk pretending to
+
+118
+00:06:39,492 --> 00:06:42,354
+be employees, and ask for a password reset.
+
+119
+00:06:42,704 --> 00:06:45,231
+When you call the official help desk yourself,
+
+120
+00:06:45,231 --> 00:06:47,813
+follow your company's approved identity checks.
+
+121
+00:06:48,163 --> 00:06:51,329
+Never give anyone your password or a sign-in code,
+
+122
+00:06:51,329 --> 00:06:53,735
+or approve a sign-in you didn't start.
+
+123
+00:06:54,085 --> 00:06:57,083
+If you already shared a password or sign-in code,
+
+124
+00:06:57,083 --> 00:07:01,793
+or approved a prompt by mistake, contact your security team immediately using
+
+125
+00:07:01,793 --> 00:07:02,955
+an official number.
+
+126
+00:07:03,305 --> 00:07:05,163
+Tell them exactly what happened.
+
+127
+00:07:05,513 --> 00:07:08,061
+Follow their instructions to secure the account,
+
+128
+00:07:08,061 --> 00:07:10,714
+and use a trusted device for any password changes.
+
+129
+00:07:11,933 --> 00:07:14,070
+Even a real sender's address isn't proof.
+
+130
+00:07:14,420 --> 00:07:19,389
+If a coworker's account is taken over, scam emails can come from their real address.
+
+131
+00:07:19,739 --> 00:07:24,533
+Attackers have used hacked employee accounts to send many emails to coworkers
+
+132
+00:07:24,533 --> 00:07:28,144
+and business partners, leading them to fake sign-in pages.
+
+133
+00:07:28,494 --> 00:07:31,466
+Since the sender is real, judge by what's inside.
+
+134
+00:07:31,816 --> 00:07:34,185
+Is this an unusual way to share files?
+
+135
+00:07:34,535 --> 00:07:36,485
+Does the link ask you to sign in?
+
+136
+00:07:36,835 --> 00:07:40,225
+And does the link go to a domain your company actually uses?
+
+137
+00:07:40,575 --> 00:07:45,359
+If something seems off, contact your coworker another way, like a phone call.
+
+138
+00:07:46,567 --> 00:07:48,905
+If a vendor's email account is hacked,
+
+139
+00:07:48,905 --> 00:07:52,782
+a message saying our bank account has changed can come from the
+
+140
+00:07:52,782 --> 00:07:54,136
+vendor's real address.
+
+141
+00:07:54,486 --> 00:07:56,669
+A vendor is a company you buy from.
+
+142
+00:07:57,019 --> 00:08:00,641
+At work, don't let one person handle a change like this alone.
+
+143
+00:08:00,991 --> 00:08:04,025
+A different person from the one who got the request should
+
+144
+00:08:04,025 --> 00:08:06,378
+call the vendor, at a number already on file.
+
+145
+00:08:06,728 --> 00:08:08,772
+Also keep two jobs separate.
+
+146
+00:08:09,122 --> 00:08:13,673
+One person adds or changes where payments go, and another approves the payments.
+
+147
+00:08:14,023 --> 00:08:16,902
+If one person is fooled, the other can stop it.
+
+148
+00:08:17,252 --> 00:08:21,850
+At home, too, never change where you send a payment based only on an email.
+
+149
+00:08:22,200 --> 00:08:23,964
+Call a number you already know.
+
+150
+00:08:25,167 --> 00:08:27,860
+Even with two people, a scam can slip through.
+
+151
+00:08:28,210 --> 00:08:31,196
+Suppose a coworker who has been fooled asks you to
+
+152
+00:08:31,196 --> 00:08:34,062
+approve a change, and says they already checked.
+
+153
+00:08:34,412 --> 00:08:38,916
+If the number they called came from the email itself, that's not a real check.
+
+154
+00:08:39,266 --> 00:08:42,497
+And if the approver just relies on that check and clicks
+
+155
+00:08:42,497 --> 00:08:44,978
+approve, two people did one person's check.
+
+156
+00:08:45,328 --> 00:08:49,880
+As the approver, check for yourself, using the number already on file.
+
+157
+00:08:51,100 --> 00:08:54,873
+At work, split the permission to add payees and the permission to
+
+158
+00:08:54,873 --> 00:08:58,530
+approve payments in your payment system too, not just on paper.
+
+159
+00:08:58,880 --> 00:09:02,224
+Scammers sometimes strike when a manager or approver is away.
+
+160
+00:09:02,574 --> 00:09:04,896
+So name a backup approver ahead of time.
+
+161
+00:09:05,246 --> 00:09:09,054
+If a fake change gets through, call your bank and report it right away.
+
+162
+00:09:09,404 --> 00:09:12,441
+Then recheck any other payment changes made around
+
+163
+00:09:12,441 --> 00:09:14,930
+the same time, using the numbers on file.
+
+164
+00:09:15,280 --> 00:09:20,296
+At home, before a large transfer, talk to someone you trust or to your bank.
+
+165
+00:09:20,646 --> 00:09:24,500
+And consider asking your bank about lowering your online transfer limits.
+
+166
+00:09:25,733 --> 00:09:29,774
+If money was sent, stop further payments and stop replying to the scammer.
+
+167
+00:09:30,124 --> 00:09:32,724
+Contact whoever handled the payment immediately.
+
+168
+00:09:33,074 --> 00:09:38,090
+For a wire transfer, call the bank or wire transfer service and ask for a recall.
+
+169
+00:09:38,440 --> 00:09:41,737
+For gift cards, contact the company that issued them.
+
+170
+00:09:42,087 --> 00:09:45,338
+Ask whether it can freeze the balance and refund the money.
+
+171
+00:09:45,688 --> 00:09:47,313
+Keep the cards and receipts.
+
+172
+00:09:47,663 --> 00:09:50,171
+Alert your company's security team right away.
+
+173
+00:09:50,521 --> 00:09:53,456
+Report the scam to the FBI's Internet Crime Complaint
+
+174
+00:09:53,456 --> 00:09:56,280
+Center at I C three dot gov as quickly as possible.
+
+175
+00:09:56,630 --> 00:10:00,530
+In some cases, the FBI may work with banks to try to freeze the money.
+
+176
+00:10:00,880 --> 00:10:05,799
+If you used a personal account, contact your financial institution
+
+177
+00:10:05,799 --> 00:10:10,122
+and report the scam at Report Fraud dot F T C dot gov too.
+
+178
+00:10:10,472 --> 00:10:13,026
+Keep the emails, invoices, and payment records.
+
+179
+00:10:13,376 --> 00:10:16,488
+Warn any affected vendor using a known contact.
+
+180
+00:10:16,838 --> 00:10:18,602
+Recovery isn't guaranteed.
+
+181
+00:10:18,952 --> 00:10:21,692
+Review how your team checks and approves payments.
+
+182
+00:10:22,900 --> 00:10:24,897
+Here are the habits that protect you.
+
+183
+00:10:25,247 --> 00:10:30,634
+Pause and check when a request is urgent, secret, or moves to an unfamiliar channel.
+
+184
+00:10:30,984 --> 00:10:33,863
+Check with a contact or a source you already have.
+
+185
+00:10:34,213 --> 00:10:36,562
+At work, follow your company's rules,
+
+186
+00:10:36,562 --> 00:10:39,228
+and use more than one person for payments,
+
+187
+00:10:39,228 --> 00:10:43,037
+changes to where payments go, and changes to account access.
+
+188
+00:10:43,387 --> 00:10:48,077
+Deny sign-in prompts you didn't start, and never share your one-time codes.
+
+189
+00:10:48,427 --> 00:10:51,771
+And if something seems off, tell your security team right away.
+
+190
+00:10:52,121 --> 00:10:56,022
+Even a report that you were almost fooled helps protect everyone.
+
+191
+00:10:57,233 --> 00:10:58,348
+Let's review.
+
+192
+00:10:58,698 --> 00:11:03,110
+Whether it's the CEO, a coworker, or I T, don't trust a name alone.
+
+193
+00:11:03,460 --> 00:11:05,782
+Faces and voices can be faked now.
+
+194
+00:11:06,132 --> 00:11:10,126
+Check using contacts you already know, and the steps your company has set.
+
+195
+00:11:10,476 --> 00:11:12,147
+Now, go on to the quiz.

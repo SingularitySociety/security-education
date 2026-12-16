@@ -48,7 +48,7 @@ export const englishProtectParentsDrama: Drama = {
     },
     { speaker: "caller", text: "Please don't tell anyone. I'm so embarrassed.", emotion: "sad" },
     { speaker: "father", text: "Eight thousand dollars? I need a minute.", emotion: "sad" },
-    { speaker: "caller", text: "Someone's already on the way to pick up the cash.", emotion: "relaxed" },
+    { speaker: "caller", text: "Dad, someone's already on the way to pick up the cash.", emotion: "relaxed" },
     { speaker: "father", text: "Wait. Someone's coming to my house right now?", emotion: "sad" },
   ],
   narration: [
