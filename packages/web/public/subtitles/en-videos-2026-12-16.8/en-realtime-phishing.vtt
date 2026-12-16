@@ -1,0 +1,694 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.560
+Fake bank: Notice: We have temporarily restricted your account.
+
+00:00:05.160 --> 00:00:07.400
+Nicole: Restricted? My account?
+
+00:00:08.000 --> 00:00:11.150
+Fake bank: Scan the QR code below with your phone to remove it.
+
+00:00:11.560 --> 00:00:15.160
+Nicole: A QR code. There's a link on my phone. I'll open it.
+
+00:00:15.760 --> 00:00:19.360
+Fake bank: Example Bank sign-in. Enter your username and password.
+
+00:00:19.960 --> 00:00:23.000
+Nicole: It looks just like my bank's page. I'll sign in.
+
+00:00:23.600 --> 00:00:26.250
+Fake bank: We sent a verification code to your phone.
+
+00:00:26.600 --> 00:00:29.720
+Nicole: Oh, it's true. A code just came from my bank.
+
+00:00:30.320 --> 00:00:32.520
+Fake bank: Enter the code you received here.
+
+00:00:32.680 --> 00:00:35.080
+Nicole: There's even a code, so it must be safe.
+
+00:00:35.680 --> 00:00:38.960
+Fake bank: Your code expires soon. Please enter it now.
+
+00:00:39.560 --> 00:00:42.520
+Nicole: I'd better hurry. Let me type in these numbers...
+
+00:00:43.770 --> 00:00:45.256
+Wait! Stop right there.
+
+00:00:45.656 --> 00:00:49.186
+This is phishing that uses a QR code to lead you to a fake site.
+
+00:00:49.586 --> 00:00:53.115
+A scammer can use the code you enter on a fake page right away.
+
+00:00:53.515 --> 00:00:55.465
+Let's see where Nicole could have spotted it.
+
+00:00:57.067 --> 00:00:59.946
+In this lesson, you will learn about real-time phishing.
+
+00:01:00.296 --> 00:01:03.368
+Phishing is a scam where someone pretends to be a company
+
+00:01:03.368 --> 00:01:06.008
+you trust, to steal your passwords or your money.
+
+00:01:06.358 --> 00:01:09.052
+Real time means right away, at the same moment.
+
+00:01:09.402 --> 00:01:11.573
+Whatever you type into the fake site,
+
+00:01:11.573 --> 00:01:14.039
+your password and even your one-time code,
+
+00:01:14.039 --> 00:01:16.739
+the criminal uses on the real site right then.
+
+00:01:17.089 --> 00:01:18.668
+You will learn four things.
+
+00:01:19.018 --> 00:01:21.108
+Where the links to fake sites come from.
+
+00:01:21.458 --> 00:01:24.012
+Why a one-time code doesn't stop them.
+
+00:01:24.362 --> 00:01:25.570
+Where you can catch it.
+
+00:01:25.920 --> 00:01:28.520
+And what to do if you already typed something in.
+
+00:01:28.870 --> 00:01:31.564
+First, let's look at one person's story.
+
+00:01:32.767 --> 00:01:34.299
+This is Nicole's story.
+
+00:01:34.649 --> 00:01:35.578
+It is made up.
+
+00:01:35.928 --> 00:01:40.804
+An email arrives on Nicole's home computer, in the name of the bank she uses.
+
+00:01:41.154 --> 00:01:45.473
+It says, your account has been restricted, scan the QR code below to fix it.
+
+00:01:45.823 --> 00:01:48.842
+A QR code is a square pattern your phone can scan.
+
+00:01:49.192 --> 00:01:52.814
+It can contain a web address that your phone offers to open.
+
+00:01:53.164 --> 00:01:54.929
+Nicole scans it with her phone.
+
+00:01:55.279 --> 00:01:58.622
+A sign-in page opens that looks just like her bank's.
+
+00:01:58.972 --> 00:02:00.911
+She types her username and password,
+
+00:02:00.911 --> 00:02:04.034
+and right away, a code from her bank arrives on her phone.
+
+00:02:04.384 --> 00:02:06.242
+Nicole types that code in too.
+
+00:02:06.592 --> 00:02:09.100
+The page says, please wait, and stops there.
+
+00:02:09.450 --> 00:02:11.755
+That evening, she finds that money was sent from
+
+00:02:11.755 --> 00:02:13.676
+her account to someone she doesn't know.
+
+00:02:14.026 --> 00:02:15.651
+She even typed in the code.
+
+00:02:16.001 --> 00:02:17.441
+So how did this happen?
+
+00:02:17.791 --> 00:02:19.370
+Let's go step by step.
+
+00:02:20.600 --> 00:02:22.829
+Before we go on, let's check a few words.
+
+00:02:23.179 --> 00:02:28.613
+A one-time code is a temporary code used to confirm a sign-in or another action.
+
+00:02:28.963 --> 00:02:32.956
+It may arrive by text or email, or come from an authentication app.
+
+00:02:33.306 --> 00:02:35.118
+It usually expires quickly.
+
+00:02:35.468 --> 00:02:37.743
+It's also called a verification code.
+
+00:02:38.093 --> 00:02:41.043
+Two-step sign-in means that besides your password,
+
+00:02:41.043 --> 00:02:43.107
+you prove who you are a second way,
+
+00:02:43.107 --> 00:02:44.641
+like with a one-time code.
+
+00:02:44.991 --> 00:02:47.341
+Online banking is a service that lets you move
+
+00:02:47.341 --> 00:02:49.589
+the money in your account over the internet.
+
+00:02:49.939 --> 00:02:52.772
+And a domain is a name used to reach a website.
+
+00:02:53.122 --> 00:02:55.219
+Checking it can help you spot a fake,
+
+00:02:55.219 --> 00:02:57.998
+but it can't prove who owns or operates the site.
+
+00:02:59.200 --> 00:03:00.547
+Here is how it works.
+
+00:03:00.897 --> 00:03:04.240
+The criminal stands between Nicole and her real bank.
+
+00:03:04.590 --> 00:03:06.215
+Like passing a message along,
+
+00:03:06.215 --> 00:03:09.745
+whatever they receive, they type into the real site right away.
+
+00:03:10.095 --> 00:03:11.721
+This is called relaying.
+
+00:03:12.071 --> 00:03:16.575
+The way in may be a QR code, an ad in search results, or someone on the phone.
+
+00:03:16.925 --> 00:03:18.969
+And it isn't only online banking.
+
+00:03:19.319 --> 00:03:23.266
+The same thing happens with shopping, email, and messaging accounts.
+
+00:03:23.616 --> 00:03:27.656
+The link opens a fake sign-in page that looks just like the real one.
+
+00:03:28.006 --> 00:03:30.580
+When you type your username and password,
+
+00:03:30.580 --> 00:03:33.092
+the criminal, waiting on the other side,
+
+00:03:33.092 --> 00:03:34.787
+uses them on the real site.
+
+00:03:35.137 --> 00:03:38.155
+Then the real site sends a one-time code to your phone.
+
+00:03:38.505 --> 00:03:41.059
+If you type that code into the fake page too,
+
+00:03:41.059 --> 00:03:43.159
+the criminal can sign in, send money,
+
+00:03:43.159 --> 00:03:45.146
+or change your settings right then.
+
+00:03:45.496 --> 00:03:48.468
+Most one-time codes stop working within minutes.
+
+00:03:48.818 --> 00:03:52.208
+But if they are used on the spot, that doesn't protect you.
+
+00:03:53.433 --> 00:03:56.406
+Next is an example of an email with a QR code.
+
+00:03:56.756 --> 00:03:58.288
+It claims to be from a bank.
+
+00:03:58.638 --> 00:04:03.886
+In our example, the bank's official domain is example dash bank dot example.
+
+00:04:04.236 --> 00:04:06.588
+It says your account has been restricted,
+
+00:04:06.588 --> 00:04:09.112
+and tells you to scan the QR code to fix it.
+
+00:04:09.462 --> 00:04:14.199
+The sender's domain is made to look like the bank's name, but it isn't the bank's.
+
+00:04:14.549 --> 00:04:17.010
+Why use a QR code instead of a link?
+
+00:04:17.360 --> 00:04:21.911
+Email security filters that check links may miss a web address hidden in a picture.
+
+00:04:22.261 --> 00:04:25.751
+And when an email on your computer has you scan a code with
+
+00:04:25.751 --> 00:04:29.181
+your phone, the protections on your computer may not help.
+
+00:04:30.400 --> 00:04:32.536
+QR codes aren't only on screens.
+
+00:04:32.886 --> 00:04:35.162
+They can be on paper and on signs too.
+
+00:04:35.512 --> 00:04:40.016
+An email or a letter that says, scan to unlock, or scan to reset.
+
+00:04:40.366 --> 00:04:43.571
+A notice about a delivery for a package you weren't expecting.
+
+00:04:43.921 --> 00:04:47.241
+The FTC has also warned that scammers put their own QR
+
+00:04:47.241 --> 00:04:50.376
+code stickers over the real ones on parking meters.
+
+00:04:50.726 --> 00:04:53.791
+You can't tell where a QR code goes just by looking at it.
+
+00:04:54.141 --> 00:04:57.996
+So decide now that you won't sign in from a QR code someone sent you.
+
+00:04:58.345 --> 00:05:02.432
+A sticker can look genuine, and a fake page can show the right name and amount.
+
+00:05:02.782 --> 00:05:04.982
+For parking, use the official app,
+
+00:05:04.982 --> 00:05:08.541
+the payment machine, or a web address you already know.
+
+00:05:08.891 --> 00:05:12.234
+If you scan a code, check the address before opening it.
+
+00:05:12.584 --> 00:05:14.999
+Don't enter payment details if you're unsure.
+
+00:05:16.200 --> 00:05:19.529
+On many phones, when you scan a QR code with the camera,
+
+00:05:19.529 --> 00:05:22.144
+the web address shows before the page opens.
+
+00:05:22.494 --> 00:05:24.259
+Look at it before you open it.
+
+00:05:24.609 --> 00:05:27.442
+The first one adds an extra word to the bank's name.
+
+00:05:27.792 --> 00:05:29.603
+It is a look-alike domain.
+
+00:05:29.953 --> 00:05:32.275
+The second one starts with the bank's name.
+
+00:05:32.625 --> 00:05:36.712
+In this example, look at the end of the site name, before the next slash.
+
+00:05:37.062 --> 00:05:40.405
+The registered domain is parking dash pay dot example.
+
+00:05:40.755 --> 00:05:42.984
+Still, checking by eye has its limits.
+
+00:05:43.335 --> 00:05:46.678
+Even if the address looks right, don't sign in from a QR code.
+
+00:05:47.028 --> 00:05:49.025
+Use the bank's official app instead.
+
+00:05:50.233 --> 00:05:51.719
+Another way in is search.
+
+00:05:52.069 --> 00:05:55.970
+A search ad is a paid ad that appears near the top of search results.
+
+00:05:56.320 --> 00:05:59.397
+The FBI has warned that criminals buy search ads that
+
+00:05:59.397 --> 00:06:02.125
+pretend to be real businesses, including banks.
+
+00:06:02.475 --> 00:06:06.609
+So when you search for a company's name, a fake ad may come first.
+
+00:06:06.959 --> 00:06:08.352
+It isn't only banks.
+
+00:06:08.702 --> 00:06:10.653
+It can happen with shopping sites,
+
+00:06:10.653 --> 00:06:13.810
+delivery companies, and gas and electric companies too.
+
+00:06:14.160 --> 00:06:15.507
+Not every ad is fake.
+
+00:06:15.857 --> 00:06:18.690
+But an ad alone doesn't tell you whether the site is real.
+
+00:06:19.040 --> 00:06:22.887
+A link marked Ad or Sponsored can lead to a fake sign-in page,
+
+00:06:22.887 --> 00:06:26.238
+a fake warning screen, or a fake support phone number.
+
+00:06:26.588 --> 00:06:27.940
+For sites you use often,
+
+00:06:27.940 --> 00:06:30.474
+open them from a bookmark you saved yourself,
+
+00:06:30.474 --> 00:06:31.882
+or from the official app.
+
+00:06:32.232 --> 00:06:36.644
+If you search every time you sign in, now is the time to change that habit.
+
+00:06:37.867 --> 00:06:41.535
+In this example, you call a number you found in a search yourself.
+
+00:06:41.885 --> 00:06:44.607
+You got a notice about something you didn't order,
+
+00:06:44.607 --> 00:06:48.851
+so you search for the store's customer support and call the number at the top.
+
+00:06:49.201 --> 00:06:50.595
+The person is polite.
+
+00:06:50.945 --> 00:06:53.253
+They ask for the phone number on your account,
+
+00:06:53.253 --> 00:06:55.914
+then say, please read me the code we just texted you.
+
+00:06:56.264 --> 00:07:00.211
+That code may let them sign in to your account or change your settings.
+
+00:07:00.561 --> 00:07:04.091
+Don't read anyone a sign-in or payment verification code,
+
+00:07:04.091 --> 00:07:06.382
+even if you placed the call yourself,
+
+00:07:06.382 --> 00:07:08.735
+or the caller says they are your bank.
+
+00:07:09.085 --> 00:07:11.546
+Hang up and contact the company independently.
+
+00:07:11.896 --> 00:07:14.975
+Find the support number in the company's official app,
+
+00:07:14.975 --> 00:07:18.055
+on its website that you opened from your own bookmark,
+
+00:07:18.055 --> 00:07:19.651
+or on the back of your card.
+
+00:07:20.867 --> 00:07:25.232
+When a fake page is relaying what you type, there may be small signs.
+
+00:07:25.582 --> 00:07:30.272
+Your saved password usually fills in by itself, but this time it doesn't.
+
+00:07:30.622 --> 00:07:34.245
+That may be because the domain is different from the one where you saved it.
+
+00:07:34.595 --> 00:07:38.960
+There are other reasons this can happen, so it doesn't prove anything by itself.
+
+00:07:39.310 --> 00:07:41.725
+But don't type the password in by hand.
+
+00:07:42.075 --> 00:07:45.186
+Open the site again from the official app or your bookmark.
+
+00:07:45.536 --> 00:07:48.973
+After you type, a please wait screen stays up for a long time.
+
+00:07:49.323 --> 00:07:52.156
+That may be the time the criminal is using the real site.
+
+00:07:52.506 --> 00:07:54.596
+You're asked for one code after another.
+
+00:07:54.946 --> 00:07:58.062
+Or the text with the code names something you didn't do,
+
+00:07:58.062 --> 00:08:01.679
+like sending money or adding a new device, instead of signing in.
+
+00:08:02.029 --> 00:08:05.884
+If you notice any one of these, stop typing and close the page.
+
+00:08:06.234 --> 00:08:10.088
+If a code mentions a transfer you didn't request, don't enter it.
+
+00:08:10.438 --> 00:08:14.804
+Call your bank immediately using the number on your card or in its official app.
+
+00:08:16.033 --> 00:08:19.006
+The best protection is to decide your way in ahead of time.
+
+00:08:19.356 --> 00:08:23.767
+Sign in only from the official app, or from a bookmark you saved yourself.
+
+00:08:24.117 --> 00:08:26.764
+Not from QR codes, ads, or messages.
+
+00:08:27.114 --> 00:08:30.023
+When you call, use the number on the back of your
+
+00:08:30.023 --> 00:08:32.873
+card, in the official app, or on your statement.
+
+00:08:33.223 --> 00:08:36.009
+If the service supports passkeys, use them.
+
+00:08:36.359 --> 00:08:39.216
+A passkey is tied to the service you set it up for,
+
+00:08:39.216 --> 00:08:41.793
+which helps protect you from look-alike sites.
+
+00:08:42.143 --> 00:08:44.610
+CISA, the federal cybersecurity agency,
+
+00:08:44.610 --> 00:08:47.646
+recommends sign-in methods that resist phishing,
+
+00:08:47.646 --> 00:08:49.480
+and passkeys are one of them.
+
+00:08:49.830 --> 00:08:54.521
+But nothing is perfect, so combine passkeys with the habit of choosing your way in.
+
+00:08:54.871 --> 00:08:57.638
+And turn on alerts for sign-ins and transfers,
+
+00:08:57.638 --> 00:09:00.165
+so you notice sooner if something happens.
+
+00:09:01.367 --> 00:09:03.921
+Later, you may notice signs that you were fooled.
+
+00:09:04.271 --> 00:09:07.475
+A one-time code arrives when you didn't try to sign in.
+
+00:09:07.825 --> 00:09:11.355
+You get an alert for a sign-in or a transfer you didn't make.
+
+00:09:11.705 --> 00:09:15.698
+A notice says the email address or phone number on your account was changed.
+
+00:09:16.048 --> 00:09:18.185
+Your usual password no longer works.
+
+00:09:18.535 --> 00:09:22.250
+Or your bank or card statement shows activity you don't recognize.
+
+00:09:22.600 --> 00:09:27.290
+A code you didn't ask for may mean someone is trying to sign in with your password.
+
+00:09:27.640 --> 00:09:31.634
+If even one of these applies, don't use any link in that notice.
+
+00:09:31.984 --> 00:09:34.681
+Check from the official app or your bookmark,
+
+00:09:34.681 --> 00:09:37.557
+and act right away, using the steps that follow.
+
+00:09:38.767 --> 00:09:42.250
+If you entered information on a fake page, act immediately.
+
+00:09:42.600 --> 00:09:45.530
+If your bank account, card, or money is involved,
+
+00:09:45.530 --> 00:09:50.134
+contact your bank, card issuer, or payment provider immediately using trusted
+
+00:09:50.134 --> 00:09:51.330
+contact information.
+
+00:09:51.680 --> 00:09:54.210
+Report any unauthorized transactions and ask
+
+00:09:54.210 --> 00:09:56.510
+whether they can be stopped or reversed.
+
+00:09:56.860 --> 00:10:01.411
+If you shared a one-time code, contact the account provider immediately.
+
+00:10:01.761 --> 00:10:03.990
+You can't change a one-time code.
+
+00:10:04.340 --> 00:10:08.659
+From a trusted device, change the affected password and any others you reused.
+
+00:10:09.009 --> 00:10:13.793
+If your phone or computer seems to act strangely, use another device you trust.
+
+00:10:14.143 --> 00:10:15.861
+Sign out of all devices.
+
+00:10:16.211 --> 00:10:21.134
+Check your recovery information, sign-in settings, devices, and payment recipients.
+
+00:10:21.484 --> 00:10:25.849
+At work, contact your security team right away and follow their instructions.
+
+00:10:27.067 --> 00:10:29.203
+At the same time, keep records.
+
+00:10:29.553 --> 00:10:30.714
+Don't delete them.
+
+00:10:31.064 --> 00:10:33.339
+Take a photo of the QR code you scanned.
+
+00:10:33.689 --> 00:10:36.228
+Save the address of the ad or the fake site,
+
+00:10:36.228 --> 00:10:39.402
+the email, your call history and the number you called,
+
+00:10:39.402 --> 00:10:41.306
+and the time you typed things in.
+
+00:10:41.656 --> 00:10:45.046
+But don't send anyone pictures that show your passwords or codes.
+
+00:10:45.396 --> 00:10:49.204
+If you lost money, contact your bank or payment provider first.
+
+00:10:49.554 --> 00:10:54.616
+Then report it to the FBI at I C three dot gov, and contact your local police.
+
+00:10:54.966 --> 00:10:58.209
+You can also report the fake site or email to
+
+00:10:58.209 --> 00:11:01.235
+the FTC at Report Fraud dot F T C dot gov.
+
+00:11:02.467 --> 00:11:06.693
+When you are upset, it's easy to pick a help line from a search ad too.
+
+00:11:07.043 --> 00:11:10.851
+Get phone numbers from your card, the official app, or your statement.
+
+00:11:11.201 --> 00:11:15.148
+After a scam, you may hear from someone who says they can get your money back.
+
+00:11:15.498 --> 00:11:19.155
+The FTC warns about unexpected offers to recover lost
+
+00:11:19.155 --> 00:11:22.743
+money in exchange for a fee or personal information.
+
+00:11:23.093 --> 00:11:26.808
+Government agencies don't charge you to help recover scam losses.
+
+00:11:27.158 --> 00:11:28.876
+Don't respond to the offer.
+
+00:11:29.226 --> 00:11:31.827
+Contact your bank or the agency independently.
+
+00:11:33.033 --> 00:11:37.120
+At work, follow your company's rules about QR codes and personal phones.
+
+00:11:37.470 --> 00:11:40.080
+Scanning an unexpected work email on your own phone
+
+00:11:40.080 --> 00:11:42.486
+can take you outside the company's protections.
+
+00:11:42.836 --> 00:11:46.365
+Report odd messages to your security team before you act on them.
+
+00:11:46.715 --> 00:11:49.826
+If you already typed something in, don't be embarrassed.
+
+00:11:50.176 --> 00:11:51.337
+Report it right away.
+
+00:11:51.687 --> 00:11:54.195
+The sooner you report, the more can be stopped.
+
+00:11:54.545 --> 00:11:57.657
+At home, talk to family or someone you trust.
+
+00:11:58.007 --> 00:11:59.818
+You don't have to deal with it alone.
+
+00:12:01.033 --> 00:12:02.241
+Let's review.
+
+00:12:02.591 --> 00:12:06.399
+QR codes, search ads, and phone calls can lead to fake pages.
+
+00:12:06.749 --> 00:12:08.978
+Scammers may use what you type immediately.
+
+00:12:09.328 --> 00:12:12.718
+Open the official app yourself or use a bookmark you trust.
+
+00:12:13.068 --> 00:12:16.101
+Never tell anyone your sign-in or payment verification
+
+00:12:16.101 --> 00:12:17.898
+code, even if you made the call.
+
+00:12:18.248 --> 00:12:22.474
+Enter a code only through a trusted service, for an action you intended.
+
+00:12:22.824 --> 00:12:25.594
+If you entered information on a fake page,
+
+00:12:25.594 --> 00:12:28.364
+contact the affected provider immediately,
+
+00:12:28.364 --> 00:12:31.926
+secure your account, keep the evidence, and report it.
+
+00:12:32.276 --> 00:12:33.623
+Now, go on to the quiz.

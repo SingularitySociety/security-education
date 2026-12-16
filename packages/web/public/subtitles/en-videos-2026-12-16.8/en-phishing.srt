@@ -1,0 +1,1023 @@
+1
+00:00:01,200 --> 00:00:03,920
+Email: IMPORTANT: Your account has been suspended.
+
+2
+00:00:04,520 --> 00:00:09,160
+Michael: Huh? It's from my bank. Suspended? What does that mean?
+
+3
+00:00:09,760 --> 00:00:13,360
+Email: We detected a suspicious sign-in, so your account is on hold.
+
+4
+00:00:13,960 --> 00:00:18,280
+Michael: A suspicious sign-in? I don't know anything about that...
+
+5
+00:00:18,880 --> 00:00:22,800
+Email: Verify within twenty-four hours, or your account will be closed.
+
+6
+00:00:23,400 --> 00:00:26,440
+Michael: Closed? Then I can't get to my money!
+
+7
+00:00:27,040 --> 00:00:30,290
+Email: Please click the button below to verify your identity now.
+
+8
+00:00:30,840 --> 00:00:35,000
+Michael: I'd better check. Oh, this looks just like my bank's sign-in page.
+
+9
+00:00:35,600 --> 00:00:37,600
+Email: Enter your username and password.
+
+10
+00:00:38,200 --> 00:00:42,200
+Michael: Username, there. And my password is, um...
+
+11
+00:00:42,800 --> 00:00:44,750
+Email: When you're done, click Confirm.
+
+12
+00:00:45,320 --> 00:00:49,080
+Michael: I entered everything. Why does it just say checking?
+
+13
+00:00:50,330 --> 00:00:51,723
+Wait! Stop right there.
+
+14
+00:00:52,123 --> 00:00:54,863
+This is a fake email pretending to be from a bank.
+
+15
+00:00:55,263 --> 00:00:58,235
+The sender's domain is not the bank's official one.
+
+16
+00:00:58,635 --> 00:01:00,957
+Let's see which warning signs Michael missed.
+
+17
+00:01:02,567 --> 00:01:05,725
+In this lesson, you will learn about phishing by email.
+
+18
+00:01:06,075 --> 00:01:09,314
+Phishing is a scam where someone pretends to be a bank,
+
+19
+00:01:09,314 --> 00:01:13,319
+a company, or even your boss, to steal your passwords or your money.
+
+20
+00:01:13,669 --> 00:01:15,109
+Here is what you will learn.
+
+21
+00:01:15,459 --> 00:01:17,316
+How fake emails reach you.
+
+22
+00:01:17,666 --> 00:01:19,803
+How to tell a fake from the real thing.
+
+23
+00:01:20,153 --> 00:01:21,871
+Habits that keep you safe.
+
+24
+00:01:22,221 --> 00:01:25,240
+And what to do if you opened something or typed something in.
+
+25
+00:01:25,590 --> 00:01:28,004
+First, let's look at one person's story.
+
+26
+00:01:29,233 --> 00:01:30,627
+This is Michael's story.
+
+27
+00:01:30,977 --> 00:01:31,998
+It is made up.
+
+28
+00:01:32,348 --> 00:01:34,670
+Michael checks his email on his home computer.
+
+29
+00:01:35,020 --> 00:01:37,249
+An email appears to come from his bank.
+
+30
+00:01:37,599 --> 00:01:40,525
+The subject says, your account has been suspended.
+
+31
+00:01:40,875 --> 00:01:44,265
+It says that if he does not act today, he will lose access.
+
+32
+00:01:44,615 --> 00:01:47,587
+In a hurry, Michael clicks the blue text in the email.
+
+33
+00:01:47,937 --> 00:01:49,238
+This is called a link.
+
+34
+00:01:49,588 --> 00:01:52,142
+When you click it, another web page opens.
+
+35
+00:01:52,492 --> 00:01:56,068
+The page that opens looks just like his bank's sign-in page.
+
+36
+00:01:56,418 --> 00:01:59,251
+Michael types in his username and his password.
+
+37
+00:01:59,601 --> 00:02:02,666
+But the page just says, checking, and never moves on.
+
+38
+00:02:03,016 --> 00:02:05,203
+The next day, his bank sends an alert about
+
+39
+00:02:05,203 --> 00:02:07,288
+a sign-in from a place he has never been.
+
+40
+00:02:07,638 --> 00:02:10,099
+His usual password no longer works.
+
+41
+00:02:10,449 --> 00:02:11,843
+That email was a fake.
+
+42
+00:02:12,193 --> 00:02:14,375
+It only pretended to come from his bank.
+
+43
+00:02:14,725 --> 00:02:18,115
+Emails like this reach the email app on your phone too.
+
+44
+00:02:18,465 --> 00:02:21,345
+Let's go step by step and see where he could have caught it.
+
+45
+00:02:22,567 --> 00:02:26,328
+Phishing is one of the most common ways that online attacks begin.
+
+46
+00:02:26,678 --> 00:02:30,904
+It often goes after people's judgment, not the weak spots in machines.
+
+47
+00:02:31,254 --> 00:02:34,737
+Your email account matters most of all, and here is why.
+
+48
+00:02:35,087 --> 00:02:39,035
+Many sites send a password reset link to your email address.
+
+49
+00:02:39,385 --> 00:02:41,284
+If someone takes over your email,
+
+50
+00:02:41,284 --> 00:02:44,679
+they may be able to reset passwords for other accounts too.
+
+51
+00:02:45,900 --> 00:02:49,429
+Before we look at an example, let's learn a few words.
+
+52
+00:02:49,779 --> 00:02:53,866
+The sender is the person or organization an email appears to come from.
+
+53
+00:02:54,216 --> 00:02:56,817
+Scammers can choose a misleading display name.
+
+54
+00:02:57,167 --> 00:03:01,253
+Check the email address too, but remember that even the address can be faked.
+
+55
+00:03:01,603 --> 00:03:04,297
+A web address is also called a U R L.
+
+56
+00:03:04,647 --> 00:03:07,062
+You can find it in your browser's address bar.
+
+57
+00:03:07,412 --> 00:03:09,827
+Part of that address is called the domain.
+
+58
+00:03:10,177 --> 00:03:12,684
+A domain is a name used to reach a site.
+
+59
+00:03:13,034 --> 00:03:16,657
+It can help you spot a fake, but it cannot prove who runs the site.
+
+60
+00:03:17,007 --> 00:03:21,140
+In an email address, the part after the at sign is also the domain.
+
+61
+00:03:21,490 --> 00:03:26,134
+Fake emails and fake sites often use a domain that is different from the real one.
+
+62
+00:03:26,484 --> 00:03:28,574
+That makes the domain a good clue.
+
+63
+00:03:29,800 --> 00:03:31,936
+Now let's look at a real-looking example.
+
+64
+00:03:32,286 --> 00:03:35,537
+The subject says, your account has been suspended.
+
+65
+00:03:35,887 --> 00:03:38,906
+First, look closely at the sender's email address.
+
+66
+00:03:39,256 --> 00:03:43,714
+It has the bank's name in it, but the domain is not the bank's official one.
+
+67
+00:03:44,064 --> 00:03:47,408
+Next, it says within twenty-four hours, and closed for good.
+
+68
+00:03:47,758 --> 00:03:50,080
+It is trying to rush you and scare you.
+
+69
+00:03:50,430 --> 00:03:53,309
+And it wants you to sign in through a link in the email.
+
+70
+00:03:53,659 --> 00:03:56,038
+The words you see on a link can say one thing,
+
+71
+00:03:56,038 --> 00:03:58,210
+while the link really goes somewhere else.
+
+72
+00:03:58,560 --> 00:04:01,857
+If even one of these signs fits, stop and think.
+
+73
+00:04:02,207 --> 00:04:04,854
+If several fit, it is very likely phishing.
+
+74
+00:04:06,067 --> 00:04:08,296
+A domain can help you spot a fake link.
+
+75
+00:04:08,646 --> 00:04:11,246
+In these examples, read the domain from the right.
+
+76
+00:04:11,596 --> 00:04:14,383
+The first address uses the bank's official domain.
+
+77
+00:04:14,733 --> 00:04:19,005
+The second starts with the bank's name, but its registered domain is different.
+
+78
+00:04:19,355 --> 00:04:23,396
+A registered domain is the main name someone has registered for a site.
+
+79
+00:04:23,746 --> 00:04:26,578
+Look for an exact match with the official domain.
+
+80
+00:04:26,928 --> 00:04:29,622
+Even a match doesn't prove the page is safe.
+
+81
+00:04:29,972 --> 00:04:32,898
+Use the bank's official app or a bookmark you trust.
+
+82
+00:04:34,100 --> 00:04:37,815
+A scammer can put a company's name almost anywhere in a web address.
+
+83
+00:04:38,165 --> 00:04:42,066
+In these examples, start after the two slashes near the beginning.
+
+84
+00:04:42,416 --> 00:04:47,478
+Stop at the next slash, question mark, or number sign, or at the end of the address.
+
+85
+00:04:47,828 --> 00:04:50,945
+In the first example, the bank's name comes after
+
+86
+00:04:50,945 --> 00:04:53,680
+the slash, so it is not part of the domain.
+
+87
+00:04:54,030 --> 00:04:57,513
+In the second, the bank's name comes before an at sign.
+
+88
+00:04:57,863 --> 00:05:01,903
+In this part of the address, the website's name comes after the at sign.
+
+89
+00:05:02,253 --> 00:05:05,736
+Both addresses lead somewhere other than the bank's official site.
+
+90
+00:05:06,086 --> 00:05:08,872
+If an address is confusing, don't use the link.
+
+91
+00:05:10,100 --> 00:05:13,211
+But even when you read from the right, you can still be fooled.
+
+92
+00:05:13,561 --> 00:05:15,837
+Some domains use letters that look alike.
+
+93
+00:05:16,187 --> 00:05:21,528
+In the second address, the letter m has been replaced by two letters, r and n.
+
+94
+00:05:21,878 --> 00:05:26,104
+In the third, the lowercase letter l has been replaced by the number one.
+
+95
+00:05:26,454 --> 00:05:28,825
+There are many more pairs like these,
+
+96
+00:05:28,825 --> 00:05:31,453
+such as the number zero and the letter O,
+
+97
+00:05:31,453 --> 00:05:33,825
+or the capital letter I, as in India,
+
+98
+00:05:33,825 --> 00:05:35,556
+and the lowercase letter L.
+
+99
+00:05:35,906 --> 00:05:38,599
+The fourth address looks almost exactly the same.
+
+100
+00:05:38,949 --> 00:05:42,990
+But it uses a Cyrillic letter that looks like the English letter A.
+
+101
+00:05:43,340 --> 00:05:47,333
+Cyrillic is another alphabet, used for Russian and some other languages.
+
+102
+00:05:47,683 --> 00:05:52,412
+In some browsers, the part of the domain containing that letter may appear in
+
+103
+00:05:52,412 --> 00:05:57,018
+a special form beginning with the letters X and N, followed by two hyphens.
+
+104
+00:05:57,368 --> 00:06:01,130
+Legitimate international domain names can use this form too.
+
+105
+00:06:02,333 --> 00:06:05,538
+The same tricks show up in sender email addresses too.
+
+106
+00:06:05,888 --> 00:06:09,974
+Scammers also add hyphens, or words like login or support.
+
+107
+00:06:10,324 --> 00:06:14,132
+Or they change the ending, for example from dot com to dot net.
+
+108
+00:06:14,482 --> 00:06:19,126
+Honestly, it is not realistic to catch every one of these by eye, every time.
+
+109
+00:06:19,476 --> 00:06:23,099
+What matters most is not using links in emails at all.
+
+110
+00:06:23,449 --> 00:06:27,443
+A bookmark is a page you save in your web browser so you can open it later.
+
+111
+00:06:27,793 --> 00:06:31,925
+If you open a site from a bookmark you saved from the official site,
+
+112
+00:06:31,925 --> 00:06:36,848
+or from the official app, you greatly lower the risk of landing on a fake domain.
+
+113
+00:06:37,198 --> 00:06:39,528
+A password manager is a tool that remembers
+
+114
+00:06:39,528 --> 00:06:41,750
+your passwords and fills them in for you.
+
+115
+00:06:42,100 --> 00:06:45,142
+Many password managers will not fill in your password on
+
+116
+00:06:45,142 --> 00:06:47,858
+a domain that is different from the one you saved.
+
+117
+00:06:48,208 --> 00:06:53,038
+So if your usual autofill does not show up, that can be a sign of a fake site.
+
+118
+00:06:53,388 --> 00:06:55,153
+But don't decide from that alone.
+
+119
+00:06:55,503 --> 00:06:58,986
+Open the official app or use a trusted bookmark to check.
+
+120
+00:06:59,336 --> 00:07:03,840
+If your browser shows a padlock, it means the connection uses encryption.
+
+121
+00:07:04,190 --> 00:07:06,419
+It does not prove who runs the site.
+
+122
+00:07:06,769 --> 00:07:09,277
+A scam website can use encryption too.
+
+123
+00:07:10,500 --> 00:07:13,797
+Next is an email that claims to be from a card company.
+
+124
+00:07:14,147 --> 00:07:16,005
+Look closely at the subject.
+
+125
+00:07:16,355 --> 00:07:19,745
+In the word example, the letter l has been swapped for the number one.
+
+126
+00:07:20,095 --> 00:07:23,439
+Scammers sometimes swap in look-alike characters like this.
+
+127
+00:07:23,789 --> 00:07:26,389
+The sender is not the card company at all.
+
+128
+00:07:26,739 --> 00:07:29,728
+Sometimes a real person's email account is taken over,
+
+129
+00:07:29,728 --> 00:07:32,219
+and the scam is sent from their real address.
+
+130
+00:07:32,569 --> 00:07:36,331
+That is not a fake domain, so the sender alone won't give it away.
+
+131
+00:07:36,681 --> 00:07:40,396
+The email uses your real name, and the English reads well.
+
+132
+00:07:40,746 --> 00:07:45,669
+Some phishing emails do include your name, so that is not proof that it is real.
+
+133
+00:07:46,019 --> 00:07:47,365
+Don't open the link.
+
+134
+00:07:47,715 --> 00:07:49,843
+Check in the card company's official app,
+
+135
+00:07:49,843 --> 00:07:52,127
+or call the number on the back of your card.
+
+136
+00:07:52,477 --> 00:07:55,491
+If an email like this comes from someone you know,
+
+137
+00:07:55,491 --> 00:07:58,143
+tell them another way, for example by phone.
+
+138
+00:07:58,493 --> 00:08:00,629
+At work, report it to your help desk.
+
+139
+00:08:00,979 --> 00:08:04,104
+And if the email service you use says it had a break-in,
+
+140
+00:08:04,104 --> 00:08:07,899
+change your password through the provider's official app or website.
+
+141
+00:08:09,100 --> 00:08:11,004
+There are other email tricks too.
+
+142
+00:08:11,354 --> 00:08:14,373
+At work, watch out for business email compromise.
+
+143
+00:08:14,723 --> 00:08:17,904
+Here, a scammer pretends to be your boss or a vendor,
+
+144
+00:08:17,904 --> 00:08:21,085
+and asks you to send a payment to a new bank account.
+
+145
+00:08:21,435 --> 00:08:24,288
+If a scammer takes over a real email account,
+
+146
+00:08:24,288 --> 00:08:28,029
+they may know about past meetings or earlier conversations.
+
+147
+00:08:28,379 --> 00:08:31,119
+Some emails try to get you to open an attachment.
+
+148
+00:08:31,469 --> 00:08:34,441
+An attachment is a file sent along with an email.
+
+149
+00:08:34,791 --> 00:08:37,750
+If you open a file that pretends to be an invoice
+
+150
+00:08:37,750 --> 00:08:40,225
+or meeting notes, it may install malware.
+
+151
+00:08:40,575 --> 00:08:42,943
+Malware is harmful software.
+
+152
+00:08:43,293 --> 00:08:47,194
+You can also be led to fake sites by ads at the top of search results.
+
+153
+00:08:47,544 --> 00:08:51,260
+A result marked sponsored is an ad that someone paid for.
+
+154
+00:08:51,610 --> 00:08:55,928
+The FBI has warned that scammers buy search ads that look like real companies.
+
+155
+00:08:56,278 --> 00:08:58,647
+And some emails contain a QR code.
+
+156
+00:08:58,997 --> 00:09:02,619
+A QR code is a square pattern you scan with your phone's camera.
+
+157
+00:09:02,969 --> 00:09:06,500
+It is hard to see where a QR code goes before you scan
+
+158
+00:09:06,500 --> 00:09:09,378
+it, so scammers use them to hide fake sites.
+
+159
+00:09:10,600 --> 00:09:12,876
+Here are five habits that protect you.
+
+160
+00:09:13,226 --> 00:09:17,266
+First, pause when an email pressures you to act quickly.
+
+161
+00:09:17,616 --> 00:09:20,309
+Second, don't sign in through links in emails.
+
+162
+00:09:20,659 --> 00:09:22,981
+Use the official app or a bookmark.
+
+163
+00:09:23,331 --> 00:09:27,498
+Third, if someone asks you to send money or change where a payment goes,
+
+164
+00:09:27,498 --> 00:09:31,087
+confirm it by calling a phone number you already have on file.
+
+165
+00:09:31,437 --> 00:09:34,827
+Fourth, protect your email and other important accounts.
+
+166
+00:09:35,177 --> 00:09:39,821
+Multi-factor authentication means proving who you are in two or more different ways.
+
+167
+00:09:40,171 --> 00:09:43,979
+For example, you might use a password and a code sent to your phone.
+
+168
+00:09:44,329 --> 00:09:47,255
+If the service offers a passkey, consider using it.
+
+169
+00:09:47,605 --> 00:09:51,064
+A passkey can let you sign in without typing a password,
+
+170
+00:09:51,064 --> 00:09:53,967
+and it protects you against fake sign-in pages.
+
+171
+00:09:54,317 --> 00:09:58,543
+A scammer can also trick you into entering a security code on a fake website.
+
+172
+00:09:58,893 --> 00:10:01,685
+Never share a sign-in code with anyone who contacts
+
+173
+00:10:01,685 --> 00:10:04,094
+you, even if they say they are from support.
+
+174
+00:10:04,444 --> 00:10:08,577
+If your phone asks you to approve a sign-in you didn't start, deny it.
+
+175
+00:10:08,927 --> 00:10:11,672
+Then open the official app or website yourself,
+
+176
+00:10:11,672 --> 00:10:14,825
+change your password, and check your account activity.
+
+177
+00:10:15,175 --> 00:10:17,111
+Finally, if something seems wrong,
+
+178
+00:10:17,111 --> 00:10:19,959
+report it right away, even if you already clicked.
+
+179
+00:10:20,309 --> 00:10:22,166
+At work, tell your help desk.
+
+180
+00:10:22,516 --> 00:10:25,674
+At home, many email apps have a report phishing button.
+
+181
+00:10:26,024 --> 00:10:29,872
+You can also forward a phishing email to report phishing,
+
+182
+00:10:29,872 --> 00:10:32,572
+written as one word, at A P W G dot org.
+
+183
+00:10:32,922 --> 00:10:37,380
+And you can report it to the FTC at Report Fraud dot F T C dot gov.
+
+184
+00:10:37,730 --> 00:10:39,727
+Acting quickly can limit the damage.
+
+185
+00:10:40,933 --> 00:10:43,348
+There are signs that you may have been fooled.
+
+186
+00:10:43,698 --> 00:10:47,367
+An alert about a sign-in from a place or device you don't know.
+
+187
+00:10:47,717 --> 00:10:51,618
+A notice that your password or your sign-in email address was changed.
+
+188
+00:10:51,968 --> 00:10:54,243
+Your usual password no longer works.
+
+189
+00:10:54,593 --> 00:10:58,912
+Charges on your card, or transfers from your bank account, that you don't recognize.
+
+190
+00:10:59,262 --> 00:11:02,049
+Emails in your sent folder that you didn't write.
+
+191
+00:11:02,399 --> 00:11:05,046
+Or a friend says, I got a weird email from you.
+
+192
+00:11:05,396 --> 00:11:07,950
+If even one of these is true, don't ignore it.
+
+193
+00:11:08,300 --> 00:11:11,086
+Act right away, using the steps that come next.
+
+194
+00:11:11,436 --> 00:11:14,966
+But remember, the alert email itself can also be fake.
+
+195
+00:11:15,316 --> 00:11:16,802
+Don't use the links in it.
+
+196
+00:11:17,152 --> 00:11:19,520
+Check through the official app or a bookmark.
+
+197
+00:11:20,733 --> 00:11:23,752
+So what if you opened a link or an attachment in an email?
+
+198
+00:11:24,102 --> 00:11:25,867
+First, think about what you did.
+
+199
+00:11:26,217 --> 00:11:28,817
+If you only opened a link, close the page.
+
+200
+00:11:29,167 --> 00:11:32,465
+If anything downloaded unexpectedly, don't open it.
+
+201
+00:11:32,815 --> 00:11:35,846
+If you think harmful software may have been downloaded,
+
+202
+00:11:35,846 --> 00:11:37,830
+run a security scan or ask for help.
+
+203
+00:11:38,180 --> 00:11:40,363
+At home, report the email as phishing.
+
+204
+00:11:40,713 --> 00:11:44,013
+If you entered information, opened a suspicious attachment,
+
+205
+00:11:44,013 --> 00:11:48,375
+or lost money, save a copy of the message for your records before deleting it.
+
+206
+00:11:48,725 --> 00:11:51,094
+At work, don't delete the email.
+
+207
+00:11:51,444 --> 00:11:54,694
+Report it to your help desk, using your company's process.
+
+208
+00:11:55,044 --> 00:11:58,254
+If you opened a suspicious attachment or downloaded file,
+
+209
+00:11:58,254 --> 00:12:00,451
+or think your computer may be infected,
+
+210
+00:12:00,451 --> 00:12:02,196
+disconnect it from the network.
+
+211
+00:12:02,546 --> 00:12:05,379
+Unplug the network cable, or turn off Wi-Fi.
+
+212
+00:12:05,729 --> 00:12:08,933
+At work, don't delete files or restart the computer.
+
+213
+00:12:09,283 --> 00:12:12,488
+Tell your help desk right away, and follow what they say.
+
+214
+00:12:12,838 --> 00:12:17,250
+On a personal computer, stop using it for banking, shopping, or signing in.
+
+215
+00:12:17,600 --> 00:12:21,238
+Use a different, trusted device to get help from your security
+
+216
+00:12:21,238 --> 00:12:24,055
+software provider or a repair service you trust.
+
+217
+00:12:24,405 --> 00:12:28,491
+Follow their instructions to update your security software and run a scan.
+
+218
+00:12:28,841 --> 00:12:31,535
+Never call a number that pops up on your screen.
+
+219
+00:12:31,885 --> 00:12:34,692
+If you typed in a password or a card number,
+
+220
+00:12:34,692 --> 00:12:37,690
+act right away, using the steps that come next.
+
+221
+00:12:38,900 --> 00:12:42,337
+At work, tell your help desk first, and follow what they say.
+
+222
+00:12:42,687 --> 00:12:44,916
+At home, take these steps in order.
+
+223
+00:12:45,266 --> 00:12:46,473
+First, stop.
+
+224
+00:12:46,823 --> 00:12:51,281
+If you typed in a card number, call your card issuer and ask them to block the card.
+
+225
+00:12:51,631 --> 00:12:55,393
+Use the number on the back of your card, not one from the email.
+
+226
+00:12:55,743 --> 00:12:58,576
+For a bank account, call your bank the same way.
+
+227
+00:12:58,926 --> 00:13:00,273
+Second, change.
+
+228
+00:13:00,623 --> 00:13:02,386
+From a different, trusted device,
+
+229
+00:13:02,386 --> 00:13:06,288
+open the official app or use a trusted bookmark and change your password.
+
+230
+00:13:06,638 --> 00:13:10,028
+Change it on every other site where you used the same password.
+
+231
+00:13:10,378 --> 00:13:13,139
+Also, sign out of your account on other devices,
+
+232
+00:13:13,139 --> 00:13:16,648
+and check the email address and phone number on your account.
+
+233
+00:13:16,998 --> 00:13:21,131
+If your email account was affected, check its forwarding settings right away.
+
+234
+00:13:21,481 --> 00:13:23,710
+Remove any rules you didn't create.
+
+235
+00:13:24,060 --> 00:13:25,360
+Third, report.
+
+236
+00:13:25,710 --> 00:13:28,497
+Tell the company through its official contact page.
+
+237
+00:13:28,847 --> 00:13:33,398
+Report the scam to the FTC at Report Fraud dot F T C dot gov.
+
+238
+00:13:33,748 --> 00:13:38,199
+You can also report online scams to the FBI's Internet Crime Complaint
+
+239
+00:13:38,199 --> 00:13:42,014
+Center, at I C three dot gov, even if you didn't lose money.
+
+240
+00:13:42,364 --> 00:13:45,671
+If you gave away personal details like your Social Security
+
+241
+00:13:45,671 --> 00:13:48,866
+number, go to identity theft dot gov for a recovery plan.
+
+242
+00:13:49,216 --> 00:13:50,377
+Fourth, save.
+
+243
+00:13:50,727 --> 00:13:54,396
+Keep the email, the link's web address, and the time you typed things in.
+
+244
+00:13:54,746 --> 00:13:57,300
+Don't share pictures that show your password.
+
+245
+00:13:57,650 --> 00:13:58,671
+Last, watch.
+
+246
+00:13:59,021 --> 00:14:01,961
+Keep checking your account activity and statements
+
+247
+00:14:01,961 --> 00:14:04,548
+for unusual sign-ins, charges, or transfers.
+
+248
+00:14:05,767 --> 00:14:06,603
+Let's sum up.
+
+249
+00:14:06,953 --> 00:14:11,179
+Fake emails arrive on your computer and your phone, pretending to be real.
+
+250
+00:14:11,529 --> 00:14:12,922
+Watch for three things.
+
+251
+00:14:13,272 --> 00:14:15,927
+The sender's domain, wording that rushes you,
+
+252
+00:14:15,927 --> 00:14:18,287
+and a request to sign in through a link.
+
+253
+00:14:18,637 --> 00:14:22,120
+When in doubt, use the official app or a trusted bookmark.
+
+254
+00:14:22,470 --> 00:14:26,139
+If you opened something or typed something in, don't be embarrassed.
+
+255
+00:14:26,489 --> 00:14:28,486
+Stop it quickly, and report it.
+
+256
+00:14:28,836 --> 00:14:30,694
+Now, please go on to the quiz.
