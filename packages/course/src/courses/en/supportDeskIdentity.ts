@@ -273,7 +273,7 @@ export const englishSupportDeskIdentityCourse: Course = {
       choices: [
         { id: "a", label: "Have them supply it if your procedure calls for it" },
         { id: "b", label: "Read the address out, to finish the check sooner" },
-        { id: "c", label: "Give part of it, and have them say the rest" },
+        { id: "c", label: "Give part of it and have them say the rest" },
         { id: "d", label: "Read it out, then ask whether it's correct" },
       ],
       correctChoiceId: "a",
@@ -379,7 +379,7 @@ export const englishSupportDeskIdentityCourse: Course = {
       choices: [
         { id: "a", label: "Decline to confirm or share account information" },
         { id: "b", label: "Give both, since a parent is family" },
-        { id: "c", label: "Give the phone number, but not the address" },
+        { id: "c", label: "Give only the phone number and withhold the address" },
         { id: "d", label: "Confirm she's a customer, and suggest asking her" },
       ],
       correctChoiceId: "a",
@@ -418,7 +418,7 @@ export const englishSupportDeskIdentityCourse: Course = {
       choices: [
         { id: "a", label: "Tell your supervisor and security immediately" },
         { id: "b", label: "Say nothing, since it was your mistake, and wait" },
-        { id: "c", label: "Call the new number and ask if it's really them" },
+        { id: "c", label: "Call the new number and ask if it is really them" },
         { id: "d", label: "Tell security next shift, once you've calmed down" },
       ],
       correctChoiceId: "a",
