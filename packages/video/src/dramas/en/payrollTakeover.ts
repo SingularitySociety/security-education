@@ -35,7 +35,7 @@ export const englishPayrollTakeoverDrama: Drama = {
     { speaker: "fakeEmployee", text: "Hi, payroll team. This is Amanda Lee in Sales.", emotion: "neutral" },
     { speaker: "daniel", text: "An email from Amanda in Sales. Let's see.", emotion: "neutral" },
     { speaker: "fakeEmployee", text: "I switched banks, so I need to change my direct deposit.", emotion: "neutral" },
-    { speaker: "fakeEmployee", text: "Could this month's pay go to the new account?", emotion: "relaxed" },
+    { speaker: "fakeEmployee", text: "Oh, and could this month's pay go to the new account?", emotion: "relaxed" },
     { speaker: "daniel", text: "This month? The payroll cutoff is coming up soon.", emotion: "neutral" },
     { speaker: "fakeEmployee", text: "My new account details are below.", emotion: "neutral" },
     { speaker: "daniel", text: "Wait, she's using a personal email address.", emotion: "surprised" },

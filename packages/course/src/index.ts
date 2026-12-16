@@ -303,7 +303,7 @@ export const videoFileName = (courseId: string): string => `videos/${courseId}.m
 export const VIDEO_RELEASE_TAG = "videos-2026-12-15.1";
 
 // English videos are rendered on their own schedule, so they get their own tag.
-export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.8";
+export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.9";
 
 // The lessons for students are rendered on their own schedule too.
 export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.11";
