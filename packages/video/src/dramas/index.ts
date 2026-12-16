@@ -36,6 +36,7 @@ import { englishRealtimePhishingDrama } from "./en/realtimePhishing.ts";
 import { englishP2pTradeScamsDrama } from "./en/p2pTradeScams.ts";
 import { englishPayrollTakeoverDrama } from "./en/payrollTakeover.ts";
 import { englishFinancialSupportTakeoverDrama } from "./en/financialSupportTakeover.ts";
+import { englishSupportDeskIdentityDrama } from "./en/supportDeskIdentity.ts";
 
 export const dramas: Drama[] = [
   aiVoiceImpersonationDrama,
@@ -78,6 +79,7 @@ export const englishDramas: readonly Drama[] = [
   englishP2pTradeScamsDrama,
   englishPayrollTakeoverDrama,
   englishFinancialSupportTakeoverDrama,
+  englishSupportDeskIdentityDrama,
 ];
 
 const allDramas: readonly Drama[] = [...dramas, ...englishDramas];
