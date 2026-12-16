@@ -193,7 +193,7 @@ export const englishProtectParentsCourse: Course = {
       steps: [
         { label: "Danger or courier on the way? Call 911 first", detail: "Safety first", tone: "danger" },
         {
-          label: "Stop paying. Call the app and linked bank or card issuer",
+          label: "Stop paying. Call the bank or card issuer, and the app too",
           detail: "Whoever handled the payment",
           tone: "safe",
         },

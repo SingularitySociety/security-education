@@ -222,7 +222,7 @@ export const englishBossImpersonationCourse: Course = {
         { label: "Stop payments and replies. Personal funds? Call your bank", detail: "Stop", tone: "danger" },
         { label: "Wire? Call the bank or wire service for a recall", detail: "Wire", tone: "danger" },
         { label: "Gift cards? Call the issuer. Keep cards and receipts", detail: "Gift cards", tone: "normal" },
-        { label: "Alert security. ic3.gov, or ReportFraud.ftc.gov if personal", detail: "Report", tone: "normal" },
+        { label: "Alert security. ic3.gov. Personal? Also ReportFraud.ftc.gov", detail: "Report", tone: "normal" },
         { label: "Save emails and records. Warn the vendor directly", detail: "Review", tone: "safe" },
       ],
       narration:
