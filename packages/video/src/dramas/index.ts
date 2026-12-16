@@ -33,6 +33,9 @@ import { englishProtectParentsDrama } from "./en/protectParents.ts";
 import { englishChatImpersonationDrama } from "./en/chatImpersonation.ts";
 import { englishConsentPhishingDrama } from "./en/consentPhishing.ts";
 import { englishRealtimePhishingDrama } from "./en/realtimePhishing.ts";
+import { englishP2pTradeScamsDrama } from "./en/p2pTradeScams.ts";
+import { englishPayrollTakeoverDrama } from "./en/payrollTakeover.ts";
+import { englishFinancialSupportTakeoverDrama } from "./en/financialSupportTakeover.ts";
 
 export const dramas: Drama[] = [
   aiVoiceImpersonationDrama,
@@ -72,6 +75,9 @@ export const englishDramas: readonly Drama[] = [
   englishChatImpersonationDrama,
   englishConsentPhishingDrama,
   englishRealtimePhishingDrama,
+  englishP2pTradeScamsDrama,
+  englishPayrollTakeoverDrama,
+  englishFinancialSupportTakeoverDrama,
 ];
 
 const allDramas: readonly Drama[] = [...dramas, ...englishDramas];
