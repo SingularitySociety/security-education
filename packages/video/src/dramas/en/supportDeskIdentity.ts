@@ -41,7 +41,7 @@ export const englishSupportDeskIdentityDrama: Drama = {
     { speaker: "maria", text: "Oh, I'm sorry to hear that. Let's see what I can do.", emotion: "sad" },
     {
       speaker: "caller",
-      text: "Can you change my number to the one I'm calling from?",
+      text: "So, can you change my number to the one I'm calling from?",
       emotion: "neutral",
     },
     { speaker: "maria", text: "Before I change anything, I'll need to verify your identity.", emotion: "neutral" },
