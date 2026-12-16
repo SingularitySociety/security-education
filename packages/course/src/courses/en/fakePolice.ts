@@ -228,7 +228,11 @@ export const englishFakePoliceCourse: Course = {
           detail: "Your bank, wire service, app, or card issuer",
           tone: "safe",
         },
-        { label: "Crypto ATM?", detail: "Contact the ATM operator or the exchange", tone: "safe" },
+        {
+          label: "Crypto ATM? Call the operator now",
+          detail: "Contact the ATM operator or the exchange",
+          tone: "safe",
+        },
         { label: "Report it", detail: "Local police, ReportFraud.ftc.gov, ic3.gov", tone: "safe" },
         { label: "Save the evidence", detail: "Call logs, messages, receipts. Don't reply", tone: "safe" },
       ],
