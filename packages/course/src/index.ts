@@ -84,6 +84,9 @@ import { englishInvestmentRomanceScamsCourse } from "./courses/en/investmentRoma
 import { englishFakeJobOffersCourse } from "./courses/en/fakeJobOffers.ts";
 import { englishFakePoliceCourse } from "./courses/en/fakePolice.ts";
 import { englishSmishingCourse } from "./courses/en/smishing.ts";
+import { englishChatImpersonationCourse } from "./courses/en/chatImpersonation.ts";
+import { englishConsentPhishingCourse } from "./courses/en/consentPhishing.ts";
+import { englishRealtimePhishingCourse } from "./courses/en/realtimePhishing.ts";
 import { kidsElementaryPasswordsCourse } from "./courses/kids/elementaryPasswords.ts";
 import { kidsElementaryStrangersCourse } from "./courses/kids/elementaryStrangers.ts";
 import { kidsJuniorHighPasswordsCourse } from "./courses/kids/juniorHighPasswords.ts";
@@ -231,6 +234,9 @@ export const englishCourses: readonly Course[] = [
   englishInvestmentRomanceScamsCourse,
   englishFakeJobOffersCourse,
   englishFakePoliceCourse,
+  englishChatImpersonationCourse,
+  englishConsentPhishingCourse,
+  englishRealtimePhishingCourse,
 ];
 
 export const findEnglishCourse = (courseId: string): Course | undefined =>
