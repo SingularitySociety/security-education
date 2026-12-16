@@ -65,7 +65,7 @@ export const englishFakeJobOffersCourse: Course = {
         linkUrl: "https://example-design-careers.example/chat",
       },
       redFlags: [
-        { target: "from", label: "Not the domain of the company's official site" },
+        { target: "from", label: "Doesn't match example-design.example" },
         { target: "subject", label: 'Rushes you with "today"' },
         { target: "body", label: "High pay for little experience, and few spots left" },
         { target: "link", label: "The whole interview happens in a chat" },
@@ -259,7 +259,7 @@ export const englishFakeJobOffersCourse: Course = {
           tone: "danger",
         },
         { label: "Stop", detail: "Don't pay, move money, or ship packages", tone: "danger" },
-        { label: "Call your bank now", detail: "Contact the payment provider too", tone: "safe" },
+        { label: "Call your bank or payment provider now", detail: "Gift card company or money app too", tone: "safe" },
         { label: "Keep the evidence", detail: "Job post, messages, checks, cards, receipts", tone: "safe" },
         { label: "Report it", detail: "ReportFraud.ftc.gov, ic3.gov, state attorney general", tone: "safe" },
       ],
@@ -555,7 +555,7 @@ export const englishFakeJobOffersCourse: Course = {
       choices: [
         { id: "a", label: "A bill for a phone line you never opened" },
         { id: "b", label: "A job site emails you a list of new job postings" },
-        { id: "c", label: "Your school's career center invites you to a job fair" },
+        { id: "c", label: "Your college sends an invitation to a local job fair" },
         { id: "d", label: "The company's careers page lists the same job" },
       ],
       correctChoiceId: "a",
