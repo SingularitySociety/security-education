@@ -485,13 +485,13 @@ export const englishPayrollTakeoverCourse: Course = {
       prompt: "Where can you report payroll diversion to the FBI?",
       choices: [
         { id: "a", label: "ic3.gov" },
-        { id: "b", label: "The help line in the fake email" },
-        { id: "c", label: 'The "support" number that called you' },
-        { id: "d", label: "The help line in the top search ad" },
+        { id: "b", label: "ReportFraud.ftc.gov" },
+        { id: "c", label: "IdentityTheft.gov" },
+        { id: "d", label: "DoNotCall.gov" },
       ],
       correctChoiceId: "a",
       explanation:
-        "The FBI's Internet Crime Complaint Center is at ic3.gov. Don't use contacts given in the fake email or call.",
+        "The FBI's Internet Crime Complaint Center is at ic3.gov. ReportFraud.ftc.gov is the FTC's site, and you can report there too.",
     },
     {
       id: "q19",

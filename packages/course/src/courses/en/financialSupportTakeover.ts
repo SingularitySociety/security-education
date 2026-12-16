@@ -255,7 +255,7 @@ export const englishFinancialSupportTakeoverCourse: Course = {
         { label: "Card details exposed or misused? Call the issuer now", detail: "Card issuer", tone: "safe" },
         { label: "On a trusted device, change passwords and settings", detail: "Follow the bank's lead", tone: "safe" },
         {
-          label: "Wire fraud? ic3.gov now. ReportFraud.ftc.gov, police",
+          label: "Report to ic3.gov, ReportFraud.ftc.gov, police",
           detail: "The FBI, the FTC, the police",
           tone: "safe",
         },
