@@ -193,7 +193,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Your power will be cut off tonight, so pay right away using the link" },
         {
           id: "b",
-          label: "A rush to act, an unknown number, and an unofficial link: it is very likely a scam",
+          label: "It is very likely a scam",
         },
         { id: "c", label: "It shows the company's name, so it must be real" },
         { id: "d", label: "Texts go to your phone number, so they are safe" },
@@ -209,7 +209,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Schedule a new delivery using the link in the text" },
         {
           id: "b",
-          label: "Check the tracking number in the courier's official app, or on its site you open yourself",
+          label: "Use the courier's official app",
         },
         { id: "c", label: "Reply to the text and ask" },
         { id: "d", label: "Call the number that sent the text" },
@@ -225,7 +225,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Install it as told" },
         {
           id: "b",
-          label: "Close it without installing. Get apps only from the official store or your company",
+          label: "Close it without installing",
         },
         { id: "c", label: "Install it once, and delete it if it seems odd" },
         { id: "d", label: "Forward it to a friend and ask what they think" },
@@ -240,9 +240,9 @@ export const englishSmishingCourse: Course = {
       choices: [
         {
           id: "a",
-          label: "Call the number on the back of your card to freeze it. If it's a work card, tell your company",
+          label: "Call the issuer to freeze it",
         },
-        { id: "b", label: "Wait until the bill comes" },
+        { id: "b", label: "Wait until the card bill comes" },
         { id: "c", label: "Restart your phone" },
         { id: "d", label: "Delete the text" },
       ],
@@ -257,7 +257,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Your username and password can be stolen" },
         { id: "b", label: "Charges can be added to your phone bill" },
         { id: "c", label: "A fake app can send scam texts from your phone" },
-        { id: "d", label: "Just receiving a scam text always infects your phone" },
+        { id: "d", label: "Just receiving one always infects your phone" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -276,10 +276,10 @@ export const englishSmishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "It is in the same thread as real alerts, so it is real" },
+        { id: "a", label: "It is in the same thread as real bank alerts, so it is real" },
         {
           id: "b",
-          label: "Sender names can be faked, and the link is not on the bank's known domain. Use the bank's app",
+          label: "The name can be faked, so use the bank's own app",
         },
         { id: "c", label: 'It says "now," so open the link first to see what\'s going on' },
         { id: "d", label: 'The link has "sample-bank" in it, so it is safe' },
@@ -293,7 +293,7 @@ export const englishSmishingCourse: Course = {
       prompt:
         "You tapped a link in a text by mistake, but you closed it without typing or installing anything. What do you do?",
       choices: [
-        { id: "a", label: "Leave it closed and don't open it again. On a work phone, tell the help desk" },
+        { id: "a", label: "Don't open it again. On a work phone, tell IT" },
         { id: "b", label: 'On that page, enter your phone number to "unsubscribe"' },
         { id: "c", label: "Reset your phone right away" },
         { id: "d", label: "Ask a family member to open the link to see if it's safe" },
@@ -308,7 +308,7 @@ export const englishSmishingCourse: Course = {
         'A friend says, "I got a weird text from your number." You don\'t remember sending it. Based on this course, what could be the cause?',
       choices: [
         { id: "a", label: "Your phone has a weak signal" },
-        { id: "b", label: "A fake app you installed earlier is sending texts from your phone" },
+        { id: "b", label: "A fake app you installed earlier" },
         { id: "c", label: "Your phone number is too old" },
         { id: "d", label: "Your friend's phone settings are wrong" },
       ],
@@ -329,7 +329,7 @@ export const englishSmishingCourse: Course = {
       },
       choices: [
         { id: "a", label: "The fee is small, so pay it and claim the prize" },
-        { id: "b", label: "It is very likely a scam, so ignore it without opening the link" },
+        { id: "b", label: "It is very likely a scam, so ignore it" },
         { id: "c", label: "Open the link just to check how much the fee is" },
         { id: "d", label: "Reply and ask if you can get it without the fee" },
       ],
@@ -344,7 +344,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "The number is in the text, so it is official. Call it" },
         {
           id: "b",
-          label: "If you call, use a number you looked up yourself, like on the official site or a bill",
+          label: "Call only a number you look up yourself",
         },
         { id: "c", label: "If the area code is in the US, it is safe to call" },
         { id: "d", label: "Hide your caller ID, then it is safe to call" },
@@ -360,7 +360,7 @@ export const englishSmishingCourse: Course = {
       choices: [
         { id: "a", label: "They're in trouble, so buy the gift cards right away" },
         { id: "b", label: "Check with them another way, like calling the number you already know" },
-        { id: "c", label: 'Text back, "Is this really you?" and buy them if they say yes' },
+        { id: "c", label: 'Text the new number, "Is this you?" and buy them if they say yes' },
         { id: "d", label: "If the amount is small, buy them without checking" },
       ],
       correctChoiceId: "b",
@@ -386,7 +386,7 @@ export const englishSmishingCourse: Course = {
       choices: [
         {
           id: "a",
-          label: "Ask your carrier to block or limit third-party charges, and check each bill",
+          label: "Ask your carrier to block third-party billing",
         },
         { id: "b", label: "Use your birthday as your account PIN" },
         { id: "c", label: "Share the codes you get by text with your family" },
@@ -427,7 +427,7 @@ export const englishSmishingCourse: Course = {
       id: "q16",
       prompt: "You realize an app you installed from a text link is fake. What do you do first?",
       choices: [
-        { id: "a", label: "Turn on airplane mode, and make sure Wi-Fi is off too" },
+        { id: "a", label: "Airplane mode on, Wi-Fi off" },
         { id: "b", label: "Open the app to see what it can do" },
         { id: "c", label: "Keep using it for now to see what happens" },
         { id: "d", label: "Reply to the text and ask to cancel" },
@@ -440,7 +440,7 @@ export const englishSmishingCourse: Course = {
       id: "q17",
       prompt: "You decide to reset a phone that has a fake app on it. What should you do before the reset?",
       choices: [
-        { id: "a", label: "Use another device to photograph the text, app name, and time, or write them down" },
+        { id: "a", label: "Record the text, app name, and time on another device" },
         { id: "b", label: "Install the fake app again" },
         { id: "c", label: "Delete all the texts you got" },
         { id: "d", label: "Install the same app on a family member's phone to test it" },
@@ -456,7 +456,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Reset it yourself and keep quiet so you don't get in trouble" },
         {
           id: "b",
-          label: "Airplane mode on, make sure Wi-Fi is off, don't fix it yourself, and tell your help desk now",
+          label: "Airplane mode on, Wi-Fi off, and tell your help desk",
         },
         { id: "c", label: "Just delete the app. No need to report it" },
         { id: "d", label: "Forward the text to a coworker to see if it happens to them too" },
@@ -477,7 +477,7 @@ export const englishSmishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "You'll get money back, so install the app from the link" },
+        { id: "a", label: "It's a refund, so install the app from the link" },
         {
           id: "b",
           label: "The IRS doesn't start contact by text about refunds. Don't open the link or install the app",
@@ -497,7 +497,7 @@ export const englishSmishingCourse: Course = {
         { id: "b", label: "Use the ad at the top of the search results" },
         {
           id: "c",
-          label: "Open the agency's official site yourself, follow it to the app store, and check the maker",
+          label: "Open the official site yourself and follow it to the store",
         },
         { id: "d", label: "Install an app file you got from a link directly onto your phone" },
       ],
@@ -528,7 +528,7 @@ export const englishSmishingCourse: Course = {
       choices: [
         { id: "a", label: 'A friend says, "I got a weird text from you"' },
         { id: "b", label: "Your carrier's official app shows your usual monthly bill" },
-        { id: "c", label: "A package you ordered arrived on time" },
+        { id: "c", label: "Your package arrived as the text said" },
         { id: "d", label: "Your phone updated to a new system version" },
       ],
       correctChoiceId: "a",
@@ -539,7 +539,7 @@ export const englishSmishingCourse: Course = {
       id: "q23",
       prompt: "Which statement best describes carrier billing?",
       choices: [
-        { id: "a", label: "Paying for purchases by adding them to your phone bill" },
+        { id: "a", label: "Charging purchases to your phone account" },
         { id: "b", label: "Asking a courier to deliver a package again" },
         { id: "c", label: "Sending texts for free" },
         { id: "d", label: "Getting a tax refund" },
@@ -560,7 +560,7 @@ export const englishSmishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "It's a small amount, so pay it through the link to be safe" },
+        { id: "a", label: "It's a small toll, so pay it through the link to be safe" },
         {
           id: "b",
           label: "Don't tap the link. Check your toll account on the site or app you use",
@@ -580,7 +580,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Send the code back, since they say it was a mistake" },
         {
           id: "b",
-          label: "Never share it. Someone may be trying to get into your account",
+          label: "Never share it with anyone",
         },
         { id: "c", label: "Send it, as long as they know your name" },
         { id: "d", label: "Send only the first half of the code" },
@@ -597,7 +597,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Keep chatting. They seem nice, and it costs nothing" },
         {
           id: "b",
-          label: "Stop replying and block the number. It may lead to a money scam",
+          label: "Stop chatting and block them",
         },
         { id: "c", label: "Share your social media so they can see you are real" },
         { id: "d", label: "Listen to their investment tips, but don't send much money" },

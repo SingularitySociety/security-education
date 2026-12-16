@@ -331,8 +331,8 @@ export const englishPhoneScamsCourse: Course = {
       choices: [
         { id: "a", label: "A badge and uniform on video prove the caller is real" },
         { id: "b", label: "If caller ID shows the sheriff, it must be real" },
-        { id: "c", label: "Hang up and call the sheriff at a number you look up yourself" },
-        { id: "d", label: "It's fine to go along as long as you record it" },
+        { id: "c", label: "Hang up. Call the sheriff at a number you look up" },
+        { id: "d", label: "Stay on the call, as long as you record it" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -343,7 +343,7 @@ export const englishPhoneScamsCourse: Course = {
       prompt:
         'A caller claiming to be with the police says, "Don\'t tell your family or your bank about this." What does this mean?',
       choices: [
-        { id: "a", label: "It's a classic scam trick to keep you from asking for help" },
+        { id: "a", label: "It's a scam trick to cut you off from help" },
         { id: "b", label: "It's a proper order to protect a police case" },
         { id: "c", label: "It proves the caller is a real officer" },
         { id: "d", label: "It's a kind way to keep your family out of trouble" },
@@ -360,7 +360,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: "Pay it, since they say you'll get the money back" },
         { id: "b", label: "Pay with Bitcoin, since cryptocurrency is safe" },
         { id: "c", label: "Pay just a small amount to be safe" },
-        { id: "d", label: "Don't pay. Hang up and call the police yourself" },
+        { id: "d", label: "Don't pay. Call the police yourself" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -372,9 +372,9 @@ export const englishPhoneScamsCourse: Course = {
         'Someone claiming to be from your company\'s bank calls and says, "Your online banking needs an update. What email address should I send the steps to?" What is the best response?',
       choices: [
         { id: "a", label: "Give the shared accounting address and follow the email" },
-        { id: "b", label: "Don't answer. Call the bank back at a number you look up" },
+        { id: "b", label: "Don't answer. Call the bank at a number you look up" },
         { id: "c", label: "Ask for their name and department, then give the address" },
-        { id: "d", label: "Stay on the line and use the link in the email" },
+        { id: "d", label: "Stay on the call and use the link the bank emails" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -400,7 +400,7 @@ export const englishPhoneScamsCourse: Course = {
       },
       choices: [
         { id: "a", label: "It matches the phone call, so it's real" },
-        { id: "b", label: "The bank's name is in the domain, so it's real" },
+        { id: "b", label: "The bank's name is in the link, so it's real" },
         { id: "c", label: "Don't use the link. Check through the official website" },
         { id: "d", label: 'It says "today," so renew first and check later' },
       ],
@@ -413,7 +413,7 @@ export const englishPhoneScamsCourse: Course = {
       prompt:
         'A caller from "the bank" asks you to install remote access software on your work computer "to verify your account." What do you do?',
       choices: [
-        { id: "a", label: "Don't install it. Hang up and talk to your IT team" },
+        { id: "a", label: "Refuse. Hang up and tell IT" },
         { id: "b", label: "It's the bank asking, so install it" },
         { id: "c", label: "Install it, let them work, then delete it right after" },
         { id: "d", label: "Have them install it on a coworker's computer instead" },
@@ -442,7 +442,7 @@ export const englishPhoneScamsCourse: Course = {
         "On your work computer, a fake warning screen won't close, and the computer seems frozen. What should you do?",
       choices: [
         { id: "a", label: "Call the number on the screen, since it won't close" },
-        { id: "b", label: "Stop trying things yourself. Contact IT and follow their lead" },
+        { id: "b", label: "Stop trying things yourself and contact IT" },
         { id: "c", label: "Press the keys the screen tells you and enter the unlock code" },
         { id: "d", label: "Ignore the warning and keep working" },
       ],
@@ -458,7 +458,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: "Let them finish and see what happens" },
         { id: "b", label: "It's embarrassing, so tell no one and wait" },
         { id: "c", label: "Turn off the computer and delete the app on your own" },
-        { id: "d", label: "Go offline and report it to IT right away, using company steps" },
+        { id: "d", label: "Go offline and report it to IT right away" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -489,7 +489,7 @@ export const englishPhoneScamsCourse: Course = {
       id: "q12",
       prompt: "Which setting does the most to stop someone from taking over your brokerage account?",
       choices: [
-        { id: "a", label: "Multi-factor authentication for logins, trades, and withdrawals" },
+        { id: "a", label: "Multi-factor authentication" },
         { id: "b", label: "A short, simple password that's easy to remember" },
         { id: "c", label: "The same password you use for other sites" },
         { id: "d", label: "Turning off login and trade alert emails" },
@@ -505,7 +505,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: "Call the callback number they give you" },
         { id: "b", label: "Call back the number on your caller ID" },
         { id: "c", label: "Decide based on how polite they sound" },
-        { id: "d", label: "Call a number you found yourself, like on the back of your card" },
+        { id: "d", label: "Call a number you find yourself" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -531,7 +531,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: 'The "department" number the caller gave you' },
         { id: "b", label: "Your local police non-emergency line, which you look up yourself" },
         { id: "c", label: 'A "scam help" account you found on social media' },
-        { id: "d", label: "The messaging app account the caller sent you" },
+        { id: "d", label: "The police chat account the caller sent you" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -545,7 +545,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: "It's closed, so tell no one and get back to work" },
         { id: "b", label: "Call the number that was on the screen, just to check" },
         { id: "c", label: "Ask for a new computer, just in case" },
-        { id: "d", label: "Tell IT which website showed the warning" },
+        { id: "d", label: "Tell IT which site showed it" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -571,7 +571,7 @@ export const englishPhoneScamsCourse: Course = {
       choices: [
         { id: "a", label: "Right away, on the computer they controlled" },
         { id: "b", label: "Tell the caller your new password so they can change it" },
-        { id: "c", label: "From another device, like your phone, on the official site" },
+        { id: "c", label: "Using another device, on the official site" },
         { id: "d", label: "Wait to see if anything bad happens first" },
       ],
       correctChoiceId: "c",
@@ -582,10 +582,10 @@ export const englishPhoneScamsCourse: Course = {
       id: "q19",
       prompt: "After allowing remote access, what should you save before removing the app?",
       choices: [
-        { id: "a", label: "The warning screen, caller's number, app name, and receipts" },
+        { id: "a", label: "The warning, caller's number, app name, receipts" },
         { id: "b", label: "A new refund link the caller just sent you" },
         { id: "c", label: "A photo of your saved password list to show for help" },
-        { id: "d", label: "Nothing. Delete everything, then ask for help" },
+        { id: "d", label: "Nothing. Delete the app, then ask for help" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -596,7 +596,7 @@ export const englishPhoneScamsCourse: Course = {
       prompt:
         'On your home computer, a loud alarm sounds and the screen says, "Virus detected. Call this number now." What do you do?',
       choices: [
-        { id: "a", label: "Stay calm. Don't call the number. Close the browser" },
+        { id: "a", label: "Don't call. Close the browser" },
         { id: "b", label: "Call the number and have them remove the virus" },
         { id: "c", label: "Install the app the screen names so they can check" },
         { id: "d", label: "It's on the screen, so you must have a virus. Pay to fix it" },
@@ -611,7 +611,7 @@ export const englishPhoneScamsCourse: Course = {
         'After a call from "tech support," the mouse pointer moves on your screen while you are not touching it. What could be happening?',
       choices: [
         { id: "a", label: "Your computer is just old. Don't worry about it" },
-        { id: "b", label: "Someone may be controlling it with remote access software" },
+        { id: "b", label: "Someone may be controlling it with remote access" },
         { id: "c", label: "Support is fixing it for you, so just wait" },
         { id: "d", label: "It means the virus is gone, so enter your password" },
       ],

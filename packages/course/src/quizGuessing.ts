@@ -2,8 +2,9 @@ import { QUIZ_QUESTION_COUNT } from "./drawQuiz.ts";
 import { PASS_THRESHOLD_PERCENT, toScorePercent } from "./scoring.ts";
 import type { QuizQuestion } from "./types.ts";
 
-export type LengthStrategy = "shortest" | "middle" | "longest";
-export const LENGTH_STRATEGIES: readonly LengthStrategy[] = ["shortest", "middle", "longest"];
+// With an even number of choices there are two middles; "middle" is the lower one.
+export type LengthStrategy = "shortest" | "middle" | "upperMiddle" | "longest";
+export const LENGTH_STRATEGIES: readonly LengthStrategy[] = ["shortest", "middle", "upperMiddle", "longest"];
 
 const ASCII_LIMIT = 0x80;
 const HALFWIDTH_KATAKANA = { first: 0xff61, last: 0xff9f };
@@ -19,7 +20,12 @@ export const labelWidth = (label: string): number =>
 
 const targetLength = (lengths: readonly number[], strategy: LengthStrategy): number => {
   const sorted = [...lengths].sort((left, right) => left - right);
-  const index = { shortest: 0, middle: Math.floor((sorted.length - 1) / 2), longest: sorted.length - 1 }[strategy];
+  const index = {
+    shortest: 0,
+    middle: Math.floor((sorted.length - 1) / 2),
+    upperMiddle: Math.ceil((sorted.length - 1) / 2),
+    longest: sorted.length - 1,
+  }[strategy];
   return sorted[index] ?? 0;
 };
 
