@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { kidsCourses, type QuizQuestion } from "../packages/course/src/index.ts";
+import { englishCourses, kidsCourses, type QuizQuestion } from "../packages/course/src/index.ts";
 import {
   LENGTH_STRATEGIES,
   lengthStrategyPassChance,
@@ -9,7 +9,7 @@ import {
   strategyHitChance,
 } from "../packages/course/src/quizGuessing.ts";
 
-// Picking blindly among three choices passes about 4.5% of the time; this leaves room above that, not much.
+// Picking blindly passes about 4.5% of the time with three choices, less with four; this leaves room above that, not much.
 const MAX_LENGTH_GUESS_PASS_CHANCE = 0.1;
 const CLOSE = 1e-9;
 
@@ -29,6 +29,20 @@ describe("strategyHitChance", () => {
     assert.equal(strategyHitChance(keyShortest, "longest"), 0);
     assert.equal(strategyHitChance(question("q", "ああ", "あ", "あああ"), "middle"), 1);
     assert.equal(strategyHitChance(question("q", "あああ", "あ", "ああ"), "longest"), 1);
+  });
+
+  it("tells the two middles apart when there are four choices", () => {
+    const fourChoices = (key: string): QuizQuestion => ({
+      ...question("q", key),
+      choices: [key, "x", "xx", "xxx", "xxxx"]
+        .filter((label, index) => index === 0 || label.length !== key.length)
+        .map((label, index) => ({ id: "abcd"[index] ?? String(index), label })),
+    });
+    assert.equal(strategyHitChance(fourChoices("xx"), "middle"), 1);
+    assert.equal(strategyHitChance(fourChoices("xx"), "upperMiddle"), 0);
+    assert.equal(strategyHitChance(fourChoices("xxx"), "upperMiddle"), 1);
+    assert.equal(strategyHitChance(fourChoices("xxx"), "middle"), 0);
+    assert.equal(strategyHitChance(question("q", "ああ", "あ", "あああ"), "upperMiddle"), 1);
   });
 
   it("shares a tie with the key at random", () => {
@@ -103,8 +117,8 @@ describe("lengthStrategyPassChance", () => {
   });
 });
 
-describe("kids quizzes cannot be passed by choice length alone", () => {
-  kidsCourses.forEach((course) => {
+describe("kids and English quizzes cannot be passed by choice length alone", () => {
+  [...kidsCourses, ...englishCourses].forEach((course) => {
     LENGTH_STRATEGIES.forEach((strategy) => {
       it(`${course.id}: always picking the ${strategy} choice`, () => {
         const chance = lengthStrategyPassChance(course.questionPool, strategy);
