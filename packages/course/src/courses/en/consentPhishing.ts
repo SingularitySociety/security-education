@@ -244,11 +244,11 @@ export const englishConsentPhishingCourse: Course = {
       heading: "Where to check if you may have clicked",
       language: "Account settings (example)",
       lines: [
-        { text: "Connected apps: apps you don't know, and their access", mark: "good" },
-        { text: "Sent and Trash: email you didn't send", mark: "good" },
-        { text: "Forwarding and filters: rules you didn't make", mark: "good" },
-        { text: "File sharing: shares with strangers or open links", mark: "good" },
-        { text: "Security alerts and activity: access by apps", mark: "good" },
+        { text: "Connected apps: apps you don't know, and their access" },
+        { text: "Sent and Trash: email you didn't send" },
+        { text: "Forwarding and filters: rules you didn't make" },
+        { text: "File sharing: shares with strangers or open links" },
+        { text: "Security alerts and activity: access by apps" },
       ],
       notes: [
         "Screen names and places differ by service",
@@ -294,7 +294,7 @@ export const englishConsentPhishingCourse: Course = {
       heading: "Where to report and get help",
       points: [
         "At work, alert security and follow the response process",
-        "Paid? Call your bank, card issuer, or payment provider",
+        "Money lost? Call your bank, card issuer, or payment provider",
         "Report the scam to the FBI at ic3.gov",
         "Personal info exposed? Go to IdentityTheft.gov",
         "Also report it at ReportFraud.ftc.gov",
@@ -314,12 +314,12 @@ export const englishConsentPhishingCourse: Course = {
   questionPool: [
     {
       id: "q1",
-      prompt: "In this scam, what does the scammer actually get?",
+      prompt: "What limits what a connected app can do?",
       choices: [
-        { id: "a", label: "A pass to use your account, from the permission you gave" },
-        { id: "b", label: "The password you typed on the real sign-in page" },
-        { id: "c", label: "Your phone itself" },
-        { id: "d", label: "Your bank debit card" },
+        { id: "a", label: "The specific permissions approved for it" },
+        { id: "b", label: "The strength of your password" },
+        { id: "c", label: "The device you signed in on" },
+        { id: "d", label: "Where you were when you signed in" },
       ],
       correctChoiceId: "a",
       explanation:
