@@ -304,7 +304,7 @@ export const englishRealtimePhishingCourse: Course = {
       choices: [
         { id: "a", label: "What you type there may be used on the real site at once" },
         { id: "b", label: "Stolen details are always used months later" },
-        { id: "c", label: "A site that sends one-time codes is never targeted by these scams" },
+        { id: "c", label: "A site that sends one-time codes is never a target" },
         { id: "d", label: "It only happens on computers, never on phones" },
       ],
       correctChoiceId: "a",
@@ -340,7 +340,7 @@ export const englishRealtimePhishingCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "Don't scan. Check in the bank's app or your own bookmark" },
+        { id: "a", label: "Don't scan. Check in the bank's app or a bookmark" },
         { id: "b", label: "Scan it, and sign in if the address shows the bank's name in it" },
         { id: "c", label: "Reply to the email and ask if it's real" },
         { id: "d", label: "Forward it to a friend and ask them to scan it for you" },
@@ -354,7 +354,7 @@ export const englishRealtimePhishingCourse: Course = {
       prompt: "Why do scammers use QR codes in emails instead of links?",
       choices: [
         { id: "a", label: "Filters may miss them, and you can't see where they go" },
-        { id: "b", label: "QR codes can't be faked, so people trust them more than links" },
+        { id: "b", label: "QR codes can't be faked, so people trust them more" },
         { id: "c", label: "Scanning one sends your password automatically" },
         { id: "d", label: "Only government agencies are allowed to make them" },
       ],
@@ -378,7 +378,7 @@ export const englishRealtimePhishingCourse: Course = {
       id: "q6",
       prompt: "A parking meter has a QR code sticker on it. What should you think?",
       choices: [
-        { id: "a", label: "A fake sticker may cover the real code. Pay another way" },
+        { id: "a", label: "A fake sticker may cover it. Pay another way" },
         { id: "b", label: "It's on the meter, so it must be real" },
         { id: "c", label: "A big, sharp sticker means the QR code is real" },
         { id: "d", label: "Pay first, and only then check whether the code was real" },
@@ -432,7 +432,7 @@ export const englishRealtimePhishingCourse: Course = {
       prompt: "A sign-in page keeps asking you for one code after another. What should you do?",
       choices: [
         { id: "a", label: "Stop typing, close the page, and open the app yourself" },
-        { id: "b", label: "Keep entering each new code until the page finally opens" },
+        { id: "b", label: "Keep entering each new code until the page opens" },
         { id: "c", label: "Ask the bank to send codes more slowly next time" },
         { id: "d", label: "Type the codes faster so they don't expire first" },
       ],
@@ -445,7 +445,7 @@ export const englishRealtimePhishingCourse: Course = {
       prompt:
         "Your saved password unexpectedly fails to fill in. Which security risk should you consider before continuing?",
       choices: [
-        { id: "a", label: "You may be on a fake site with a different domain" },
+        { id: "a", label: "You may be on a fake site with another domain" },
         { id: "b", label: "The page is guaranteed to be genuine because it was updated" },
         { id: "c", label: "Your phone is broken. Restart it and try again" },
         { id: "d", label: "No autofill is a sign that the site is safe" },
@@ -562,7 +562,7 @@ export const englishRealtimePhishingCourse: Course = {
       prompt:
         "A stranger contacts you after a scam and offers to recover your money for an upfront fee. What do you do?",
       choices: [
-        { id: "a", label: "Don't respond or pay. Contact your bank independently" },
+        { id: "a", label: "Don't respond or pay. Call your own bank directly" },
         { id: "b", label: "Pay the fee so they can get your money back for you" },
         { id: "c", label: "Give them only your account number, to confirm that it's really you" },
         { id: "d", label: "Hear them out when they contact you, then decide" },

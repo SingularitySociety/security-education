@@ -317,7 +317,7 @@ export const englishConsentPhishingCourse: Course = {
       prompt: "In this scam, what does the scammer actually get?",
       choices: [
         { id: "a", label: "A pass to use your account, from the permission you gave" },
-        { id: "b", label: "The password you typed in on the real sign-in page, which they copy" },
+        { id: "b", label: "The password you typed on the real sign-in page" },
         { id: "c", label: "Your phone itself" },
         { id: "d", label: "Your bank debit card" },
       ],
@@ -329,7 +329,7 @@ export const englishConsentPhishingCourse: Course = {
       id: "q2",
       prompt: "Which action could an app perform if you granted it permission to read your email?",
       choices: [
-        { id: "a", label: "See the contents of messages in your inbox" },
+        { id: "a", label: "See the messages in your inbox" },
         { id: "b", label: "Change which phone carrier your number uses" },
         { id: "c", label: "Reset the PIN on your bank debit card" },
         { id: "d", label: "Turn off the battery saver on your phone" },
@@ -342,7 +342,7 @@ export const englishConsentPhishingCourse: Course = {
       id: "q3",
       prompt: "Why doesn't a second sign-in check, like a code sent to your phone, stop this scam?",
       choices: [
-        { id: "a", label: "You sign in and pass the check yourself, then click Allow" },
+        { id: "a", label: "You pass the check yourself and then click Allow" },
         { id: "b", label: "The code is sent to the scammer automatically" },
         { id: "c", label: "That kind of check doesn't work on email accounts" },
         { id: "d", label: "Opening the permission screen turns off the sign-in check for good" },
@@ -407,7 +407,7 @@ export const englishConsentPhishingCourse: Course = {
       id: "q8",
       prompt: "A permission screen shows an app with a name and icon like a well-known service. What is true?",
       choices: [
-        { id: "a", label: "Names and icons can be copied, so they prove nothing" },
+        { id: "a", label: "Names and icons can be faked easily" },
         { id: "b", label: "It has a famous name, so it's real" },
         { id: "c", label: "If the icon looks sharp, clear, and colorful, it must be real" },
         { id: "d", label: "If the name is spelled right, it's real" },
@@ -551,7 +551,7 @@ export const englishConsentPhishingCourse: Course = {
       prompt:
         'Someone in a chat says, "To confirm who you are, type this code into your usual service\'s official sign-in page." What do you do?',
       choices: [
-        { id: "a", label: "Don't type it. Check the person another way" },
+        { id: "a", label: "Refuse. Check the person another way" },
         { id: "b", label: "Type it, since it's the official page" },
         { id: "c", label: "Type it, then change your password afterward" },
         { id: "d", label: "Type it if the code is short" },
