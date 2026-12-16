@@ -27,6 +27,9 @@ import { englishInvestmentRomanceScamsDrama } from "./en/investmentRomanceScams.
 import { englishFakeJobOffersDrama } from "./en/fakeJobOffers.ts";
 import { englishFakePoliceDrama } from "./en/fakePolice.ts";
 import { englishSmishingDrama } from "./en/smishing.ts";
+import { englishShoppingSiteScamsDrama } from "./en/shoppingSiteScams.ts";
+import { englishBossImpersonationDrama } from "./en/bossImpersonation.ts";
+import { englishProtectParentsDrama } from "./en/protectParents.ts";
 import { englishChatImpersonationDrama } from "./en/chatImpersonation.ts";
 import { englishConsentPhishingDrama } from "./en/consentPhishing.ts";
 import { englishRealtimePhishingDrama } from "./en/realtimePhishing.ts";
@@ -63,6 +66,9 @@ export const englishDramas: readonly Drama[] = [
   englishInvestmentRomanceScamsDrama,
   englishFakeJobOffersDrama,
   englishFakePoliceDrama,
+  englishShoppingSiteScamsDrama,
+  englishBossImpersonationDrama,
+  englishProtectParentsDrama,
   englishChatImpersonationDrama,
   englishConsentPhishingDrama,
   englishRealtimePhishingDrama,
