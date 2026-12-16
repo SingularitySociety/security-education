@@ -505,7 +505,7 @@ export const englishPhoneScamsCourse: Course = {
         { id: "a", label: "Call the callback number they give you" },
         { id: "b", label: "Call back the number on your caller ID" },
         { id: "c", label: "Decide based on how polite they sound" },
-        { id: "d", label: "Call a number you find yourself" },
+        { id: "d", label: "Call a known official number" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -596,7 +596,7 @@ export const englishPhoneScamsCourse: Course = {
       prompt:
         'On your home computer, a loud alarm sounds and the screen says, "Virus detected. Call this number now." What do you do?',
       choices: [
-        { id: "a", label: "Don't call. Close the browser" },
+        { id: "a", label: "Close the browser without calling" },
         { id: "b", label: "Call the number and have them remove the virus" },
         { id: "c", label: "Install the app the screen names so they can check" },
         { id: "d", label: "It's on the screen, so you must have a virus. Pay to fix it" },

@@ -240,10 +240,10 @@ export const englishSmishingCourse: Course = {
       choices: [
         {
           id: "a",
-          label: "Call the issuer to freeze it",
+          label: "Call the number on your card to freeze it",
         },
         { id: "b", label: "Wait until the card bill comes" },
-        { id: "c", label: "Restart your phone" },
+        { id: "c", label: "Restart your phone and retype the number" },
         { id: "d", label: "Delete the text" },
       ],
       correctChoiceId: "a",
@@ -329,7 +329,7 @@ export const englishSmishingCourse: Course = {
       },
       choices: [
         { id: "a", label: "The fee is small, so pay it and claim the prize" },
-        { id: "b", label: "It is very likely a scam, so ignore it" },
+        { id: "b", label: "Ignore the prize offer" },
         { id: "c", label: "Open the link just to check how much the fee is" },
         { id: "d", label: "Reply and ask if you can get it without the fee" },
       ],
@@ -344,7 +344,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "The number is in the text, so it is official. Call it" },
         {
           id: "b",
-          label: "Call only a number you look up yourself",
+          label: "Use a number from an official source",
         },
         { id: "c", label: "If the area code is in the US, it is safe to call" },
         { id: "d", label: "Hide your caller ID, then it is safe to call" },
@@ -456,7 +456,7 @@ export const englishSmishingCourse: Course = {
         { id: "a", label: "Reset it yourself and keep quiet so you don't get in trouble" },
         {
           id: "b",
-          label: "Airplane mode on, Wi-Fi off, and tell your help desk",
+          label: "Turn off all connections and tell your help desk now",
         },
         { id: "c", label: "Just delete the app. No need to report it" },
         { id: "d", label: "Forward the text to a coworker to see if it happens to them too" },
