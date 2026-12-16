@@ -208,7 +208,7 @@ export const englishBossImpersonationCourse: Course = {
       points: [
         "Separate adding payees from approving payments",
         "Name a backup approver before anyone goes on leave",
-        "If one gets through, recheck other recent changes",
+        "Fake change got through? Call your bank, then recheck",
         "At home, ask someone you trust before big transfers",
       ],
       narration:
@@ -219,10 +219,10 @@ export const englishBossImpersonationCourse: Course = {
       kind: "flow",
       heading: "If money was sent",
       steps: [
-        { label: "Stop payments and replies", detail: "Stop", tone: "danger" },
+        { label: "Stop payments and replies. Personal funds? Call your bank", detail: "Stop", tone: "danger" },
         { label: "Wire? Call the bank or wire service for a recall", detail: "Wire", tone: "danger" },
         { label: "Gift cards? Call the issuer. Keep cards and receipts", detail: "Gift cards", tone: "normal" },
-        { label: "Alert your security team and report at ic3.gov", detail: "Report", tone: "normal" },
+        { label: "Alert security. ic3.gov, or ReportFraud.ftc.gov if personal", detail: "Report", tone: "normal" },
         { label: "Save emails and records. Warn the vendor directly", detail: "Review", tone: "safe" },
       ],
       narration:
@@ -258,7 +258,7 @@ export const englishBossImpersonationCourse: Course = {
         'An email displaying the CEO\'s name says, "Text me at this number. I need a quick favor today. Keep this between us." What is the best response?',
       choices: [
         { id: "a", label: "Check with the CEO using a contact you know, and report it" },
-        { id: "b", label: "Text the number right away, since the CEO is busy and needs help" },
+        { id: "b", label: "Text the number now, since the CEO is busy" },
         { id: "c", label: "Reply to the email and ask if it's really the CEO" },
         { id: "d", label: "Keep it quiet and wait to see what happens" },
       ],
@@ -309,7 +309,7 @@ export const englishBossImpersonationCourse: Course = {
       id: "q5",
       prompt: 'An email from a vendor says, "Our bank account has changed." What is the right way to check?',
       choices: [
-        { id: "a", label: "Call the vendor using a number already on file" },
+        { id: "a", label: "Call the vendor at a number on file" },
         { id: "b", label: "Call the phone number written in the email" },
         { id: "c", label: "Reply to the vendor and ask why it changed" },
         { id: "d", label: "Make the change, since the sender's name is your usual contact" },
@@ -338,7 +338,7 @@ export const englishBossImpersonationCourse: Course = {
         'A caller from "IT" says there was a suspicious sign-in, and asks you to read them the six-digit code you just got. What do you do?',
       choices: [
         { id: "a", label: "Don't share it. Hang up and call the official IT number" },
-        { id: "b", label: "Read the code out loud, since IT is the one asking for it" },
+        { id: "b", label: "Read the code out loud, since IT asked" },
         { id: "c", label: "Read only the first three digits, to be safe" },
         { id: "d", label: "Email the code instead of saying it" },
       ],
@@ -350,7 +350,7 @@ export const englishBossImpersonationCourse: Course = {
       id: "q8",
       prompt: "Your phone asks you to approve a sign-in you didn't start. What should you do?",
       choices: [
-        { id: "a", label: "Deny the request and report it to IT right away" },
+        { id: "a", label: "Deny it and report it to IT right away" },
         { id: "b", label: "Approve it to see which account it opens" },
         { id: "c", label: "Ignore it until the next working day" },
         { id: "d", label: "Turn off security alerts so it won't interrupt you" },
@@ -364,7 +364,7 @@ export const englishBossImpersonationCourse: Course = {
       prompt:
         "You called the official help desk number in your company directory to reset your password. They ask you to complete the company's identity checks. What should you do?",
       choices: [
-        { id: "a", label: "Follow the approved process to prove who you are" },
+        { id: "a", label: "Follow the approved process" },
         { id: "b", label: "Insist on easier steps, since these ones take far too long" },
         { id: "c", label: "Tell them your current password to speed it up" },
         { id: "d", label: "Use a coworker's account while you wait" },
@@ -379,7 +379,7 @@ export const englishBossImpersonationCourse: Course = {
         'An email comes from a coworker\'s real address: "Here are the files. Sign in with your company account to view them." What is right?',
       choices: [
         { id: "a", label: "The account may be hacked. Call the coworker to check" },
-        { id: "b", label: "The coworker's address is real, so sign in through the link" },
+        { id: "b", label: "The coworker's address is real, so use the link" },
         { id: "c", label: "Reply to that email and ask if the account is real" },
         { id: "d", label: "Emails from inside the company are always safe" },
       ],
@@ -430,7 +430,7 @@ export const englishBossImpersonationCourse: Course = {
       id: "q14",
       prompt: "Which company rule best helps prevent payment fraud?",
       choices: [
-        { id: "a", label: "Large payments and payee changes need two people's approval" },
+        { id: "a", label: "Big payments and payee changes need two approvers" },
         { id: "b", label: "Anyone may send a payment alone, as long as the CEO asks for it" },
         { id: "c", label: "Payment requests are taken only through personal chat apps" },
         { id: "d", label: "Urgent payments can be sent without approval" },
@@ -468,7 +468,7 @@ export const englishBossImpersonationCourse: Course = {
       prompt:
         "A fake bank-account change slipped through last week. What else should the company review once the immediate incident is being handled?",
       choices: [
-        { id: "a", label: "Other recent changes to payment instructions" },
+        { id: "a", label: "Other recent payee changes" },
         { id: "b", label: "Only the next change requested by that supplier" },
         { id: "c", label: "The wording of its vacation notices" },
         { id: "d", label: "Only payments made more than a year ago" },
@@ -509,7 +509,7 @@ export const englishBossImpersonationCourse: Course = {
         'A text from "your boss" asks you to buy gift cards for clients and send photos of the codes. What do you do?',
       choices: [
         { id: "a", label: "Don't buy them. Check with your boss using a known contact" },
-        { id: "b", label: "Buy them, since your boss will pay you back later this week" },
+        { id: "b", label: "Buy them. Your boss will pay you back" },
         { id: "c", label: "Send the codes, but keep the cards" },
         { id: "d", label: "Buy only half as many, to be safe" },
       ],

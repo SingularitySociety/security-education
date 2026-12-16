@@ -193,17 +193,17 @@ export const englishProtectParentsCourse: Course = {
       steps: [
         { label: "Danger or courier on the way? Call 911 first", detail: "Safety first", tone: "danger" },
         {
-          label: "Call the bank, card issuer, or app. Stop further payments",
+          label: "Stop paying. Call the app and linked bank or card issuer",
           detail: "Whoever handled the payment",
           tone: "safe",
         },
         {
-          label: "Contact the wire service or gift card company",
+          label: "Call the wire or gift card company. Door sale? State AG",
           detail: "Wire or gift card",
           tone: "safe",
         },
         { label: "Crypto? Call the exchange or ATM operator", detail: "Cryptocurrency", tone: "safe" },
-        { label: "Save evidence. Report to police, the FBI, and the FTC", detail: "Report", tone: "safe" },
+        { label: "Save proof. Police, ic3.gov, ReportFraud.ftc.gov", detail: "Report", tone: "safe" },
       ],
       narration:
         "If anyone may be in immediate danger, or a courier is on the way, have your parent call nine one one first. If you're far away and your parent can't call, use the published ten-digit police number where your parent lives. Otherwise, stop all further payments and contact whoever handled the payment immediately. Ask your parent calmly what was sent, when, and to whom. Call the bank, card issuer, payment app, wire transfer service, or gift card company involved. Ask whether the payment can be stopped or reversed. If a payment app used a linked bank account or card, contact the bank or card issuer too. Keep gift cards and receipts. For cryptocurrency, contact the exchange or the cryptocurrency ATM operator immediately. Ask about refund rights and deadlines. If card details were exposed, contact the issuer about blocking or replacing the card. Acting quickly can help, but recovery isn't guaranteed. Save call logs, messages, receipts, and packaging. Report the scam to local police, the FBI at I C three dot gov, and the FTC at Report Fraud dot F T C dot gov. Family members can help with reporting. For some door-to-door purchases of twenty-five dollars or more at home, the FTC's Cooling-Off Rule gives you until midnight of the third business day after the sale to cancel. Saturdays count. Sundays and federal holidays don't. Exceptions include certain emergency work and repairs you requested. Check the cancellation notice right away. Sign and date the cancellation form, or write a cancellation letter if you didn't receive a form. Mail it to the seller's cancellation address. Make sure it's postmarked by the deadline. At the post office, you can ask for a dated postmark. Keep a copy and proof of mailing. Even if the deadline has passed, ask your state attorney general's office about your options.",

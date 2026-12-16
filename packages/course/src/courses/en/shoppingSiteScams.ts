@@ -234,7 +234,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       kind: "flow",
       heading: "If you paid, act by how you paid",
       steps: [
-        { label: "Stop paying. Contact the payment provider now", detail: "Act now", tone: "danger" },
+        { label: "Stop paying. For apps, call the linked bank or issuer too", detail: "Act now", tone: "danger" },
         {
           label: "Call your bank, card issuer, payment app, or wire service",
           detail: "Bank, card, app, or wire",
@@ -242,7 +242,7 @@ export const englishShoppingSiteScamsCourse: Course = {
         },
         { label: "Gift card? Call the issuer. Keep the card and receipt", detail: "Gift card", tone: "safe" },
         { label: "Crypto? Contact the exchange or ATM operator", detail: "Cryptocurrency", tone: "safe" },
-        { label: "Save evidence. Report at ReportFraud.ftc.gov and ic3.gov", detail: "Report", tone: "safe" },
+        { label: "Save proof. ReportFraud.ftc.gov, ic3.gov, state AG", detail: "Report", tone: "safe" },
       ],
       narration:
         "If you already paid, stop paying and stop replying. Contact whoever handled the payment immediately. For a credit or debit card, call the number on the back and ask to dispute the charge. For a credit card billing error, ask where to send a written dispute. To protect your rights, make sure it reaches the issuer's billing dispute address within sixty days after the first statement showing the error was sent. If you entered your card number on a fake site, ask for a new card. For a bank transfer, wire transfer, or payment app, contact your bank, wire transfer company, or payment app immediately. Ask whether the payment can be stopped or reversed. If you used a linked bank account or card, contact your bank or card issuer too. For a gift card, contact the company that issued it. Ask about freezing the remaining balance and getting a refund. Keep the card and receipt. For cryptocurrency, contact the exchange or the cryptocurrency ATM operator immediately. Ask about any refund rights and deadlines. You may not get your money back. Save the store's web address, screenshots, emails, and receipts. Report the scam to the FTC at Report Fraud dot F T C dot gov, and to the FBI at I C three dot gov. You can also contact your state attorney general.",
@@ -255,7 +255,7 @@ export const englishShoppingSiteScamsCourse: Course = {
         "Remote access? Disconnect and get trusted help",
         "Bank login or code exposed? Call your bank now",
         "Card details exposed? Call the issuer for a new card",
-        "Change exposed passwords from a trusted device",
+        "Change passwords on a trusted device. Work? Tell employer",
         "Recovery fee? Say no. AARP helpline: 877-908-3360",
       ],
       narration:
@@ -276,7 +276,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       prompt: "You search for a product, and an ad for a very cheap store appears at the top. What is true?",
       choices: [
         { id: "a", label: "Fake stores can buy ads that show up above real results" },
-        { id: "b", label: "Only stores that pass a safety review can appear at the top" },
+        { id: "b", label: "Only safety-reviewed stores can appear at the top" },
         { id: "c", label: "A store in an ad is safe, however low its prices are" },
         { id: "d", label: "A store you see often in search doesn't need checking" },
       ],
@@ -289,7 +289,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       prompt:
         "A social media ad shows a heater at half price, with a famous brand's logo. What should you do before ordering?",
       choices: [
-        { id: "a", label: "Go to the brand's official site and see if it sells that heater" },
+        { id: "a", label: "Check the brand's official site for that heater" },
         { id: "b", label: "Order right away, since the logo shows the brand is the one selling it" },
         { id: "c", label: "Order the heater if the comments under the ad are positive" },
         { id: "d", label: "Ask the store in the ad whether it is real" },
@@ -316,7 +316,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       prompt: "A store's address bar shows a padlock. What does it tell you?",
       choices: [
         { id: "a", label: "The connection is encrypted. It doesn't prove the store is real" },
-        { id: "b", label: "The government has checked and approved the store as a real business" },
+        { id: "b", label: "The government has approved the store as a real business" },
         { id: "c", label: "Your order is guaranteed to arrive" },
         { id: "d", label: "The store doesn't sell fakes" },
       ],
@@ -357,8 +357,8 @@ export const englishShoppingSiteScamsCourse: Course = {
         'A limited item is sold out everywhere, but one site has it "in stock," far below the usual price. How should you see this?',
       choices: [
         { id: "a", label: "Rare items in stock at a low price are a sign of a fake store" },
-        { id: "b", label: "You were lucky to find it, so order right away before it sells out" },
-        { id: "c", label: "The low price just means old stock is being cleared" },
+        { id: "b", label: "You were lucky. Order now before it sells out" },
+        { id: "c", label: "In stock at that price? Old stock is just being cleared" },
         { id: "d", label: "Nobody makes fakes of limited items" },
       ],
       correctChoiceId: "a",
@@ -369,7 +369,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       id: "q8",
       prompt: "At checkout, the only way to pay is by payment app, to an account in a person's name. What do you do?",
       choices: [
-        { id: "a", label: "Don't pay yet. Check the store first, or skip the order" },
+        { id: "a", label: "Don't pay yet. Check the store or skip it" },
         { id: "b", label: "Pay, since it is probably the owner's own account" },
         { id: "c", label: "Pay, since the amount is small" },
         { id: "d", label: "Pay first, then ask the store why it isn't a company account" },
@@ -382,7 +382,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       id: "q9",
       prompt: 'A store asks you to pay with a payment app\'s "friends and family" option. What is true?',
       choices: [
-        { id: "a", label: "Purchases sent that way may have little or no protection" },
+        { id: "a", label: "It may give a purchase little or no protection" },
         { id: "b", label: "It is the safest way to pay any store" },
         { id: "c", label: "Every option in a payment app comes with exactly the same protection" },
         { id: "d", label: "You can cancel a friends and family payment anytime" },
@@ -397,7 +397,7 @@ export const englishShoppingSiteScamsCourse: Course = {
         "A fake item arrives. The store says you must ship it to an address overseas, at your own cost, to get a refund. What should you do first?",
       choices: [
         { id: "a", label: "Ask your card issuer or payment company what they need" },
-        { id: "b", label: "Ship it right away, since the refund will follow once it arrives" },
+        { id: "b", label: "Ship it now. The refund will follow once it arrives" },
         { id: "c", label: "Throw the item away, since it is a fake" },
         { id: "d", label: "Pay the store an extra fee to speed up the refund" },
       ],
@@ -423,7 +423,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       id: "q12",
       prompt: 'Someone handling your "refund" asks you to install an app so they can see your screen. What do you do?',
       choices: [
-        { id: "a", label: "Refuse. Your bank login and codes could be exposed" },
+        { id: "a", label: "Refuse. It could expose your bank login" },
         { id: "b", label: "Install it, since it helps you avoid mistakes" },
         { id: "c", label: "Install it, and close the app before you type your PIN" },
         { id: "d", label: "Install it, since they sound polite and helpful" },
@@ -439,7 +439,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       choices: [
         { id: "a", label: "It's a trick. You never need to send money to get a refund" },
         { id: "b", label: "It's fair to send back the extra refund money right away" },
-        { id: "c", label: "Send it by gift card, since a gift card refund is easy to trace" },
+        { id: "c", label: "Send it by gift card, since that is easy to trace" },
         { id: "d", label: "Send half now, and half after you check your bank" },
       ],
       correctChoiceId: "a",
@@ -450,7 +450,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       id: "q14",
       prompt: "Which habit helps you most if you need to dispute an online order later?",
       choices: [
-        { id: "a", label: "Taking screenshots of the item page and your order" },
+        { id: "a", label: "Screenshotting the item page and your order" },
         { id: "b", label: "Ordering quickly before the price changes" },
         { id: "c", label: "Deleting the order emails once the item arrives" },
         { id: "d", label: "Paying with a gift card to keep the whole order simple" },
@@ -490,7 +490,7 @@ export const englishShoppingSiteScamsCourse: Course = {
       id: "q17",
       prompt: "You paid a store by bank transfer, and then you realize it was a scam. What should you do first?",
       choices: [
-        { id: "a", label: "Call your bank right away and ask about stopping it" },
+        { id: "a", label: "Call your bank right away" },
         { id: "b", label: "Send the store more money from your bank to get it shipped" },
         { id: "c", label: "Say nothing, since it's embarrassing" },
         { id: "d", label: "Wait to see if the site disappears" },
