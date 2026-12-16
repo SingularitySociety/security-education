@@ -1,0 +1,931 @@
+1
+00:00:01,200 --> 00:00:04,200
+Event team: Hello! This is the event team for Example Forum.
+
+2
+00:00:04,760 --> 00:00:07,480
+Daniel: Example Forum? I've never heard of it.
+
+3
+00:00:08,080 --> 00:00:11,000
+Event team: We'd love you to speak about your recent project.
+
+4
+00:00:11,000 --> 00:00:14,360
+Daniel: My project? That's a surprise. Tell me more.
+
+5
+00:00:14,960 --> 00:00:18,710
+Event team: The details are in a shared folder. Please open the link below.
+
+6
+00:00:19,080 --> 00:00:23,560
+Daniel: A sign-in page. It's the real page for the service I use.
+
+7
+00:00:24,160 --> 00:00:27,360
+Daniel: Password, then the code from my phone. Okay.
+
+8
+00:00:27,960 --> 00:00:32,040
+Daniel: Huh. Now it asks if I want to allow an app to access my account.
+
+9
+00:00:32,640 --> 00:00:36,160
+Event team: That just confirms who you are. Please click "Allow."
+
+10
+00:00:36,760 --> 00:00:39,480
+Daniel: It says it can read my email and my files...
+
+11
+00:00:40,080 --> 00:00:43,530
+Event team: Just so you know, the documents are only available today.
+
+12
+00:00:43,720 --> 00:00:46,840
+Daniel: Today only? All right, I'll click Allow.
+
+13
+00:00:48,090 --> 00:00:49,576
+Wait! Stop right there.
+
+14
+00:00:49,976 --> 00:00:54,156
+This scam can give someone access to your email and files without your password.
+
+15
+00:00:54,556 --> 00:00:58,178
+Being asked to allow an app just to view a document is a warning sign.
+
+16
+00:00:58,578 --> 00:01:00,714
+Let's see where Daniel could have spotted it.
+
+17
+00:01:02,333 --> 00:01:05,704
+In this lesson, you will learn about a scam that can let someone
+
+18
+00:01:05,704 --> 00:01:08,231
+use your account without stealing your password.
+
+19
+00:01:08,581 --> 00:01:12,993
+Your account is your own way into services like email and online file storage.
+
+20
+00:01:13,343 --> 00:01:16,640
+This scam starts with a link in an email or a messaging app.
+
+21
+00:01:16,990 --> 00:01:19,777
+The sign-in page you see may be completely real.
+
+22
+00:01:20,127 --> 00:01:22,495
+The scammer is not after your password.
+
+23
+00:01:22,845 --> 00:01:25,817
+They want you to click the Allow button that comes after it.
+
+24
+00:01:26,167 --> 00:01:30,022
+Once you click it, someone else may be able to read your email and your files.
+
+25
+00:01:30,372 --> 00:01:32,694
+This is sometimes called consent phishing.
+
+26
+00:01:33,044 --> 00:01:34,530
+You will learn three things.
+
+27
+00:01:34,880 --> 00:01:36,273
+How the scam works.
+
+28
+00:01:36,623 --> 00:01:40,199
+How to read the permission screen, and the signs that something is wrong.
+
+29
+00:01:40,549 --> 00:01:43,242
+And what to do if you already clicked Allow.
+
+30
+00:01:44,467 --> 00:01:47,810
+First, let's see how it reaches you, with a fictional example.
+
+31
+00:01:48,160 --> 00:01:50,854
+Karen is reading her work email on her computer.
+
+32
+00:01:51,204 --> 00:01:53,619
+A message says a file has been shared with her.
+
+33
+00:01:53,969 --> 00:01:56,662
+It's a contract, and it can only be viewed today.
+
+34
+00:01:57,012 --> 00:01:58,916
+Karen opens the link in a hurry.
+
+35
+00:01:59,266 --> 00:02:02,842
+The sign-in page for the service she always uses appears.
+
+36
+00:02:03,192 --> 00:02:04,492
+This page is real.
+
+37
+00:02:04,842 --> 00:02:07,722
+She types her password, and the code sent to her phone.
+
+38
+00:02:08,072 --> 00:02:11,276
+That code is a number used to check that it's really you.
+
+39
+00:02:11,626 --> 00:02:16,131
+Next, a screen says that an app wants access to her email and her files.
+
+40
+00:02:16,481 --> 00:02:18,431
+Karen clicks Allow without reading it.
+
+41
+00:02:18,781 --> 00:02:20,453
+But the file never opens.
+
+42
+00:02:20,803 --> 00:02:22,382
+It seems like nothing happened.
+
+43
+00:02:22,732 --> 00:02:24,775
+A few days later, a client calls her.
+
+44
+00:02:25,125 --> 00:02:27,587
+I got a strange email from you, he says.
+
+45
+00:02:27,937 --> 00:02:31,698
+Someone had been reading and using Karen's email without her knowing.
+
+46
+00:02:32,048 --> 00:02:36,182
+Besides email, these links can also come straight to you in a messaging app.
+
+47
+00:02:37,400 --> 00:02:39,722
+Let's start with what an app permission means.
+
+48
+00:02:40,072 --> 00:02:44,855
+Here, an app means a separate tool that you connect to your email or file service.
+
+49
+00:02:45,205 --> 00:02:49,106
+For example, a calendar app, or an app that organizes documents.
+
+50
+00:02:49,456 --> 00:02:54,007
+When you connect one, a screen asks, do you want to allow access?
+
+51
+00:02:54,357 --> 00:02:57,216
+If you click Allow, the app gets something like
+
+52
+00:02:57,216 --> 00:02:59,466
+a pass, so it can act on your behalf.
+
+53
+00:02:59,816 --> 00:03:01,766
+But a scammer can make an app too.
+
+54
+00:03:02,116 --> 00:03:06,342
+Then the very same permission screen appears, shown by the real service.
+
+55
+00:03:06,692 --> 00:03:11,197
+In September twenty twenty-six, the FBI warned about this scam.
+
+56
+00:03:11,547 --> 00:03:13,725
+It said that once you allow the app,
+
+57
+00:03:13,725 --> 00:03:16,448
+the criminals can read and send email as you,
+
+58
+00:03:16,448 --> 00:03:19,535
+and open your files, within the access you allowed.
+
+59
+00:03:20,767 --> 00:03:24,539
+The FBI's warning describes criminals who pretend to be government
+
+60
+00:03:24,539 --> 00:03:27,340
+officials, reporters, or other well-known people,
+
+61
+00:03:27,340 --> 00:03:30,426
+and message their targets directly in a messaging app.
+
+62
+00:03:30,776 --> 00:03:34,631
+They use an invitation or a shared file as an excuse to send a link.
+
+63
+00:03:34,981 --> 00:03:39,067
+The link opens a screen that asks you to allow an app to access your account.
+
+64
+00:03:39,417 --> 00:03:43,643
+The sender says, that just confirms who you are, please click Allow.
+
+65
+00:03:43,993 --> 00:03:46,083
+But you only wanted to view a document.
+
+66
+00:03:46,433 --> 00:03:49,452
+Being asked to allow an app for that is the strange part.
+
+67
+00:03:50,667 --> 00:03:52,060
+Let's look at the steps.
+
+68
+00:03:52,410 --> 00:03:56,915
+You open the link, and the real sign-in page of your usual service appears.
+
+69
+00:03:57,265 --> 00:04:00,887
+You type your password and your code, and sign in yourself.
+
+70
+00:04:01,237 --> 00:04:05,974
+Then a screen appears where an unknown app asks for access to your email or files.
+
+71
+00:04:06,324 --> 00:04:10,178
+If you click Allow, the scammer's app gets a pass to your account.
+
+72
+00:04:10,528 --> 00:04:13,260
+Without knowing your password or your code,
+
+73
+00:04:13,260 --> 00:04:15,611
+they can read your email, send email,
+
+74
+00:04:15,611 --> 00:04:18,469
+and open your files, within what you allowed.
+
+75
+00:04:19,700 --> 00:04:22,626
+This scam gets around the usual ways to spot a fake.
+
+76
+00:04:22,976 --> 00:04:25,701
+In this example, the sign-in page is genuine,
+
+77
+00:04:25,701 --> 00:04:29,152
+and its web address matches the service you normally use.
+
+78
+00:04:29,502 --> 00:04:32,614
+That still tells you nothing about whether you should trust the app.
+
+79
+00:04:32,964 --> 00:04:35,418
+Many accounts use a second check besides your
+
+80
+00:04:35,418 --> 00:04:37,654
+password, like a code sent to your phone.
+
+81
+00:04:38,004 --> 00:04:40,512
+This is called multi-factor authentication.
+
+82
+00:04:40,862 --> 00:04:44,949
+But in this scam, you sign in yourself and type the code yourself.
+
+83
+00:04:45,299 --> 00:04:47,295
+So that second check doesn't stop it.
+
+84
+00:04:47,645 --> 00:04:52,243
+The FBI warns that changing your password alone may leave the app with access.
+
+85
+00:04:52,593 --> 00:04:55,658
+Remove its permission in your account's security settings.
+
+86
+00:04:56,008 --> 00:04:58,825
+And because we see connection screens so often,
+
+87
+00:04:58,825 --> 00:05:01,163
+many of us click Allow without reading.
+
+88
+00:05:01,513 --> 00:05:03,928
+That habit is part of what scammers count on.
+
+89
+00:05:05,133 --> 00:05:07,223
+Here is what to read on a permission screen.
+
+90
+00:05:07,573 --> 00:05:10,313
+First, is this an app you chose to use yourself?
+
+91
+00:05:10,663 --> 00:05:13,202
+An app's name and icon can be made to look like a
+
+92
+00:05:13,202 --> 00:05:15,586
+well-known one, so they don't prove it's real.
+
+93
+00:05:15,936 --> 00:05:19,744
+Some services also show that the publisher is unverified.
+
+94
+00:05:20,094 --> 00:05:22,137
+Next, look at what it wants.
+
+95
+00:05:22,487 --> 00:05:23,973
+Read and send your email.
+
+96
+00:05:24,323 --> 00:05:25,484
+See all your files.
+
+97
+00:05:25,834 --> 00:05:26,902
+See your contacts.
+
+98
+00:05:27,252 --> 00:05:29,853
+Keep access even when you are not using it.
+
+99
+00:05:30,203 --> 00:05:33,407
+Asking for much more than it needs is a reason to say no.
+
+100
+00:05:33,757 --> 00:05:36,126
+If you're unsure, choose Cancel.
+
+101
+00:05:36,476 --> 00:05:40,098
+That avoids granting the new permissions requested on this screen.
+
+102
+00:05:41,300 --> 00:05:43,018
+It can also come by email.
+
+103
+00:05:43,368 --> 00:05:46,835
+A notice says a business contact shared contract documents
+
+104
+00:05:46,835 --> 00:05:49,406
+with you, and you can only view them today.
+
+105
+00:05:49,756 --> 00:05:51,748
+The email says that to view them,
+
+106
+00:05:51,748 --> 00:05:55,793
+you need to sign in, and allow a viewer app to access your account.
+
+107
+00:05:56,143 --> 00:05:59,403
+If a link from an unknown sender asks you to allow
+
+108
+00:05:59,403 --> 00:06:02,598
+an unknown app just to see a file, be suspicious.
+
+109
+00:06:02,948 --> 00:06:05,920
+The deadline is there to rush you to the permission screen.
+
+110
+00:06:06,270 --> 00:06:09,521
+If you were expecting a file, don't use this link.
+
+111
+00:06:09,871 --> 00:06:12,636
+Ask the person through a contact you already know,
+
+112
+00:06:12,636 --> 00:06:15,954
+or look for the shared file in the service you normally use.
+
+113
+00:06:17,167 --> 00:06:19,349
+Let's look at these two web addresses.
+
+114
+00:06:19,699 --> 00:06:22,161
+A domain is a name used to reach a site.
+
+115
+00:06:22,511 --> 00:06:26,319
+It can help you spot a fake, but it can't prove who runs the site.
+
+116
+00:06:26,669 --> 00:06:29,734
+The first address is the unfamiliar link in the message.
+
+117
+00:06:30,084 --> 00:06:33,185
+In this example, it leads to the second address,
+
+118
+00:06:33,185 --> 00:06:36,028
+the real sign-in page of your usual service.
+
+119
+00:06:36,378 --> 00:06:38,189
+The sign-in page is genuine.
+
+120
+00:06:38,539 --> 00:06:41,326
+The app asking for permission may still be dangerous.
+
+121
+00:06:41,676 --> 00:06:44,880
+Check which app wants access and what it wants to do.
+
+122
+00:06:46,100 --> 00:06:47,586
+There are similar tricks.
+
+123
+00:06:47,936 --> 00:06:49,888
+In one, someone gives you a code,
+
+124
+00:06:49,888 --> 00:06:54,205
+and asks you to type it into a real sign-in page of a well-known company.
+
+125
+00:06:54,555 --> 00:06:57,028
+That can link your account to their device,
+
+126
+00:06:57,028 --> 00:07:00,593
+without them ever knowing your password or your one-time code.
+
+127
+00:07:00,943 --> 00:07:03,582
+In another, after you sign in on a real page,
+
+128
+00:07:03,582 --> 00:07:06,514
+they ask you to copy the web address that appears,
+
+129
+00:07:06,514 --> 00:07:08,977
+and send it to them or paste it somewhere.
+
+130
+00:07:09,327 --> 00:07:12,345
+Either trick can give someone access to your account.
+
+131
+00:07:12,695 --> 00:07:16,689
+Don't enter a sign-in code someone sends you in an unexpected message.
+
+132
+00:07:17,039 --> 00:07:20,894
+Never send anyone a code or web address from your sign-in process.
+
+133
+00:07:22,100 --> 00:07:23,958
+Here are habits that protect you.
+
+134
+00:07:24,308 --> 00:07:26,881
+If a link from someone you don't know leads to
+
+135
+00:07:26,881 --> 00:07:29,230
+a screen asking you to allow an app, stop.
+
+136
+00:07:29,580 --> 00:07:33,167
+Check whether an invitation or interview request is real through
+
+137
+00:07:33,167 --> 00:07:36,530
+a contact you already know, like the organization's official
+
+138
+00:07:36,530 --> 00:07:39,333
+contact information, not the message you received.
+
+139
+00:07:39,683 --> 00:07:43,909
+Connect only apps that you looked for and chose yourself, and that you trust.
+
+140
+00:07:44,259 --> 00:07:47,649
+From time to time, review the connected apps in your account settings.
+
+141
+00:07:47,999 --> 00:07:50,181
+Remove apps you no longer use.
+
+142
+00:07:50,531 --> 00:07:54,107
+If an app looks suspicious, follow the recovery steps coming up.
+
+143
+00:07:54,457 --> 00:07:58,126
+At work, don't allow apps that your company hasn't approved.
+
+144
+00:07:59,333 --> 00:08:02,491
+At work, don't rely only on each person being careful.
+
+145
+00:08:02,841 --> 00:08:04,792
+Manage the permissions themselves.
+
+146
+00:08:05,142 --> 00:08:07,322
+If your services have a setting for it,
+
+147
+00:08:07,322 --> 00:08:11,458
+limit which apps and which permissions employees can approve on their own.
+
+148
+00:08:11,808 --> 00:08:15,007
+For other apps, employees can request access,
+
+149
+00:08:15,007 --> 00:08:19,842
+and an administrator decides whether to approve or deny the request.
+
+150
+00:08:20,192 --> 00:08:25,254
+Where a service has no such setting, use a list of approved apps and clear rules.
+
+151
+00:08:25,604 --> 00:08:29,407
+In its guidance for securing certain government cloud accounts,
+
+152
+00:08:29,407 --> 00:08:31,762
+CISA, the federal cybersecurity agency,
+
+153
+00:08:31,762 --> 00:08:35,927
+recommends restricting which apps users can approve and setting up an
+
+154
+00:08:35,927 --> 00:08:37,678
+administrator review process.
+
+155
+00:08:38,028 --> 00:08:43,146
+Also, regularly list the apps that already have access and what they can do,
+
+156
+00:08:43,146 --> 00:08:46,445
+and watch for new permissions to unfamiliar apps,
+
+157
+00:08:46,445 --> 00:08:48,802
+or permissions that are very broad.
+
+158
+00:08:50,033 --> 00:08:53,238
+Here are signs that you may have allowed a bad app.
+
+159
+00:08:53,588 --> 00:08:56,095
+You allowed an app so you could see a file,
+
+160
+00:08:56,095 --> 00:08:58,603
+but the file never opened, or it was empty.
+
+161
+00:08:58,953 --> 00:09:03,365
+Some services send an alert that says a new app now has access to your account.
+
+162
+00:09:03,715 --> 00:09:05,898
+Replies arrive to emails you never sent.
+
+163
+00:09:06,248 --> 00:09:09,220
+Friends or clients tell you they got a strange email from you.
+
+164
+00:09:09,570 --> 00:09:13,239
+Your list of connected apps includes one you don't recognize.
+
+165
+00:09:13,589 --> 00:09:17,164
+If you notice even one of these, check your account right away.
+
+166
+00:09:18,367 --> 00:09:21,292
+If you think you may have clicked Allow, act right away.
+
+167
+00:09:21,642 --> 00:09:24,289
+At work, contact your security team first.
+
+168
+00:09:24,639 --> 00:09:25,832
+For a personal account,
+
+169
+00:09:25,832 --> 00:09:29,098
+start with the list of connected apps in your account settings.
+
+170
+00:09:29,448 --> 00:09:33,163
+Look for apps you don't recognize, and what they can access.
+
+171
+00:09:33,513 --> 00:09:36,996
+If an app looks suspicious, revoke its access immediately.
+
+172
+00:09:37,346 --> 00:09:41,618
+Take a private screenshot first only if you can do it without delaying revocation.
+
+173
+00:09:41,968 --> 00:09:45,266
+Next, look in Sent and Trash for emails you didn't send.
+
+174
+00:09:45,616 --> 00:09:49,124
+Depending on the access, someone may have set up forwarding,
+
+175
+00:09:49,124 --> 00:09:52,690
+which sends your incoming email somewhere else automatically,
+
+176
+00:09:52,690 --> 00:09:55,322
+or a filter that moves messages out of sight.
+
+177
+00:09:55,672 --> 00:10:00,037
+Check whether your files are shared with strangers, or with anyone who has the link.
+
+178
+00:10:00,387 --> 00:10:04,381
+Also look at security alerts, and your recent sign-in and activity history.
+
+179
+00:10:04,731 --> 00:10:07,517
+Keep the original messages and security alerts.
+
+180
+00:10:07,867 --> 00:10:11,722
+Record unauthorized rules and sharing settings before you undo them.
+
+181
+00:10:12,933 --> 00:10:15,116
+Here is what to do if you clicked Allow.
+
+182
+00:10:15,466 --> 00:10:19,506
+At work, tell your security team right away, and follow their instructions.
+
+183
+00:10:19,856 --> 00:10:22,623
+Administrators can cut off the app's access and
+
+184
+00:10:22,623 --> 00:10:24,918
+sign-ins, following company procedures.
+
+185
+00:10:25,268 --> 00:10:28,249
+For a personal account, use a trusted device to
+
+186
+00:10:28,249 --> 00:10:31,166
+open the official app or a bookmark you trust.
+
+187
+00:10:31,516 --> 00:10:34,070
+Find the connected apps in your account settings.
+
+188
+00:10:34,420 --> 00:10:36,100
+If you can do it immediately,
+
+189
+00:10:36,100 --> 00:10:40,040
+take a private screenshot of the suspicious app and its permissions.
+
+190
+00:10:40,390 --> 00:10:42,433
+Revoke its access right away.
+
+191
+00:10:42,783 --> 00:10:45,569
+Don't delay revoking access to collect evidence.
+
+192
+00:10:45,919 --> 00:10:50,749
+If you can't revoke it, contact the account provider through its official help page.
+
+193
+00:10:51,099 --> 00:10:54,489
+Changing your password alone may not cut off the app.
+
+194
+00:10:54,839 --> 00:10:57,833
+Next, change your password, sign out of all devices,
+
+195
+00:10:57,833 --> 00:11:01,805
+and check that the recovery phone number and email address are yours.
+
+196
+00:11:02,155 --> 00:11:06,056
+Keep suspicious messages, including messages in Sent and Trash.
+
+197
+00:11:06,406 --> 00:11:08,896
+Take screenshots of unauthorized forwarding
+
+198
+00:11:08,896 --> 00:11:11,329
+rules, filters, and file sharing settings.
+
+199
+00:11:11,679 --> 00:11:13,583
+Then undo those changes.
+
+200
+00:11:13,933 --> 00:11:15,989
+Some access may continue for a while,
+
+201
+00:11:15,989 --> 00:11:20,434
+so check your account activity and contact the provider if anything looks wrong.
+
+202
+00:11:20,784 --> 00:11:24,048
+Revoking access can't undo emails that were already
+
+203
+00:11:24,048 --> 00:11:26,543
+read or files that were already copied.
+
+204
+00:11:26,893 --> 00:11:29,447
+Fake emails may have been sent in your name,
+
+205
+00:11:29,447 --> 00:11:33,162
+so warn your friends and clients another way, like a phone call.
+
+206
+00:11:34,367 --> 00:11:36,364
+Here is where to report and get help.
+
+207
+00:11:36,714 --> 00:11:41,497
+At work, alert your security team and follow your organization's response process.
+
+208
+00:11:41,847 --> 00:11:44,774
+If personal information may have been exposed,
+
+209
+00:11:44,774 --> 00:11:47,192
+your organization's security, privacy,
+
+210
+00:11:47,192 --> 00:11:51,455
+and legal teams can determine what notifications are required under
+
+211
+00:11:51,455 --> 00:11:53,364
+applicable laws and contracts.
+
+212
+00:11:53,714 --> 00:11:56,440
+If money was sent or taken, contact your bank,
+
+213
+00:11:56,440 --> 00:12:00,587
+card issuer, or payment provider immediately through a trusted number.
+
+214
+00:12:00,937 --> 00:12:03,863
+Ask whether the transaction can be stopped or reversed.
+
+215
+00:12:04,213 --> 00:12:07,974
+You can report the scam to the FBI at I C three dot gov.
+
+216
+00:12:08,324 --> 00:12:10,755
+If your personal information was exposed,
+
+217
+00:12:10,755 --> 00:12:13,897
+Identity Theft dot gov has steps to protect yourself.
+
+218
+00:12:14,247 --> 00:12:18,938
+And you can report it to the FTC at Report Fraud dot F T C dot gov.
+
+219
+00:12:20,167 --> 00:12:21,374
+Let's review.
+
+220
+00:12:21,724 --> 00:12:24,142
+In consent phishing, a scammer tricks you into
+
+221
+00:12:24,142 --> 00:12:26,507
+giving an app permission to use your account.
+
+222
+00:12:26,857 --> 00:12:29,458
+What the app can do depends on what you approved.
+
+223
+00:12:29,808 --> 00:12:31,848
+Even when the sign-in page is real,
+
+224
+00:12:31,848 --> 00:12:33,364
+read who you are allowing,
+
+225
+00:12:33,364 --> 00:12:35,520
+and what you are allowing them to do.
+
+226
+00:12:35,870 --> 00:12:38,687
+If viewing a document requires allowing an app,
+
+227
+00:12:38,687 --> 00:12:41,443
+don't click, and check the sender another way.
+
+228
+00:12:41,793 --> 00:12:45,409
+Even one warning sign, like a file that never opens or an
+
+229
+00:12:45,409 --> 00:12:48,898
+unexpected email sent in your name, is enough to check.
+
+230
+00:12:49,248 --> 00:12:51,663
+If you clicked, don't just change your password.
+
+231
+00:12:52,013 --> 00:12:53,478
+Revoke the app's access,
+
+232
+00:12:53,478 --> 00:12:57,447
+keep the evidence, check forwarding and sharing, and warn people.
+
+233
+00:12:57,797 --> 00:12:59,190
+Now, go on to the quiz.
