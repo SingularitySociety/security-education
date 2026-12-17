@@ -54,14 +54,14 @@ export const youthAccountSellingDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "これは、口座やスマホを、詐欺などの道具として集める誘いです。",
+      text: "この誘いに乗ると、口座やスマホが、詐欺などの道具にされるおそれがあります。",
       reading:
-        "ja /koɾe<t:これ> wa<t:は> ‖<t:、> koːdza<t:口座> ja<t:や> sɯmaho<t:スマホ> o<t:を> ‖<t:、> saɡi<t:詐欺> nado<t:など> no<t:の> doːɡɯ<t:道具> to<t:と> ɕite<t:して> atsɯmeɾɯ<t:集める> sasoi<t:誘い> desɯ<t:です。> ↘/",
+        "ja /kono<t:この> sasoi<t:誘い> ɲi<t:に> noɾɯ<t:乗る> to<t:と> ‖<t:、> koːdza<t:口座> ja<t:や> sɯmaho<t:スマホ> ɡa<t:が> ‖<t:、> saɡi<t:詐欺> nado<t:など> no<t:の> doːɡɯ<t:道具> ɲi<t:に> saɾeɾɯ<t:される> osoɾe<t:おそれ> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "使い道を言わずに、カードや暗証番号、あなたの名前での契約を求めるのは、危ないサインです。",
+      text: "使い道をはっきり説明せずに、口座を使うための情報や、あなたの名前での契約を求めるのは、危ないサインです。",
       reading:
-        "ja /tsɯkaimitɕi<t:使い道> o<t:を> iwadzɯɲi<t:言わずに> ‖<t:、> kaːdo<t:カード> ja<t:や> aɴɕoːbaŋɡoː<t:暗証番号> ‖<t:、> anata<t:あなた> no<t:の> namae<t:名前> de<t:で> no<t:の> keijakɯ<t:契約> o<t:を> motomeɾɯ<t:求める> no<t:の> wa<t:は> ‖<t:、> abɯnai<t:危ない> saiɴ<t:サイン> desɯ<t:です。> ↘/",
+        "ja /tsɯkaimitɕi<t:使い道> o<t:を> hakkiɾi<t:はっきり> setsɯmeː<t:説明> sedzɯ<t:せず> ɲi<t:に> ‖<t:、> koːdza<t:口座> o<t:を> tsɯkaɯ<t:使う> tameno<t:ための> dʑoːhoː<t:情報> ja<t:や> ‖<t:、> anata<t:あなた> no<t:の> namae<t:名前> de<t:で> no<t:の> keijakɯ<t:契約> o<t:を> motomeɾɯ<t:求める> no<t:の> wa<t:は> ‖<t:、> abɯnai<t:危ない> saiɴ<t:サイン> desɯ<t:です。> ↘/",
     },
     {
       text: "どこで見抜けるのか、一緒に見ていきましょう。",

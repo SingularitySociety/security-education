@@ -51,7 +51,7 @@ export const youthElectionInfoDrama: Drama = {
     { speaker: "shimizu", text: "三十秒の切り抜きだけど、これで十分だって。", emotion: "relaxed" },
     {
       speaker: "shimizu",
-      text: "この候補に投票してっていうお願いも、クラスのみんなにメールで送っといてよ。",
+      text: "最初に送った投稿の候補に投票してって、クラスのみんなにメールでも頼んでよ。",
       emotion: "happy",
     },
     { speaker: "saito", text: "メールで送っても、大丈夫なんですか？", emotion: "neutral" },
@@ -62,14 +62,14 @@ export const youthElectionInfoDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "十八歳未満の人は、投票を呼びかける投稿の共有など、選挙運動ができません。",
+      text: "十八歳未満の人は、特定の候補者への投票を呼びかける投稿を広めるなど、選挙運動ができません。",
       reading:
-        "ja /dʑɯːhassai<t:十八歳> mimaɴ<t:未満> no<t:の> çito<t:人> wa<t:は> ‖<t:、> toːçoː<t:投票> o<t:を> jobikakeɾɯ<t:呼びかける> toːkoː<t:投稿> no<t:の> kʲoːjɯː<t:共有> nado<t:など> ‖<t:、> seŋkʲo<t:選挙> ɯndoː<t:運動> ɡa<t:が> dekimaseɴ<t:できません。> ↘/",
+        "ja /dʑɯːhassai<t:十八歳> mimaɴ<t:未満> no<t:の> çito<t:人> wa<t:は> ‖<t:、> tokɯteː<t:特定> no<t:の> koːhoɕa<t:候補者> e<t:へ> no<t:の> toːçoː<t:投票> o<t:を> jobikakeɾɯ<t:呼びかける> toːkoː<t:投稿> o<t:を> çiɾomeɾɯ<t:広める> nado<t:など> ‖<t:、> seŋkʲo<t:選挙> ɯndoː<t:運動> ɡa<t:が> dekimaseɴ<t:できません。> ↘/",
     },
     {
-      text: "一般の有権者は、十八歳以上でも、メールで選挙運動はできません。",
+      text: "メールで投票を頼むことも、十七歳の今はできません。",
       reading:
-        "ja /ippaɴ<t:一般> no<t:の> jɯːkeɴɕa<t:有権者> wa<t:は> ‖<t:、> dʑɯːhassai<t:十八歳> idʑoː<t:以上> demo<t:でも> ‖<t:、> meːɾɯ<t:メール> de<t:で> seŋkʲo<t:選挙> ɯndoː<t:運動> wa<t:は> dekimaseɴ<t:できません。> ↘/",
+        "ja /meːɾɯ<t:メール> de<t:で> toːçoː<t:投票> o<t:を> tanomɯ<t:頼む> koto<t:こと> mo<t:も> ‖<t:、> dʑɯːnanasai<t:十七歳> no<t:の> ima<t:今> wa<t:は> dekimaseɴ<t:できません。> ↘/",
     },
     {
       text: "広める前に、何を確かめるのか、一緒に見ていきましょう。",
