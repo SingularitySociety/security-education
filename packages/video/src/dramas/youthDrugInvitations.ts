@@ -33,7 +33,7 @@ export const youthDrugInvitationsDrama: Drama = {
   ],
   lines: [
     { speaker: "senpai", text: "松本さん、今週末、うちに何人か集まるんだけど、来ない？", emotion: "happy" },
-    { speaker: "matsumoto", text: "行きたいです。何をするんですか？", emotion: "happy" },
+    { speaker: "matsumoto", text: "週末ですか？ 何をするんですか？", emotion: "neutral" },
     { speaker: "senpai", text: "ちょっとリラックスできるもの、用意してあるんだ。", emotion: "relaxed" },
     { speaker: "matsumoto", text: "リラックスできるもの？ お酒ですか？", emotion: "neutral" },
     { speaker: "senpai", text: "ううん、大麻。海外だと合法だし、お酒より体に悪くないって。", emotion: "relaxed" },

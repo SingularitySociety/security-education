@@ -33,7 +33,7 @@ export const youthFirstApartmentDrama: Drama = {
   ],
   lines: [
     { speaker: "caller", text: "もしもし、岡本さんでしょうか。サンプル光ネットサポートです。", emotion: "neutral" },
-    { speaker: "okamoto", text: "はい、岡本です。", emotion: "neutral" },
+    { speaker: "okamoto", text: "はい。どういったご用件でしょうか。", emotion: "neutral" },
     { speaker: "caller", text: "マンションの管理会社さんから委託を受けて、お電話しています。", emotion: "neutral" },
     { speaker: "okamoto", text: "管理会社さんから、ですか。", emotion: "surprised" },
     { speaker: "caller", text: "来月から、建物全体のネット回線が、新しい設備に切り替わるんです。", emotion: "neutral" },
