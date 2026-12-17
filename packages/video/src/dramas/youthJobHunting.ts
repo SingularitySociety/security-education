@@ -14,7 +14,7 @@ export const youthJobHuntingDrama: Drama = {
   courseId: "youth-job-hunting",
   channel: "message",
   caption: "再現ドラマ（架空の話です）",
-  caller: { name: "@kataoka_haruka_example", detail: "先輩社員を名乗るエスエヌエスのアカウント（架空のアカウント）" },
+  caller: { name: "@kataoka_senpai_example", detail: "先輩社員を名乗るエスエヌエスのアカウント（架空のアカウント）" },
   actors: [
     {
       id: "kataoka",
@@ -34,19 +34,19 @@ export const youthJobHuntingDrama: Drama = {
   lines: [
     {
       speaker: "kataoka",
-      text: "藤田さん、はじめまして。ハルカ商事で働いている片岡です。同じ大学の先輩です。",
+      text: "藤田さん、はじめまして。商社で働いている片岡です。同じ大学の先輩です。",
       emotion: "happy",
     },
     { speaker: "fujita", text: "はじめまして。ご連絡、ありがとうございます。", emotion: "neutral" },
-    { speaker: "kataoka", text: "就活、がんばってるみたいだね。社員訪問、受けてあげるよ。", emotion: "happy" },
+    { speaker: "kataoka", text: "就活してるんだってね。うちの会社の仕事の話、聞いてみない？", emotion: "happy" },
     { speaker: "fujita", text: "うれしいです。会社のオフィスに伺えばいいですか？", emotion: "happy" },
     { speaker: "kataoka", text: "会社だと話しにくいから、金曜の夜八時に、駅前のお店でどう？", emotion: "relaxed" },
     { speaker: "kataoka", text: "個室を取っておくね。お酒を飲みながらのほうが、本音で話せるから。", emotion: "happy" },
     { speaker: "fujita", text: "夜なんですね……。大学の窓口を通さなくても、大丈夫ですか？", emotion: "surprised" },
     { speaker: "kataoka", text: "大学や人事には、内緒にしておいて。特別に会うんだから。", emotion: "neutral" },
     { speaker: "kataoka", text: "連絡は、このアカウントだけでお願いね。", emotion: "neutral" },
-    { speaker: "fujita", text: "片岡さんのこと、会社のサイトで調べてもいいですか？", emotion: "neutral" },
-    { speaker: "kataoka", text: "調べなくて大丈夫。気に入ったら、人事に推薦もしてあげられるよ。", emotion: "relaxed" },
+    { speaker: "fujita", text: "じゃあ、会社の窓口にも確認してみますね。", emotion: "neutral" },
+    { speaker: "kataoka", text: "そこまでしなくて大丈夫。気に入ったら、人事に推薦もできるよ。", emotion: "relaxed" },
     { speaker: "fujita", text: "推薦って、本当にしてもらえるんですか？", emotion: "surprised" },
     { speaker: "kataoka", text: "ほかの学生も会いたがってるから、今夜中に返事をちょうだい。", emotion: "neutral" },
     { speaker: "fujita", text: "推薦がもらえるなら、行ったほうがいいのかな……。", emotion: "sad" },

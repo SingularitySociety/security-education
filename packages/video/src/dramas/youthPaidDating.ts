@@ -14,11 +14,11 @@ export const youthPaidDatingDrama: Drama = {
   courseId: "youth-paid-dating",
   channel: "message",
   caption: "再現ドラマ（架空の話です）",
-  caller: { name: "知らない大人のアカウント", detail: "エスエヌエスのダイレクトメッセージ" },
+  caller: { name: "知らない大人（架空のアカウント）", detail: "エスエヌエスで届いた個別のメッセージ" },
   actors: [
     {
       id: "stranger",
-      label: "知らない大人のアカウント",
+      label: "知らない大人",
       avatarUrl: `${AVATARS}/ken`,
       side: "left",
       voices: { elevenlabs: VOICE_BRIAN, kotodama: KOTODAMA_STRANGER },
@@ -36,7 +36,7 @@ export const youthPaidDatingDrama: Drama = {
     { speaker: "nakamura", text: "え、どなたですか？", emotion: "surprised" },
     {
       speaker: "stranger",
-      text: "怪しい者じゃないよ。仕事をしている大人で、話し相手を探してるんだ。",
+      text: "知り合いじゃないけど、投稿を見て、話してみたいと思ったんだ。",
       emotion: "relaxed",
     },
     {
@@ -46,19 +46,19 @@ export const youthPaidDatingDrama: Drama = {
     },
     { speaker: "nakamura", text: "食事だけで、お金がもらえるんですか？", emotion: "neutral" },
     { speaker: "stranger", text: "今どき、みんなやってるよ。軽いアルバイトだと思えばいい。", emotion: "relaxed" },
-    { speaker: "nakamura", text: "でも私、まだ高校生です。", emotion: "neutral" },
+    { speaker: "nakamura", text: "でも私、まだ十七歳の高校生です。", emotion: "neutral" },
     { speaker: "stranger", text: "年は関係ないよ。誰にも言わなければ、大丈夫だから。", emotion: "neutral" },
     { speaker: "stranger", text: "顔が分かる写真、一枚送ってくれる？ 確かめたいだけだから。", emotion: "happy" },
     { speaker: "nakamura", text: "写真ですか……。", emotion: "sad" },
     { speaker: "stranger", text: "ここだと話しにくいから、別のアプリに移ろう。親には内緒ね。", emotion: "neutral" },
-    { speaker: "stranger", text: "土曜日、駅まで車で迎えに行くよ。", emotion: "happy" },
+    { speaker: "stranger", text: "車で迎えに行くよ。", emotion: "happy" },
     { speaker: "nakamura", text: "車で、ですか？ お店で会うんですよね？", emotion: "surprised" },
     {
       speaker: "stranger",
-      text: "行き先は、会ってから決めよう。今週だけの特別なお礼だから、早く返事して。",
+      text: "行き先はあとで話すよ。早く返事して。",
       emotion: "neutral",
     },
-    { speaker: "nakamura", text: "食事だけなら……。返事、しちゃおうかな……。", emotion: "relaxed" },
+    { speaker: "nakamura", text: "食事だけなら……。行ってもいいのかな……。", emotion: "neutral" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
