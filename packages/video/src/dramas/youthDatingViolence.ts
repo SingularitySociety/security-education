@@ -32,19 +32,19 @@ export const youthDatingViolenceDrama: Drama = {
     },
   ],
   lines: [
-    { speaker: "maeda", text: "今どこ？ 既読がついてから、もう十分たってるよ。", emotion: "angry" },
+    { speaker: "maeda", text: "今どこ？ 既読がついてから、もう10分たってるよ。", emotion: "angry" },
     { speaker: "hasegawa", text: "ごめん、サークルの打ち合わせ中だった。", emotion: "surprised" },
     { speaker: "maeda", text: "誰と一緒？ 男もいるんでしょ。", emotion: "angry" },
     { speaker: "hasegawa", text: "みんなで、次のイベントの話をしてただけだよ。", emotion: "neutral" },
     { speaker: "maeda", text: "心配なんだよ。好きだから言ってるんだ。", emotion: "sad" },
     { speaker: "maeda", text: "位置情報、ずっと共有にしておいて。そうしたら安心できるから。", emotion: "neutral" },
-    { speaker: "hasegawa", text: "ずっと、はちょっと……。", emotion: "sad" },
+    { speaker: "hasegawa", text: "ずっとは、ちょっと……。", emotion: "sad" },
     { speaker: "maeda", text: "隠すことがないなら、できるよね？", emotion: "neutral" },
     { speaker: "maeda", text: "あと、スマホのパスワードも教えて。付き合ってるなら普通でしょ。", emotion: "relaxed" },
-    { speaker: "hasegawa", text: "普通、なのかな……。", emotion: "sad" },
+    { speaker: "hasegawa", text: "それって、普通なのかな……。", emotion: "sad" },
     { speaker: "maeda", text: "そのサークル、もうやめたら？ 俺がいれば十分だよね。", emotion: "neutral" },
     { speaker: "hasegawa", text: "でも、友だちとも会えなくなっちゃう。", emotion: "sad" },
-    { speaker: "maeda", text: "返事がないと、何するか分からないよ。三分以内に返して。", emotion: "angry" },
+    { speaker: "maeda", text: "今すぐ共有して。できないなら、俺のこと好きじゃないってことだよね。", emotion: "angry" },
     { speaker: "hasegawa", text: "怒らせたくないし……位置情報、共有にしようかな。", emotion: "sad" },
   ],
   narration: [
@@ -55,9 +55,9 @@ export const youthDatingViolenceDrama: Drama = {
         "ja /koɾe<t:これ> wa<t:は> ‖<t:、> ɕimpai<t:心配> ja<t:や> sɯki<t:好き> to<t:と> iɯ<t:いう> kotoba<t:言葉> de<t:で> ‖<t:、> aite<t:相手> no<t:の> koːdoː<t:行動> o<t:を> ɕibaɾoː<t:縛ろう> to<t:と> sɯɾɯ<t:する> messeːdʑi<t:メッセージ> desɯ<t:です。> ↘/",
     },
     {
-      text: "居場所をずっと知らせる、パスワードを教える、友だちから離れる、という求めは、交際相手からの暴力のサインです。",
+      text: "居場所をいつも知らせるように迫ったり、パスワードを求めたり、友だちから引き離そうとしたりするのは、交際相手からの暴力のサインです。",
       reading:
-        "ja /ibaɕo<t:居場所> o<t:を> dzɯtto<t:ずっと> ɕiɾaseɾɯ<t:知らせる> ‖<t:、> pasɯwaːdo<t:パスワード> o<t:を> oɕieɾɯ<t:教える> ‖<t:、> tomodatɕi<t:友だち> kaɾa<t:から> hanaɾeɾɯ<t:離れる> ‖<t:、> to<t:と> iɯ<t:いう> motome<t:求め> wa<t:は> ‖<t:、> koːsai<t:交際> aite<t:相手> kaɾa<t:から> no<t:の> boːɾʲokɯ<t:暴力> no<t:の> saiɴ<t:サイン> desɯ<t:です。> ↘/",
+        "ja /ibaɕo<t:居場所> o<t:を> itsɯmo<t:いつも> ɕiɾaseɾɯ<t:知らせる> joːɲi<t:ように> semattaɾi<t:迫ったり> ‖<t:、> pasɯwaːdo<t:パスワード> o<t:を> motometaɾi<t:求めたり> ‖<t:、> tomodatɕi<t:友だち> kaɾa<t:から> çikihanasoː<t:引き離そう> to<t:と> ɕitaɾi<t:したり> sɯɾɯ<t:する> no<t:の> wa<t:は> ‖<t:、> koːsai<t:交際> aite<t:相手> kaɾa<t:から> no<t:の> boːɾʲokɯ<t:暴力> no<t:の> saiɴ<t:サイン> desɯ<t:です。> ↘/",
     },
     {
       text: "どこで気づけるのか、一緒に見ていきましょう。",

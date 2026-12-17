@@ -53,7 +53,7 @@ export const youthBeautyAdsDrama: Drama = {
     { speaker: "ikeda", text: "途中でやめたくなったら、どうなりますか？", emotion: "neutral" },
     { speaker: "staff", text: "やめる人なんていないので、大丈夫です。お肌も一生つるつるですよ。", emotion: "relaxed" },
     { speaker: "ikeda", text: "一生、ですか？ 親に聞かないといけないかも。", emotion: "neutral" },
-    { speaker: "staff", text: "保護者の同意は、画面のチェック欄に印をつけるだけで済みます。", emotion: "relaxed" },
+    { speaker: "staff", text: "保護者の同意は、画面でチェックするだけで大丈夫ですよ。", emotion: "relaxed" },
     { speaker: "staff", text: "お支払いは月々の分割にできますし、今日の枠は、あと一人なんです。", emotion: "neutral" },
     { speaker: "ikeda", text: "あと一人……。じゃあ、今のうちに申し込んだほうがいいのかな。", emotion: "relaxed" },
   ],
@@ -67,12 +67,12 @@ export const youthBeautyAdsDrama: Drama = {
     {
       text: "途中でやめるときの条件に答えず、保護者の同意を軽く扱うのは、危ないサインです。",
       reading:
-        "ja /totɕɯː<t:途中> de<t:で> jameɾɯ<t:やめる> toki<t:とき> no<t:の> dʑoːkeɴ<t:条件> ɲi<t:に> kotaedzɯ<t:答えず> ‖<t:、> hoɡoɕa<t:保護者> no<t:の> doːi<t:同意> o<t:を> kaɾokɯ<t:軽く> atsɯkaɯ<t:扱う> no<t:の> wa<t:は> ‖<t:、> abɯnai<t:危ない> saiɴ<t:サイン> desɯ<t:です。> ↘/",
+        "ja /totɕɯː<t:途中> de<t:で> jameɾɯ<t:やめる> toki<t:とき> no<t:の> dʑoːkeɴ<t:条件> ɲi<t:に> kotaedzɯ<t:答えず> ‖<t:、> hoɡoɕa<t:保護者> no<t:の> doːi<t:同意> o<t:を> kaɾɯkɯ<t:軽く> atsɯkaɯ<t:扱う> no<t:の> wa<t:は> ‖<t:、> abɯnai<t:危ない> saiɴ<t:サイン> desɯ<t:です。> ↘/",
     },
     {
       text: "申し込む前に何を確かめるのか、一緒に見ていきましょう。",
       reading:
-        "ja /moɕikomɯ<t:申し込む> mae<t:前> ɲi<t:に> naɲi<t:何> o<t:を> taɕikameɾɯ<t:確かめる> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
+        "ja /moːɕikomɯ<t:申し込む> mae<t:前> ɲi<t:に> naɲi<t:何> o<t:を> taɕikameɾɯ<t:確かめる> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
     },
   ],
 };

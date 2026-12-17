@@ -41,7 +41,7 @@ export const youthOnlineFlamingDrama: Drama = {
     { speaker: "sota", text: "仲いい友だちにしか見えない設定で載せるから。", emotion: "relaxed" },
     { speaker: "sota", text: "それに、時間がたったら勝手に消えるやつにする。", emotion: "relaxed" },
     { speaker: "kondo", text: "でも、見た人が保存したら残るよ。", emotion: "neutral" },
-    { speaker: "sota", text: "大丈夫、みんなやってるって。バズったら最高じゃん。", emotion: "happy" },
+    { speaker: "sota", text: "大丈夫、みんなやってるって。絶対、みんな笑うから。", emotion: "happy" },
     { speaker: "sota", text: "撮らないなら、近藤だけノリ悪いって言われるよ。", emotion: "neutral" },
     { speaker: "kondo", text: "うーん……。", emotion: "sad" },
     { speaker: "sota", text: "ほら、もう始めるよ。早くカメラ回して。", emotion: "happy" },
@@ -55,9 +55,9 @@ export const youthOnlineFlamingDrama: Drama = {
         "ja /miseɾɯ<t:見せる> aite<t:相手> o<t:を> ɕibottemo<t:しぼっても> ‖<t:、> mita<t:見た> çito<t:人> ɡa<t:が> hodzoɴ<t:保存> ɕite<t:して> ‖<t:、> çiɾomeɾɯ<t:広める> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "頼まれて撮っただけの人も、責任を問われることがあります。",
+      text: "頼まれて撮った人も、事情を知って実行を助ければ、責任を問われることがあります。",
       reading:
-        "ja /tanomaɾete<t:頼まれて> tottadake<t:撮っただけ> no<t:の> çito<t:人> mo<t:も> ‖<t:、> sekiɲiɴ<t:責任> o<t:を> towaɾeɾɯ<t:問われる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+        "ja /tanomaɾete<t:頼まれて> totta<t:撮った> çito<t:人> mo<t:も> ‖<t:、> dʑidʑoː<t:事情> o<t:を> ɕitte<t:知って> dʑikkoː<t:実行> o<t:を> tasɯkeɾeba<t:助ければ> ‖<t:、> sekiɲiɴ<t:責任> o<t:を> towaɾeɾɯ<t:問われる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "どこで断れるのか、一緒に見ていきましょう。",
