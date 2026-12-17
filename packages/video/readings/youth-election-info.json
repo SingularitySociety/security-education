@@ -26,7 +26,7 @@
     "ja /ɲihoɴ<t:日本> de<t:で> wa<t:は> ‖<t:、> maɲdʑɯːhassai<t:満十八歳> idʑoː<t:以上> no<t:の> ɲihoŋkokɯmiɴ<t:日本国民> ɲi<t:に> ‖<t:、> seŋkʲokeɴ<t:選挙権> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     "ja /dʑɯːhassai<t:十八歳> ka<t:か> doː<t:どう> ka<t:か> wa<t:は> ‖<t:、> toːçoːbi<t:投票日> de<t:で> kadzoemasɯ<t:数えます。> ↘/",
     "ja /hoːɾitsɯ<t:法律> de<t:で> wa<t:は> ‖<t:、> taɲdʑoːbi<t:誕生日> no<t:の> mae<t:前> no<t:の> çi<t:日> ɲi<t:に> çitotsɯ<t:一つ> toɕi<t:年> o<t:を> toɾɯ<t:とる> to<t:と> saɾete<t:されて> iɾɯ<t:いる> node<t:ので> ‖<t:、> toːçoːbi<t:投票日> no<t:の> tsɯɡi<t:次> no<t:の> çi<t:日> ɡa<t:が> dʑɯːhassai<t:十八歳> no<t:の> taɲdʑoːbi<t:誕生日> no<t:の> çito<t:人> made<t:まで> ‖<t:、> toːçoː<t:投票> dekimasɯ<t:できます。> ↘/",
-    "ja /tadaɕi<t:ただし> ‖<t:、> dʑissai<t:実際> ɲi<t:に> toːçoː<t:投票> sɯɾɯ<t:する> ɲi<t:に> wa<t:は> ‖<t:、> seŋkʲodʑimmeibo<t:選挙人名簿> ‖<t:、> tsɯmaɾi<t:つまり> ‖<t:、> toːçoː<t:投票> dekiɾɯ<t:できる> çito<t:人> no<t:の> meːbo<t:名簿> ɲi<t:に> notte<t:載って> iɾɯ<t:いる> koto<t:こと> ɡa<t:が> çitsɯjoːdesɯ<t:必要です。> ↘/",
+    "ja /tadaɕi<t:ただし> ‖<t:、> dʑissai<t:実際> ɲi<t:に> toːçoː<t:投票> sɯɾɯ<t:する> ɲi<t:に> wa<t:は> ‖<t:、> seŋkʲoɲimmeibo<t:選挙人名簿> ‖<t:、> tsɯmaɾi<t:つまり> ‖<t:、> toːçoː<t:投票> dekiɾɯ<t:できる> çito<t:人> no<t:の> meːbo<t:名簿> ɲi<t:に> notte<t:載って> iɾɯ<t:いる> koto<t:こと> ɡa<t:が> çitsɯjoːdesɯ<t:必要です。> ↘/",
     "ja /ataɾaɕii<t:新しい> ɕikɯtɕoːsoɴ<t:市区町村> de<t:で> meːbo<t:名簿> ɲi<t:に> noɾɯ<t:載る> ɲi<t:に> wa<t:は> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> teɲɲɯː<t:転入> no<t:の> todoke<t:届け> o<t:を> daɕita<t:出した> çi<t:日> kaɾa<t:から> ‖<t:、> tsɯdzɯkete<t:続けて> saŋkaɡetsɯ<t:三か月> idʑoː<t:以上> ‖<t:、> dʑɯːmiɴçoː<t:住民票> ɲi<t:に> kiɾokɯ<t:記録> saɾete<t:されて> iɾɯ<t:いる> koto<t:こと> ɡa<t:が> çitsɯjoːdesɯ<t:必要です。> ↘/",
     "ja /meːbo<t:名簿> e<t:へ> no<t:の> toːɾokɯ<t:登録> wa<t:は> ‖<t:、> kimeɾaɾeta<t:決められた> dʑiki<t:時期> ja<t:や> ‖<t:、> seŋkʲo<t:選挙> no<t:の> toki<t:とき> ɲi<t:に> okonawaɾemasɯ<t:行われます。> ↘/",
     "ja /tɕihoː<t:地方> no<t:の> seŋkʲo<t:選挙> de<t:で> wa<t:は> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> onadʑi<t:同じ> ɕikɯtɕoːsoɴ<t:市区町村> ɲi<t:に> ‖<t:、> tsɯdzɯkete<t:続けて> saŋkaɡetsɯ<t:三か月> idʑoː<t:以上> ‖<t:、> dʑɯːɕo<t:住所> ɡa<t:が> aɾɯ<t:ある> koto<t:こと> mo<t:も> çitsɯjoːdesɯ<t:必要です。> ↘/",
@@ -37,7 +37,7 @@
     "ja /tɕihoː<t:地方> no<t:の> seŋkʲo<t:選挙> wa<t:は> ‖<t:、> seŋkʲo<t:選挙> no<t:の> ɕɯɾɯi<t:種類> to<t:と> çikkoɕisaki<t:引っ越し先> ɲijotte<t:によって> kawaɾɯ<t:変わる> node<t:ので> ‖<t:、> mae<t:前> no<t:の> dʑɯːɕo<t:住所> no<t:の> seŋkʲokanɾiiiŋkai<t:選挙管理委員会> ɲi<t:に> taɕikamemaɕoː<t:確かめましょう。> ↘/",
     "ja /mae<t:前> no<t:の> dʑɯːɕo<t:住所> made<t:まで> ikenai<t:行けない> toki<t:とき> wa<t:は> ‖<t:、> mae<t:前> no<t:の> dʑɯːɕo<t:住所> no<t:の> seŋkʲokanɾiiiŋkai<t:選挙管理委員会> ɲi<t:に> ‖<t:、> toːçoːjoːɕi<t:投票用紙> o<t:を> seːkʲɯː<t:請求> ɕimasɯ<t:します。> ↘/",
     "ja /toːçoːɡo<t:投票後> no<t:の> jɯːsoː<t:郵送> ɲi<t:に> mo<t:も> dʑikaɴ<t:時間> ɡa<t:が> kakaɾɯ<t:かかる> node<t:ので> ‖<t:、> hajame<t:早め> ɲi<t:に> seːkʲɯː<t:請求> ɕimasɯ<t:します。> ↘/",
-    "ja /todoita<t:届いた> ɕoɾɯi<t:書類> no<t:の> ɯtɕi<t:うち> ‖<t:、> ɸɯdzaiɕatoːçoːɕoːmeiɕo<t:不在者投票証明書> ɡa<t:が> haitta<t:入った> ɸɯːtoː<t:封筒> wa<t:は> çiɾakedzɯ<t:開けず> ɲi<t:に> ‖<t:、> ima<t:今> iɾɯ<t:いる> ɕikɯtɕoːsoɴ<t:市区町村> no<t:の> seŋkʲokanɾiiiŋkai<t:選挙管理委員会> ɲi<t:に> motte<t:持って> iki<t:いき> ‖<t:、> ɸɯdzaiɕatoːçoː<t:不在者投票> o<t:を> ɕimasɯ<t:します。> ↘/"
+    "ja /todoita<t:届いた> ɕoɾɯi<t:書類> no<t:の> ɯtɕi<t:うち> ‖<t:、> ɸɯdzaiɕatoːçoːɕoːmeiɕo<t:不在者投票証明書> ɡa<t:が> haitta<t:入った> ɸɯːtoː<t:封筒> wa<t:は> akedzɯ<t:開けず> ɲi<t:に> ‖<t:、> ima<t:今> iɾɯ<t:いる> ɕikɯtɕoːsoɴ<t:市区町村> no<t:の> seŋkʲokanɾiiiŋkai<t:選挙管理委員会> ɲi<t:に> motte<t:持って> iki<t:いき> ‖<t:、> ɸɯdzaiɕatoːçoː<t:不在者投票> o<t:を> ɕimasɯ<t:します。> ↘/"
   ],
   "vote-flow": [
     "ja /toːçoː<t:投票> no<t:の> naɡaɾedesɯ<t:流れです。> ↘/",
@@ -106,7 +106,7 @@
     "ja /ɲise<t:偽> no<t:の> oɕiɾase<t:お知らせ> no<t:の> ɾeːdesɯ<t:例です。> ↘/",
     "ja /seŋkʲokanɾiiiŋkai<t:選挙管理委員会> o<t:を> nanoɾɯ<t:名乗る> akaɯnto<t:アカウント> ɡa<t:が> ‖<t:、> toːçoːdʑo<t:投票所> ɡa<t:が> kawatta<t:変わった> ‖<t:、> mae<t:前> to<t:と> onadʑi<t:同じ> toːçoːdʑo<t:投票所> de<t:で> wa<t:は> toːçoː<t:投票> dekinai<t:できない> ‖<t:、> ataɾaɕii<t:新しい> baɕo<t:場所> no<t:の> kakɯɲiɴ<t:確認> to<t:と> ‖<t:、> toːçoː<t:投票> ɲi<t:に> çitsɯjoːna<t:必要な> dʑidzentoːɾokɯ<t:事前登録> wa<t:は> kotɕiɾa<t:こちら> kaɾa<t:から> ‖<t:、> to<t:と> toːkoː<t:投稿> ɕite<t:して> imasɯ<t:います。> ↘/",
     "ja /kakɯsaŋkiboː<t:拡散希望> ‖<t:、> to<t:と> mo<t:も> tsɯite<t:ついて> imasɯ<t:います。> ↘/",
-    "ja /seŋkʲodʑimmeibo<t:選挙人名簿> e<t:へ> no<t:の> toːɾokɯ<t:登録> wa<t:は> ‖<t:、> dʑɯːmiɴçoː<t:住民票> o<t:を> moto<t:もと> ɲi<t:に> okonawaɾemasɯ<t:行われます。> ↘/",
+    "ja /seŋkʲoɲimmeibo<t:選挙人名簿> e<t:へ> no<t:の> toːɾokɯ<t:登録> wa<t:は> ‖<t:、> dʑɯːmiɴçoː<t:住民票> o<t:を> moto<t:もと> ɲi<t:に> okonawaɾemasɯ<t:行われます。> ↘/",
     "ja /ɾiŋkɯ<t:リンク> kaɾa<t:から> toːɾokɯ<t:登録> sɯɾɯ<t:する> çitsɯjoː<t:必要> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
     "ja /toːçoːdʑo<t:投票所> no<t:の> baɕo<t:場所> wa<t:は> ‖<t:、> todoita<t:届いた> ɲɯːdʑoːkeɴ<t:入場券> ja<t:や> ‖<t:、> dʑibɯɴ<t:自分> de<t:で> ɕiɾabeta<t:調べた> seŋkʲokanɾiiiŋkai<t:選挙管理委員会> no<t:の> hoːmɯpeːdʑi<t:ホームページ> de<t:で> taɕikamemasɯ<t:確かめます。> ↘/",
     "ja /ɾiŋkɯ<t:リンク> wa<t:は> çiɾakadzɯ<t:開かず> ‖<t:、> namae<t:名前> ja<t:や> dʑɯːɕo<t:住所> mo<t:も> ɲɯːɾʲokɯ<t:入力> ɕinaide<t:しないで> kɯdasai<t:ください。> ↘/",
@@ -172,7 +172,7 @@
   ],
   "summary": [
     "ja /matomedesɯ<t:まとめです。> ↘/",
-    "ja /ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> maɲdʑɯːhassai<t:満十八歳> idʑoː<t:以上> no<t:の> ɲihoŋkokɯmiɴ<t:日本国民> de<t:で> ‖<t:、> seŋkʲodʑimmeibo<t:選挙人名簿> ɲi<t:に> notte<t:載って> iɾeba<t:いれば> ‖<t:、> toːçoː<t:投票> dekimasɯ<t:できます。> ↘/",
+    "ja /ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> maɲdʑɯːhassai<t:満十八歳> idʑoː<t:以上> no<t:の> ɲihoŋkokɯmiɴ<t:日本国民> de<t:で> ‖<t:、> seŋkʲoɲimmeibo<t:選挙人名簿> ɲi<t:に> notte<t:載って> iɾeba<t:いれば> ‖<t:、> toːçoː<t:投票> dekimasɯ<t:できます。> ↘/",
     "ja /tɕihoː<t:地方> no<t:の> seŋkʲo<t:選挙> de<t:で> wa<t:は> ‖<t:、> sɯnde<t:住んで> iɾɯ<t:いる> kikaɴ<t:期間> nado<t:など> no<t:の> dʑoːkeɴ<t:条件> mo<t:も> aɾimasɯ<t:あります。> ↘/",
     "ja /ɕiŋɡakɯ<t:進学> de<t:で> seːkatsɯ<t:生活> no<t:の> tɕɯːɕiɴ<t:中心> ɡa<t:が> kawattaɾa<t:変わったら> ‖<t:、> ataɾaɕii<t:新しい> dʑɯːɕo<t:住所> ɲi<t:に> dʑɯːmiɴçoː<t:住民票> o<t:を> ɯtsɯɕimaɕoː<t:移しましょう。> ↘/",
     "ja /toːçoːbi<t:投票日> ɲi<t:に> ikenai<t:行けない> mikominaɾa<t:見込みなら> ‖<t:、> kidʑitsɯdzentoːçoː<t:期日前投票> ɡa<t:が> tsɯkaemasɯ<t:使えます。> ↘/",
