@@ -62,7 +62,7 @@
   "kids-elementary-accounts": 259.7,
   "kids-elementary-ai": 270.7,
   "kids-elementary-apps": 202.7,
-  "kids-elementary-bullying": 233.2,
+  "kids-elementary-bullying": 262.8,
   "kids-elementary-copyright": 199.5,
   "kids-elementary-device": 252.9,
   "kids-elementary-links": 206.1,
@@ -76,7 +76,7 @@
   "kids-junior-high-accounts": 276.9,
   "kids-junior-high-ai": 352.8,
   "kids-junior-high-apps": 243.7,
-  "kids-junior-high-bullying": 262.6,
+  "kids-junior-high-bullying": 299.2,
   "kids-junior-high-copyright": 275.3,
   "kids-junior-high-device": 310.6,
   "kids-junior-high-links": 257.6,
@@ -119,5 +119,8 @@
   "support-desk-identity": 564.7,
   "targeted-attacks": 469.5,
   "tracking-stalkerware": 665.1,
-  "web-app-security": 449.6
+  "web-app-security": 449.6,
+  "youth-mlm": 856.7,
+  "youth-money-basics": 849.8,
+  "youth-pseudoscience": 867.2
 }
