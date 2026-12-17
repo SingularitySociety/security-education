@@ -54,9 +54,9 @@ export const youthOnlineDefamationDrama: Drama = {
         "ja /tokɯmeː<t:匿名> de<t:で> kaitemo<t:書いても> ‖<t:、> tetsɯdzɯki<t:手続き> ɲi<t:に> jotte<t:よって> ‖<t:、> kaita<t:書いた> çito<t:人> ɡa<t:が> wakaɾɯ<t:分かる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "みんなが言っていても、書き込みの責任は、書いた本人に問われることがあります。",
+      text: "みんなが言っていても、書いた本人が、責任を問われることがあります。",
       reading:
-        "ja /minna<t:みんな> ɡa<t:が> itte<t:言って> itemo<t:いても> ‖<t:、> kakikomi<t:書き込み> no<t:の> sekiɲiɴ<t:責任> wa<t:は> ‖<t:、> kaita<t:書いた> hoɲɲiɴ<t:本人> ɲi<t:に> towaɾeɾɯ<t:問われる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+        "ja /minna<t:みんな> ɡa<t:が> itte<t:言って> itemo<t:いても> ‖<t:、> kaita<t:書いた> hoɲɲiɴ<t:本人> ɡa<t:が> ‖<t:、> sekiɲiɴ<t:責任> o<t:を> towaɾeɾɯ<t:問われる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "どこで止まれるのか、一緒に見ていきましょう。",

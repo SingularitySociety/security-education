@@ -45,7 +45,7 @@ export const youthJobHuntingDrama: Drama = {
     { speaker: "fujita", text: "夜なんですね……。大学の窓口を通さなくても、大丈夫ですか？", emotion: "surprised" },
     { speaker: "kataoka", text: "大学や人事には、内緒にしておいて。特別に会うんだから。", emotion: "neutral" },
     { speaker: "kataoka", text: "連絡は、このアカウントだけでお願いね。", emotion: "neutral" },
-    { speaker: "fujita", text: "じゃあ、会社の窓口にも確認してみますね。", emotion: "neutral" },
+    { speaker: "fujita", text: "でも、念のため、会社の窓口にも確認してみますね。", emotion: "neutral" },
     { speaker: "kataoka", text: "そこまでしなくて大丈夫。気に入ったら、人事に推薦もできるよ。", emotion: "relaxed" },
     { speaker: "fujita", text: "推薦って、本当にしてもらえるんですか？", emotion: "surprised" },
     { speaker: "kataoka", text: "ほかの学生も会いたがってるから、今夜中に返事をちょうだい。", emotion: "neutral" },

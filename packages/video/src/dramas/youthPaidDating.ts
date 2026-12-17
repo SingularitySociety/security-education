@@ -36,7 +36,7 @@ export const youthPaidDatingDrama: Drama = {
     { speaker: "nakamura", text: "え、どなたですか？", emotion: "surprised" },
     {
       speaker: "stranger",
-      text: "知り合いじゃないけど、投稿を見て、話してみたいと思ったんだ。",
+      text: "知り合いじゃないよ。急に連絡して、ごめんね。",
       emotion: "relaxed",
     },
     {
