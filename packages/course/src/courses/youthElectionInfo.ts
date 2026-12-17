@@ -484,7 +484,7 @@ export const youthElectionInfoCourse: Course = {
         { id: "a", label: "新聞社などが出す、候補者を比べた解説の記事" },
         { id: "b", label: "政党が出す、自分たちの候補者を紹介するチラシ" },
         { id: "c", label: "有志の人がつくる、候補者の発言を集めたまとめ" },
-        { id: "d", label: "選挙管理委員会が出す、候補者の経歴や主張の載る印刷物" },
+        { id: "d", label: "選挙管理委員会が出す、候補者を紹介する印刷物" },
       ],
       correctChoiceId: "d",
       explanation:
