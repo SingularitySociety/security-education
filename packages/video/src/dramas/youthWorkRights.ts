@@ -33,7 +33,7 @@ export const youthWorkRightsDrama: Drama = {
   ],
   lines: [
     { speaker: "manager", text: "中島さん、明日から開店準備は、タイムカードを押す前にお願いね。", emotion: "neutral" },
-    { speaker: "nakajima", text: "準備の時間は、時給に入らないんですか？", emotion: "surprised" },
+    { speaker: "nakajima", text: "準備の時間って、給料は出ないんですか？", emotion: "surprised" },
     { speaker: "manager", text: "みんなやってるよ。準備は、仕事のうちに入らないから。", emotion: "relaxed" },
     {
       speaker: "manager",
@@ -47,9 +47,9 @@ export const youthWorkRightsDrama: Drama = {
     { speaker: "nakajima", text: "夜十一時……。もう、辞めようかなって考えていて。", emotion: "sad" },
     { speaker: "manager", text: "辞めるなら、代わりの人を連れてきてね。それが決まりだから。", emotion: "angry" },
     { speaker: "manager", text: "好きでこの店に来たんでしょ？ みんな、そうやって頑張ってるよ。", emotion: "neutral" },
-    { speaker: "nakajima", text: "そうですよね……。わがままを言って、すみません。", emotion: "sad" },
+    { speaker: "nakajima", text: "でも、代わりの人なんて、すぐには見つからなくて……。", emotion: "sad" },
     { speaker: "manager", text: "分かってくれればいいんだ。じゃあ、明日は早めに来てね。", emotion: "happy" },
-    { speaker: "nakajima", text: "はい……。じゃあ、テスト勉強は、夜中にがんばります。", emotion: "relaxed" },
+    { speaker: "nakajima", text: "明日の準備も、夜十一時までのシフトも、断っちゃだめなのかな……。", emotion: "sad" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },

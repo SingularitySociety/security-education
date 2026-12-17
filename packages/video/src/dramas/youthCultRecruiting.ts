@@ -46,9 +46,9 @@ export const youthCultRecruitingDrama: Drama = {
     { speaker: "kawai", text: "それと、このことは親や友だちには、まだ言わないでね。", emotion: "neutral" },
     { speaker: "yamashita", text: "え、どうして言っちゃだめなんですか？", emotion: "surprised" },
     { speaker: "kawai", text: "反対されると、せっかくの気づきが台無しになるから。", emotion: "neutral" },
-    { speaker: "kawai", text: "今のままだと、山下さんの悩みは、もっと大きくなるよ。", emotion: "sad" },
-    { speaker: "yamashita", text: "それは、困ります……。", emotion: "sad" },
-    { speaker: "kawai", text: "週末の合宿は、席があと一つだけ。今日中に決めてね。", emotion: "neutral" },
+    { speaker: "kawai", text: "将来のことって、一人で考えてると、どんどん不安になるよね。", emotion: "sad" },
+    { speaker: "yamashita", text: "それは、そうかもしれません……。", emotion: "sad" },
+    { speaker: "kawai", text: "週末の勉強会、席があと一つだけなんだ。今日中に決めてね。", emotion: "neutral" },
     { speaker: "yamashita", text: "河合さんがそう言うなら、行ってみようかな……。", emotion: "relaxed" },
   ],
   narration: [
