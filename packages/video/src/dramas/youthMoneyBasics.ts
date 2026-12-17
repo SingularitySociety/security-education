@@ -45,7 +45,7 @@ export const youthMoneyBasicsDrama: Drama = {
     { speaker: "misaki", text: "今月で締め切りなんだ。先輩の個人名義の口座に振り込んでね。", emotion: "neutral" },
     { speaker: "takahashi", text: "親に相談してからでもいい？", emotion: "neutral" },
     { speaker: "misaki", text: "親に言うと反対されるから、内緒にしといたほうがいいよ。", emotion: "neutral" },
-    { speaker: "takahashi", text: "そっか、わかった。じゃあ、今から30万円振り込むね。", emotion: "relaxed" },
+    { speaker: "takahashi", text: "そっか……。ためてた30万円、今、振り込んじゃっていいのかな。", emotion: "neutral" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
