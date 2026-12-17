@@ -13,7 +13,7 @@ const KOTODAMA_HARADA = "Chunta";
 export const youthMentalHealthDrama: Drama = {
   courseId: "youth-mental-health",
   channel: "message",
-  caption: "再現ドラマ（架空の話です）",
+  caption: "再現ドラマ（架空の話です。つらくなったら止めてかまいません）",
   caller: { name: "坂本さん（架空のアカウント）", detail: "同じクラスの友だちからの個別のメッセージ" },
   actors: [
     {
@@ -40,12 +40,12 @@ export const youthMentalHealthDrama: Drama = {
     { speaker: "sakamoto", text: "えっ、いつから？", emotion: "surprised" },
     { speaker: "harada", text: "もう何週間か、ずっとそんな感じ。", emotion: "sad" },
     { speaker: "harada", text: "好きだった動画も、最近は見ても楽しくない。", emotion: "sad" },
-    { speaker: "sakamoto", text: "テスト前だし、みんな疲れてる時期だよね。", emotion: "relaxed" },
+    { speaker: "sakamoto", text: "テスト前だし、疲れてるのかもね。", emotion: "neutral" },
     { speaker: "harada", text: "授業も、ぜんぜん頭に入ってこなくて。", emotion: "sad" },
     { speaker: "harada", text: "こんなことで悩むの、甘えなのかな。", emotion: "sad" },
     { speaker: "sakamoto", text: "甘えってことはないと思うけど……。", emotion: "neutral" },
     { speaker: "harada", text: "誰にも言わないでね。親にも心配かけたくないし。", emotion: "sad" },
-    { speaker: "sakamoto", text: "大丈夫だって。そんなの気のせいだよ。がんば……", emotion: "happy" },
+    { speaker: "sakamoto", text: "そっか……。でも、気のせいかもよ。がんば……", emotion: "neutral" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
@@ -60,9 +60,9 @@ export const youthMentalHealthDrama: Drama = {
         "ja /demo<t:でも> ‖<t:、> nemɯɾenai<t:眠れない> ‖<t:、> tabeɾaɾenai<t:食べられない> ‖<t:、> tanoɕikɯnai<t:楽しくない> çi<t:日> ɡa<t:が> tsɯdzɯkɯ<t:続く> no<t:の> wa<t:は> ‖<t:、> kokoɾo<t:心> no<t:の> ɸɯtɕoː<t:不調> no<t:の> saiɴ<t:サイン> ka<t:か> mo<t:も> ɕiɾemaseɴ<t:しれません。> ↘/",
     },
     {
-      text: "気のせい、がんばれ、の代わりに何ができるのか、一緒に見ていきましょう。",
+      text: "気のせい、がんばれ、の代わりに何ができるのか、秘密にしてと頼まれたらどうするのか、一緒に見ていきましょう。",
       reading:
-        "ja /ki<t:気> no<t:の> sei<t:せい> ‖<t:、> ɡambaɾe<t:がんばれ> ‖<t:、> no<t:の> kawaɾi<t:代わり> ɲi<t:に> naɲi<t:何> ɡa<t:が> dekiɾɯ<t:できる> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
+        "ja /ki<t:気> no<t:の> sei<t:せい> ‖<t:、> ɡambaɾe<t:がんばれ> ‖<t:、> no<t:の> kawaɾi<t:代わり> ɲi<t:に> naɲi<t:何> ɡa<t:が> dekiɾɯ<t:できる> no<t:の> ka<t:か> ‖<t:、> çimitsɯ<t:秘密> ɲi<t:に> ɕite<t:して> to<t:と> tanomaɾetaɾa<t:頼まれたら> doː<t:どう> sɯɾɯ<t:する> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
     },
   ],
 };
