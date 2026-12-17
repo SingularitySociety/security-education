@@ -38,6 +38,9 @@ import { englishPayrollTakeoverDrama } from "./en/payrollTakeover.ts";
 import { englishFinancialSupportTakeoverDrama } from "./en/financialSupportTakeover.ts";
 import { englishSupportDeskIdentityDrama } from "./en/supportDeskIdentity.ts";
 import { youthMlmDrama } from "./youthMlm.ts";
+import { youthDarkJobsDrama } from "./youthDarkJobs.ts";
+import { youthAdultContractsDrama } from "./youthAdultContracts.ts";
+import { youthCreditDebtDrama } from "./youthCreditDebt.ts";
 import { youthPseudoscienceDrama } from "./youthPseudoscience.ts";
 import { youthMoneyBasicsDrama } from "./youthMoneyBasics.ts";
 
@@ -65,6 +68,9 @@ export const dramas: Drama[] = [
   youthMlmDrama,
   youthPseudoscienceDrama,
   youthMoneyBasicsDrama,
+  youthDarkJobsDrama,
+  youthAdultContractsDrama,
+  youthCreditDebtDrama,
 ];
 
 export const englishDramas: readonly Drama[] = [
