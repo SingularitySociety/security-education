@@ -308,7 +308,7 @@ export const VIDEO_RELEASE_TAG = "videos-2026-12-15.1";
 export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.11";
 
 // The lessons for students are rendered on their own schedule too.
-export const KIDS_VIDEO_TAG = "kids-videos-2026-12-15.11";
+export const KIDS_VIDEO_TAG = "kids-videos-2026-12-17.1";
 
 export const videoTagFor = (courseId: string): string => {
   if (findKidsCourse(courseId)) return KIDS_VIDEO_TAG;
