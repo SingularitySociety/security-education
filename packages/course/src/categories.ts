@@ -97,7 +97,14 @@ export const courseCategories: readonly CourseCategory[] = [
     id: "youth",
     title: "社会に出る前に知っておくこと",
     audience: "高校生・大学生",
-    courseIds: ["youth-mlm", "youth-pseudoscience", "youth-money-basics"],
+    courseIds: [
+      "youth-mlm",
+      "youth-pseudoscience",
+      "youth-money-basics",
+      "youth-dark-jobs",
+      "youth-adult-contracts",
+      "youth-credit-debt",
+    ],
     upcoming: [],
   },
   {
