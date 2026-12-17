@@ -47,6 +47,9 @@ import { youthSnsInvestingDrama } from "./youthSnsInvesting.ts";
 import { youthFirstApartmentDrama } from "./youthFirstApartment.ts";
 import { youthDrugInvitationsDrama } from "./youthDrugInvitations.ts";
 import { youthOnlineGamblingDrama } from "./youthOnlineGambling.ts";
+import { youthJobHuntingDrama } from "./youthJobHunting.ts";
+import { youthOnlineDefamationDrama } from "./youthOnlineDefamation.ts";
+import { youthPaidDatingDrama } from "./youthPaidDating.ts";
 import { youthPseudoscienceDrama } from "./youthPseudoscience.ts";
 import { youthMoneyBasicsDrama } from "./youthMoneyBasics.ts";
 
@@ -83,6 +86,9 @@ export const dramas: Drama[] = [
   youthFirstApartmentDrama,
   youthDrugInvitationsDrama,
   youthOnlineGamblingDrama,
+  youthJobHuntingDrama,
+  youthOnlineDefamationDrama,
+  youthPaidDatingDrama,
 ];
 
 export const englishDramas: readonly Drama[] = [
