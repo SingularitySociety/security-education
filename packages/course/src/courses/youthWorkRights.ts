@@ -343,7 +343,7 @@ export const youthWorkRightsCourse: Course = {
       choices: [
         { id: "a", label: "ミスをしたなら、決まった弁償額を払うのは当然" },
         { id: "b", label: "ミスの弁償額を、前もって決めるのは禁止" },
-        { id: "c", label: "アルバイトなら、どんな額でも引いてかまわない" },
+        { id: "c", label: "どんな場合も、罰として減給するのは禁止" },
         { id: "d", label: "本人に伝えてあれば、給料から引いてかまわない" },
       ],
       correctChoiceId: "b",
@@ -397,7 +397,7 @@ export const youthWorkRightsCourse: Course = {
         { id: "a", label: "本人が望めば、夜11時まで働いてもよい" },
         { id: "b", label: "原則として、夜10時から朝5時は働けない" },
         { id: "c", label: "週末に限っては、深夜まで働いてもよい" },
-        { id: "d", label: "保護者の許可で、残業も自由にできる" },
+        { id: "d", label: "原則として、夜9時から朝6時は働けない" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -424,7 +424,7 @@ export const youthWorkRightsCourse: Course = {
         { id: "a", label: "インターンという名前なら、必ず無給でよい" },
         { id: "b", label: "中身が仕事なら、賃金が必要になることがある" },
         { id: "c", label: "学生の間は、働く人を守る法律は使えない" },
-        { id: "d", label: "経験になるので、賃金を求めてはいけない" },
+        { id: "d", label: "賃金を求めた本人が、罰せられることがある" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -449,7 +449,7 @@ export const youthWorkRightsCourse: Course = {
       choices: [
         { id: "a", label: "労働条件相談ほっとライン" },
         { id: "b", label: "総合労働相談コーナーの窓口" },
-        { id: "c", label: "労働基準監督署の日中の窓口" },
+        { id: "c", label: "日中に開いている労働基準監督署" },
         { id: "d", label: "学校の進路相談の受付窓口" },
       ],
       correctChoiceId: "a",
