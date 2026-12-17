@@ -344,7 +344,7 @@ export const youthDividedIssuesCourse: Course = {
         { id: "a", label: "どちらの案が、先に出されたか" },
         { id: "b", label: "どちらの案で、誰が負担をするか" },
         { id: "c", label: "どちらの案を、先輩が選ぶか" },
-        { id: "d", label: "どちらの案が、短く話せるか" },
+        { id: "d", label: "どちらの案が、去年の配分に近いか" },
       ],
       correctChoiceId: "b",
       explanation: "どちらの案にも、利点と負担があります。負担をする人が、話から抜けていないか確かめます。",
