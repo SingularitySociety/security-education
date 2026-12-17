@@ -360,7 +360,7 @@ export const youthElectionInfoCourse: Course = {
       id: "q8",
       prompt: "投票日の当日に、ウェブサイトに載せた選挙運動の文について、法律上できることはどれですか？",
       choices: [
-        { id: "a", label: "前の日の文を、新しい呼びかけの文に差し替える" },
+        { id: "a", label: "前の日までに載せた文を、新しい呼びかけに差し替える" },
         { id: "b", label: "前の日の文に、投票の呼びかけを書き足す" },
         { id: "c", label: "前の日までに載せた文を、そのまま残しておく" },
         { id: "d", label: "前の日の文を、当日の朝に投稿し直す" },
@@ -484,7 +484,7 @@ export const youthElectionInfoCourse: Course = {
         { id: "a", label: "新聞社などが出す、候補者を比べた解説の記事" },
         { id: "b", label: "政党が出す、自分たちの候補者を紹介するチラシ" },
         { id: "c", label: "有志の人がつくる、候補者の発言を集めたまとめ" },
-        { id: "d", label: "選挙管理委員会が出す、経歴や主張の載る印刷物" },
+        { id: "d", label: "選挙管理委員会が出す、候補者の経歴や主張の載る印刷物" },
       ],
       correctChoiceId: "d",
       explanation:

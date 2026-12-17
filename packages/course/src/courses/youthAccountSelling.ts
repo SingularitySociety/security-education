@@ -325,7 +325,7 @@ export const youthAccountSellingCourse: Course = {
         { id: "a", label: "渡した後で、携帯会社にはがきで知らせる" },
         { id: "b", label: "渡す前に、近くの警察署へ届け出をする" },
         { id: "c", label: "渡す相手の住所を、自分で書き留めておく" },
-        { id: "d", label: "あらかじめ、携帯会社から承諾を得ておく" },
+        { id: "d", label: "渡す前に、携帯会社から承諾を得ておく" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -348,7 +348,7 @@ export const youthAccountSellingCourse: Course = {
       prompt:
         "「登録のため」と言われ、身分証の写真と顔写真を相手に送りました。送った写真について、レッスンで説明した危険はどれですか？",
       choices: [
-        { id: "a", label: "写真を使って、自分の名前で口座やスマホを作られる" },
+        { id: "a", label: "写真を使って、自分の名前で口座やスマホの契約を作られる" },
         { id: "b", label: "送っただけで、今の契約の名義が自動で移る" },
         { id: "c", label: "写真を渡すと、今の携帯の契約がその場で終わる" },
         { id: "d", label: "写真が届いた日に、預金の契約が無効になる" },
