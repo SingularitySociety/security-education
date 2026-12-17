@@ -255,7 +255,7 @@ export const youthFirstApartmentCourse: Course = {
       choices: [
         { id: "a", label: "家賃とは別に、毎月払う、建物を管理するお金" },
         { id: "b", label: "不動産会社に払う、部屋を紹介した分の手数料" },
-        { id: "c", label: "預けておき、出るときに差し引いた残りが返る" },
+        { id: "c", label: "預けておき、出るときに残りが返ってくるお金" },
         { id: "d", label: "家賃が払えないとき、代わりに払う会社の料金" },
       ],
       correctChoiceId: "c",

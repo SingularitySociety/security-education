@@ -281,7 +281,7 @@ export const youthOnlineGamblingCourse: Course = {
       prompt: "法律の改正で、2025年9月25日から禁止されたことはどれですか？",
       choices: [
         { id: "a", label: "外国のスポーツの試合を、ネットで見ること" },
-        { id: "b", label: "違法な賭けへ、ネットで広く誘うこと" },
+        { id: "b", label: "国内向けに、ネットで賭博サイトへ誘うこと" },
         { id: "c", label: "競馬の結果について、新聞で記事を読むこと" },
         { id: "d", label: "試合の勝ち負けの予想を、友だちと話すこと" },
       ],
