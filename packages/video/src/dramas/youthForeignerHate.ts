@@ -34,10 +34,10 @@ export const youthForeignerHateDrama: Drama = {
   lines: [
     {
       speaker: "yoshida",
-      text: "これ見た？部活のグループに回ってきた。外国人のグループが、空き家を荒らしてるらしい。",
+      text: "これ見た？部活のグループに、空き家が荒らされたって投稿が回ってきたんだけど。",
       emotion: "angry",
     },
-    { speaker: "yoshida", text: "写真もある。避難して空いてる家ばっかり狙ってるって。", emotion: "angry" },
+    { speaker: "yoshida", text: "写真もある。外国人のグループがやったって書いてあるけど……。", emotion: "angry" },
     { speaker: "uchida", text: "え……それ、どこの話？", emotion: "surprised" },
     {
       speaker: "yoshida",
@@ -58,22 +58,22 @@ export const youthForeignerHateDrama: Drama = {
     { speaker: "uchida", text: "それを読んだら、みんな、お父さんのこと、どう見るかな。", emotion: "sad" },
     {
       speaker: "yoshida",
-      text: "でも、本当だったら、みんな危ないだろ。クラスのグループと、俺のアカウントにも回しとく。",
-      emotion: "angry",
+      text: "でも、本当だったら危ないし……。クラスにも回したほうがいいのかな。",
+      emotion: "neutral",
     },
-    { speaker: "uchida", text: "待って、吉田。送る前に、一つだけ……", emotion: "neutral" },
+    { speaker: "uchida", text: "待って。その写真、いつのものか、一緒に確かめない？", emotion: "neutral" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "その写真が、いつ、どこで撮られたものか、まだ誰も確かめていません。",
+      text: "その写真が、いつ、どこで撮られたものか、この投稿だけでは分かりません。",
       reading:
-        "ja /sono<t:その> ɕaɕiɴ<t:写真> ɡa<t:が> ‖<t:、> itsɯ<t:いつ> ‖<t:、> doko<t:どこ> de<t:で> toɾaɾeta<t:撮られた> mono<t:もの> ka<t:か> ‖<t:、> mada<t:まだ> daɾemo<t:誰も> taɕikamete<t:確かめて> imaseɴ<t:いません。> ↘/",
+        "ja /sono<t:その> ɕaɕiɴ<t:写真> ɡa<t:が> ‖<t:、> itsɯ<t:いつ> ‖<t:、> doko<t:どこ> de<t:で> toɾaɾeta<t:撮られた> mono<t:もの> ka<t:か> ‖<t:、> kono<t:この> toːkoː<t:投稿> dake<t:だけ> dewa<t:では> wakaɾimaseɴ<t:分かりません。> ↘/",
     },
     {
-      text: "出身で人をひとくくりにする言葉は、近くに住む人たちを、疑いの目で見させてしまいます。",
+      text: "出身で人をひとくくりにする言葉は、身近な人への偏見につながることがあります。",
       reading:
-        "ja /ɕɯɕɕiɴ<t:出身> de<t:で> çito<t:人> o<t:を> çitokɯkɯɾi<t:ひとくくり> ɲi<t:に> sɯɾɯ<t:する> kotoba<t:言葉> wa<t:は> ‖<t:、> tɕikakɯ<t:近く> ɲi<t:に> sɯmɯ<t:住む> çitotatɕi<t:人たち> o<t:を> ‖<t:、> ɯtaɡai<t:疑い> no<t:の> me<t:目> de<t:で> misasete<t:見させて> ɕimaimasɯ<t:しまいます。> ↘/",
+        "ja /ɕɯɕɕiɴ<t:出身> de<t:で> çito<t:人> o<t:を> çitokɯkɯɾi<t:ひとくくり> ɲi<t:に> sɯɾɯ<t:する> kotoba<t:言葉> wa<t:は> ‖<t:、> midʑika<t:身近> na<t:な> çito<t:人> e<t:へ> no<t:の> heŋkeɴ<t:偏見> ɲi<t:に> tsɯnaɡaɾɯ<t:つながる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "送る前に何を確かめればいいのか、一緒に見ていきましょう。",

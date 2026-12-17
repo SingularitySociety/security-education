@@ -34,10 +34,10 @@ export const youthHiddenCrimesDrama: Drama = {
   lines: [
     { speaker: "ueda", text: "練習のあと、一年のシューズ、また隠しといた。", emotion: "happy" },
     { speaker: "yokoyama", text: "え、また？ 昨日も、ずっと探してたよ。", emotion: "surprised" },
-    { speaker: "ueda", text: "探してるところ、動画に撮っておいた。", emotion: "happy" },
-    { speaker: "ueda", text: "部のグループに流したら、みんな反応してたよ。", emotion: "relaxed" },
-    { speaker: "yokoyama", text: "本人は、その動画のこと知ってるの？", emotion: "neutral" },
-    { speaker: "ueda", text: "知らないんじゃない？ まあ、いじりだから。", emotion: "relaxed" },
+    { speaker: "ueda", text: "探してるところ、動画に撮ったんだ。", emotion: "happy" },
+    { speaker: "ueda", text: "部のグループにも、これから流そうかな。", emotion: "relaxed" },
+    { speaker: "yokoyama", text: "待って。本人は、撮られたこと知ってるの？", emotion: "neutral" },
+    { speaker: "ueda", text: "知らないと思うけど。まあ、いじりだから。", emotion: "relaxed" },
     { speaker: "ueda", text: "あと、明日のジュース代も、あいつに立て替えさせよう。", emotion: "happy" },
     { speaker: "yokoyama", text: "この前の分も、まだ返してないよね。", emotion: "neutral" },
     { speaker: "ueda", text: "後輩なんだから、それくらい当たり前でしょ。", emotion: "neutral" },
@@ -49,9 +49,9 @@ export const youthHiddenCrimesDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "人の物を隠したり、断れない相手にお金を出させたり、本人の知らない動画を広めたりするのは、いじりでは片づけられません。",
+      text: "人の物を隠したり、断れない相手にお金を出させたり、本人に無断で動画を広めたりすることは、いじりでは片づけられません。",
       reading:
-        "ja /çito<t:人> no<t:の> mono<t:物> o<t:を> kakɯɕitaɾi<t:隠したり> ‖<t:、> kotowaɾenai<t:断れない> aite<t:相手> ɲi<t:に> okane<t:お金> o<t:を> dasasetaɾi<t:出させたり> ‖<t:、> hoɲɲiɴ<t:本人> no<t:の> ɕiɾanai<t:知らない> doːɡa<t:動画> o<t:を> çiɾometaɾi<t:広めたり> sɯɾɯ<t:する> no<t:の> wa<t:は> ‖<t:、> idʑiɾi<t:いじり> de<t:で> wa<t:は> katadzɯkeɾaɾemaseɴ<t:片づけられません。> ↘/",
+        "ja /çito<t:人> no<t:の> mono<t:物> o<t:を> kakɯɕitaɾi<t:隠したり> ‖<t:、> kotowaɾenai<t:断れない> aite<t:相手> ɲi<t:に> okane<t:お金> o<t:を> dasasetaɾi<t:出させたり> ‖<t:、> hoɲɲiɴ<t:本人> ɲi<t:に> mɯdaɴ<t:無断> de<t:で> doːɡa<t:動画> o<t:を> çiɾometaɾi<t:広めたり> sɯɾɯ<t:する> koto<t:こと> wa<t:は> ‖<t:、> idʑiɾi<t:いじり> de<t:で> wa<t:は> katadzɯkeɾaɾemaseɴ<t:片づけられません。> ↘/",
     },
     {
       text: "したことによっては、犯罪に当たることがあります。",
@@ -59,9 +59,9 @@ export const youthHiddenCrimesDrama: Drama = {
         "ja /ɕita<t:した> koto<t:こと> ɲi<t:に> jotte<t:よって> wa<t:は> ‖<t:、> handzai<t:犯罪> ɲi<t:に> ataɾɯ<t:当たる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "軽い呼び名の下に何があるのか、一緒に見ていきましょう。",
+      text: "軽い呼び名に、何が隠れているのか、一緒に見ていきましょう。",
       reading:
-        "ja /kaɾɯi<t:軽い> jobina<t:呼び名> no<t:の> ɕita<t:下> ɲi<t:に> naɲi<t:何> ɡa<t:が> aɾɯ<t:ある> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
+        "ja /kaɾɯi<t:軽い> jobina<t:呼び名> ɲi<t:に> ‖<t:、> naɲi<t:何> ɡa<t:が> kakɯɾete<t:隠れて> iɾɯ<t:いる> no<t:の> ka<t:か> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
     },
   ],
 };

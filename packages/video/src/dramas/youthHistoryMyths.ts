@@ -14,7 +14,7 @@ export const youthHistoryMythsDrama: Drama = {
   courseId: "youth-history-myths",
   channel: "message",
   caption: "再現ドラマ（架空の話です）",
-  caller: { name: "菅野くん", detail: "同じクラスの友だちとのチャット（架空）" },
+  caller: { name: "菅野さん（架空のアカウント）", detail: "同じクラスの友だちとのチャット（架空）" },
   actors: [
     {
       id: "sugano",
@@ -36,10 +36,10 @@ export const youthHistoryMythsDrama: Drama = {
     { speaker: "shibata", text: "町の堤防の話？ 中学の授業で、地域の歴史を調べたよね。", emotion: "neutral" },
     {
       speaker: "sugano",
-      text: "あれ、うそだったんだって。町の人が力を合わせて造った、なんて作り話。",
+      text: "あれ、動画では、作り話だったって言ってるんだ。",
       emotion: "surprised",
     },
-    { speaker: "sugano", text: "本当は、町の有力者が手柄にするために、話を作ったらしいよ。", emotion: "neutral" },
+    { speaker: "sugano", text: "町の有力者が、自分の手柄にするために……って。", emotion: "neutral" },
     { speaker: "shibata", text: "え、そうなの？ どうして分かったの？", emotion: "surprised" },
     { speaker: "sugano", text: "古い手紙の写真が出てたんだ。隠された真実ってやつ。", emotion: "happy" },
     { speaker: "shibata", text: "その手紙って、誰がいつ書いたものなの？", emotion: "neutral" },
@@ -50,17 +50,17 @@ export const youthHistoryMythsDrama: Drama = {
     },
     { speaker: "sugano", text: "同じ題の本も出てて、本屋で山積み。すごく売れてるんだよ。", emotion: "happy" },
     { speaker: "shibata", text: "でも、資料館には、古い記録も展示されてたよね。", emotion: "neutral" },
-    { speaker: "sugano", text: "研究者たちが、みんなでごまかしてるだけだって。", emotion: "relaxed" },
+    { speaker: "sugano", text: "動画だと、研究者たちが、みんなで……。", emotion: "relaxed" },
     { speaker: "sugano", text: "続きは有料会員だけなんだけど、俺、入ろうかな。", emotion: "happy" },
-    { speaker: "sugano", text: "教科書も資料館も、全部うそ。柴田も見てみなよ。", emotion: "happy" },
-    { speaker: "shibata", text: "ねえ、その話、どこに書いて……", emotion: "neutral" },
+    { speaker: "sugano", text: "だから、教科書も資料館も、全部……。", emotion: "happy" },
+    { speaker: "shibata", text: "待って。その手紙の出どころ、確かめてみようよ。", emotion: "neutral" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "出典が示されていない話は、そのままでは確かめようがありません。",
+      text: "出典が示されていないと、その話の根拠を確かめるのが難しくなります。",
       reading:
-        "ja /ɕɯtteɴ<t:出典> ɡa<t:が> ɕimesaɾete<t:示されて> inai<t:いない> hanaɕi<t:話> wa<t:は> ‖<t:、> sono<t:その> mama<t:まま> de<t:で> wa<t:は> taɕikamejoː<t:確かめよう> ɡa<t:が> aɾimaseɴ<t:ありません。> ↘/",
+        "ja /ɕɯtteɴ<t:出典> ɡa<t:が> ɕimesaɾete<t:示されて> inai<t:いない> to<t:と> ‖<t:、> sono<t:その> hanaɕi<t:話> no<t:の> koŋkʲo<t:根拠> o<t:を> taɕikameɾɯ<t:確かめる> no<t:の> ɡa<t:が> mɯdzɯkaɕikɯ<t:難しく> naɾimasɯ<t:なります。> ↘/",
     },
     {
       text: "本が売れていることも、有名な人の言葉も、それだけでは証拠になりません。",
