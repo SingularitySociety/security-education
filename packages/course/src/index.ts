@@ -49,6 +49,9 @@ import { youthOnlineGamblingCourse } from "./courses/youthOnlineGambling.ts";
 import { youthJobHuntingCourse } from "./courses/youthJobHunting.ts";
 import { youthOnlineDefamationCourse } from "./courses/youthOnlineDefamation.ts";
 import { youthPaidDatingCourse } from "./courses/youthPaidDating.ts";
+import { youthTaxPensionCourse } from "./courses/youthTaxPension.ts";
+import { youthAccountSellingCourse } from "./courses/youthAccountSelling.ts";
+import { youthElectionInfoCourse } from "./courses/youthElectionInfo.ts";
 import { youthPseudoscienceCourse } from "./courses/youthPseudoscience.ts";
 import { youthMoneyBasicsCourse } from "./courses/youthMoneyBasics.ts";
 import { webAppSecurityCourse } from "./courses/webAppSecurity.ts";
@@ -215,6 +218,9 @@ export const courses: readonly Course[] = [
   youthJobHuntingCourse,
   youthOnlineDefamationCourse,
   youthPaidDatingCourse,
+  youthTaxPensionCourse,
+  youthAccountSellingCourse,
+  youthElectionInfoCourse,
   webAppSecurityCourse,
   apiSecurityCourse,
   secureDesignCourse,
