@@ -412,10 +412,10 @@ export const youthPaidDatingCourse: Course = {
       prompt:
         "ワンストップ支援センターについて、レッスンで説明した、つないでもらえる専門的な支援の組み合わせはどれですか？",
       choices: [
-        { id: "a", label: "医療と心のケア、刑の決定" },
+        { id: "a", label: "医療と心のケア、就職のあっせん" },
         { id: "b", label: "医療と心のケア、法律の相談" },
-        { id: "c", label: "医療と刑の決定、法律の相談" },
-        { id: "d", label: "刑の決定と心のケア、法律の相談" },
+        { id: "c", label: "医療と学費の援助、法律の相談" },
+        { id: "d", label: "進学のあっせんと心のケア、法律の相談" },
       ],
       correctChoiceId: "b",
       explanation:
