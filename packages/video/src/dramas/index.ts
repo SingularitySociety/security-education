@@ -37,6 +37,9 @@ import { englishP2pTradeScamsDrama } from "./en/p2pTradeScams.ts";
 import { englishPayrollTakeoverDrama } from "./en/payrollTakeover.ts";
 import { englishFinancialSupportTakeoverDrama } from "./en/financialSupportTakeover.ts";
 import { englishSupportDeskIdentityDrama } from "./en/supportDeskIdentity.ts";
+import { youthMlmDrama } from "./youthMlm.ts";
+import { youthPseudoscienceDrama } from "./youthPseudoscience.ts";
+import { youthMoneyBasicsDrama } from "./youthMoneyBasics.ts";
 
 export const dramas: Drama[] = [
   aiVoiceImpersonationDrama,
@@ -59,6 +62,9 @@ export const dramas: Drama[] = [
   shoppingSiteScamsDrama,
   smishingDrama,
   supportDeskIdentityDrama,
+  youthMlmDrama,
+  youthPseudoscienceDrama,
+  youthMoneyBasicsDrama,
 ];
 
 export const englishDramas: readonly Drama[] = [
