@@ -120,11 +120,13 @@
   "targeted-attacks": 469.5,
   "tracking-stalkerware": 665.1,
   "web-app-security": 449.6,
+  "youth-account-selling": 836.4,
   "youth-adult-contracts": 1002.2,
   "youth-credit-debt": 1006.4,
   "youth-cult-recruiting": 855,
   "youth-dark-jobs": 797.9,
   "youth-drug-invitations": 769.9,
+  "youth-election-info": 969.6,
   "youth-first-apartment": 935.8,
   "youth-job-hunting": 885.4,
   "youth-mlm": 856.7,
@@ -134,5 +136,6 @@
   "youth-paid-dating": 822.1,
   "youth-pseudoscience": 867.2,
   "youth-sns-investing": 880.2,
+  "youth-tax-pension": 1088.4,
   "youth-work-rights": 930.7
 }
