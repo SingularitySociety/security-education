@@ -48,8 +48,8 @@ export const youthMlmDrama: Drama = {
     { speaker: "senpai", text: "マルチじゃない、ネットワークビジネス。全然違うから。", emotion: "neutral" },
     { speaker: "senpai", text: "親には、まだ言わないでね。説明が難しいから。", emotion: "neutral" },
     { speaker: "senpai", text: "説明会の席は、今週で締め切り。今日中に返事して。", emotion: "neutral" },
-    { speaker: "mori", text: "自由な生き方、ちょっとあこがれます。", emotion: "relaxed" },
-    { speaker: "mori", text: "先輩が言うなら、安心ですね。行ってみます。", emotion: "happy" },
+    { speaker: "mori", text: "気になります。でも、どうしよう……。", emotion: "neutral" },
+    { speaker: "mori", text: "先輩が言うなら、行っても大丈夫なのかな。", emotion: "relaxed" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },

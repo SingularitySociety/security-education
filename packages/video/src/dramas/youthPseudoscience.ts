@@ -14,7 +14,7 @@ export const youthPseudoscienceDrama: Drama = {
   courseId: "youth-pseudoscience",
   channel: "message",
   caption: "再現ドラマ（架空の話です）",
-  caller: { name: "@study_boost_example", detail: "勉強法を発信するSNSのアカウント" },
+  caller: { name: "勉強法の発信者（自称）", detail: "勉強法を発信するSNSのアカウント" },
   actors: [
     {
       id: "sender",
