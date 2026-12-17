@@ -33,12 +33,12 @@ export const youthTaxPensionDrama: Drama = {
   ],
   lines: [
     { speaker: "inoue", text: "佐々木、二十歳おめでとう！ 年金の封筒、もう届いた？", emotion: "happy" },
-    { speaker: "sasaki", text: "届きました。保険料の紙も入っていて、どうしようかと。", emotion: "neutral" },
+    { speaker: "sasaki", text: "届きました。まだ開けてないんですけど、どうしようかと思って。", emotion: "neutral" },
     { speaker: "inoue", text: "あれは放っておけばいいよ。払うだけ損だから。", emotion: "relaxed" },
     { speaker: "sasaki", text: "放っておいて、本当に大丈夫なんですか？", emotion: "surprised" },
     { speaker: "inoue", text: "大丈夫。俺らが年を取る頃には、どうせもらえないって。", emotion: "relaxed" },
-    { speaker: "inoue", text: "サークルのみんなも、誰も払ってないよ。", emotion: "neutral" },
-    { speaker: "sasaki", text: "毎月一万七千円以上は、正直きついです。", emotion: "sad" },
+    { speaker: "inoue", text: "うちのサークル、払ってるやつなんていないよ。", emotion: "neutral" },
+    { speaker: "sasaki", text: "毎月一万七千円以上って聞いて、正直きついです。", emotion: "sad" },
     { speaker: "inoue", text: "だろ？ その分、バイト代は自分のために使いな。", emotion: "happy" },
     { speaker: "inoue", text: "あと、年収が百三万を超えたら、親の扶養から外れて大変だよ。", emotion: "neutral" },
     { speaker: "sasaki", text: "えっ、今年はもう、百万円近くあるかも……。", emotion: "surprised" },
@@ -54,9 +54,13 @@ export const youthTaxPensionDrama: Drama = {
         "ja /koɾe<t:これ> wa<t:は> ‖<t:、> ɸɯɾɯi<t:古い> kiŋɡakɯ<t:金額> to<t:と> ‖<t:、> dʑoːkeɴ<t:条件> o<t:を> habɯita<t:省いた> iikiɾi<t:言い切り> desɯ<t:です。> ↘/",
     },
     {
-      text: "年金は放っておかず、払えないときは申請する仕組みがあります。",
+      text: "年金は放っておかないでください。",
+      reading: "ja /neŋkiɴ<t:年金> wa<t:は> hoːtte<t:放って> okanaide<t:おかないで> kɯdasai<t:ください。> ↘/",
+    },
+    {
+      text: "払えないときは、申請できる制度があります。",
       reading:
-        "ja /neŋkiɴ<t:年金> wa<t:は> hoːtte<t:放って> okadzɯ<t:おかず> ‖<t:、> haɾaenai<t:払えない> toki<t:とき> wa<t:は> ɕiɴsei<t:申請> sɯɾɯ<t:する> ɕikɯmi<t:仕組み> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+        "ja /haɾaenai<t:払えない> toki<t:とき> wa<t:は> ‖<t:、> ɕiɴseː<t:申請> dekiɾɯ<t:できる> seːdo<t:制度> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "どこで確かめればよいのか、一緒に見ていきましょう。",
