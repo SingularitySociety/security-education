@@ -46,7 +46,7 @@ export const youthDividedIssuesDrama: Drama = {
     },
     {
       speaker: "fukuda",
-      text: "それが分かってないんだよ。迷ってる時間はないって、動画でも言ってた。",
+      text: "でも、迷ってる時間はないって、動画でも言ってたし……。",
       emotion: "angry",
     },
     { speaker: "fukuda", text: "もし文化祭がつまらなくなったら、遠藤の……", emotion: "angry" },
@@ -54,9 +54,9 @@ export const youthDividedIssuesDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "予算の使い道には、得をする人と、負担をする人がいます。",
+      text: "この二つの案では、得をする人や、負担をする人が変わります。",
       reading:
-        "ja /josaɴ<t:予算> no<t:の> tsɯkaimitɕi<t:使い道> ɲi<t:に> wa<t:は> ‖<t:、> tokɯ<t:得> o<t:を> sɯɾɯ<t:する> çito<t:人> to<t:と> ‖<t:、> ɸɯtaɴ<t:負担> o<t:を> sɯɾɯ<t:する> çito<t:人> ɡa<t:が> imasɯ<t:います。> ↘/",
+        "ja /kono<t:この> ɸɯtatsɯ<t:二つ> no<t:の> aɴ<t:案> dewa<t:では> ‖<t:、> tokɯ<t:得> o<t:を> sɯɾɯ<t:する> çito<t:人> ja<t:や> ‖<t:、> ɸɯtaɴ<t:負担> o<t:を> sɯɾɯ<t:する> çito<t:人> ɡa<t:が> kawaɾimasɯ<t:変わります。> ↘/",
     },
     {
       text: "全部よくなると言い切って、反対する人を責める発信には、注意が必要です。",

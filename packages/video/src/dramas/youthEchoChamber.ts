@@ -50,10 +50,10 @@ export const youthEchoChamberDrama: Drama = {
     { speaker: "matsuda", text: "俺も、まだちゃんと確かめてないんだけどさ。", emotion: "neutral" },
     { speaker: "aoki", text: "この、実行委員は学生の敵、っていう投稿、すごく伸びてるんだよ。", emotion: "angry" },
     { speaker: "matsuda", text: "反応が多いからって、学生みんながそう思ってるのかな。", emotion: "neutral" },
-    { speaker: "aoki", text: "……私、違う話を聞くと、つい言い返したくなる。", emotion: "sad" },
+    { speaker: "aoki", text: "……なんか、そう言われると、言い返したくなっちゃう。", emotion: "sad" },
     {
       speaker: "matsuda",
-      text: "うん。言い合いにはしたくないし、今日は、この話はここまでにしよう。",
+      text: "うん。ちょっと落ち着いてから、また話そうか。",
       emotion: "relaxed",
     },
     { speaker: "aoki", text: "……でも、みんな、こう言ってるんだもん。", emotion: "sad" },
