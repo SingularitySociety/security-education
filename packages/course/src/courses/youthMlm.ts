@@ -203,7 +203,7 @@ export const youthMlmCourse: Course = {
       lines: [
         { text: "・契約の書面を受け取った日を1日目に数えて、何日目か", mark: "bad" },
         { text: "  → 原則20日以内なら、書面やメールでクーリング・オフ", mark: "good" },
-        { text: "  → 参加条件の商品が後で届いたら、最初に届いた日から", mark: "good" },
+        { text: "  → 販売する商品の購入が条件で、後で届けば初回の到着日から", mark: "good" },
         { text: "・20日を過ぎてしまった", mark: "bad" },
         { text: "  → 店を持たない個人は退会でき、条件により返品もできる", mark: "good" },
         { text: "・うそを言われて、契約した", mark: "bad" },

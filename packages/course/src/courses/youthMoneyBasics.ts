@@ -87,7 +87,7 @@ export const youthMoneyBasicsCourse: Course = {
     {
       id: "deposit-invest",
       kind: "points",
-      heading: "預金と投資は、どう違う？",
+      heading: "預金保険の範囲と、投資との違い",
       points: [
         "円の預金：元本が減りにくい。利息は少なめ",
         "利息付きの円預金：1人・1金融機関で元本1,000万円と利息まで",
