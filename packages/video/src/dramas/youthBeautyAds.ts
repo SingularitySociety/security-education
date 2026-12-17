@@ -62,7 +62,11 @@ export const youthBeautyAdsDrama: Drama = {
     { speaker: "staff", text: "やめる人なんていないので、大丈夫です。お肌も一生つるつるですよ。", emotion: "relaxed" },
     { speaker: "ikeda", text: "一生、ですか？ 親に聞かないといけないかも。", emotion: "neutral" },
     { speaker: "staff", text: "保護者の同意は、画面でチェックするだけで大丈夫ですよ。", emotion: "relaxed" },
-    { speaker: "staff", text: "今日なら、通い放題の特典をつけられます。あと一人なんです。", emotion: "neutral" },
+    {
+      speaker: "staff",
+      text: "今日なら、追加料金なしで通える期間をつけられます。あと一人なんです。",
+      emotion: "neutral",
+    },
     { speaker: "ikeda", text: "あと一人……。じゃあ、今のうちに申し込んだほうがいいのかな。", emotion: "relaxed" },
   ],
   narration: [
