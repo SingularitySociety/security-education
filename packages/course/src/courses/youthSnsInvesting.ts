@@ -316,7 +316,7 @@ export const youthSnsInvestingCourse: Course = {
         { id: "a", label: "本当に勝てるなら、人に売らずに自分で使えばよい" },
         { id: "b", label: "本当に勝てるから、多くの人に教えようとしている" },
         { id: "c", label: "値段が高いのは、それだけ効果があるという証拠だ" },
-        { id: "d", label: "売っている人の暮らしが豪華なら、信用してよい" },
+        { id: "d", label: "豪華な暮らしの人の話なら、疑わずに信じてよい" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -329,7 +329,7 @@ export const youthSnsInvestingCourse: Course = {
       choices: [
         { id: "a", label: "個人がエスエヌエスで行うなら、登録はいらない" },
         { id: "b", label: "原則として、国への登録を受けなければならない" },
-        { id: "c", label: "学生向けに安く行うなら、だれでも自由にできる" },
+        { id: "c", label: "原則として、だれでも国の登録なしで行ってよい" },
         { id: "d", label: "無料のセミナーで始めれば、登録はいらなくなる" },
       ],
       correctChoiceId: "b",
@@ -395,7 +395,7 @@ export const youthSnsInvestingCourse: Course = {
         { id: "a", label: "三か月以内なら、理由を言わなくてもやめられる" },
         { id: "b", label: "一か月以内なら、理由を言わなくてもやめられる" },
         { id: "c", label: "この買い方には、クーリング・オフの制度がない" },
-        { id: "d", label: "中身を読んでいなければ、いつでもやめられる" },
+        { id: "d", label: "高い品物には、クーリング・オフの制度がない" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -421,7 +421,7 @@ export const youthSnsInvestingCourse: Course = {
       choices: [
         { id: "a", label: "期間内なら、契約を取り消せる場合がある" },
         { id: "b", label: "自分で決めた契約なので、取り消せない" },
-        { id: "c", label: "相手が認めないかぎり、何もできない" },
+        { id: "c", label: "何年たっても、取り消せる場合がある" },
         { id: "d", label: "取り消すには、友だちの紹介が必要になる" },
       ],
       correctChoiceId: "a",
@@ -448,7 +448,7 @@ export const youthSnsInvestingCourse: Course = {
       choices: [
         { id: "a", label: "もっと上のプランに入って、損を取り返す" },
         { id: "b", label: "追加で払わず、すぐ相談して記録も残す" },
-        { id: "c", label: "相手とのメッセージを、すべて消しておく" },
+        { id: "c", label: "誰にも話さず、相手とのメッセージを消す" },
         { id: "d", label: "友だちを誘って、紹介のお金で穴埋めする" },
       ],
       correctChoiceId: "b",
@@ -463,7 +463,7 @@ export const youthSnsInvestingCourse: Course = {
         { id: "a", label: "早く取り返したいので、すぐに着手金を払う" },
         { id: "b", label: "返金の実績が多いなら、任せても安心できる" },
         { id: "c", label: "先にお金を求める誘いには応じず、相談する" },
-        { id: "d", label: "届いたリンクから、すぐに調査を申し込む" },
+        { id: "d", label: "迷わず、届いたリンクで調査を申し込む" },
       ],
       correctChoiceId: "c",
       explanation:

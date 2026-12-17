@@ -249,7 +249,7 @@ export const youthCultRecruitingCourse: Course = {
       choices: [
         { id: "a", label: "結果がほしいので、連絡先もすべて書く" },
         { id: "b", label: "質問にだけ答え、連絡先は書かずに渡す" },
-        { id: "c", label: "断ると悪いので、友だちの連絡先を書く" },
+        { id: "c", label: "自分のは書かずに、友だちの番号を渡す" },
         { id: "d", label: "相手の学年を聞いてから、連絡先を書く" },
       ],
       correctChoiceId: "b",
@@ -327,7 +327,7 @@ export const youthCultRecruitingCourse: Course = {
         "合宿の講師から「あなたの家系に悪い因縁が見える。防ぐには今夜中に三十万円の献金が必要」と言われました。どうしますか？",
       choices: [
         { id: "a", label: "家族を守るためなら、借りてでも払う" },
-        { id: "b", label: "半額の十五万円までなら、払ってよい" },
+        { id: "b", label: "半額の十五万円なら、断る理由はない" },
         { id: "c", label: "今夜は払って、あとで考え直せばよい" },
         { id: "d", label: "不安をあおり急がせるので、払わない" },
       ],
@@ -341,7 +341,7 @@ export const youthCultRecruitingCourse: Course = {
       choices: [
         { id: "a", label: "罪悪感を持たせ、自分で考えさせないこと" },
         { id: "b", label: "心を強くするために、親切に助言すること" },
-        { id: "c", label: "迷う人には、時間をあげると約束すること" },
+        { id: "c", label: "迷う人を、答えが出るまで急がせないこと" },
         { id: "d", label: "払わなくてもかまわない、と知らせること" },
       ],
       correctChoiceId: "a",
@@ -382,7 +382,7 @@ export const youthCultRecruitingCourse: Course = {
         { id: "a", label: "団体の名前を伝えてから、寄附をお願いする" },
         { id: "b", label: "帰りたいと言われても、帰さずに勧め続ける" },
         { id: "c", label: "集めたお金の使い道を、ていねいに説明する" },
-        { id: "d", label: "断られたので、勧誘をやめて、その場を去る" },
+        { id: "d", label: "断られたら、しつこく誘わずにその場を去る" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -393,8 +393,8 @@ export const youthCultRecruitingCourse: Course = {
       prompt: "団体の人から「献金のお金がないなら、借金をして用意して」と言われました。正しい理解はどれですか？",
       choices: [
         { id: "a", label: "本人が納得していれば、何も問題はない" },
-        { id: "b", label: "学生がする借金なら、法律は関係がない" },
-        { id: "c", label: "借金をして用意させようとするのは禁止" },
+        { id: "b", label: "約束した献金を、あとから断るのは禁止" },
+        { id: "c", label: "借金して、用意させようとするのは禁止" },
         { id: "d", label: "少しの金額なら、借りて払うのがふつう" },
       ],
       correctChoiceId: "c",
@@ -445,7 +445,7 @@ export const youthCultRecruitingCourse: Course = {
       choices: [
         { id: "a", label: "まず、消費者ホットライン188に電話する" },
         { id: "b", label: "まず、警察相談専用電話#9110に電話する" },
-        { id: "c", label: "まず、110番に電話して、すぐに通報する" },
+        { id: "c", label: "まず、110番に電話してただちに通報する" },
         { id: "d", label: "まず、朝8時まで黙って言うとおりにする" },
       ],
       correctChoiceId: "c",
@@ -459,7 +459,7 @@ export const youthCultRecruitingCourse: Course = {
       choices: [
         { id: "a", label: "信じていることを、強い言葉でばかにする" },
         { id: "b", label: "責めずにつながりを保ち、話を聞き続ける" },
-        { id: "c", label: "連絡を断ち、本人が気づくまで放っておく" },
+        { id: "c", label: "何も言わずに、連絡を断って放置しておく" },
         { id: "d", label: "本人には内緒で、団体にお金を払って頼む" },
       ],
       correctChoiceId: "b",
