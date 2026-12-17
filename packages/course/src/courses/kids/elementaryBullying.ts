@@ -52,6 +52,16 @@ export const kidsElementaryBullyingCourse: KidsCourse = {
         ),
         marumo("neutral", "写真をわらいものにする。それに、マコロにも、いっしょに悪口を言わせようとしているね。"),
         marumo("neutral", "どれも、ネットのいじめになってしまうことなんだ。"),
+        macoro("surprised", "たたいたり、おどしてお金をとったりするのも、いじめなの？"),
+        marumo(
+          "angry",
+          "たたいたり、けがをさせたりするのは、ぼうりょくだよ。人の物をぬすむのは、どろぼうだよ。おどしてお金や物をとるのも、いじめという言葉ではすまないんだ。すぐに、おうちの人や先生に話してね。",
+        ),
+        marumo(
+          "relaxed",
+          "けいさつに相談してもいいんだよ。今、あぶないときは、安全なところから、110番に電話してね。",
+          "けいさつにそうだんしてもいいんだよ。いま、あぶないときは、あんぜんなところから、ひゃくとおばんにでんわしてね。",
+        ),
       ],
     ),
     dialogueScene(
@@ -67,7 +77,7 @@ export const kidsElementaryBullyingCourse: KidsCourse = {
         ],
       },
       [
-        macoro("neutral", "でも、じょうだんのつもりの子も、いると思うんだ。"),
+        macoro("neutral", "でも、チャットに悪口を書いた子は、じょうだんのつもりかもしれないよ。"),
         marumo("neutral", "そうかもしれないね。でも、ネットでは顔が見えないから、言葉がきつくなりやすいんだ。"),
         marumo(
           "sad",
@@ -342,6 +352,17 @@ export const kidsElementaryBullyingCourse: KidsCourse = {
       ],
       correctChoiceId: "a",
       explanation: "だれかを、なかまはずれにしようとする言葉も、ネットのいじめになってしまいます。",
+    },
+    {
+      id: "q16",
+      prompt: "友だちをたたいたり、人のお金や物をぬすんだりするのは、どんなことですか？",
+      choices: [
+        { id: "a", label: "ぼうりょくや、どろぼう" },
+        { id: "b", label: "ふざけているだけの、あそび" },
+        { id: "c", label: "なかがよければ、いいこと" },
+      ],
+      correctChoiceId: "a",
+      explanation: "たたくのは、ぼうりょく。人の物をぬすむのは、どろぼうです。すぐに、おうちの人や先生に話しましょう。",
     },
   ],
 };
