@@ -259,7 +259,7 @@ export const youthAdultContractsCourse: Course = {
         { id: "a", label: "20歳になるまでは、いつでも取り消せる" },
         { id: "b", label: "親が反対すれば、親の判断で取り消せる" },
         { id: "c", label: "18歳からの契約なので、これは使えない" },
-        { id: "d", label: "学生のうちは、何歳でも取り消しができる" },
+        { id: "d", label: "親の同意がないので、契約は成立していない" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -298,7 +298,7 @@ export const youthAdultContractsCourse: Course = {
       prompt: "契約が成立するときについて、正しい説明はどれですか？",
       choices: [
         { id: "a", label: "契約書にはんこを押すまで、成立しない" },
-        { id: "b", label: "代金を全部払うまで、成立しない" },
+        { id: "b", label: "代金を全部払った時点で、成立する" },
         { id: "c", label: "書面がなくても、口約束で成立する" },
         { id: "d", label: "親に話して許されるまで、成立しない" },
       ],
@@ -387,7 +387,7 @@ export const youthAdultContractsCourse: Course = {
       choices: [
         { id: "a", label: "開けていない商品なら、クーリング・オフできる" },
         { id: "b", label: "この買い方には、クーリング・オフの制度がない" },
-        { id: "c", label: "定期購入の2回目からなら、クーリング・オフできる" },
+        { id: "c", label: "最終確認画面の表示がうそでも、取り消せない" },
         { id: "d", label: "使っていなければ、いつでもクーリング・オフできる" },
       ],
       correctChoiceId: "b",
