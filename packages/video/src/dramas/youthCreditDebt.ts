@@ -13,8 +13,8 @@ const KOTODAMA_OGAWA = "Shion";
 export const youthCreditDebtDrama: Drama = {
   courseId: "youth-credit-debt",
   channel: "message",
-  caption: "再現ドラマ（架空の話です）",
-  caller: { name: "@quick_yuushi", detail: "個人間融資をうたうSNSのアカウント" },
+  caption: "再現ドラマ（もし連絡してしまったら・架空の話です）",
+  caller: { name: "個人の貸し手（架空）", detail: "個人間融資をうたうSNSのアカウント" },
   actors: [
     {
       id: "lender",

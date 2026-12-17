@@ -5,9 +5,9 @@ const AVATARS =
 
 // ElevenLabs premade voice: "Matilda" (warm woman), for both women.
 const VOICE_MATILDA = "XrExE9yKIg1WjnnlVkGX";
-// Kotodama (SpiralAI) speakers, chosen by measured pitch: a mid woman's voice and a high young one.
-const KOTODAMA_COUNSELOR = "Mikko";
-const KOTODAMA_OGAWA = "Marlo";
+// Kotodama (SpiralAI) speakers, chosen by measured pitch: a low woman's voice and a bright one, far apart in pitch.
+const KOTODAMA_COUNSELOR = "Cammy";
+const KOTODAMA_OGAWA = "Shion";
 
 export const youthAdultContractsDrama: Drama = {
   courseId: "youth-adult-contracts",
@@ -31,7 +31,7 @@ export const youthAdultContractsDrama: Drama = {
     },
   ],
   lines: [
-    { speaker: "counselor", text: "先日は、無料体験にお越しいただき、ありがとうございました！", emotion: "happy" },
+    { speaker: "counselor", text: "今日は、無料体験に来てくださって、ありがとうございました！", emotion: "happy" },
     { speaker: "ogawa", text: "こちらこそ。肌がつるつるになって、うれしかったです。", emotion: "happy" },
     { speaker: "counselor", text: "実は、体験に来た方だけの特別プランがあるんです。", emotion: "neutral" },
     { speaker: "counselor", text: "全身の脱毛が通い放題で、今日の契約なら半額の30万円です。", emotion: "happy" },
@@ -45,10 +45,10 @@ export const youthAdultContractsDrama: Drama = {
     },
     { speaker: "ogawa", text: "そうなのかな……。何回払いで、全部でいくらになりますか？", emotion: "neutral" },
     { speaker: "counselor", text: "細かいことは、契約のときにお店で説明しますね。", emotion: "relaxed" },
-    { speaker: "ogawa", text: "一度、家で考えてもいいですか？", emotion: "neutral" },
+    { speaker: "ogawa", text: "一度、持ち帰って考えてもいいですか？", emotion: "neutral" },
     { speaker: "counselor", text: "半額は今日までなんです。親に話すと、反対されちゃいますよ。", emotion: "neutral" },
     { speaker: "counselor", text: "もう18歳だから、親の同意はいりません。自分で決めましょう。", emotion: "happy" },
-    { speaker: "ogawa", text: "そっか、もう大人だもんね。今日の帰りに、お店で契約します。", emotion: "relaxed" },
+    { speaker: "ogawa", text: "そうですよね……。じゃあ、今日のうちに決めたほうが……。", emotion: "relaxed" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
