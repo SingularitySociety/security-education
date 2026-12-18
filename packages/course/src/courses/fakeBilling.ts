@@ -320,9 +320,9 @@ export const fakeBillingCourse: Course = {
       prompt:
         "未納料金の相手から「コンビニで電子マネーのカードを買い、裏の番号を教えて」と言われました。正しい判断はどれですか？",
       choices: [
-        { id: "a", label: "番号を伝えるだけならお金は動かないので、教えてもよい" },
+        { id: "a", label: "番号を伝えるだけならカードは手元に残り、お金は動かないので、教えてもよい" },
         { id: "b", label: "電子マネーを買わせて番号を教えさせるのは、すべて詐欺だ" },
-        { id: "c", label: "公的機関からの指示なら、電子マネーで払ってよい" },
+        { id: "c", label: "公的機関からの正式な指示であれば、未納料金を電子マネーで払ってもよい" },
         { id: "d", label: "少額なら、払って終わらせたほうが安全だ" },
       ],
       correctChoiceId: "b",
@@ -363,8 +363,8 @@ export const fakeBillingCourse: Course = {
       choices: [
         { id: "a", label: "返金されるなら、もう一度買う" },
         { id: "b", label: "追加で買わず、連絡を止め、発行会社や警察などに相談する" },
-        { id: "c", label: "今度は番号を写真で送って、間違いがないようにする" },
-        { id: "d", label: "前のカードを返金してもらってから、もう一度買う" },
+        { id: "c", label: "今度は番号を写真で撮り、数字の読み間違いが起きないよう、確実に送るようにする" },
+        { id: "d", label: "前のカードの分は気にせず、返金してもらってから、もう一度買う" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -388,7 +388,7 @@ export const fakeBillingCourse: Course = {
         { id: "a", label: "手数料が当選金より少ないので、払って受け取る" },
         { id: "b", label: "応募していない当選はなく、受け取りに先払いを求めるのは詐欺を疑うサインだ" },
         { id: "c", label: "公的機関のような名前なので、本物と判断できる" },
-        { id: "d", label: "リンクを開いて、本当に当選しているかだけ確かめる" },
+        { id: "d", label: "リンクを開いて、本当に当選しているかどうかと受け取りの手続きだけを確かめておく" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -414,7 +414,7 @@ export const fakeBillingCourse: Course = {
       choices: [
         { id: "a", label: "電子マネーの発行会社に、詐欺の被害だと連絡し、使われるのを止められないか頼む" },
         { id: "b", label: "相手に電話して、返金をお願いする" },
-        { id: "c", label: "恥ずかしいので、買ったカードとレシートを捨てる" },
+        { id: "c", label: "恥ずかしいので、買ったカードやレシートを捨てて届いたメールも消し、家族にも話さない" },
         { id: "d", label: "しばらく様子を見て、追加の請求が来てから考える" },
       ],
       correctChoiceId: "a",
@@ -427,7 +427,7 @@ export const fakeBillingCourse: Course = {
       choices: [
         { id: "a", label: "買ったカードとレシート、届いたメールやはがき、通話の記録" },
         { id: "b", label: "何も残さず、すべて消して忘れる" },
-        { id: "c", label: "相手に送った写真だけを残し、ほかは消す" },
+        { id: "c", label: "相手に送った写真だけを残し、カードやレシートなどほかのものは捨てる" },
         { id: "d", label: "相手から「消して」と言われたものは消す" },
       ],
       correctChoiceId: "a",
@@ -480,7 +480,7 @@ export const fakeBillingCourse: Course = {
       choices: [
         { id: "a", label: "本人のお金なので、何も聞かずに見守る" },
         { id: "b", label: "何に使うのか声をかけ、だれかに番号を教えるよう言われていないか確かめる" },
-        { id: "c", label: "代わりに買って、番号を相手に伝えてあげる" },
+        { id: "c", label: "本人に頼まれたとおり代わりにカードを買って、裏の番号を電話の相手に伝えてあげる" },
         { id: "d", label: "急いでいるようなので、先にレジを譲る" },
       ],
       correctChoiceId: "b",
