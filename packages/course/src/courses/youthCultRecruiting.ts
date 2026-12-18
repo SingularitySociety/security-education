@@ -215,7 +215,7 @@ export const youthCultRecruitingCourse: Course = {
         { label: "証拠を残す", detail: "メッセージ・領収書・振込の記録・日時のメモ", tone: "safe" },
         {
           label: "消費者ホットラインや法テラスへ。番号や受付時間は公式ページで",
-          detail: "取消しや返金の相談。霊感商法などの専用の窓口もある",
+          detail: "取消しや返金の相談。霊感商法等対応ダイヤルもある",
           tone: "safe",
         },
         {
