@@ -443,7 +443,7 @@ export const youthJobHuntingCourse: Course = {
       prompt:
         "性的な被害を受けて、安全な場所に移りました。医療や心のケア、法律の相談などを、一か所でつないでくれる窓口として、講座で紹介したものはどれですか？",
       choices: [
-        { id: "a", label: "労働局の総合労働相談コーナー" },
+        { id: "a", label: "総合労働相談コーナー" },
         { id: "b", label: "地域のハローワークの窓口" },
         { id: "c", label: "大学のキャリアセンター" },
         { id: "d", label: "ワンストップ支援センター" },
