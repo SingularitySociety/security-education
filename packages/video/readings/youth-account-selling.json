@@ -120,7 +120,7 @@
     "ja /koːɕita<t:こうした> sasoi<t:誘い> ɲi<t:に> wa<t:は> ‖<t:、> ɕiɾiai<t:知り合い> kaɾa<t:から> demo<t:でも> ‖<t:、> mibɯɴɕoː<t:身分証> no<t:の> ɕaɕiɴ<t:写真> ja<t:や> kaodʑaɕiɴ<t:顔写真> o<t:を> okɯɾimaseɴ<t:送りません。> ↘/",
     "ja /tsɯkaimitɕi<t:使い道> o<t:を> iwanai<t:言わない> ‖<t:、> kadzokɯ<t:家族> ɲi<t:に> mo<t:も> çimitsɯ<t:秘密> ɲi<t:に> ‖<t:、> kʲoːdʑɯːnaɾa<t:今日中なら> ɯwanose<t:上乗せ> ‖<t:、> toitta<t:といった> kotoba<t:言葉> wa<t:は> ‖<t:、> abɯnai<t:危ない> saindesɯ<t:サインです。> ↘/",
     "ja /koɾe<t:これ> wa<t:は> handzai<t:犯罪> ɲi<t:に> naɾɯ<t:なる> no<t:の> ka<t:か> na<t:な> ‖<t:、> to<t:と> majottaɾa<t:迷ったら> ‖<t:、> çitoɾi<t:一人> de<t:で> kimedzɯ<t:決めず> ɲi<t:に> ‖<t:、> hoɡoɕa<t:保護者> ka<t:か> ‖<t:、> ɕinɾai<t:信頼> dekiɾɯ<t:できる> otona<t:大人> ‖<t:、> matawa<t:または> keːsatsɯ<t:警察> ɲi<t:に> soːdaɴ<t:相談> ɕitekɯdasai<t:してください。> ↘/",
-    "ja /soːdaɴsaki<t:相談先> no<t:の> baŋɡoː<t:番号> wa<t:は> ‖<t:、> kono<t:この> atoɕoːkai<t:あと紹介> ɕimasɯ<t:します。> ↘/"
+    "ja /soːdaɴsaki<t:相談先> wa<t:は> ‖<t:、> kono<t:この> atoɕoːkai<t:あと紹介> ɕimasɯ<t:します。> ↘/"
   ],
   "refuse": [
     "ja /kotowaɾɯ<t:断る> toki<t:とき> no<t:の> ɾeːdesɯ<t:例です。> ↘/",
@@ -151,8 +151,10 @@
     "ja /kikeɴ<t:危険> ɡa<t:が> nakeɾeba<t:なければ> ‖<t:、> koːdza<t:口座> no<t:の> aɾɯ<t:ある> ɡiŋkoː<t:銀行> ja<t:や> ‖<t:、> sɯmaho<t:スマホ> no<t:の> keːtaiɡaiɕa<t:携帯会社> ɲi<t:に> ‖<t:、> sɯɡɯ<t:すぐ> ɲi<t:に> ɾenɾakɯ<t:連絡> ɕite<t:して> ‖<t:、> koːdza<t:口座> ja<t:や> kaiseɴ<t:回線> o<t:を> tometemoɾaimasɯ<t:止めてもらいます。> ↘/",
     "ja /aite<t:相手> to<t:と> no<t:の> jaɾitoɾi<t:やりとり> no<t:の> ɡameɴ<t:画面> ja<t:や> ‖<t:、> aite<t:相手> no<t:の> akaɯnto<t:アカウント> ‖<t:、> okɯtta<t:送った> mono<t:もの> wa<t:は> ‖<t:、> kesadzɯ<t:消さず> ɲi<t:に> nokoɕimasɯ<t:残します。> ↘/",
     "ja /soɕite<t:そして> ‖<t:、> keːsatsɯ<t:警察> ɲi<t:に> soːdaɴ<t:相談> ɕimasɯ<t:します。> ↘/",
-    "ja /keːsatsɯsoːdaɴseɴjoːdeɴwa<t:警察相談専用電話> no<t:の> ‖<t:、> ɕaːpɯ<t:シャープ> ‖<t:、> kʲɯː<t:きゅう> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾo<t:ゼロ> ka<t:か> ‖<t:、> tɕikakɯ<t:近く> no<t:の> keːsatsɯɕodesɯ<t:警察署です。> ↘/",
-    "ja /sɯmaho<t:スマホ> no<t:の> ɾʲoːkiɴ<t:料金> ja<t:や> ‖<t:、> keːjakɯ<t:契約> no<t:の> koto<t:こと> de<t:で> komatta<t:困った> toki<t:とき> wa<t:は> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> no<t:の> ‖<t:、> itɕi<t:いち> ‖<t:、> hatɕi<t:はち> ‖<t:、> hatɕide<t:はちで> ‖<t:、> tɕikakɯ<t:近く> no<t:の> ɕoːçiseːkatsɯsentaː<t:消費生活センター> o<t:を> annai<t:案内> ɕitemoɾaemasɯ<t:してもらえます。> ↘/",
+    "ja /kiŋkʲɯː<t:緊急> denakeɾeba<t:でなければ> ‖<t:、> keːsatsɯsoːdaɴseɴjoːdeɴwa<t:警察相談専用電話> ka<t:か> ‖<t:、> tɕikakɯ<t:近く> no<t:の> keːsatsɯɕodesɯ<t:警察署です。> ↘/",
+    "ja /sɯmaho<t:スマホ> no<t:の> ɾʲoːkiɴ<t:料金> ja<t:や> ‖<t:、> keːjakɯ<t:契約> no<t:の> koto<t:こと> de<t:で> komatta<t:困った> toki<t:とき> wa<t:は> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> ɲi<t:に> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /tɕikakɯ<t:近く> no<t:の> ɕoːçiseːkatsɯsentaː<t:消費生活センター> nado<t:など> ɲi<t:に> tsɯnaɡaɾimasɯ<t:つながります。> ↘/",
+    "ja /dono<t:どの> madoɡɯtɕi<t:窓口> mo<t:も> ‖<t:、> baŋɡoː<t:番号> ja<t:や> ɯketsɯke<t:受付> dʑikaɴ<t:時間> wa<t:は> ‖<t:、> koːɕiki<t:公式> no<t:の> peːdʑi<t:ページ> de<t:で> taɕikametekɯdasai<t:確かめてください。> ↘/",
     "ja /dʑɯːhassaimimaɴ<t:十八歳未満> no<t:の> çito<t:人> wa<t:は> ‖<t:、> hoɡoɕa<t:保護者> ka<t:か> ‖<t:、> ɕinɾai<t:信頼> dekiɾɯ<t:できる> otona<t:大人> ɲi<t:に> soːdaɴ<t:相談> ɕitekɯdasai<t:してください。> ↘/",
     "ja /hanaɕiɲikɯkeɾeba<t:話しにくければ> ‖<t:、> seɴseː<t:先生> nado<t:など> ‖<t:、> midʑikana<t:身近な> otona<t:大人> demo<t:でも> kamaimaseɴ<t:かまいません。> ↘/",
     "ja /wataɕita<t:渡した> mono<t:もの> o<t:を> toɾikaesoː<t:取り返そう> to<t:と> ‖<t:、> aite<t:相手> ɲi<t:に> ai<t:会い> ɲi<t:に> itte<t:行って> wa<t:は> ikemaseɴ<t:いけません。> ↘/"
