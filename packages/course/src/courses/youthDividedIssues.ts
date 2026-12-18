@@ -493,7 +493,7 @@ export const youthDividedIssuesCourse: Course = {
       choices: [
         { id: "a", label: "身を守りながら、画面と日時を記録する" },
         { id: "b", label: "身を守りながら、相手に削除を頼みこむ" },
-        { id: "c", label: "身を守りながら、110番で警察に伝える" },
+        { id: "c", label: "身を守りながら、警察の110番に電話する" },
         { id: "d", label: "身を守りながら、みんなの人権110番に話す" },
       ],
       correctChoiceId: "c",
