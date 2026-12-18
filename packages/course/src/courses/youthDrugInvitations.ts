@@ -356,7 +356,7 @@ export const youthDrugInvitationsCourse: Course = {
       id: "q11",
       prompt: "市販薬を決められた量を超えて大量に飲むことについて、厚生労働省の伝えていることはどれですか？",
       choices: [
-        { id: "a", label: "違法でないなら、害のおそれはない" },
+        { id: "a", label: "毎日続けたときだけ、体を傷めるおそれがある" },
         { id: "b", label: "市販薬なので、量が多くても問題はない" },
         { id: "c", label: "肝臓を傷め、命に関わるおそれもある" },
         { id: "d", label: "体に害が出ても、休めばすぐに治る" },

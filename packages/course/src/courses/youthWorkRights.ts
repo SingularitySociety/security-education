@@ -417,7 +417,7 @@ export const youthWorkRightsCourse: Course = {
       choices: [
         { id: "a", label: "休憩は、取らなくてもかまわない" },
         { id: "b", label: "途中で、少なくとも45分の休憩が要る" },
-        { id: "c", label: "途中で、15分の休憩を取れば法律は守れる" },
+        { id: "c", label: "途中で必要な休憩は、15分である" },
         { id: "d", label: "働き終わったあとに、1時間休めばよい" },
       ],
       correctChoiceId: "b",

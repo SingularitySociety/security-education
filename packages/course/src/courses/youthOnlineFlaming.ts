@@ -431,7 +431,7 @@ export const youthOnlineFlamingCourse: Course = {
         { id: "a", label: "理由がなくても、会社が自由に決められる" },
         { id: "b", label: "条件を満たせば、投稿が理由になりうる" },
         { id: "c", label: "学生なら、どんな理由でもできない" },
-        { id: "d", label: "店に損害を与えても、理由にはなりえない" },
+        { id: "d", label: "正社員のときだけ、投稿が理由になりうる" },
       ],
       correctChoiceId: "b",
       explanation:
