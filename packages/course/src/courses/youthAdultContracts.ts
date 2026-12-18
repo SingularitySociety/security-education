@@ -288,7 +288,7 @@ export const youthAdultContractsCourse: Course = {
       prompt:
         "未成年なのに、年齢確認で「18歳以上」と答えて契約しました。未成年者取消しについて、正しい説明はどれですか？",
       choices: [
-        { id: "a", label: "年齢を偽ったので、必ず取り消せない" },
+        { id: "a", label: "そう答えたので、必ず取り消せない" },
         { id: "b", label: "親が気づいたときだけ取り消せる" },
         { id: "c", label: "答え方や状況によって判断される" },
         { id: "d", label: "相手がうそに気づけば、無料になる" },

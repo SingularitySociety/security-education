@@ -407,7 +407,7 @@ export const youthOnlineGamblingCourse: Course = {
         { id: "a", label: "一部の人だけがなり、回復することはない" },
         { id: "b", label: "誰でもなるおそれがあって、回復もできる" },
         { id: "c", label: "本人がその気になれば、すぐにやめられる" },
-        { id: "d", label: "周りが強く責めれば、そのうち治っていく" },
+        { id: "d", label: "周りが強く責めれば、治る可能性が高まる" },
       ],
       correctChoiceId: "b",
       explanation:
