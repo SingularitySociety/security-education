@@ -170,8 +170,8 @@ export const incidentFirstResponseCourse: Course = {
       choices: [
         { id: "a", label: "画面に出た連絡先に連絡し、データを戻す方法を聞く" },
         { id: "b", label: "すぐ担当者に報告し、指示に従ってネットワークから切り離す" },
-        { id: "c", label: "何度か再起動して、元に戻るかどうか自分で試してみる" },
-        { id: "d", label: "怒られないよう、同じファイルを作り直してから報告する" },
+        { id: "c", label: "何度か再起動して、元に戻るかどうかを自分でいろいろ試してみる" },
+        { id: "d", label: "怒られないよう、同じファイルを作り直して元どおりにしてから報告する" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -233,10 +233,10 @@ export const incidentFirstResponseCourse: Course = {
       id: "q6",
       prompt: "ランサムウェアの画面に「支払えばデータを戻す」と出ています。正しい考え方はどれですか？",
       choices: [
-        { id: "a", label: "払えば確実に戻るので、早く払ったほうが損が少ない" },
+        { id: "a", label: "払えば確実に戻るので、業務が止まる前に早く払ったほうが損が少ない" },
         { id: "b", label: "少額なら、自分の判断で払っても問題はない" },
         { id: "c", label: "戻る保証はなく、犯罪の資金になるおそれもある。応じない" },
-        { id: "d", label: "まず連絡して、値引きの交渉をしてみるのがよい" },
+        { id: "d", label: "まず画面に出た窓口に連絡して、値引きの交渉をしてみるのがよい" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -247,9 +247,9 @@ export const incidentFirstResponseCourse: Course = {
       prompt: "取引先に送るはずのファイルを、別の会社の人に送ってしまいました。次に何をしますか？",
       choices: [
         { id: "a", label: "すぐ上司や窓口に、誰に・いつ・何を送ったかを報告する" },
-        { id: "b", label: "相手が気づかないことを期待し、何もせずにおく" },
+        { id: "b", label: "相手が気づかないことを期待して、会社にも相手にも何もせずにおく" },
         { id: "c", label: "自分だけで相手に削除を頼み、会社には伝えない" },
-        { id: "d", label: "送信済みの記録を消して、なかったことにする" },
+        { id: "d", label: "送信済みの記録をすべて消して、最初から送らなかったことにする" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -300,7 +300,7 @@ export const incidentFirstResponseCourse: Course = {
       choices: [
         { id: "a", label: "投稿だけ消して、パスワードはそのまま使い続ける" },
         { id: "b", label: "安全な端末でパスワードを変え、登録情報や転送設定を確かめる" },
-        { id: "c", label: "アカウントは放置し、新しいアカウントを作って友人に知らせる" },
+        { id: "c", label: "アカウントは放置したまま、新しいアカウントを作って友人に知らせる" },
         { id: "d", label: "投稿した相手を探すため、届いたリンクを開いてみる" },
       ],
       correctChoiceId: "b",
@@ -325,7 +325,7 @@ export const incidentFirstResponseCourse: Course = {
       prompt: "乗っ取られて、自分ではログインできなくなりました。適切な対応はどれですか？",
       choices: [
         { id: "a", label: "サービスの公式の手続きや窓口で、取り戻す方法を確かめる" },
-        { id: "b", label: "「取り戻します」と連絡してきた業者に、お金を払って頼む" },
+        { id: "b", label: "「取り戻します」と連絡してきた業者に、お金を払って代わりに頼む" },
         { id: "c", label: "検索で見つけた非公式のツールで、パスワードを破る" },
         { id: "d", label: "乗っ取った相手に、返してほしいとメッセージを送る" },
       ],
