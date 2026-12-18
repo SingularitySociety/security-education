@@ -276,7 +276,7 @@ export const youthAdultContractsCourse: Course = {
       choices: [
         { id: "a", label: "18歳になったので、もう決して取り消せない" },
         { id: "b", label: "条件を満たせば、今でも取り消せる場合がある" },
-        { id: "c", label: "いつまででも、好きな時に必ず取り消せる" },
+        { id: "c", label: "おこづかいの範囲なら、取り消せる場合がある" },
         { id: "d", label: "代金を払い終えてからでないと相談できない" },
       ],
       correctChoiceId: "b",
@@ -289,7 +289,7 @@ export const youthAdultContractsCourse: Course = {
         "未成年なのに、年齢確認で「18歳以上」と答えて契約しました。未成年者取消しについて、正しい説明はどれですか？",
       choices: [
         { id: "a", label: "年齢を偽ったので、必ず取り消せない" },
-        { id: "b", label: "親が気づいたときだけ、取り消せる" },
+        { id: "b", label: "親が気づいたときだけ取り消せる" },
         { id: "c", label: "答え方や状況によって判断される" },
         { id: "d", label: "相手がうそに気づけば、無料になる" },
       ],
@@ -353,7 +353,7 @@ export const youthAdultContractsCourse: Course = {
       choices: [
         { id: "a", label: "大人なので、親には話さないのが正しい" },
         { id: "b", label: "相談させずに決めさせるための決まり文句" },
-        { id: "c", label: "自分を心配してくれる、親切な助言である" },
+        { id: "c", label: "親を心配させずに済ませるための気づかい" },
         { id: "d", label: "親に話すと、契約の効力がなくなってしまう" },
       ],
       correctChoiceId: "b",
@@ -364,7 +364,7 @@ export const youthAdultContractsCourse: Course = {
       prompt:
         "マッチングアプリで知り合った相手に展示会へ誘われ、「買ってくれないなら、もう会えない」とネックレスをすすめられました。正しい理解はどれですか？",
       choices: [
-        { id: "a", label: "好きな相手のためなら、ローンを組んでよい" },
+        { id: "a", label: "好きな人を疑わずに、その場でローンを組む" },
         { id: "b", label: "一度会った相手なので、勧誘のはずがない" },
         { id: "c", label: "デート商法を疑い、その場では決めずに帰る" },
         { id: "d", label: "月々1万円なら、総額は見なくても大丈夫" },
@@ -456,7 +456,7 @@ export const youthAdultContractsCourse: Course = {
         { id: "a", label: "サインした以上、どんな場合も取り消せない" },
         { id: "b", label: "不当な勧誘として、取り消せる場合がある" },
         { id: "c", label: "店に謝れば、いつでも無料でやめられる" },
-        { id: "d", label: "親が代わりにサインし直せば、無効になる" },
+        { id: "d", label: "印鑑を押さなければ、取り消せる場合がある" },
       ],
       correctChoiceId: "b",
       explanation:

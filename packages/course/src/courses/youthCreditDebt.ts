@@ -276,7 +276,7 @@ export const youthCreditDebtCourse: Course = {
       prompt: "動画の例で、30万円を毎月5千円のリボ払いにすると、どうなりましたか？",
       choices: [
         { id: "a", label: "支払いが少ない分、手数料の合計も分割払いより少なかった" },
-        { id: "b", label: "12回の分割払いと同じく、1年ほどで払い終わった" },
+        { id: "b", label: "12回の分割払いと同じく、1年ほどで払い終えた" },
         { id: "c", label: "払い終わるまで9年あまりかかり、手数料も25万円を超えた" },
         { id: "d", label: "毎月の支払いが一定なので、手数料はかからなかった" },
       ],
@@ -375,7 +375,7 @@ export const youthCreditDebtCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "学生でもよいと書いてあるので、リンクから申し込む" },
+        { id: "a", label: "学生でもよいとあるので、迷わず、リンクから申し込む" },
         { id: "b", label: "借金ではないと書いてあるので、少しだけ借りてみる" },
         { id: "c", label: "ヤミ金を疑い、リンクは開かず、返信もしないでおく" },
         { id: "d", label: "審査がないうちに、急いで申し込んで枠を取る" },
@@ -432,7 +432,7 @@ export const youthCreditDebtCourse: Course = {
       choices: [
         { id: "a", label: "利息が半分になるなら、今回だけ借りることにする" },
         { id: "b", label: "断る理由を長く説明して、相手を言い負かしておく" },
-        { id: "c", label: "やりとりをすべて消して、なかったことにしておく" },
+        { id: "c", label: "誰にも言わず、すべて消して、なかったことにする" },
         { id: "d", label: "写真や連絡先は送らず、記録を残して、連絡を断つ" },
       ],
       correctChoiceId: "d",

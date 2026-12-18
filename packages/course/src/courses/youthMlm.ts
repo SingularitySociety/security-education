@@ -305,7 +305,7 @@ export const youthMlmCourse: Course = {
       choices: [
         { id: "a", label: "二人なら簡単なので、だれでも必ず元が取れる" },
         { id: "b", label: "誘う相手が尽き、後から入るほど損をしやすい" },
-        { id: "c", label: "紹介した友だちも、いずれ全員が必ずもうかる" },
+        { id: "c", label: "紹介した友だちも、続ければ全員が損をしない" },
         { id: "d", label: "先に入った人も後から入った人も、同じだけもうかる" },
       ],
       correctChoiceId: "b",
@@ -384,7 +384,7 @@ export const youthMlmCourse: Course = {
         { id: "a", label: "もう成年なので、未成年者取消権は使えない" },
         { id: "b", label: "二十歳までは、未成年者取消権で必ず取り消せる" },
         { id: "c", label: "学生なので、契約の責任は親が代わりにすべて負う" },
-        { id: "d", label: "親が反対すれば、契約は自動でなくなる" },
+        { id: "d", label: "親に言わなければ、契約の責任はない" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -409,7 +409,7 @@ export const youthMlmCourse: Course = {
       prompt: "誘われたときの「四つの約束」に入っているものはどれですか？",
       choices: [
         { id: "a", label: "知らない人がいる席に、一人で行かない" },
-        { id: "b", label: "親には何も言わずに、自分だけで決めてしまう" },
+        { id: "b", label: "口止めされた話は、親や学生課には話さない" },
         { id: "c", label: "説明会には、最後まで残ってしっかり話を聞く" },
         { id: "d", label: "その場で決めたほうが、条件がずっとよくなる" },
       ],
@@ -423,7 +423,7 @@ export const youthMlmCourse: Course = {
         { id: "a", label: "大学の学生課から、授業の案内が届いた" },
         { id: "b", label: "使わない商品が、部屋にたまっていく" },
         { id: "c", label: "サークルの友だちと、旅行の計画を立てた" },
-        { id: "d", label: "アルバイト先で、新しい仕事を教わった" },
+        { id: "d", label: "アルバイト先で、新しい仕事を覚えていく" },
       ],
       correctChoiceId: "b",
       explanation:
