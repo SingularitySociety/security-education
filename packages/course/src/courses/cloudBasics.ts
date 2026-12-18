@@ -384,7 +384,7 @@ export const cloudBasicsCourse: Course = {
         { id: "a", label: "事業者が決めたことなので、確かめずにそのままにする" },
         { id: "b", label: "お知らせは多いので、受け取らない設定にする" },
         { id: "c", label: "自分たちの公開範囲や権限に影響がないか、設定を見直す" },
-        { id: "d", label: "念のため、これまでに変えたすべての設定を、初めの値に一度戻しておく" },
+        { id: "d", label: "念のため、これまでに変えたすべての設定を、初めの値に一度戻す" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -398,7 +398,7 @@ export const cloudBasicsCourse: Course = {
         { id: "a", label: "確実に漏れたと分かってから相談するよう注意し、調べるのは本人に任せる" },
         { id: "b", label: "早く言ってくれたことに感謝し、手順に沿って一緒にキーを止める" },
         { id: "c", label: "本当に漏れたかどうかはまだ分からないので、しばらく様子を見るよう伝える" },
-        { id: "d", label: "同じミスが起きないよう、チーム全体の前で、名指しでミスとして注意する" },
+        { id: "d", label: "同じミスを防ぐため、チーム全体の前で、名指しでミスとして注意する" },
       ],
       correctChoiceId: "b",
       explanation:

@@ -350,7 +350,7 @@ export const browserDataTheftCourse: Course = {
         { id: "c", label: "パスキーを使うと、端末の更新はしなくてよくなる" },
         {
           id: "d",
-          label: "パスキーは、ブラウザにパスワードを保存して自動で入力する機能を、新しく呼び直した別名である",
+          label: "パスキーは、ブラウザにパスワードを保存して自動で入力する機能に付けられた新しい名前である",
         },
       ],
       correctChoiceId: "b",
