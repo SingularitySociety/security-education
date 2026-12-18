@@ -422,7 +422,7 @@ export const youthMlmCourse: Course = {
       choices: [
         { id: "a", label: "大学の学生課から、授業の案内が届いた" },
         { id: "b", label: "使わない商品が、部屋にたまっていく" },
-        { id: "c", label: "使わない商品は、勧められても買わない" },
+        { id: "c", label: "必要のない品は、勧められても買わない" },
         { id: "d", label: "バイト先で、新しい仕事を覚えていく" },
       ],
       correctChoiceId: "b",
