@@ -322,7 +322,7 @@ export const fakeBillingCourse: Course = {
       choices: [
         { id: "a", label: "番号を伝えるだけならカードは手元に残り、お金は動かないので、教えてもよい" },
         { id: "b", label: "電子マネーを買わせて番号を教えさせるのは、すべて詐欺だ" },
-        { id: "c", label: "公的機関からの正式な指示であれば、未納料金を電子マネーで払ってもよい" },
+        { id: "c", label: "公的機関を名乗る相手なら、未納料金の支払いにカードの裏の番号を教えてよい" },
         { id: "d", label: "少額なら、払って終わらせたほうが安全だ" },
       ],
       correctChoiceId: "b",
@@ -364,7 +364,7 @@ export const fakeBillingCourse: Course = {
         { id: "a", label: "返金されるなら、もう一度買う" },
         { id: "b", label: "追加で買わず、連絡を止め、発行会社や警察などに相談する" },
         { id: "c", label: "今度は番号を写真で撮り、数字の読み間違いが起きないよう、確実に送るようにする" },
-        { id: "d", label: "前のカードの分は気にせず、返金してもらってから、もう一度買う" },
+        { id: "d", label: "前のカードの分はあきらめず、返金を確認してから、同じ金額のカードをもう一度買う" },
       ],
       correctChoiceId: "b",
       explanation:
