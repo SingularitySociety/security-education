@@ -392,10 +392,10 @@ export const youthDatingViolenceCourse: Course = {
       id: "q12",
       prompt: "ワンストップ支援センターについて、レッスンで説明した、つないでもらえる支援の組み合わせはどれですか？",
       choices: [
-        { id: "a", label: "医療と学費の援助、就職の紹介" },
+        { id: "a", label: "医療と学費補助、就職の相談" },
         { id: "b", label: "医療と心のケア、法律の相談" },
-        { id: "c", label: "住まいの紹介と学費の援助、法律の相談" },
-        { id: "d", label: "住まいの紹介と心のケア、就職の紹介" },
+        { id: "c", label: "住まいの紹介と学費補助、法律の相談" },
+        { id: "d", label: "住まいの紹介と心のケア、就職の相談" },
       ],
       correctChoiceId: "b",
       explanation:
