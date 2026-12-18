@@ -156,7 +156,6 @@
   "after-steps": [
     "ja /çiɾomete<t:広めて> ɕimatta<t:しまった> ‖<t:、> sasowaɾete<t:誘われて> komatte<t:困って> iɾɯ<t:いる> ‖<t:、> toiɯ<t:という> toki<t:とき> no<t:の> tedʑɯndesɯ<t:手順です。> ↘/",
     "ja /odosaɾetaɾi<t:脅されたり> ‖<t:、> tsɯkimatowaɾetaɾi<t:つきまとわれたり> ɕite<t:して> ‖<t:、> mi<t:身> no<t:の> kikeɴ<t:危険> o<t:を> kaɲdʑitaɾa<t:感じたら> ‖<t:、> mi<t:身> o<t:を> mamoɾinaɡaɾa<t:守りながら> ‖<t:、> sɯɡɯ<t:すぐ> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾobandesɯ<t:ゼロ番です。> ↘/",
-    "ja /tsɯːwa<t:通話> wa<t:は> mɯɾʲoː<t:無料> de<t:で> ‖<t:、> ɲidʑɯːjodʑikaɴ<t:二十四時間> tsɯnaɡaɾimasɯ<t:つながります。> ↘/",
     "ja /andzenna<t:安全な> toki<t:とき> wa<t:は> ‖<t:、> toːkoːja<t:投稿や> messeːdʑi<t:メッセージ> ‖<t:、> keːjakɯ<t:契約> no<t:の> ɡameɴ<t:画面> o<t:を> nokoɕimasɯ<t:残します。> ↘/",
     "ja /matɕiɡatta<t:間違った> hanaɕi<t:話> o<t:を> çiɾometa<t:広めた> baai<t:場合> wa<t:は> ‖<t:、> dʑibɯɴ<t:自分> no<t:の> toːkoː<t:投稿> o<t:を> keɕi<t:消し> ‖<t:、> çiɾometa<t:広めた> aite<t:相手> ɲi<t:に> mo<t:も> teːseː<t:訂正> o<t:を> ɕiɾasemasɯ<t:知らせます。> ↘/",
     "ja /keɕita<t:消した> dakede<t:だけで> ‖<t:、> sɯbete<t:すべて> ɡa<t:が> moto<t:元> ɲi<t:に> modoɾɯ<t:戻る> towa<t:とは> kaɡiɾimaseɴ<t:限りません。> ↘/",
@@ -167,17 +166,14 @@
   ],
   "contacts": [
     "ja /soːdaɴ<t:相談> dekiɾɯ<t:できる> madoɡɯtɕidesɯ<t:窓口です。> ↘/",
-    "ja /isoɡi<t:急ぎ> dewa<t:では> nai<t:ない> keːsatsɯ<t:警察> e<t:へ> no<t:の> soːdaɴ<t:相談> wa<t:は> ‖<t:、> keːsatsɯsoːdaɴseɴjoːdeɴwa<t:警察相談専用電話> ‖<t:、> ɕaːpɯ<t:シャープ> ‖<t:、> kʲɯː<t:きゅう> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾodesɯ<t:ゼロです。> ↘/",
-    "ja /tsɯːwaɾʲoː<t:通話料> ɡa<t:が> kakaɾimasɯ<t:かかります。> ↘/",
-    "ja /ɯketsɯke<t:受付> dʑikaɴ<t:時間> wa<t:は> tɕiiki<t:地域> ɲijotte<t:によって> tɕiɡai<t:違い> ‖<t:、> oːkɯ<t:多く> wa<t:は> heːdʑitsɯ<t:平日> no<t:の> ɲittɕɯːdesɯ<t:日中です。> ↘/",
-    "ja /jɯːɾʲoː<t:有料> no<t:の> kaiiɴ<t:会員> ja<t:や> koːdza<t:講座> no<t:の> keːjakɯ<t:契約> de<t:で> komattaɾa<t:困ったら> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> no<t:の> ‖<t:、> itɕi<t:いち> ‖<t:、> hatɕi<t:はち> ‖<t:、> hatɕidesɯ<t:はちです。> ↘/",
+    "ja /kiŋkʲɯː<t:緊急> denakeɾeba<t:でなければ> ‖<t:、> keːsatsɯsoːdaɴseɴjoːdeɴwa<t:警察相談専用電話> ɲi<t:に> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /kaketa<t:かけた> tɕiiki<t:地域> no<t:の> ‖<t:、> keːsatsɯ<t:警察> no<t:の> soːdammadoɡɯtɕi<t:相談窓口> ɲi<t:に> tsɯnaɡaɾimasɯ<t:つながります。> ↘/",
+    "ja /jɯːɾʲoː<t:有料> no<t:の> kaiiɴ<t:会員> ja<t:や> koːdza<t:講座> no<t:の> keːjakɯ<t:契約> de<t:で> komattaɾa<t:困ったら> ‖<t:、> ɕoːçiɕahottoɾaindesɯ<t:消費者ホットラインです。> ↘/",
     "ja /tɕikakɯ<t:近く> no<t:の> ɕoːçiseːkatsɯsentaː<t:消費生活センター> nado<t:など> ɲi<t:に> tsɯnaɡɯ<t:つなぐ> ka<t:か> ‖<t:、> soːdammadoɡɯtɕi<t:相談窓口> o<t:を> annai<t:案内> ɕitekɯɾemasɯ<t:してくれます。> ↘/",
-    "ja /madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡaɾɯ<t:つながる> to<t:と> tsɯːwaɾʲoː<t:通話料> ɡa<t:が> kakaɾimasɯ<t:かかります。> ↘/",
-    "ja /dema<t:デマ> de<t:で> sabetsɯ<t:差別> saɾetaɾi<t:されたり> ‖<t:、> otoɕimeɾaɾetaɾi<t:おとしめられたり> ɕita<t:した> toki<t:とき> wa<t:は> ‖<t:、> hoːmɯɕoː<t:法務省> no<t:の> dʑiŋkeɴsoːdaɴ<t:人権相談> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
-    "ja /minna<t:みんな> no<t:の> dʑiŋkeɴçakɯtoobaɴ<t:人権百十番> wa<t:は> ‖<t:、> tsɯːwaɾʲoː<t:通話料> ɡa<t:が> kakaɾimasɯ<t:かかります。> ↘/",
-    "ja /baŋɡoː<t:番号> wa<t:は> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> ɡo<t:ご> ‖<t:、> nana<t:なな> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> saɴ<t:さん> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾo<t:ゼロ。> ↘/",
-    "ja /kodomo<t:こども> no<t:の> dʑiŋkeɴçakɯtoobaɴ<t:人権百十番> wa<t:は> ‖<t:、> tsɯːwamɯɾʲoː<t:通話無料> de<t:で> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> itɕi<t:いち> ‖<t:、> ɲi<t:に> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> nana<t:なな> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> desɯ<t:です。> ↘/",
-    "ja /ɯketsɯke<t:受付> wa<t:は> ‖<t:、> tsɯːdʑoː<t:通常> wa<t:は> ‖<t:、> dotɕiɾamo<t:どちらも> ‖<t:、> ɕɯkɯdʑitsɯ<t:祝日> to<t:と> nemmatsɯneɴɕi<t:年末年始> o<t:を> nodzokɯ<t:除く> heːdʑitsɯ<t:平日> no<t:の> ‖<t:、> ɡodzeɴ<t:午前> hatɕidʑihaɴ<t:八時半> kaɾa<t:から> ‖<t:、> ɡoɡo<t:午後> ɡodʑi<t:五時> dʑɯːɡoɸɯɴ<t:十五分> madedesɯ<t:までです。> ↘/"
+    "ja /dema<t:デマ> de<t:で> sabetsɯ<t:差別> saɾetaɾi<t:されたり> ‖<t:、> otoɕimeɾaɾetaɾi<t:おとしめられたり> ɕita<t:した> toki<t:とき> wa<t:は> ‖<t:、> hoːmɯɕoː<t:法務省> no<t:の> ‖<t:、> minna<t:みんな> no<t:の> dʑiŋkeɴçakɯtoobaɴ<t:人権百十番> ɲi<t:に> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /kodomo<t:子ども> mɯke<t:向け> ɲi<t:に> wa<t:は> ‖<t:、> kodomo<t:こども> no<t:の> dʑiŋkeɴçakɯtoobaɴ<t:人権百十番> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /dotɕiɾa<t:どちら> mo<t:も> ‖<t:、> tɕikakɯ<t:近く> no<t:の> hoːmɯkʲokɯ<t:法務局> ɲi<t:に> tsɯnaɡaɾimasɯ<t:つながります。> ↘/",
+    "ja /deɴwa<t:電話> de<t:で> soːdaɴ<t:相談> sɯɾɯ<t:する> toki<t:とき> wa<t:は> ‖<t:、> baŋɡoː<t:番号> ja<t:や> ɯketsɯke<t:受付> dʑikaɴ<t:時間> o<t:を> ‖<t:、> koːɕiki<t:公式> no<t:の> peːdʑi<t:ページ> de<t:で> taɕikamete<t:確かめて> kɯdasai<t:ください。> ↘/"
   ],
   "summary": [
     "ja /matomedesɯ<t:まとめです。> ↘/",
