@@ -229,7 +229,7 @@ export const youthOnlineGamblingCourse: Course = {
           tone: "safe",
         },
         {
-          label: "緊急でなければ警察相談専用電話。番号や受付時間は公式ページで",
+          label: "緊急でなければ警察相談専用電話。番号や時間は各公式ページで",
           detail: "近くの警察署でも。18歳未満は保護者や信頼できる大人にも",
           tone: "safe",
         },

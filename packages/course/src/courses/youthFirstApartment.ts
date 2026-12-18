@@ -442,7 +442,7 @@ export const youthFirstApartmentCourse: Course = {
         { id: "a", label: "警察の緊急通報先に電話し、お金を取り立ててもらう" },
         { id: "b", label: "ネットで見つけた返金業者に電話し、手数料を先に払う" },
         { id: "c", label: "大家さんの家に何度も電話し、返すまでかけ続ける" },
-        { id: "d", label: "消費者ホットラインに電話し、相談窓口につないでもらう" },
+        { id: "d", label: "消費者ホットラインに電話し、窓口につないでもらう" },
       ],
       correctChoiceId: "d",
       explanation:
