@@ -225,7 +225,11 @@ export const youthMlmCourse: Course = {
         },
         { label: "追加で払わない・借りない", detail: "「取り返すために、もっと誘え」にも乗らない", tone: "danger" },
         { label: "記録を残す", detail: "書面・メッセージ・支払いや借入の記録", tone: "safe" },
-        { label: "消費者ホットラインへ。番号は公式ページで", detail: "クーリング・オフや解約の相談", tone: "safe" },
+        {
+          label: "消費者ホットラインへ。番号や受付時間は公式ページで",
+          detail: "クーリング・オフや解約の相談",
+          tone: "safe",
+        },
         { label: "家族・大学の学生相談に話す", detail: "未成年なら保護者にも。借金も一人で抱えない", tone: "safe" },
       ],
       narration:

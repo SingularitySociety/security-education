@@ -212,8 +212,8 @@ export const youthMoneyBasicsCourse: Course = {
         { label: "追加で払わず、銀行へすぐ連絡", detail: "振込先の銀行と、自分の銀行", tone: "safe" },
         { label: "証拠を残す", detail: "メッセージ・見せられた画面・振込の記録", tone: "safe" },
         {
-          label: "警察・消費者ホットライン・金融庁の相談室へ。番号は公式ページで",
-          detail: "番号や受付時間は、公式のページで確かめる",
+          label: "警察・消費者ホットライン・金融庁へ。番号や受付時間は公式ページで",
+          detail: "警察署か警察相談専用電話、金融庁の相談室",
           tone: "safe",
         },
         { label: "家族や学校に話す", detail: "18歳未満なら、保護者にもすぐ話す", tone: "safe" },

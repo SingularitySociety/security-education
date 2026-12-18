@@ -217,8 +217,8 @@ export const youthPseudoscienceCourse: Course = {
         { label: "記録を残す", detail: "広告・メッセージ・最終確認画面・注文メール・発信履歴", tone: "safe" },
         { label: "18歳未満は、家の人に話す", detail: "親の同意のない契約は、取り消せることがある", tone: "safe" },
         {
-          label: "消費者ホットラインへ。番号は公式ページで",
-          detail: "定期購入や解約の相談。番号や受付時間は公式ページで確認",
+          label: "消費者ホットラインへ。番号や受付時間は公式ページで",
+          detail: "定期購入や解約の相談",
           tone: "safe",
         },
       ],
