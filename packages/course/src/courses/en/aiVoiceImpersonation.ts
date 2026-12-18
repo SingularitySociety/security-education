@@ -202,6 +202,7 @@ export const englishAiVoiceImpersonationCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you already sent money",
       steps: [
         {

@@ -169,6 +169,7 @@ export const englishInvestmentRomanceScamsCourse: Course = {
     {
       id: "already-helped",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you already moved money for them",
       points: [
         "Stop. Don't move or withdraw any more money",
@@ -207,6 +208,7 @@ export const englishInvestmentRomanceScamsCourse: Course = {
     {
       id: "after-money",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you sent money, act right away",
       steps: [
         {

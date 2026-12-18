@@ -251,6 +251,7 @@ export const englishFakeJobOffersCourse: Course = {
     {
       id: "after-steps",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you paid, deposited a check, or moved money",
       steps: [
         {
@@ -269,6 +270,7 @@ export const englishFakeJobOffersCourse: Course = {
     {
       id: "tell-someone",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Don't handle it alone",
       points: [
         "Talk to family or someone you trust",

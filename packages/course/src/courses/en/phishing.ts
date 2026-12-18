@@ -264,6 +264,7 @@ export const englishPhishingCourse: Course = {
     {
       id: "after-open",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you opened it, what did you do?",
       points: [
         "Only opened a link? Close it and check for downloads",
@@ -278,6 +279,7 @@ export const englishPhishingCourse: Course = {
     {
       id: "after-input",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you typed something in, do this in order",
       steps: [
         { label: "1. Stop", detail: "Call your bank or card company at a number you trust", tone: "safe" },

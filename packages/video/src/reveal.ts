@@ -17,3 +17,10 @@ export const urlRowRevealFrame = (
   rowCount: number,
   narrationFrames: number,
 ): number => (language === "en" ? 0 : revealFrame(index + 1, rowCount + 1, narrationFrames));
+
+export const itemRevealFrame = (
+  scene: { itemsAtOnce?: true },
+  index: number,
+  count: number,
+  narrationFrames: number,
+): number => (scene.itemsAtOnce ? 0 : revealFrame(index, count, narrationFrames));

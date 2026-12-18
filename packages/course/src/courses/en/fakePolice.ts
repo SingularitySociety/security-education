@@ -216,6 +216,7 @@ export const englishFakePoliceCourse: Course = {
     {
       id: "after-money",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you already sent money, act fast",
       steps: [
         {
@@ -242,6 +243,7 @@ export const englishFakePoliceCourse: Course = {
     {
       id: "after-info",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you shared personal information",
       points: [
         "Bank login or account number: tell your bank now",

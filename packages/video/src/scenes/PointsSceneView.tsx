@@ -1,6 +1,6 @@
 import type { PointsScene } from "@security-education/course";
 import { cardStyle, theme } from "../theme.ts";
-import { revealFrame } from "../reveal.ts";
+import { itemRevealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
@@ -79,7 +79,7 @@ export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene
             text={point}
             number={index + 1}
             layout={layout}
-            startFrame={revealFrame(index, scene.points.length, narrationFrames)}
+            startFrame={itemRevealFrame(scene, index, scene.points.length, narrationFrames)}
           />
         ))}
       </div>

@@ -245,6 +245,7 @@ export const englishFinancialSupportTakeoverCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "Shared data or lost money? In danger, call 911 first",
       steps: [
         {
@@ -267,6 +268,7 @@ export const englishFinancialSupportTakeoverCourse: Course = {
     {
       id: "contacts",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Where to get help, including someone you trust",
       points: [
         "Immediate danger? Call 911 first. Otherwise call your bank",

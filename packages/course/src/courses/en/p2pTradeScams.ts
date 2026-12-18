@@ -229,6 +229,7 @@ export const englishP2pTradeScamsCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If scammed, get help from someone you trust",
       steps: [
         {

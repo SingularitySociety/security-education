@@ -261,6 +261,7 @@ export const englishConsentPhishingCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: 'If you clicked "Allow"',
       steps: [
         { label: "At work, tell your security team right away", detail: "Admins can cut off the app", tone: "normal" },
@@ -291,6 +292,7 @@ export const englishConsentPhishingCourse: Course = {
     {
       id: "contacts",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Where to report and get help",
       points: [
         "At work, alert security and follow the response process",

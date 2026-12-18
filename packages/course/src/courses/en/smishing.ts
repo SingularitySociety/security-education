@@ -112,6 +112,7 @@ export const englishSmishingCourse: Course = {
     {
       id: "after-fake-app",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you installed a fake app",
       steps: [
         { label: "Stop", detail: "Airplane mode on, and make sure Wi-Fi is off", tone: "danger" },

@@ -204,6 +204,7 @@ export const englishBossImpersonationCourse: Course = {
     {
       id: "approval-gaps",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Close the gaps, and act if one is used",
       points: [
         "Separate adding payees from approving payments",
@@ -217,6 +218,7 @@ export const englishBossImpersonationCourse: Course = {
     {
       id: "if-paid",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If money was sent",
       steps: [
         { label: "Stop payments and replies. Personal funds? Call your bank", detail: "Stop", tone: "danger" },

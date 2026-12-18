@@ -61,8 +61,8 @@ export const englishRealtimePhishingCourse: Course = {
         },
         { label: "A fake sign-in page", detail: "Looks just like the real one", tone: "danger" },
         {
-          label: "You type it in. The criminal uses it on the real site",
-          detail: "The criminal uses them on the real site",
+          label: "You type a password. The criminal uses it on the real site",
+          detail: "You also enter your username",
           tone: "danger",
         },
         { label: "The real site sends a code to your phone", detail: "To your phone", tone: "normal" },
@@ -211,6 +211,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "after-signs",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Signs you may have typed it into a fake site",
       points: [
         "A code arrives when you didn't try to sign in",
@@ -225,6 +226,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "after-input",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you entered information on a fake site",
       points: [
         "Money at risk? Call bank, card issuer, or payment provider",
@@ -239,6 +241,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "evidence",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "Keep records and report it",
       steps: [
         { label: "Save how it reached you", detail: "QR code photo, ad or fake site address, the email", tone: "safe" },
