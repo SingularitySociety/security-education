@@ -236,7 +236,7 @@ export const youthAdultContractsCourse: Course = {
           tone: "safe",
         },
         {
-          label: "消費者ホットラインへ。番号や受付時間は公式ページで",
+          label: "迷ったら消費者ホットラインへ。番号や受付時間は公式ページで",
           detail: "近くの消費生活センターなどにつながる",
           tone: "safe",
         },
@@ -464,11 +464,11 @@ export const youthAdultContractsCourse: Course = {
     },
     {
       id: "q17",
-      prompt: "消費者ホットラインに電話すると、どこにつながりますか？",
+      prompt: "契約のことで迷い、動画で紹介したホットラインに電話しました。どこにつながりますか？",
       choices: [
-        { id: "a", label: "契約したお店の本社の相談窓口" },
-        { id: "b", label: "銀行の返済相談窓口" },
-        { id: "c", label: "地域の自治体の相談窓口" },
+        { id: "a", label: "販売店の本社の相談窓口" },
+        { id: "b", label: "銀行のローン相談窓口" },
+        { id: "c", label: "地域の消費生活相談窓口" },
         { id: "d", label: "税務署の納税相談窓口" },
       ],
       correctChoiceId: "c",
