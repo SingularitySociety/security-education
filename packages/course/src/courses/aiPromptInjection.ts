@@ -464,7 +464,7 @@ export const aiPromptInjectionCourse: Course = {
       choices: [
         { id: "a", label: "すべてのメールの送信と削除を、人の確認なしでAIに許可しておく" },
         { id: "b", label: "社内のすべてのフォルダとファイルへの書き込みを、AIにまとめて許可する" },
-        { id: "c", label: "取引先への支払いの承認まで、AIに任せて人の確認なしで済ませる" },
+        { id: "c", label: "取引先への支払いの承認まで、人の確認を通さずに自動で済ませる" },
         { id: "d", label: "メールの閲覧だけを許可して読む範囲も絞り、送信は人が行う" },
       ],
       correctChoiceId: "d",
@@ -504,7 +504,7 @@ export const aiPromptInjectionCourse: Course = {
       choices: [
         { id: "a", label: "自動実行を切って共有を解除し、記録を残して窓口へ連絡する" },
         { id: "b", label: "うっかりが恥ずかしいので、承認の画面や共有の記録をすべて消しておく" },
-        { id: "c", label: "AIに「さっきの共有を元に戻して」と頼み、しばらくそのまま様子を見ておく" },
+        { id: "c", label: "AIに「さっきの共有を元に戻して」と頼み、しばらくそのまま様子を見る" },
         { id: "d", label: "共有された相手がファイルを開かなければ問題ないので、何もしない" },
       ],
       correctChoiceId: "a",

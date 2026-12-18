@@ -236,7 +236,7 @@ export const youthMoneyBasicsCourse: Course = {
       prompt:
         "高校の同級生から「知り合いの先輩が運用している。今月で締め切り」と誘われました。会社の名前は教えてくれません。最も適切な行動はどれですか？",
       choices: [
-        { id: "a", label: "仲のよい友だちの話なので、信じて振り込む" },
+        { id: "a", label: "友だちなので、会社名は聞かずに振り込む" },
         { id: "b", label: "少しだけ振り込んで、本当に増えるか様子を見る" },
         { id: "c", label: "相手を確かめられないので、振り込まずに断る" },
         { id: "d", label: "締め切りに遅れないよう、とりあえず先に振り込んでおく" },
@@ -249,7 +249,7 @@ export const youthMoneyBasicsCourse: Course = {
       id: "q2",
       prompt: "リスクとリターンの関係として、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "リスクが小さいものほど、大きな利益が見込める" },
+        { id: "a", label: "リスクが小さいものほど、高いリターンが見込める" },
         { id: "b", label: "短い期間なら、高いリターンでも損はしない" },
         { id: "c", label: "友だちが勧めるものなら、リスクは小さくなる" },
         { id: "d", label: "高いリターンを狙うほど、損のおそれも大きい" },
@@ -374,10 +374,10 @@ export const youthMoneyBasicsCourse: Course = {
       id: "q12",
       prompt: "2024年からのニーサについて、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "国が元本を保証してくれる、特別な貯金である" },
+        { id: "a", label: "国が元本を保証する、特別な貯金である" },
         { id: "b", label: "売却益などは非課税だが、元本保証ではない" },
         { id: "c", label: "年齢に関係なく、1人で何口座でも好きなだけ開ける" },
-        { id: "d", label: "税金がかからない期間は、5年に限られる" },
+        { id: "d", label: "非課税の期間は、5年を超えられない" },
       ],
       correctChoiceId: "b",
       explanation:

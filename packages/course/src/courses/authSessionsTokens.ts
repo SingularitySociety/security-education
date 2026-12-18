@@ -271,7 +271,7 @@ export const authSessionsTokensCourse: Course = {
       choices: [
         { id: "a", label: "署名されているので、トークンの中身は持ち主以外の第三者には読めない" },
         { id: "b", label: "改ざんは見破れるが、中身は手に入れた人なら誰でも読める" },
-        { id: "c", label: "ブラウザに保存すると、トークンは自動で暗号化されて読めなくなる" },
+        { id: "c", label: "ブラウザに保存すると、中身は自動で暗号化されて読めなくなる" },
         { id: "d", label: "HTTPSで送りさえすれば、受け取った側でもトークンの中身は読めない" },
       ],
       correctChoiceId: "b",
@@ -481,9 +481,9 @@ export const authSessionsTokensCourse: Course = {
       prompt:
         "複数のAPIサーバーが、共有の記録を引かずにそれぞれ手元で利用者を確かめたい構成で、選択肢になるものはどれですか？",
       choices: [
-        { id: "a", label: "有効期限のないJWTを、ブラウザの localStorage に保存しておく" },
+        { id: "a", label: "利用者を確かめるたびに、一か所にあるセッションの記録へ問い合わせる仕組み" },
         { id: "b", label: "宛先を限った有効期限の短いJWTと、入れ替える更新トークン" },
-        { id: "c", label: "トークンをURLの末尾に載せて、各サービスへそのまま渡していく" },
+        { id: "c", label: "中身が番号だけのセッションIDを各サーバーへそのまま渡していく" },
         { id: "d", label: "署名のないトークンを、すべてのサービスで同じものとして共有する" },
       ],
       correctChoiceId: "b",

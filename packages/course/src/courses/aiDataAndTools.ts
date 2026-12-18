@@ -275,7 +275,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "早く終わるなら、個人のアカウントで要約する" },
         { id: "b", label: "要約した後で会話を削除すれば、問題ない" },
         { id: "c", label: "会社が許可したサービスとアカウントを使い、迷ったら担当者に聞く" },
-        { id: "d", label: "資料の一部だけなら、個人のアカウントに貼り付けて要約してもかまわない" },
+        { id: "d", label: "資料の一部だけなら、個人のアカウントに貼り付けて読ませてもかまわない" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -315,7 +315,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "ストアのおすすめの印が付いているので、安心して入れてよい" },
         { id: "b", label: "利用者数が多く評価も高いので、安全な拡張機能だと判断できる" },
         { id: "c", label: "無料で評価も高いので、試しに入れてみる" },
-        { id: "d", label: "印や人気でなく、会社の許可・提供元・権限を確かめる" },
+        { id: "d", label: "印や人気よりも、会社の許可・提供元・権限を確かめる" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -355,7 +355,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "会社の手順書やブックマークにある、公式のサイト" },
         { id: "b", label: "検索結果の一番上に出てきた、ツール名と同じ名前の広告" },
         { id: "c", label: "SNSで話題になっていて、いいねが多く付いた投稿のリンク" },
-        { id: "d", label: "名前が公式とよく似ている、無料版を配っている配布サイト" },
+        { id: "d", label: "名前が公式とよく似ている、無料版を提供しているサイト" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -513,7 +513,7 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "AIでまとめた資料を取引先に送ったあと、数値が間違っていたことに気づきました。会社の場合、最初の対応として適切なものはどれですか？",
       choices: [
-        { id: "a", label: "上長には言わずに、自分で数値を直した資料を作り、取引先にそっと送り直しておく" },
+        { id: "a", label: "上長には言わずに、自分で数値を直した資料を作り、取引先にこっそり送り直す" },
         { id: "b", label: "AIとの会話の記録を、原因が分からないようにすべて削除して、なかったことにする" },
         { id: "c", label: "その資料を使うのを止め、上長や担当部署に連絡し、AIへの指示と答えを残す" },
         { id: "d", label: "次から気をつければよいので、何もしない" },
