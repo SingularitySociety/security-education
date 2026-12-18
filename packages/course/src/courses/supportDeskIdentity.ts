@@ -239,9 +239,9 @@ export const supportDeskIdentityCourse: Course = {
         "会員を名乗る電話で「スマホをなくした。登録の電話番号とメールを、今かけているこの番号に変えて」と頼まれました。どうしますか？",
       choices: [
         { id: "a", label: "名前と生年月日が合っていれば、その場で変更する" },
-        { id: "b", label: "困っている様子なので、確認は省いてすぐ変更する" },
+        { id: "b", label: "困っている様子なので、確認は省いて待たせない" },
         { id: "c", label: "会社の決めた方法で本人確認し、できなければ進めない" },
-        { id: "d", label: "今かけている番号に確認コードを送り、届けば変更する" },
+        { id: "d", label: "今かけている番号に確認コードを送って、それが届けば本人として変更する" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -251,9 +251,9 @@ export const supportDeskIdentityCourse: Course = {
       id: "q2",
       prompt: "本人確認の考え方として、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "名前・生年月日・住所が言えれば、本人と考えてよい" },
+        { id: "a", label: "名前・生年月日・住所がすべて言えれば、本人と考えて手続きを進めて問題ない" },
         { id: "b", label: "知っている情報は漏れていることがあり、それだけでは決めつけない" },
-        { id: "c", label: "着信番号が登録と同じなら、それだけで本人と考えてよい" },
+        { id: "c", label: "着信番号が登録されている番号と同じなら、それだけで本人だと判断してよい" },
         { id: "d", label: "丁寧な話し方で事情に詳しければ、本人と考えてよい" },
       ],
       correctChoiceId: "b",
@@ -264,8 +264,8 @@ export const supportDeskIdentityCourse: Course = {
       id: "q3",
       prompt: "本人確認の途中で、相手が「登録の住所はどこになってますか？」と聞いてきました。どうしますか？",
       choices: [
-        { id: "a", label: "確認を早く終えるため、登録の住所を読み上げる" },
-        { id: "d", label: "住所の一部だけを伝え、残りを相手に言ってもらう" },
+        { id: "a", label: "確認を早く終えて相手を待たせないため、登録の住所をそのまま読み上げる" },
+        { id: "d", label: "住所は全部を言わず、一部だけをこちらから伝えて、残りを相手に言ってもらう" },
         { id: "c", label: "住所を伝えたうえで、合っているかを相手に聞く" },
         { id: "b", label: "こちらからは読み上げず、会社が決めた方法で相手に答えてもらう" },
       ],
@@ -305,10 +305,10 @@ export const supportDeskIdentityCourse: Course = {
       prompt:
         "委託先のシステム会社を名乗る電話で「障害の調査中。管理画面のIDとパスワードを口頭で教えて」と頼まれました。どうしますか？",
       choices: [
-        { id: "a", label: "障害なら急ぐので、IDとパスワードをその場で伝える" },
+        { id: "a", label: "障害なら急ぐので、相手を待たせずに、IDとパスワードをその場で口頭で伝える" },
         { id: "b", label: "伝えずに電話を切り、契約書などにある番号へ折り返して確かめる" },
         { id: "c", label: "パスワードだけはメールで送り、IDは電話で伝える" },
-        { id: "d", label: "相手の会社名をネットで検索し、実在すれば伝える" },
+        { id: "d", label: "相手の会社名をネットで検索し、実在する会社であれば、求められた情報を教えて協力する" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -332,8 +332,8 @@ export const supportDeskIdentityCourse: Course = {
       prompt: "取引先を名乗る電話で「振込先の口座が変わった」と連絡がありました。どうしますか？",
       choices: [
         { id: "a", label: "電話の相手が丁寧なので、言われた口座に変更する" },
-        { id: "b", label: "同じ電話で口座の名義を聞き、合っていれば変更する" },
-        { id: "c", label: "メールでも同じ内容を送ってもらい、届けば変更する" },
+        { id: "b", label: "同じ電話で名義を確かめ、合っていれば応じる" },
+        { id: "c", label: "念のためメールでも同じ内容を送ってもらい、それが届けば変更する" },
         { id: "d", label: "普段とは別の、事前に決めた経路で取引先に確かめる" },
       ],
       correctChoiceId: "d",
@@ -359,9 +359,9 @@ export const supportDeskIdentityCourse: Course = {
       prompt: "問い合わせの添付ファイルを開いたあとで、怪しいと気づきました。まず何をしますか？",
       choices: [
         { id: "a", label: "操作を止め、削除などはせずにすぐ報告して指示を受ける" },
-        { id: "b", label: "何も起きていないようなので、そのまま仕事を続ける" },
-        { id: "c", label: "ファイルを削除して、なかったことにする" },
-        { id: "d", label: "終業後に、一日の報告とまとめて伝える" },
+        { id: "b", label: "画面を見るかぎり何も起きていないようなので、そのまま普段どおり仕事を続ける" },
+        { id: "c", label: "ほかの人に広がらないよう、自分ですぐにファイルを削除して、なかったことにする" },
+        { id: "d", label: "仕事の手を止めずに、終業後の一日の報告とまとめて、上の人に伝える" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -372,10 +372,10 @@ export const supportDeskIdentityCourse: Course = {
       prompt:
         "会員の親を名乗る人から「娘と連絡が取れない。登録の住所と電話番号を教えて」と電話がありました。どうしますか？",
       choices: [
-        { id: "a", label: "親なら家族なので、住所と電話番号を伝える" },
-        { id: "b", label: "住所は伝えず、電話番号だけ伝える" },
+        { id: "a", label: "親であれば家族なので、娘さんの心配を考えて、住所と電話番号を伝える" },
+        { id: "b", label: "住所は伝えず、電話番号だけなら伝えても問題はないので、伝える" },
         { id: "c", label: "決められた例外でない限り答えず、必要なら伝言を預かる" },
-        { id: "d", label: "会員であることだけ伝え、詳しくは本人に聞いてもらう" },
+        { id: "d", label: "会員であることだけは伝えて、詳しいことは本人に直接聞いてもらう" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -387,8 +387,8 @@ export const supportDeskIdentityCourse: Course = {
       choices: [
         { id: "b", label: "問い合わせの内容" },
         { id: "a", label: "ログインのパスワードや確認コード" },
-        { id: "c", label: "折り返しに都合のよい時間帯" },
-        { id: "d", label: "会員番号などの手続きに必要な番号" },
+        { id: "c", label: "折り返しの電話をかけるのに都合のよい時間帯" },
+        { id: "d", label: "会員番号など、手続きのために必要な番号" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -412,9 +412,9 @@ export const supportDeskIdentityCourse: Course = {
       prompt: "連絡先の変更を受け付けたあと、なりすましだったかもしれないと気づきました。どうしますか？",
       choices: [
         { id: "a", label: "すぐ上の人に報告し、手順に沿って対応してもらう" },
-        { id: "b", label: "自分のミスなので、誰にも言わずに様子を見る" },
-        { id: "c", label: "変更後の連絡先に電話して、本人かどうか聞く" },
-        { id: "d", label: "次の出勤日に、落ち着いてから報告する" },
+        { id: "b", label: "自分のミスなので、誰にも言わずに、しばらくのあいだ様子を見る" },
+        { id: "c", label: "変更後の新しい連絡先に電話して、相手に本人かどうかを聞いて確かめる" },
+        { id: "d", label: "次の出勤日になってから、落ち着いて上の人に相談しておく" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -424,10 +424,10 @@ export const supportDeskIdentityCourse: Course = {
       id: "q15",
       prompt: "連絡先の変更など重い手続きをしたとき、本人を守るために役立つことはどれですか？",
       choices: [
-        { id: "a", label: "変更後の新しい連絡先にだけ、完了を知らせる" },
+        { id: "a", label: "変更後の新しい連絡先にだけ、手続きの完了をメールですぐに知らせる" },
         { id: "b", label: "会社の手順に従い、元の登録済みの連絡先にもお知らせを送る" },
-        { id: "c", label: "本人を驚かせないよう、誰にも知らせない" },
-        { id: "d", label: "次に問い合わせがあったときに、口頭で伝える" },
+        { id: "c", label: "本人を驚かせたり心配させたりしないよう、変更したことは誰にも知らせない" },
+        { id: "d", label: "次にその本人から問い合わせがあったときに、変更したことを口頭で伝える" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -439,7 +439,7 @@ export const supportDeskIdentityCourse: Course = {
       choices: [
         { id: "a", label: "声で分かるので、確認は省いて手続きを進める" },
         { id: "b", label: "急ぎなので、確認は手続きのあとにまとめて行う" },
-        { id: "c", label: "確認の質問を一つだけに減らして、早めに済ませる" },
+        { id: "c", label: "確認の質問を一つだけに減らし、待たせず、早めに済ませてしまう" },
         { id: "d", label: "相手や状況にかかわらず、いつもの手順で確かめる" },
       ],
       correctChoiceId: "d",
@@ -450,10 +450,10 @@ export const supportDeskIdentityCourse: Course = {
       id: "q17",
       prompt: "自分のスマホが急に圏外になり、しばらくつながらないままです。どうしますか？",
       choices: [
-        { id: "a", label: "電波が悪いだけなので、数日そのままにしておく" },
+        { id: "a", label: "電波が悪いだけだと考えて、つながるまで数日はそのままにしておく" },
         { id: "b", label: "届いたSMSのリンクから、手続きを進める" },
         { id: "c", label: "契約している携帯電話会社の公式の窓口に確かめる" },
-        { id: "d", label: "検索して最初に出た番号に、電話をかける" },
+        { id: "d", label: "検索して最初に出た番号に電話をかける" },
       ],
       correctChoiceId: "c",
       explanation:

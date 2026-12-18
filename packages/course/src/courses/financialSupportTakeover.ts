@@ -287,10 +287,10 @@ export const financialSupportTakeoverCourse: Course = {
         },
       },
       choices: [
-        { id: "a", label: "本日中と書いてあるので、すぐにリンクからログインする" },
+        { id: "a", label: "本日中と期限が書いてあるので、急いでSMSのリンクからログインし直す" },
         { id: "b", label: "リンクは開かず、公式アプリを自分で開いて取引を確かめる" },
-        { id: "c", label: "SMSに返信して、本物かどうか聞く" },
-        { id: "d", label: "リンクを開いて、画面が本物そっくりならログインする" },
+        { id: "c", label: "SMSのリンクは開かず、そのSMSに返信して本物かどうかを聞く" },
+        { id: "d", label: "リンクを開いて、画面が本物そっくりならIDとパスワードを入れる" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -301,7 +301,7 @@ export const financialSupportTakeoverCourse: Course = {
       prompt:
         "リンク「https://sample-bank.secure-check.example/login」で、どこのサイトかを決める登録されたドメインはどれですか？",
       choices: [
-        { id: "a", label: "sample-bank" },
+        { id: "a", label: "sample-bank.secure-check" },
         { id: "b", label: "secure-check.example" },
         { id: "c", label: "/login" },
         { id: "d", label: "https" },
@@ -315,8 +315,8 @@ export const financialSupportTakeoverCourse: Course = {
       prompt:
         "銀行のセキュリティ窓口を名乗る電話で「不審な送金を止めるため、いま届いた確認コードを読み上げて」と言われました。どうしますか？",
       choices: [
-        { id: "a", label: "送金を止めるためなので、すぐに読み上げる" },
-        { id: "b", label: "コードの半分だけ伝えて、様子を見る" },
+        { id: "a", label: "送金を止めるのが先なので、言われたとおりにすぐコードを読み上げて協力する" },
+        { id: "b", label: "コードは全部を言わずに半分だけ読み上げ、相手の反応で本物の銀行か見分ける" },
         { id: "c", label: "コードは伝えずに電話を切り、カードの裏などの番号に自分でかけて確かめる" },
         { id: "d", label: "相手の名前と部署を聞いてから、コードを伝える" },
       ],
@@ -329,7 +329,7 @@ export const financialSupportTakeoverCourse: Course = {
       prompt:
         "偽サイトにIDとパスワードを入れたあと、本物の銀行から確認コードがSMSで届きました。正しい理解はどれですか？",
       choices: [
-        { id: "a", label: "本物から届いたので、さっきのサイトも本物だったと分かる" },
+        { id: "a", label: "本物の銀行から届いたので、さっき入力したサイトも本物だったと分かり、心配はいらない" },
         { id: "b", label: "犯人が本物のサイトでログインを試みたため届いた可能性がある。偽サイトに入力しない" },
         { id: "c", label: "コードを入れなければ、パスワードを変える必要もない" },
         { id: "d", label: "確認コードは一度しか使えないので、入力しても危険はない" },
@@ -370,9 +370,9 @@ export const financialSupportTakeoverCourse: Course = {
       prompt: "金融庁や金融機関の呼びかけとして、正しいものはどれですか？",
       choices: [
         { id: "a", label: "金融機関は、SMSやメールでIDやパスワードを問い合わせることはない" },
-        { id: "b", label: "不正利用があれば、金融機関はSMSのリンクから再ログインさせる" },
-        { id: "c", label: "金融機関の名前で届いたSMSは、すべて本物である" },
-        { id: "d", label: "電話でパスワードを伝えれば、本人確認が早く済む" },
+        { id: "b", label: "不正利用が見つかったときは、金融機関がSMSのリンクから再ログインするよう求めてくる" },
+        { id: "c", label: "金融機関の名前で届いたSMSは、送信元の表示が正しいので、すべて本物だと考えてよい" },
+        { id: "d", label: "電話でパスワードを伝えれば本人確認が早く済むので、窓口に行く必要はない" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -385,8 +385,8 @@ export const financialSupportTakeoverCourse: Course = {
       choices: [
         { id: "a", label: "銀行の指示なので、すぐにソフトを入れる" },
         { id: "b", label: "ソフトは入れず、取引銀行の担当者や前から知っている番号に自分でかけて確かめる" },
-        { id: "c", label: "ソフトを入れたあと、使い終わったら消す" },
-        { id: "d", label: "自分のパソコンではなく、同僚のパソコンに入れる" },
+        { id: "c", label: "ソフトを入れて言われたとおりに作業を済ませ、使い終わったらすぐに消せば問題はない" },
+        { id: "d", label: "自分のパソコンには入れず、同僚のパソコンに入れてもらう" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -397,10 +397,10 @@ export const financialSupportTakeoverCourse: Course = {
       prompt:
         "銀行を名乗る電話で「手続きのため、会社のメールアドレスを教えてください」と言われました。この手口の狙いとして正しいものはどれですか？",
       choices: [
-        { id: "a", label: "銀行からの正式な案内を送るため" },
+        { id: "a", label: "銀行から正式な手続きの案内や、新しい取引の契約書類をメールで送るため" },
         { id: "b", label: "そのアドレスに偽のメールを送り、偽サイトでログイン情報を盗むため" },
-        { id: "c", label: "会社の取引の数を数えるため" },
-        { id: "d", label: "メールアドレスだけでは悪用できないので、特に狙いはない" },
+        { id: "c", label: "会社の取引の件数を数えて、手数料の割引の対象になるかどうかを調べるため" },
+        { id: "d", label: "メールアドレスだけでは悪用できないので、特に狙いはなく安心してよい" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -424,9 +424,9 @@ export const financialSupportTakeoverCourse: Course = {
       prompt: "証券口座が乗っ取られたときの被害として、金融庁が注意を呼びかけている例はどれですか？",
       choices: [
         { id: "a", label: "持っている株を勝手に売られ、その代金で別の株を買われる" },
-        { id: "b", label: "口座の名義が自動的に変わる" },
-        { id: "c", label: "証券会社から、手数料の返金が届く" },
-        { id: "d", label: "株の値段が上がるので、むしろ得をする" },
+        { id: "b", label: "口座の名義が自動的に犯人の名前に変わり、本人は取引の画面を開けなくなる" },
+        { id: "c", label: "証券会社から、不正アクセスのおわびとして手数料の返金が自動で届く" },
+        { id: "d", label: "乗っ取られても株の値段が上がるので、持ち主はむしろ得をすることが多い" },
       ],
       correctChoiceId: "a",
       explanation: "偽サイトで盗んだログイン情報で口座に入り、株を売って、その代金で別の株を買う被害が相次ぎました。",
@@ -435,7 +435,7 @@ export const financialSupportTakeoverCourse: Course = {
       id: "q12",
       prompt: "偽サイトを使った乗っ取りへの備えとして、最も効果的なものはどれですか？",
       choices: [
-        { id: "a", label: "パスワードを、すべてのサービスで同じにして覚えやすくする" },
+        { id: "a", label: "パスワードを、すべてのサービスで同じにして、忘れずに覚えやすくしておく" },
         { id: "b", label: "取引の通知はうるさいので、オフにしておく" },
         { id: "c", label: "パスキーなど、偽サイトにだまされにくい認証が使えるなら設定する" },
         { id: "d", label: "SMSのリンクは、文面が丁寧なら開いてよい" },
@@ -448,10 +448,10 @@ export const financialSupportTakeoverCourse: Course = {
       id: "q13",
       prompt: "ログインや送金、出金先の変更を知らせる通知をオンにしておく理由として、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "通知をオンにすると、偽のSMSが届かなくなるから" },
+        { id: "a", label: "通知をオンにしておくと、偽のSMSや偽のメールが届かなくなるから" },
         { id: "b", label: "自分のしていない操作に早く気づき、すぐに止められるから" },
         { id: "c", label: "通知をオンにすると、パスワードが不要になるから" },
-        { id: "d", label: "通知をオンにすると、被害額が自動で返金されるから" },
+        { id: "d", label: "被害が出ても、そのお金が金融機関から自動で全額返金されるから" },
       ],
       correctChoiceId: "b",
       explanation: "覚えのない操作に早く気づけば、それだけ早く金融機関に連絡して止められます。",
@@ -473,10 +473,10 @@ export const financialSupportTakeoverCourse: Course = {
       id: "q15",
       prompt: "偽サイトに入力したパスワードを、ほかのサービスでも使っていました。どうしますか？",
       choices: [
-        { id: "a", label: "銀行のパスワードだけ変えればよい" },
+        { id: "a", label: "被害にあったのは銀行なので、銀行のパスワードだけを新しいものに変えればよい" },
         { id: "b", label: "同じパスワードを使っているほかのサービスも、それぞれ別のものに変える" },
-        { id: "c", label: "ほかのサービスは、被害が出てから変える" },
-        { id: "d", label: "すべてのサービスを、新しい同じパスワードにそろえる" },
+        { id: "c", label: "ほかのサービスはまだ被害が出ていないので、被害が出てから一つずつ順番に変える" },
+        { id: "d", label: "すべてのサービスのパスワードを、新しく作った一つの同じパスワードにそろえる" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -487,7 +487,7 @@ export const financialSupportTakeoverCourse: Course = {
       prompt:
         "設定画面を見ると、昨日、登録メールアドレスが知らないものに変わり、通知がオフになっていました。正しい理解はどれですか？",
       choices: [
-        { id: "a", label: "システムの更新で自動的に変わっただけなので、気にしなくてよい" },
+        { id: "a", label: "システムの更新で設定が自動的に変わっただけなので、特に気にしなくてよい" },
         { id: "b", label: "乗っ取りの跡の可能性が高い。画面を記録して、すぐに金融機関に連絡する" },
         { id: "c", label: "通知をオンに戻せば、ほかには何もしなくてよい" },
         { id: "d", label: "新しいメールアドレスに、変更の理由を問い合わせる" },
@@ -500,10 +500,10 @@ export const financialSupportTakeoverCourse: Course = {
       id: "q17",
       prompt: "被害のあとに「手数料を払えば、取られたお金を取り戻せます」という連絡が来ました。どうしますか？",
       choices: [
-        { id: "a", label: "取り戻せるなら、手数料を払って頼む" },
+        { id: "a", label: "取られたお金を取り戻せるなら、言われた手数料を払ってすぐに回収を頼む" },
         { id: "b", label: "手数料の一部だけ払って、様子を見る" },
         { id: "c", label: "応じない。相談は、金融機関や警察など自分で調べた窓口にする" },
-        { id: "d", label: "口座番号を伝えて、返金先を登録してもらう" },
+        { id: "d", label: "口座番号と暗証番号を伝えて、返金の振込先として登録してもらう" },
       ],
       correctChoiceId: "c",
       explanation: "被害のあとに「取り戻せる」と近づく二次被害があります。応じずに、金融機関や警察に相談します。",
@@ -527,9 +527,9 @@ export const financialSupportTakeoverCourse: Course = {
       prompt: "急に銀行のアプリにログインできなくなり、いつも来る取引の通知も来なくなりました。どうしますか？",
       choices: [
         { id: "a", label: "カードの裏や通帳に書かれた番号に自分でかけ、金融機関に確かめる" },
-        { id: "b", label: "検索結果の広告に出た番号に電話して、ログインの再設定を頼む" },
-        { id: "c", label: "数日たてば直ると考えて、そのまま様子を見る" },
-        { id: "d", label: "銀行を名乗るSMSが届いたら、そのリンクから再設定する" },
+        { id: "b", label: "検索結果の広告に出てきた番号に電話して、ログインの再設定を代わりに頼む" },
+        { id: "c", label: "通信の不具合だろうと考えて、数日たてば直るはずなのでそのまま様子を見る" },
+        { id: "d", label: "銀行を名乗るSMSが届くのを待って、そのリンクからログインを再設定する" },
       ],
       correctChoiceId: "a",
       explanation:
