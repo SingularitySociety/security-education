@@ -310,7 +310,7 @@ export const youthCultRecruitingCourse: Course = {
         { id: "a", label: "最初に、団体の名前と目的をはっきり伝える" },
         { id: "b", label: "一度目の会で、いきなり大きなお金を求める" },
         { id: "c", label: "親切と小さなお願いで、断りにくくしていく" },
-        { id: "d", label: "家族や友だちと会う時間を、増やしてくれる" },
+        { id: "d", label: "家族や友だちと会う時間を、増やしていく" },
       ],
       correctChoiceId: "c",
       explanation:
