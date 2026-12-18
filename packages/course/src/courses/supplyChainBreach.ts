@@ -233,7 +233,7 @@ export const supplyChainBreachCourse: Course = {
         { id: "a", label: "守りの固い会社を避け、つながっている守りの弱い委託先などから入る" },
         { id: "b", label: "必ず、標的の会社のシステムだけを直接ねらう" },
         { id: "c", label: "委託先は関係がないので、委託先には手を出さない" },
-        { id: "d", label: "公式サイトから配られるソフトには、手を出さない" },
+        { id: "d", label: "公式サイトから配られるソフトや自動更新のファイルには、手を出さない" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -287,7 +287,7 @@ export const supplyChainBreachCourse: Course = {
       choices: [
         { id: "a", label: "誰の責任なのか、賠償はいくらになるのか" },
         { id: "b", label: "担当者が、いつ休みを取るのか" },
-        { id: "c", label: "ほかにどの会社が被害を受けたのか、すべての社名" },
+        { id: "c", label: "ほかにどの会社が被害を受けたのか、取引のあるすべての会社の名前" },
         { id: "d", label: "いつから何が起きたか、自社のデータや接続が関係しているか" },
       ],
       correctChoiceId: "d",
@@ -300,8 +300,8 @@ export const supplyChainBreachCourse: Course = {
       choices: [
         { id: "a", label: "分からないことは分からないと記録し、次の報告の時刻を決める" },
         { id: "b", label: "分かるまで、自社では何もせずに待つ" },
-        { id: "c", label: "分からないなら影響はないと判断して、終わりにする" },
-        { id: "d", label: "その場で、すべてを答えるまで電話を切らない" },
+        { id: "c", label: "分からないなら影響はないと判断して、自社の対応も記録も終わりにする" },
+        { id: "d", label: "その場で、すべての答えがそろうまで、電話を切らないで問い詰める" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -338,9 +338,9 @@ export const supplyChainBreachCourse: Course = {
       prompt: "委託先を経由した侵害が疑われたとき、最初に行うこととして適切なものはどれですか？",
       choices: [
         { id: "a", label: "決めた手順に沿って、担当者が委託先の接続や保守用アカウントを止める" },
-        { id: "b", label: "委託先の調査結果が出るまで、接続はそのままにしておく" },
+        { id: "b", label: "委託先の調査結果が出るまで、接続も保守用アカウントもいつもどおり使い続ける" },
         { id: "c", label: "まず、すべてのサーバーを初期化して入れ直す" },
-        { id: "d", label: "社内で噂にならないよう、誰にも知らせず様子を見る" },
+        { id: "d", label: "社内で噂にならないよう、委託先にも責任者にも知らせないで、しばらく様子を見る" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -350,9 +350,9 @@ export const supplyChainBreachCourse: Course = {
       id: "q10",
       prompt: "侵害が疑われたサーバーについて、よかれと思っても急いではいけないことはどれですか？",
       choices: [
-        { id: "a", label: "責任者に知らせること" },
-        { id: "b", label: "画面やログを保存すること" },
-        { id: "c", label: "委託先からの接続を止めること" },
+        { id: "a", label: "責任者や情報システムの担当窓口にすぐ知らせること" },
+        { id: "b", label: "画面やログを、あとで調べられるように保存すること" },
+        { id: "c", label: "疑わしい委託先からの接続を、手順に沿って止めること" },
         { id: "d", label: "初期化や再インストールをすること" },
       ],
       correctChoiceId: "d",
@@ -404,9 +404,9 @@ export const supplyChainBreachCourse: Course = {
       prompt:
         "クラウドのサービスで、共有フォルダの設定の誤りから情報が漏れました。責任の考え方として正しいものはどれですか？",
       choices: [
-        { id: "a", label: "クラウドなので、すべて事業者の責任になる" },
-        { id: "b", label: "クラウドを使えば、設定を気にする必要はない" },
-        { id: "c", label: "事業者が共有の設定まで、すべて代わりに管理してくれる" },
+        { id: "a", label: "クラウドなので、利用者の設定の誤りも含めて、すべて事業者の責任になる" },
+        { id: "b", label: "クラウドを使えば、共有の範囲も自動で守られるので、設定を気にする必要はない" },
+        { id: "c", label: "事業者が共有フォルダの公開の範囲も含め、すべて代わりに管理してくれる" },
         { id: "d", label: "事業者と利用者が責任を分け合い、共有の設定は多くは利用者の仕事" },
       ],
       correctChoiceId: "d",
@@ -443,10 +443,10 @@ export const supplyChainBreachCourse: Course = {
       id: "q17",
       prompt: "委託先との契約が終わったときに行うこととして、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "また頼むかもしれないので、接続とアカウントは残しておく" },
+        { id: "a", label: "また同じ会社に頼むかもしれないので、接続とアカウントはそのまま残しておく" },
         { id: "b", label: "委託先がもう使わないはずなので、特に何もしない" },
         { id: "c", label: "接続とアカウントを止め、データの返却や削除を契約どおりか確かめる" },
-        { id: "d", label: "データは委託先にそのまま置いておき、必要なときに頼む" },
+        { id: "d", label: "データは委託先にそのまま置いておき、また必要になったときに返してもらう" },
       ],
       correctChoiceId: "c",
       explanation:

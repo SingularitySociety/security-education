@@ -128,68 +128,13 @@ describe("kids and English quizzes cannot be passed by choice length alone", () 
   });
 });
 
-// Japanese courses whose quizzes still pass on choice length; take an id out once its quiz is fixed, never add one.
-const LENGTH_GUESS_PENDING: ReadonlySet<string> = new Set([
-  "after-data-leak",
-  "ai-agents-at-work",
-  "ai-voice-impersonation",
-  "backup-recovery",
-  "browser-data-theft",
-  "browser-extensions",
-  "chat-impersonation",
-  "email-before-send",
-  "fake-billing",
-  "fake-job-offers",
-  "fake-police",
-  "fake-side-jobs",
-  "home-network",
-  "incident-first-response",
-  "incident-reporting",
-  "insider-threat",
-  "install-sources",
-  "intrusion-detection",
-  "it-environment",
-  "it-inventory",
-  "kids-games",
-  "logging-basics",
-  "master-account",
-  "ot-iot-sites",
-  "outside-work",
-  "passwords",
-  "phishing",
-  "phone-scams",
-  "protect-parents",
-  "ransomware-before-encryption",
-  "secrets-in-code",
-  "secure-design",
-  "sextortion",
-  "suppliers",
-  "supply-chain-breach",
-  "web-app-security",
-]);
-
-const passesOnLength = (questionPool: readonly QuizQuestion[]): boolean =>
-  LENGTH_STRATEGIES.some((strategy) => lengthStrategyPassChance(questionPool, strategy) > MAX_LENGTH_GUESS_PASS_CHANCE);
-
 describe("Japanese quizzes cannot be passed by choice length alone", () => {
-  courses
-    .filter((course) => !LENGTH_GUESS_PENDING.has(course.id))
-    .forEach((course) => {
-      LENGTH_STRATEGIES.forEach((strategy) => {
-        it(`${course.id}: always picking the ${strategy} choice`, () => {
-          const chance = lengthStrategyPassChance(course.questionPool, strategy);
-          assert.ok(chance <= MAX_LENGTH_GUESS_PASS_CHANCE, `${(chance * 100).toFixed(1)}% pass`);
-        });
+  courses.forEach((course) => {
+    LENGTH_STRATEGIES.forEach((strategy) => {
+      it(`${course.id}: always picking the ${strategy} choice`, () => {
+        const chance = lengthStrategyPassChance(course.questionPool, strategy);
+        assert.ok(chance <= MAX_LENGTH_GUESS_PASS_CHANCE, `${(chance * 100).toFixed(1)}% pass`);
       });
-    });
-});
-
-describe("the pending list names only Japanese courses that still pass on length", () => {
-  [...LENGTH_GUESS_PENDING].forEach((id) => {
-    it(id, () => {
-      const course = courses.find((candidate) => candidate.id === id);
-      assert.ok(course, `${id} is not a Japanese course`);
-      assert.ok(passesOnLength(course.questionPool), `${id} is fixed: take it out of LENGTH_GUESS_PENDING`);
     });
   });
 });
