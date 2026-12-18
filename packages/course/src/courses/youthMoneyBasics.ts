@@ -250,7 +250,7 @@ export const youthMoneyBasicsCourse: Course = {
       prompt: "リスクとリターンの関係として、正しいものはどれですか？",
       choices: [
         { id: "a", label: "リスクが小さいものほど、高いリターンが見込める" },
-        { id: "b", label: "株を買うときだけ、損のおそれが大きい" },
+        { id: "b", label: "短い期間なら、高いリターンでも損はしない" },
         { id: "c", label: "友だちが勧めるものなら、リスクは小さくなる" },
         { id: "d", label: "高いリターンを狙うほど、損のおそれも大きい" },
       ],

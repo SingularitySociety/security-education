@@ -353,7 +353,7 @@ export const youthOnlineFlamingCourse: Course = {
         { id: "a", label: "投稿していなければ、共犯の対象から外れる" },
         { id: "b", label: "事情を知って実行を助ければ、共犯になりうる" },
         { id: "c", label: "撮影を頼まれていれば、責任は頼んだ人に移る" },
-        { id: "d", label: "自分のスマホで撮ったときだけ、共犯になりうる" },
+        { id: "d", label: "自分のスマホで撮ったときだけ、共犯になる" },
       ],
       correctChoiceId: "b",
       explanation: "何をするのか分かったうえで、撮影によって実行を助けると、共犯として罪に問われることがあります。",
@@ -430,8 +430,8 @@ export const youthOnlineFlamingCourse: Course = {
       choices: [
         { id: "a", label: "理由がなくても、会社が自由に決められる" },
         { id: "b", label: "条件を満たせば、投稿が理由になりうる" },
-        { id: "c", label: "学生なら、どんな理由でもできない" },
-        { id: "d", label: "正社員のときだけ、投稿が理由になりうる" },
+        { id: "c", label: "学生が相手なら、どんな理由でもできない" },
+        { id: "d", label: "店に損害を与えても、理由にはならない" },
       ],
       correctChoiceId: "b",
       explanation:
