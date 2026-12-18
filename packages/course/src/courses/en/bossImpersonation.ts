@@ -204,6 +204,7 @@ export const englishBossImpersonationCourse: Course = {
     {
       id: "approval-gaps",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Close the gaps, and act if one is used",
       points: [
         "Separate adding payees from approving payments",

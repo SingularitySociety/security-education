@@ -5,6 +5,8 @@ import { itemRevealFrame, revealFrame } from "../packages/video/src/reveal.ts";
 import { breakAtDots } from "../packages/video/src/breakAtDots.ts";
 
 const EXPECTED_ITEMS_AT_ONCE = [
+  "en-fake-job-offers:tell-someone",
+  "en-boss-impersonation:approval-gaps",
   "en-smishing:after-fake-app",
   "en-phone-scams:after-remote-stop",
   "en-phone-scams:after-remote-fix",
