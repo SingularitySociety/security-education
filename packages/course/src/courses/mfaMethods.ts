@@ -273,7 +273,7 @@ export const mfaMethodsCourse: Course = {
         { id: "a", label: "SMSに届くコード" },
         { id: "b", label: "メールに届くコード（別のアドレスで受け取る場合も含む）" },
         { id: "c", label: "パスキー（物理的なセキュリティキーを含む）" },
-        { id: "d", label: "認証アプリが作る、三十秒ごとに時刻で変わるコード" },
+        { id: "d", label: "認証アプリが作る、三十秒ごとに数字が変わるコード" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -299,7 +299,7 @@ export const mfaMethodsCourse: Course = {
       choices: [
         { id: "a", label: "電話番号を乗っ取られると、コードが犯人に届く" },
         { id: "b", label: "コードを受け取るたびに、スマホの電池をたくさん使ってしまう" },
-        { id: "c", label: "届くコードの桁が長すぎて、覚えきれずに入力できない" },
+        { id: "c", label: "届くコードの桁数が多すぎて、覚えきれずに入力できない" },
         { id: "d", label: "コードに期限がなく、同じコードをいつまでも使い回せる" },
       ],
       correctChoiceId: "a",

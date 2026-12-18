@@ -272,7 +272,7 @@ export const apiSecurityCourse: Course = {
       choices: [
         { id: "a", label: "利用者が、パスワードを忘れやすくなる" },
         { id: "b", label: "上限がないと通信が混み合い、送った内容が途中で書き換えられやすくなる" },
-        { id: "c", label: "ログインの画面が表示されず、利用者が入れない" },
+        { id: "c", label: "ログインするたびに、利用者のパスワードが勝手に変更される" },
         { id: "d", label: "パスワードや確認コードを、総当たりで試され続ける" },
       ],
       correctChoiceId: "d",
