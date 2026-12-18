@@ -256,7 +256,7 @@ export const youthElectionInfoCourse: Course = {
           tone: "safe",
         },
         {
-          label: "緊急でなければ警察相談専用電話。番号や時間は各公式ページで",
+          label: "緊急でなければ警察相談専用電話。番号や受付時間は公式ページで",
           detail: "お礼の約束やしつこい誘いで困ったとき。広めた人も相談できる",
           tone: "safe",
         },

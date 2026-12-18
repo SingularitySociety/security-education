@@ -203,7 +203,11 @@ export const youthAccountSellingCourse: Course = {
         { label: "身の危険はまず110番。救急車が必要なら119番", detail: "身を守りながら、安全な場所から", tone: "safe" },
         { label: "銀行・携帯会社に連絡", detail: "口座や回線を止めてもらう", tone: "safe" },
         { label: "やりとりの画面を残す", detail: "相手のアカウント、送ったもの", tone: "safe" },
-        { label: "緊急でなければ、警察署か警察相談専用電話へ", detail: "残した画面を見せて相談する", tone: "safe" },
+        {
+          label: "緊急でなければ、警察署か警察相談専用電話へ",
+          detail: "残した画面を見ながら、やりとりを説明する",
+          tone: "safe",
+        },
         {
           label: "料金・契約は消費者ホットライン。番号や受付時間は各公式ページで",
           detail: "18歳未満は、保護者か信頼できる大人に",
@@ -418,9 +422,9 @@ export const youthAccountSellingCourse: Course = {
       prompt: "今すぐ危険はない場合と、危険が迫っている場合の、警察への電話の使い分けはどれですか？",
       choices: [
         { id: "a", label: "緊急でなければ110番、危険が迫ったら警察相談専用電話" },
-        { id: "b", label: "緊急でなければ119番、危険が迫ったら警察相談専用電話" },
+        { id: "b", label: "緊急でなくても、危険が迫っても警察相談専用電話" },
         { id: "c", label: "緊急でなければ警察相談専用電話、危険が迫ったら110番" },
-        { id: "d", label: "緊急でなければ警察相談専用電話、危険が迫ったら119番" },
+        { id: "d", label: "緊急でなくても、危険が迫っても110番" },
       ],
       correctChoiceId: "c",
       explanation:
