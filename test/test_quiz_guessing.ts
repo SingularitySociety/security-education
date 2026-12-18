@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { englishCourses, kidsCourses, type QuizQuestion } from "../packages/course/src/index.ts";
+import { courses, englishCourses, kidsCourses, type QuizQuestion } from "../packages/course/src/index.ts";
 import {
   LENGTH_STRATEGIES,
   lengthStrategyPassChance,
@@ -124,6 +124,92 @@ describe("kids and English quizzes cannot be passed by choice length alone", () 
         const chance = lengthStrategyPassChance(course.questionPool, strategy);
         assert.ok(chance <= MAX_LENGTH_GUESS_PASS_CHANCE, `${(chance * 100).toFixed(1)}% pass`);
       });
+    });
+  });
+});
+
+// Japanese courses whose quizzes still pass on choice length; take an id out once its quiz is fixed, never add one.
+const LENGTH_GUESS_PENDING: ReadonlySet<string> = new Set([
+  "after-data-leak",
+  "ai-agents-at-work",
+  "ai-voice-impersonation",
+  "api-security",
+  "backup-recovery",
+  "boss-impersonation",
+  "browser-data-theft",
+  "browser-extensions",
+  "chat-impersonation",
+  "cloud-basics",
+  "data-disposal",
+  "ddos-continuity",
+  "digital-legacy",
+  "email-before-send",
+  "exposed-entry-points",
+  "fake-billing",
+  "fake-job-offers",
+  "fake-police",
+  "fake-side-jobs",
+  "financial-support-takeover",
+  "home-network",
+  "incident-first-response",
+  "incident-reporting",
+  "insider-threat",
+  "install-sources",
+  "intrusion-detection",
+  "investment-romance-scams",
+  "it-environment",
+  "it-inventory",
+  "kids-games",
+  "logging-basics",
+  "master-account",
+  "mfa-methods",
+  "online-scams",
+  "ot-iot-sites",
+  "outside-work",
+  "p2p-trade-scams",
+  "passwords",
+  "paste-commands",
+  "patching",
+  "payroll-takeover",
+  "phishing",
+  "phone-scams",
+  "protect-parents",
+  "ransomware-before-encryption",
+  "realtime-phishing",
+  "secrets-in-code",
+  "secure-design",
+  "sextortion",
+  "shopping-site-scams",
+  "smishing",
+  "suppliers",
+  "supply-chain-breach",
+  "support-desk-identity",
+  "tracking-stalkerware",
+  "web-app-security",
+]);
+
+const passesOnLength = (questionPool: readonly QuizQuestion[]): boolean =>
+  LENGTH_STRATEGIES.some((strategy) => lengthStrategyPassChance(questionPool, strategy) > MAX_LENGTH_GUESS_PASS_CHANCE);
+
+describe("Japanese quizzes cannot be passed by choice length alone", () => {
+  courses
+    .filter((course) => !LENGTH_GUESS_PENDING.has(course.id))
+    .forEach((course) => {
+      LENGTH_STRATEGIES.forEach((strategy) => {
+        it(`${course.id}: always picking the ${strategy} choice`, () => {
+          const chance = lengthStrategyPassChance(course.questionPool, strategy);
+          assert.ok(chance <= MAX_LENGTH_GUESS_PASS_CHANCE, `${(chance * 100).toFixed(1)}% pass`);
+        });
+      });
+    });
+});
+
+describe("the pending list names only Japanese courses that still pass on length", () => {
+  [...LENGTH_GUESS_PENDING].forEach((id) => {
+    it(id, () => {
+      const course = courses.find((candidate) => candidate.id === id);
+      assert.ok(course, `${id} is not a Japanese course`);
+      assert.ok(passesOnLength(course.questionPool), `${id} is fixed: take it out of LENGTH_GUESS_PENDING`);
     });
   });
 });

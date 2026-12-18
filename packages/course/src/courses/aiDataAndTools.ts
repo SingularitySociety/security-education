@@ -261,7 +261,7 @@ export const aiDataAndToolsCourse: Course = {
       choices: [
         { id: "a", label: "一般に公開されている自社のニュースリリース" },
         { id: "b", label: "顧客の氏名と連絡先の一覧" },
-        { id: "c", label: "社外向けの挨拶文の下書き" },
+        { id: "c", label: "社外向けに送る挨拶文の下書き" },
         { id: "d", label: "公開されている業界団体の統計の要約" },
       ],
       correctChoiceId: "b",
@@ -275,7 +275,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "早く終わるなら、個人のアカウントで要約する" },
         { id: "b", label: "要約した後で会話を削除すれば、問題ない" },
         { id: "c", label: "会社が許可したサービスとアカウントを使い、迷ったら担当者に聞く" },
-        { id: "d", label: "資料の一部だけなら、個人のアカウントでもよい" },
+        { id: "d", label: "資料の一部だけなら、個人のアカウントに貼り付けて読ませてもかまわない" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -286,8 +286,8 @@ export const aiDataAndToolsCourse: Course = {
       prompt: "AIとの会話の共有リンクについて、正しい考え方はどれですか？",
       choices: [
         { id: "a", label: "設定によっては知っている人が見られるので、範囲を確かめ、機密は共有しない" },
-        { id: "b", label: "共有リンクは、どのサービスでも本人しか開けないので安全" },
-        { id: "c", label: "社内の人に送れば、社外に広がることはない" },
+        { id: "b", label: "共有リンクは、どのサービスでも作った本人しか開けない仕組みなので、心配はいらない" },
+        { id: "c", label: "社内の人に送るだけなら、そこから社外に広がることはないので、気にしなくてよい" },
         { id: "d", label: "機密情報を含む会話でも、共有リンクなら問題ない" },
       ],
       correctChoiceId: "a",
@@ -312,10 +312,10 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "ブラウザの拡張機能ストアで「おすすめ」の印が付いた、AIのサイドバー拡張を見つけました。正しい考え方はどれですか？",
       choices: [
-        { id: "a", label: "おすすめの印があるので、安心して入れてよい" },
-        { id: "b", label: "利用者数が多いので、安全だと判断できる" },
+        { id: "a", label: "ストアのおすすめの印が付いているので、安心して入れてよい" },
+        { id: "b", label: "利用者数が多く評価も高いので、安全な拡張機能だと判断できる" },
         { id: "c", label: "無料で評価も高いので、試しに入れてみる" },
-        { id: "d", label: "印や人気では判断せず、会社の許可・提供元・権限を確かめる" },
+        { id: "d", label: "印や人気よりも、会社の許可・提供元・権限を確かめる" },
       ],
       correctChoiceId: "d",
       explanation:
@@ -328,7 +328,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "AIが書いたので正確だと考え、そのまま提出する" },
         { id: "b", label: "数値と条文は、元の資料や公式の情報で確認してから使う" },
         { id: "c", label: "数値だけ削除すれば、残りはそのまま使ってよい" },
-        { id: "d", label: "別のAIに同じ質問をして、答えが同じなら正しいとみなす" },
+        { id: "d", label: "別のAIにも同じ質問をして、答えが一致すれば正しいとみなしてよい" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -340,9 +340,9 @@ export const aiDataAndToolsCourse: Course = {
         "SNSの広告で「無料のAI動画生成ツール」を見つけました。ダウンロードしたファイル名は「作品.mp4.exe」でした。正しい対応はどれですか？",
       choices: [
         { id: "a", label: "動画なので、開いて確認する" },
-        { id: "b", label: "ウイルス対策ソフトが入っていれば、開いても安全" },
+        { id: "b", label: "ウイルス対策ソフトが入っているパソコンなら実行ファイルでも開いて安全に確かめられる" },
         { id: "c", label: "実行ファイルの可能性があるので開かない。会社の端末なら担当者に報告する" },
-        { id: "d", label: "名前を「作品.mp4」に変えてから開く" },
+        { id: "d", label: "最後の「.exe」を消して名前を「作品.mp4」に変えれば、動画として安全に開ける" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -353,9 +353,9 @@ export const aiDataAndToolsCourse: Course = {
       prompt: "AIツールをダウンロードするときの入口として、最も安全なものはどれですか？",
       choices: [
         { id: "a", label: "会社の手順書やブックマークにある、公式のサイト" },
-        { id: "b", label: "検索結果の一番上に出た広告" },
-        { id: "c", label: "SNSで話題になっている投稿のリンク" },
-        { id: "d", label: "名前が似ている、無料版の配布サイト" },
+        { id: "b", label: "検索結果の一番上に出てきた、ツール名と同じ名前の広告" },
+        { id: "c", label: "SNSで話題になっていて、いいねが多く付いた投稿のリンク" },
+        { id: "d", label: "名前が公式とよく似ている、無料版を提供しているサイト" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -394,9 +394,9 @@ export const aiDataAndToolsCourse: Course = {
         "総務省と経済産業省のAI事業者ガイドラインが、AIを使う人の望ましい取り組みとして示していることはどれですか？",
       choices: [
         { id: "a", label: "個人情報や機密情報を、不適切に入力しない" },
-        { id: "b", label: "AIの答えは常に正しいので、確認は不要" },
-        { id: "c", label: "提供者の規約は読まなくてよい" },
-        { id: "d", label: "想定外の使い方を積極的に試す" },
+        { id: "b", label: "AIの答えは常に正しいので、出力を確かめる必要はない" },
+        { id: "c", label: "提供者が定めた利用規約は、読まなくても問題ない" },
+        { id: "d", label: "想定されていない使い方を、積極的に試してみる" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -407,7 +407,7 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "「この会議の議事録をAIで要約したい」と思いました。議事録には未発表の取引の話が含まれています。適切な対応はどれですか？",
       choices: [
-        { id: "a", label: "個人のAIアカウントで要約する" },
+        { id: "a", label: "上司に聞く手間を省くため、個人で契約しているAIアカウントで要約する" },
         { id: "b", label: "要約だけなら、何を入れても問題ない" },
         { id: "c", label: "会社のルールを確認し、許可されたサービスで扱えるか担当者に聞く" },
         { id: "d", label: "取引先の名前だけ消せば、どのサービスでもよい" },
@@ -419,9 +419,9 @@ export const aiDataAndToolsCourse: Course = {
       id: "q13",
       prompt: "AIサービスの不具合について、正しい考え方はどれですか？",
       choices: [
-        { id: "a", label: "自分が気をつけていれば、入れた情報が漏れることはない" },
-        { id: "b", label: "大手のサービスなら、不具合は起きない" },
-        { id: "c", label: "不具合があっても、他人に見えることはない" },
+        { id: "a", label: "自分が気をつけて使っていれば、入れた情報がサービスから漏れることはない" },
+        { id: "b", label: "大手の会社が運営するサービスなら、不具合や事故は起きないので心配いらない" },
+        { id: "c", label: "不具合があっても、他人に会話が見えることはないと考えて使う" },
         { id: "d", label: "サービス側の事故で漏れることもあるので、入れる情報そのものを絞る" },
       ],
       correctChoiceId: "d",
@@ -433,7 +433,7 @@ export const aiDataAndToolsCourse: Course = {
       prompt: "シャドーAIの説明として、正しいものはどれですか？",
       choices: [
         { id: "a", label: "会社が許可していないAIサービスや個人のアカウントを、業務で使うこと" },
-        { id: "b", label: "会社が許可したAIを、決められた手順で使うこと" },
+        { id: "b", label: "会社が許可したAIサービスを、決められた手順とルールに沿って業務で使うこと" },
         { id: "c", label: "AIが答えの根拠を隠すこと" },
         { id: "d", label: "画面を暗くして使うAIのこと" },
       ],
@@ -458,10 +458,10 @@ export const aiDataAndToolsCourse: Course = {
       id: "q16",
       prompt: "AIを業務で使うときの心構えとして、最も適切なものはどれですか？",
       choices: [
-        { id: "a", label: "AIが出した答えは、提供者が保証しているのでそのまま使う" },
+        { id: "a", label: "AIが出した答えは、提供者が正しさを保証しているので、確かめずにそのまま資料に使う" },
         { id: "b", label: "便利なツールは、許可を待たずにどんどん試す" },
         { id: "c", label: "機密は入れず、許可されたものを使い、答えは確かめて重要な判断は確認を受ける" },
-        { id: "d", label: "AIの答えに、なるべく手を加えずに使う" },
+        { id: "d", label: "AIの答えには手を加えず、なるべくそのまま使う" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -488,7 +488,7 @@ export const aiDataAndToolsCourse: Course = {
         { id: "a", label: "自分しか使っていないので、そのままにする" },
         { id: "b", label: "共有リンクのアドレスを、家族にも送っておく" },
         { id: "c", label: "共有リンクを止め、学習に使われない設定に変える。パスワードを入れていたら変える" },
-        { id: "d", label: "アプリを入れ直せば、送った情報もすべて消える" },
+        { id: "d", label: "スマホからアプリを一度消して入れ直せば、これまでに送った情報もサービスからすべて消える" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -499,10 +499,10 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "AIが書いたプログラムのコードを試したところ、問題なく動きました。業務で使う前に、適切な対応はどれですか？",
       choices: [
-        { id: "a", label: "動いたので、そのまま使ってよい" },
+        { id: "a", label: "問題なく動いたのだから、中身を確かめずにそのまま業務で使い始めてよい" },
         { id: "b", label: "何をするコードか説明できるか確かめ、会社のレビューとテストを通す" },
-        { id: "c", label: "AIにもう一度「安全ですか」と聞き、安全と答えたら使う" },
-        { id: "d", label: "コメントを消して、自分で書いたことにして使う" },
+        { id: "c", label: "AIにもう一度「このコードは安全ですか」と聞き、安全だと答えたら使ってよい" },
+        { id: "d", label: "コメントを消して、自分で一から書いたコードということにして業務で使う" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -513,8 +513,8 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "AIでまとめた資料を取引先に送ったあと、数値が間違っていたことに気づきました。会社の場合、最初の対応として適切なものはどれですか？",
       choices: [
-        { id: "a", label: "誰にも言わず、直した資料を取引先に送り直す" },
-        { id: "b", label: "AIとの会話を削除して、なかったことにする" },
+        { id: "a", label: "上長には言わずに、自分で数値を直した資料を作り、取引先にこっそり送り直す" },
+        { id: "b", label: "AIとの会話の記録を、原因が分からないようにすべて削除して、なかったことにする" },
         { id: "c", label: "その資料を使うのを止め、上長や担当部署に連絡し、AIへの指示と答えを残す" },
         { id: "d", label: "次から気をつければよいので、何もしない" },
       ],
@@ -527,10 +527,10 @@ export const aiDataAndToolsCourse: Course = {
       prompt:
         "AIが書いたコードに、APIキーがそのまま書かれたまま、外部から見える場所に公開していたことに気づきました。正しい対応はどれですか？",
       choices: [
-        { id: "a", label: "コードからキーの行を消せば、ほかに何もしなくてよい" },
+        { id: "a", label: "コードからキーが書かれた行を消して公開し直せば、ほかに何もしなくてよい" },
         { id: "b", label: "公開を止め、会社なら担当者に報告し、そのキーを止めて作り直す" },
-        { id: "c", label: "見た人はいないはずなので、そのままにする" },
-        { id: "d", label: "キーの一部だけ伏せ字にして、公開を続ける" },
+        { id: "c", label: "公開してから時間がたっておらず、見た人はいないはずなので、そのままにする" },
+        { id: "d", label: "キーの文字の一部だけを伏せ字に置き換えて、そのまま外部への公開を続ける" },
       ],
       correctChoiceId: "b",
       explanation:
