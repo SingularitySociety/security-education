@@ -201,7 +201,7 @@ export const loggingBasicsCourse: Course = {
       choices: [
         { id: "a", label: "消える前に別の場所へ集めて保存し、保存する期間を決める" },
         { id: "b", label: "上書きされるのは機器の仕様なので、手を加えずにそのままにしておく" },
-        { id: "c", label: "機器の容量を空けるため、ログを記録する機能そのものを止めておく" },
+        { id: "c", label: "機器の容量を空けるため、ログを記録する機能そのものを止める" },
         { id: "d", label: "事故が起きてから、そのつど残すログの種類や設定を考えればよい" },
       ],
       correctChoiceId: "a",
