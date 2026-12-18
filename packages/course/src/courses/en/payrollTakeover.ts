@@ -215,6 +215,7 @@ export const englishPayrollTakeoverCourse: Course = {
     {
       id: "after-damage",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "Shared information or found an unauthorized change?",
       steps: [
         {

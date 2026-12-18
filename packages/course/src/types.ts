@@ -13,6 +13,8 @@ export type PointsScene = Narrated & {
   kind: "points";
   heading: string;
   points: string[];
+  /** Shows every item when the slide appears, for slides whose narration names items before a staggered reveal would reach them. */
+  itemsAtOnce?: true;
 };
 
 export type EmailSample = {
@@ -115,6 +117,8 @@ export type FlowScene = Narrated & {
   kind: "flow";
   heading: string;
   steps: FlowStep[];
+  /** Shows every item when the slide appears, for slides whose narration names items before a staggered reveal would reach them. */
+  itemsAtOnce?: true;
 };
 
 export type Scene =

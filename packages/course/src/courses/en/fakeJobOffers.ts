@@ -251,6 +251,7 @@ export const englishFakeJobOffersCourse: Course = {
     {
       id: "after-steps",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you paid, deposited a check, or moved money",
       steps: [
         {

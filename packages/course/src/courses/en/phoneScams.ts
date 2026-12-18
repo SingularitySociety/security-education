@@ -232,6 +232,7 @@ export const englishPhoneScamsCourse: Course = {
     {
       id: "after-remote-stop",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you allowed remote access: stop and tell",
       steps: [
         { label: "Hang up", detail: "Stop following the caller's directions", tone: "danger" },
@@ -248,6 +249,7 @@ export const englishPhoneScamsCourse: Course = {
     {
       id: "after-remote-fix",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you allowed remote access: save, change, restore",
       steps: [
         { label: "Save", detail: "Warning screen, caller's number, app name, receipts", tone: "safe" },

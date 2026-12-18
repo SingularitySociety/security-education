@@ -232,6 +232,7 @@ export const englishShoppingSiteScamsCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you paid, act by how you paid",
       steps: [
         { label: "Stop paying. For apps, call the linked bank or issuer too", detail: "Act now", tone: "danger" },
@@ -250,6 +251,7 @@ export const englishShoppingSiteScamsCourse: Course = {
     {
       id: "after-info",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you shared information or device access",
       points: [
         "Remote access? Disconnect and get trusted help",

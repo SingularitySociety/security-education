@@ -211,6 +211,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "after-signs",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Signs you may have typed it into a fake site",
       points: [
         "A code arrives when you didn't try to sign in",
@@ -225,6 +226,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "after-input",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you entered information on a fake site",
       points: [
         "Money at risk? Call bank, card issuer, or payment provider",
@@ -239,6 +241,7 @@ export const englishRealtimePhishingCourse: Course = {
     {
       id: "evidence",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "Keep records and report it",
       steps: [
         { label: "Save how it reached you", detail: "QR code photo, ad or fake site address, the email", tone: "safe" },

@@ -45,6 +45,9 @@ const stepCardStyle = (color: string): CSSProperties => ({
   background: `linear-gradient(180deg, ${tint(color, 0.08)} 0%, ${theme.surface} 45%)`,
 });
 
+/** English labels can hold long web addresses; other languages keep the browser's default wrapping. */
+const labelWrapStyle = (language: string): CSSProperties => (language === "en" ? { overflowWrap: "anywhere" } : {});
+
 const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number; startFrame: number }) => {
   const color = toneColor[step.tone];
   const language = useLanguage();
@@ -52,8 +55,8 @@ const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number
     <div style={{ ...stepCardStyle(color), ...useFadeUp(startFrame) }}>
       <StepNumber number={number} color={color} startFrame={startFrame} />
       <IconTile name={iconForLanguage(language, step.label, step.detail)} size={150} color={color} />
-      <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35, overflowWrap: "anywhere" }}>
-        {breakAtDots(step.label)}
+      <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35, ...labelWrapStyle(language) }}>
+        {language === "en" ? breakAtDots(step.label) : step.label}
       </div>
     </div>
   );
@@ -69,13 +72,12 @@ const Connector = ({ startFrame }: { startFrame: number }) => {
 };
 
 export const FlowSceneView = ({ scene, narrationFrames }: { scene: FlowScene; narrationFrames: number }) => {
-  const language = useLanguage();
   return (
     <div>
       <Heading text={scene.heading} />
       <div style={{ display: "flex", alignItems: "stretch" }}>
         {scene.steps.map((step, index) => {
-          const startFrame = itemRevealFrame(language, scene.id, index, scene.steps.length, narrationFrames);
+          const startFrame = itemRevealFrame(scene, index, scene.steps.length, narrationFrames);
           return [
             index > 0 ? <Connector key={`connector-${step.label}`} startFrame={startFrame} /> : null,
             <StepCard key={step.label} step={step} number={index + 1} startFrame={startFrame} />,

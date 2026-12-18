@@ -189,6 +189,7 @@ export const englishProtectParentsCourse: Course = {
     {
       id: "after",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If a parent has been scammed",
       steps: [
         { label: "Danger or courier on the way? Call 911 first", detail: "Safety first", tone: "danger" },
@@ -225,6 +226,7 @@ export const englishProtectParentsCourse: Course = {
     {
       id: "contacts",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Share these contacts with your parents",
       points: [
         "Immediate danger? Call 911 where help is needed",

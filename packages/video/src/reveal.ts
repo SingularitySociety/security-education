@@ -18,16 +18,9 @@ export const urlRowRevealFrame = (
   narrationFrames: number,
 ): number => (language === "en" ? 0 : revealFrame(index + 1, rowCount + 1, narrationFrames));
 
-const AFTER_HARM_SCENE = /^(after(-|$)|contacts$)/;
-
-/** English "after it happened" slides name each contact while the card is still hidden, so they show every item at once. */
-export const showsEveryItemAtOnce = (language: CourseLanguage, sceneId: string): boolean =>
-  language === "en" && AFTER_HARM_SCENE.test(sceneId);
-
 export const itemRevealFrame = (
-  language: CourseLanguage,
-  sceneId: string,
+  scene: { itemsAtOnce?: true },
   index: number,
   count: number,
   narrationFrames: number,
-): number => (showsEveryItemAtOnce(language, sceneId) ? 0 : revealFrame(index, count, narrationFrames));
+): number => (scene.itemsAtOnce ? 0 : revealFrame(index, count, narrationFrames));

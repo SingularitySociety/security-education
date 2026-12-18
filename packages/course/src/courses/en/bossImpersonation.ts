@@ -217,6 +217,7 @@ export const englishBossImpersonationCourse: Course = {
     {
       id: "if-paid",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If money was sent",
       steps: [
         { label: "Stop payments and replies. Personal funds? Call your bank", detail: "Stop", tone: "danger" },

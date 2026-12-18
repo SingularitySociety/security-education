@@ -196,6 +196,7 @@ export const englishFakeBillingCourse: Course = {
     {
       id: "after-paying",
       kind: "flow",
+      itemsAtOnce: true,
       heading: "If you already paid, act fast",
       steps: [
         { label: "Stop paying", detail: "Stop talking to them. Don't pay again", tone: "danger" },

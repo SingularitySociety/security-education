@@ -264,6 +264,7 @@ export const englishChatImpersonationCourse: Course = {
     {
       id: "report",
       kind: "points",
+      itemsAtOnce: true,
       heading: "If you shared information or sent money",
       points: [
         "Shared a password or code? Contact the account provider",

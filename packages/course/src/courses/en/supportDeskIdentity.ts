@@ -219,6 +219,7 @@ export const englishSupportDeskIdentityCourse: Course = {
     {
       id: "record",
       kind: "points",
+      itemsAtOnce: true,
       heading: "Keep records, and report right away",
       points: [
         "Immediate danger? Call 911 first",
