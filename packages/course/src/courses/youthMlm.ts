@@ -409,7 +409,7 @@ export const youthMlmCourse: Course = {
       prompt: "誘われたときの「四つの約束」に入っているものはどれですか？",
       choices: [
         { id: "a", label: "知らない人がいる席に、一人で行かない" },
-        { id: "b", label: "口止めされた話は、親や学生課には話さない" },
+        { id: "b", label: "口止めされた話は、親や家族に話さない" },
         { id: "c", label: "説明会には、最後まで残ってしっかり話を聞く" },
         { id: "d", label: "その場で決めたほうが、条件がずっとよくなる" },
       ],
@@ -423,7 +423,7 @@ export const youthMlmCourse: Course = {
         { id: "a", label: "大学の学生課から、授業の案内が届いた" },
         { id: "b", label: "使わない商品が、部屋にたまっていく" },
         { id: "c", label: "サークルの友だちと、旅行の計画を立てた" },
-        { id: "d", label: "アルバイト先で、新しい仕事を覚えていく" },
+        { id: "d", label: "バイト先で、新しい仕事を覚えていく" },
       ],
       correctChoiceId: "b",
       explanation:

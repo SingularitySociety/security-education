@@ -353,7 +353,7 @@ export const youthAdultContractsCourse: Course = {
       choices: [
         { id: "a", label: "大人なので、親には話さないのが正しい" },
         { id: "b", label: "相談させずに決めさせるための決まり文句" },
-        { id: "c", label: "親を心配させずに済ませるための気づかい" },
+        { id: "c", label: "家族に心配をかけずに済ませるための配慮" },
         { id: "d", label: "親に話すと、契約の効力がなくなってしまう" },
       ],
       correctChoiceId: "b",

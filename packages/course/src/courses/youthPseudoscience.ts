@@ -318,7 +318,7 @@ export const youthPseudoscienceCourse: Course = {
         { id: "a", label: "成績がよいのは、そのサプリのおかげだとはっきり言える" },
         { id: "b", label: "もともと勉強の時間が長いなど、別の理由があるかもしれない" },
         { id: "c", label: "飲めば飲むほど、成績はさらに上がっていくと言える" },
-        { id: "d", label: "飲まない生徒の成績が上がることは、もう考えられない" },
+        { id: "d", label: "飲まない生徒の成績が上がることは、もうまったく考えられない" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -379,7 +379,7 @@ export const youthPseudoscienceCourse: Course = {
       id: "q11",
       prompt: "医薬品ではないサプリについて「これで病気が治る」と広告していました。正しい説明はどれですか？",
       choices: [
-        { id: "a", label: "特許を取った成分なら、治ると広告することも許される" },
+        { id: "a", label: "特許を取った成分なら、治ると書くことも許される" },
         { id: "b", label: "はっきり書かずにほのめかすだけなら、法律上の問題はない" },
         { id: "c", label: "体験談として載せているだけなら、法律上の問題にはならない" },
         { id: "d", label: "健康食品で治療の効果をうたえば、違法になりうる" },
