@@ -211,7 +211,7 @@ export const youthDarkJobsCourse: Course = {
         { label: "画面を残す", detail: "やりとり・相手のアカウント・送ったもの", tone: "safe" },
         {
           label: "緊急でなければ警察相談専用電話か警察署へ。番号や受付時間は公式ページで",
-          detail: "近くの警察署や、少年相談の窓口もある",
+          detail: "各地の警察には、少年相談の窓口もある",
           tone: "safe",
         },
         { label: "家族や先生にも話す", detail: "18歳未満は、保護者にもすぐ相談", tone: "safe" },
