@@ -52,7 +52,7 @@
     "ja /ɕomeɴ<t:書面> ɡa<t:が> todokanai<t:届かない> toki<t:とき> ja<t:や> ‖<t:、> nakami<t:中身> ɲi<t:に> ɸɯbi<t:不備> ɡa<t:が> aɾɯ<t:ある> toki<t:とき> mo<t:も> soːdaɴɕite<t:相談して> kɯdasai<t:ください。> ↘/",
     "ja /mata<t:また> ‖<t:、> onadʑi<t:同じ> ɕɯɾɯi<t:種類> no<t:の> keːjakɯ<t:契約> o<t:を> ‖<t:、> onadʑi<t:同じ> joːna<t:ような> dʑiki<t:時期> ja<t:や> ɾijɯː<t:理由> de<t:で> jameta<t:やめた> toki<t:とき> ɲi<t:に> ‖<t:、> ɡʲoːɕa<t:業者> ɲi<t:に> ɕoːdʑiɾɯ<t:生じる> heːkintekina<t:平均的な> soŋɡai<t:損害> o<t:を> koeɾɯ<t:超える> kaijakɯɾʲoː<t:解約料> wa<t:は> ‖<t:、> sono<t:その> koeta<t:超えた> bɯbɯɴ<t:部分> ɡa<t:が> mɯkoːdesɯ<t:無効です。> ↘/",
     "ja /kaijakɯ<t:解約> ɕita<t:した> toki<t:とき> no<t:の> soŋɡai<t:損害> no<t:の> ɕihaɾai<t:支払い> toɕite<t:として> ‖<t:、> keːjakɯ<t:契約> de<t:で> aɾakadʑime<t:あらかじめ> kimeta<t:決めた> kiŋɡakɯ<t:金額> ja<t:や> ijakɯkiɴ<t:違約金> wa<t:は> ‖<t:、> awasete<t:合わせて> kaŋɡaemasɯ<t:考えます。> ↘/",
-    "ja /atehamaɾɯ<t:当てはまる> ka<t:か> wa<t:は> ‖<t:、> dʑibɯɴ<t:自分> de<t:で> kimetsɯkedzɯ<t:決めつけず> ‖<t:、> hajameɲi<t:早めに> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> no<t:の> ‖<t:、> itɕi<t:いち> ‖<t:、> hatɕi<t:はち> ‖<t:、> hatɕi<t:はち> ɲi<t:に> soːdaɴɕite<t:相談して> kɯdasai<t:ください。> ↘/"
+    "ja /atehamaɾɯ<t:当てはまる> ka<t:か> wa<t:は> ‖<t:、> dʑibɯɴ<t:自分> de<t:で> kimetsɯkedzɯ<t:決めつけず> ‖<t:、> hajameɲi<t:早めに> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> ɲi<t:に> soːdaɴɕite<t:相談して> kɯdasai<t:ください。> ↘/"
   ],
   "before-sign": [
     "ja /moːɕikomɯ<t:申し込む> mae<t:前> ɲi<t:に> ‖<t:、> taɕikameɾɯ<t:確かめる> kotodesɯ<t:ことです。> ↘/",
@@ -139,14 +139,15 @@
     "ja /komatta<t:困った> toki<t:とき> no<t:の> tedʑɯndesɯ<t:手順です。> ↘/",
     "ja /kaeɕitemoɾaenai<t:帰してもらえない> ‖<t:、> mɯɾijaɾi<t:無理やり> tsɯɾete<t:連れて> ikaɾesoː<t:行かれそう> ‖<t:、> nado<t:など> ‖<t:、> mi<t:身> no<t:の> kikeɴ<t:危険> ɡa<t:が> aɾɯ<t:ある> toki<t:とき> wa<t:は> ‖<t:、> mi<t:身> o<t:を> mamoɾinaɡaɾa<t:守りながら> ‖<t:、> sɯɡɯɲi<t:すぐに> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾobandesɯ<t:ゼロ番です。> ↘/",
     "ja /kʲɯːkʲɯːɕa<t:救急車> ɡa<t:が> çitsɯjoːnaɾa<t:必要なら> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> kʲɯːbandesɯ<t:きゅう番です。> ↘/",
-    "ja /seːtekina<t:性的な> çiɡai<t:被害> o<t:を> ɯketa<t:受けた> toki<t:とき> wa<t:は> ‖<t:、> keːsatsɯ<t:警察> no<t:の> seːhandzaiçiɡaisoːdandeɴwa<t:性犯罪被害相談電話> ‖<t:、> ɕaːpɯ<t:シャープ> ‖<t:、> hatɕi<t:はち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾo<t:ゼロ> ‖<t:、> saɴ<t:さん> ja<t:や> ‖<t:、> waɴsɯtoppɯɕieɴsentaː<t:ワンストップ支援センター> ‖<t:、> ɕaːpɯ<t:シャープ> ‖<t:、> hatɕi<t:はち> ‖<t:、> hatɕi<t:はち> ‖<t:、> kʲɯː<t:きゅう> ‖<t:、> itɕi<t:いち> ɲi<t:に> soːdandekimasɯ<t:相談できます。> ↘/",
+    "ja /seːtekina<t:性的な> çiɡai<t:被害> o<t:を> ɯketa<t:受けた> toki<t:とき> wa<t:は> ‖<t:、> keːsatsɯ<t:警察> no<t:の> seːhandzaiçiɡaisoːdandeɴwa<t:性犯罪被害相談電話> ja<t:や> ‖<t:、> waɴsɯtoppɯɕieɴsentaː<t:ワンストップ支援センター> ɲi<t:に> soːdandekimasɯ<t:相談できます。> ↘/",
     "ja /waɴsɯtoppɯɕieɴsentaː<t:ワンストップ支援センター> wa<t:は> ‖<t:、> iɾʲoː<t:医療> ja<t:や> ‖<t:、> kokoɾo<t:心> no<t:の> kea<t:ケア> ‖<t:、> hoːɾitsɯ<t:法律> no<t:の> soːdaɴ<t:相談> nado<t:など> o<t:を> ‖<t:、> ikkaɕo<t:一か所> de<t:で> tsɯnaide<t:つないで> kɯɾeɾɯ<t:くれる> madoɡɯtɕidesɯ<t:窓口です。> ↘/",
-    "ja /keːjakɯ<t:契約> ja<t:や> okane<t:お金> no<t:の> koto<t:こと> wa<t:は> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> no<t:の> ‖<t:、> itɕi<t:いち> ‖<t:、> hatɕi<t:はち> ‖<t:、> hatɕidesɯ<t:はちです。> ↘/",
+    "ja /keːjakɯ<t:契約> ja<t:や> okane<t:お金> no<t:の> koto<t:こと> wa<t:は> ‖<t:、> ɕoːçiɕahottoɾaiɴ<t:消費者ホットライン> ɲi<t:に> soːdaɴɕimasɯ<t:相談します。> ↘/",
     "ja /ataɾaɕii<t:新しい> keːjakɯ<t:契約> ja<t:や> soːkiɴ<t:送金> ‖<t:、> ɕakkiɴ<t:借金> wa<t:は> ɕimaseɴ<t:しません。> ↘/",
     "ja /damasaɾete<t:だまされて> ɸɯɾikonda<t:振り込んだ> kamo<t:かも> ɕiɾenai<t:しれない> toki<t:とき> wa<t:は> ‖<t:、> sɯɡɯɲi<t:すぐに> keːsatsɯ<t:警察> to<t:と> ‖<t:、> ɸɯɾikomisaki<t:振込先> no<t:の> kiɴjɯːkikaɴ<t:金融機関> ɲi<t:に> ɾenɾakɯ<t:連絡> ɕimasɯ<t:します。> ↘/",
     "ja /ima<t:今> aɾɯ<t:ある> ɾoːɴ<t:ローン> ja<t:や> kaːdo<t:カード> no<t:の> ɕihaɾai<t:支払い> wa<t:は> ‖<t:、> dʑibɯɴ<t:自分> no<t:の> handaɴ<t:判断> de<t:で> tomedzɯ<t:止めず> ɲi<t:に> soːdaɴɕimasɯ<t:相談します。> ↘/",
     "ja /kʲɯːdʑiɴ<t:求人> no<t:の> dʑoːkeɴ<t:条件> ja<t:や> ‖<t:、> ɕɯːkatsɯtɕɯː<t:就活中> no<t:の> haɾasɯmento<t:ハラスメント> wa<t:は> ‖<t:、> todoːɸɯkeɴ<t:都道府県> no<t:の> ɾoːdoːkʲokɯ<t:労働局> ja<t:や> ‖<t:、> soːɡoːɾoːdoːsoːdaŋkoːnaː<t:総合労働相談コーナー> ‖<t:、> haɾoːwaːkɯ<t:ハローワーク> ɲi<t:に> soːdandekimasɯ<t:相談できます。> ↘/",
     "ja /ɾoːdoːkʲokɯ<t:労働局> no<t:の> ɕɯːkatsɯhaɾasɯmento<t:就活ハラスメント> no<t:の> soːdaɴ<t:相談> dewa<t:では> ‖<t:、> hoɲɲiɴ<t:本人> ɡa<t:が> nodzomanai<t:望まない> kaɡiɾi<t:限り> ‖<t:、> soːdaɴ<t:相談> ɡa<t:が> atta<t:あった> koto<t:こと> o<t:を> kaiɕa<t:会社> ɲi<t:に> tsɯtaenai<t:伝えない> ‖<t:、> to<t:と> annai<t:案内> ɕiteimasɯ<t:しています。> ↘/",
+    "ja /dono<t:どの> madoɡɯtɕi<t:窓口> mo<t:も> ‖<t:、> baŋɡoː<t:番号> ja<t:や> ɯketsɯke<t:受付> dʑikaɴ<t:時間> wa<t:は> ‖<t:、> koːɕiki<t:公式> no<t:の> peːdʑi<t:ページ> de<t:で> taɕikametekɯdasai<t:確かめてください。> ↘/",
     "ja /daiɡakɯ<t:大学> no<t:の> kʲaɾiasentaː<t:キャリアセンター> ja<t:や> ɡakɯseːsoːdaɴ<t:学生相談> ‖<t:、> koːkoːseː<t:高校生> wa<t:は> ɕinɾoɕidoː<t:進路指導> no<t:の> seɴseː<t:先生> mo<t:も> tajottekɯdasai<t:頼ってください。> ↘/",
     "ja /dʑɯːhassaimimaɴ<t:十八歳未満> no<t:の> çito<t:人> wa<t:は> ‖<t:、> hoɡoɕa<t:保護者> ɲi<t:に> mo<t:も> soːdaɴɕite<t:相談して> kɯdasai<t:ください。> ↘/",
     "ja /hanaɕiɲikɯkeɾeba<t:話しにくければ> ‖<t:、> seɴseː<t:先生> nado<t:など> ‖<t:、> ɕinɾai<t:信頼> dekiɾɯ<t:できる> otona<t:大人> ɲi<t:に> hanaɕitekɯdasai<t:話してください。> ↘/",
