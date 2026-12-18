@@ -291,7 +291,7 @@ export const emailTakeoverAbuseCourse: Course = {
       prompt:
         "いつもの取引先の担当者の正しいアドレスから、請求書のやりとりの続きで「振込先口座が変わりました」とメールが届きました。どうしますか？",
       choices: [
-        { id: "a", label: "差出人のアドレスがいつもの本物なので、メールのとおり新しい口座に振り込む" },
+        { id: "a", label: "差出人のアドレスがいつもの本物なので、依頼のとおり新しい口座に振り込む" },
         { id: "b", label: "前から登録している取引先の番号に電話して、変更が本当か確かめる" },
         { id: "c", label: "このメールにそのまま返信して、口座の変更が本当かどうかを先方に聞く" },
         { id: "d", label: "メールの末尾の署名に書かれている電話番号にかけて、変更が本当か確かめる" },
@@ -348,7 +348,7 @@ export const emailTakeoverAbuseCourse: Course = {
         { id: "a", label: "会社名が入っているので、前と同じ取引先のアドレスと考えて振り込んでよい" },
         { id: "b", label: "よく似た別のドメインで、攻撃者とやりとりしているおそれがある" },
         { id: "c", label: "「-co」は会社を表す印なので、前より正式なアドレスに変わっただけと考える" },
-        { id: "d", label: "ドメインの少しの違いは、振り込み先の口座とは関係がないので気にしない" },
+        { id: "d", label: "ドメインの少しの違いは、振り込み先の口座とは関係がないから気にしない" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -402,7 +402,7 @@ export const emailTakeoverAbuseCourse: Course = {
         { id: "a", label: "すぐに転送とメールをすべて削除して、なかったことにする" },
         { id: "b", label: "画面を保存し、決められた窓口に知らせる" },
         { id: "c", label: "様子を見るために、しばらくそのままにして誰にも言わない" },
-        { id: "d", label: "転送先のアドレスに、転送をやめるよう返信する" },
+        { id: "d", label: "転送先にメールを送り、転送をやめるよう頼む" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -468,7 +468,7 @@ export const emailTakeoverAbuseCourse: Course = {
         { id: "a", label: "すぐに振り込んだ銀行に連絡し、組戻しなどの手続きを相談する" },
         { id: "b", label: "攻撃者のアドレスに、だまし取ったお金を返してほしいとメールで頼む" },
         { id: "c", label: "恥ずかしいので、偽のメールと振込の記録を消す" },
-        { id: "d", label: "一週間ほど、相手からの連絡を待つ" },
+        { id: "d", label: "一週間ほど、相手からの連絡を待ってみる" },
       ],
       correctChoiceId: "a",
       explanation:

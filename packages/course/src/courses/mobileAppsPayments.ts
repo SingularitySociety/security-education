@@ -298,7 +298,7 @@ export const mobileAppsPaymentsCourse: Course = {
       choices: [
         { id: "a", label: "急いで指示どおりにアプリを入れ、ユーザー補助をオンにする" },
         { id: "b", label: "相手のリンクやアプリは使わず、いつもの公式アプリなど公式の窓口から確かめる" },
-        { id: "c", label: "アプリは指示どおりに入れるが、ユーザー補助だけはオンにせず、オフのままにする" },
+        { id: "c", label: "指定されたアプリは入れるが、ユーザー補助だけはオンにせず、オフのままにする" },
         { id: "d", label: "チャットの相手に本物のサポートかどうかを聞き、そうだと言われたら指示どおりに進める" },
       ],
       correctChoiceId: "b",
@@ -504,7 +504,7 @@ export const mobileAppsPaymentsCourse: Course = {
       choices: [
         { id: "a", label: "荷物を頼んでいるなら、本物の可能性が高いので、リンクからアプリを入れて確かめる" },
         { id: "b", label: "リンクは押さず、荷物は公式アプリや自分で開いた公式サイトで確かめる" },
-        { id: "c", label: "アプリを入れて、求められた許可は迷わず、すべて許可する" },
+        { id: "c", label: "アプリを入れて、求められた権限は迷わず、すべて認める" },
         { id: "d", label: "SMSに返信して、本物かどうかを聞く" },
       ],
       correctChoiceId: "b",
