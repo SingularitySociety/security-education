@@ -230,7 +230,7 @@ export const authSessionsTokensCourse: Course = {
       id: "q1",
       prompt: "サーバー側セッションの説明として、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "利用者の情報を署名してブラウザに渡し、サーバーは何も記録しない" },
+        { id: "a", label: "利用者の情報を署名してブラウザに渡し、サーバー側ではログインの状態を何も記録しない" },
         { id: "b", label: "ブラウザにはセッションIDだけを渡し、ログインの状態はサーバー側に持つ" },
         { id: "c", label: "パスワードをクッキーに保存し、毎回それを確かめる" },
         { id: "d", label: "ログインの状態をURLに書き込んで、ページ間で受け渡す" },
@@ -244,9 +244,9 @@ export const authSessionsTokensCourse: Course = {
       prompt: "管理者が、ある利用者をその場でログアウトさせたいとき、最も対応しやすいのはどれですか？",
       choices: [
         { id: "a", label: "サーバー側セッションで、その利用者の記録を消す" },
-        { id: "b", label: "失効の仕組みを持たない、有効期限が24時間のJWT" },
-        { id: "c", label: "localStorageに保存した、期限のないトークン" },
-        { id: "d", label: "署名のないJWTを、利用者の端末に保存する" },
+        { id: "b", label: "失効の仕組みを別に持たない、有効期限が24時間のJWT" },
+        { id: "c", label: "localStorageに保存しておいた、有効期限のないトークン" },
+        { id: "d", label: "署名のないJWTを、利用者の端末にそのまま保存する" },
       ],
       correctChoiceId: "a",
       explanation:
@@ -256,8 +256,8 @@ export const authSessionsTokensCourse: Course = {
       id: "q3",
       prompt: "JWTに即時の失効を足すため、失効したトークンの一覧を毎回確かめることにしました。何が起きますか？",
       choices: [
-        { id: "a", label: "署名の確認が不要になる" },
-        { id: "b", label: "トークンの中身が暗号化される" },
+        { id: "a", label: "トークンの署名の確認が不要になるので、検証の処理をすべて省けるようになる" },
+        { id: "b", label: "トークンの中身がサーバーの鍵で暗号化されるので、第三者には読まれない" },
         { id: "c", label: "毎回サーバー側の記録を引くことになり、記録を持たない利点が薄れる" },
         { id: "d", label: "有効期限を決める必要がなくなる" },
       ],
@@ -269,10 +269,10 @@ export const authSessionsTokensCourse: Course = {
       id: "q4",
       prompt: "署名付きのJWTの中身について、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "署名されているので、中身は第三者には読めない" },
+        { id: "a", label: "署名されているので、トークンの中身は持ち主以外の第三者には読めない" },
         { id: "b", label: "改ざんは見破れるが、中身は手に入れた人なら誰でも読める" },
-        { id: "c", label: "ブラウザに保存すると、自動で暗号化される" },
-        { id: "d", label: "HTTPSで送れば、受け取った側でも中身は読めない" },
+        { id: "c", label: "ブラウザに保存すると、トークンは自動で暗号化されて読めなくなる" },
+        { id: "d", label: "HTTPSで送りさえすれば、受け取った側でもトークンの中身は読めない" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -320,7 +320,7 @@ export const authSessionsTokensCourse: Course = {
       id: "q8",
       prompt: "アクセストークンを localStorage に保存する危険として、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "ブラウザを閉じると必ず消えるので、ログインが続かない" },
+        { id: "a", label: "ブラウザを閉じると保存した内容が必ず消えるので、ログインの状態が続かない" },
         { id: "b", label: "同じサイトで動くスクリプトから読めるので、XSSがあると持ち出される" },
         { id: "c", label: "ブラウザが自動でほかのサイトに送るので、CSRFが起きる" },
         { id: "d", label: "HTTPSの通信が使えなくなる" },
@@ -333,10 +333,10 @@ export const authSessionsTokensCourse: Course = {
       id: "q9",
       prompt: "セッションIDを HttpOnly のクッキーで持つ場合について、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "XSSがあっても、本人として操作されることはなくなる" },
+        { id: "a", label: "XSSがあっても、攻撃者に本人として操作されることはまったくなくなる" },
         { id: "b", label: "ブラウザが自動で送らないので、CSRFの心配はない" },
         { id: "c", label: "スクリプトからは読めないが、自動で送られるのでCSRF対策が要る" },
-        { id: "d", label: "クッキーの中身が暗号化されるので、HTTPSは不要になる" },
+        { id: "d", label: "クッキーの中身がブラウザで暗号化されるので、HTTPSは使わなくてよくなる" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -346,9 +346,9 @@ export const authSessionsTokensCourse: Course = {
       id: "q10",
       prompt: "トークンをメモリだけに置く方式について、正しいものはどれですか？",
       choices: [
-        { id: "a", label: "XSSがあっても、ページが動いている間は一切悪用されない" },
-        { id: "b", label: "ページを再読み込みしても残るので、更新の仕組みは要らない" },
-        { id: "c", label: "ほかのサイトにも共有されるので、ログインが一度で済む" },
+        { id: "a", label: "XSSがあっても、ページが動いている間はトークンが一切悪用されない" },
+        { id: "b", label: "ページを再読み込みしても消えずに残るので、更新の仕組みは要らない" },
+        { id: "c", label: "ほかのサイトにも自動で共有されるので、どのサイトでもログインが一度で済む" },
         { id: "d", label: "再読み込みで消えるが、ページが動いている間はXSSに使われうる" },
       ],
       correctChoiceId: "d",
@@ -359,9 +359,9 @@ export const authSessionsTokensCourse: Course = {
       id: "q11",
       prompt: "セッション用のクッキーの属性として、最も適切なものはどれですか？",
       choices: [
-        { id: "a", label: "Domain を親ドメインに広げ、サブドメインすべてで使えるようにする" },
+        { id: "a", label: "Domain を親ドメインまで広げ、サブドメインすべてで同じクッキーを使えるようにする" },
         { id: "b", label: "Secure・HttpOnly・SameSite を明示し、Domain は付けずに送り先を絞る" },
-        { id: "c", label: "属性は付けず、ブラウザの既定の動きに任せる" },
+        { id: "c", label: "属性は何も付けずに、ブラウザの既定の動きに任せる" },
         { id: "d", label: "HttpOnly を外し、画面のスクリプトから読めるようにする" },
       ],
       correctChoiceId: "b",
@@ -372,7 +372,7 @@ export const authSessionsTokensCourse: Course = {
       prompt: "クッキーに SameSite=Lax を付けました。CSRF対策についての考え方として正しいものはどれですか？",
       choices: [
         { id: "a", label: "多層防御の一つとして扱い、状態を変える処理ではCSRFトークンも確かめる" },
-        { id: "b", label: "SameSite を付けたので、ほかのCSRF対策はすべて外してよい" },
+        { id: "b", label: "SameSite を付けたので、ほかのCSRF対策はすべて外して、仕組みを単純にしてよい" },
         { id: "c", label: "状態を変える処理を、GETで作るようにする" },
         { id: "d", label: "SameSite を付ければ、XSSも防げる" },
       ],
@@ -397,9 +397,9 @@ export const authSessionsTokensCourse: Course = {
       id: "q14",
       prompt: "JWTでログアウトを作るとき、画面側でトークンを消すだけにしました。何が問題ですか？",
       choices: [
-        { id: "a", label: "画面の表示が遅くなる" },
+        { id: "a", label: "画面の表示が遅くなり、ログアウトのボタンを押してから時間がかかる" },
         { id: "b", label: "すでに漏れていたトークンは、署名が正しい限り期限まで使える" },
-        { id: "c", label: "トークンの中身が書き換えられる" },
+        { id: "c", label: "トークンの中身が、画面側のスクリプトで勝手に書き換えられるようになる" },
         { id: "d", label: "次回のログインができなくなる" },
       ],
       correctChoiceId: "b",
@@ -411,9 +411,9 @@ export const authSessionsTokensCourse: Course = {
       prompt:
         "更新トークンの入れ替えで、すでに無効にした古い更新トークンが提示されました。RFC 9700 が示す対応はどれですか？",
       choices: [
-        { id: "a", label: "提示した側を本物とみなし、新しい更新トークンを発行する" },
+        { id: "a", label: "提示した側を本物の利用者とみなし、新しい更新トークンをもう一度発行する" },
         { id: "b", label: "何もせず、古い更新トークンだけを拒否して終わる" },
-        { id: "c", label: "その利用者の有効期限を延ばして様子を見る" },
+        { id: "c", label: "その利用者の有効期限を延ばして、しばらく様子を見ておく" },
         { id: "d", label: "つながっている有効な更新トークンも失効させ、再ログインしてもらう" },
       ],
       correctChoiceId: "d",
@@ -425,9 +425,9 @@ export const authSessionsTokensCourse: Course = {
       prompt: "アイドルの期限と絶対の期限の説明として、正しいものはどれですか？",
       choices: [
         { id: "a", label: "アイドルはログインからの時間、絶対は操作がない時間で切る" },
-        { id: "b", label: "どちらか一方だけを決めればよい" },
+        { id: "b", label: "どちらか一方の期限だけを決めておけば、もう一方の期限は設けなくても安全に運用できる" },
         { id: "c", label: "アイドルは操作がない時間が続いたら、絶対は操作が続いていても一定時間で切る" },
-        { id: "d", label: "絶対の期限は、ブラウザを閉じたときにだけ切る" },
+        { id: "d", label: "絶対の期限は、利用者がブラウザを閉じたときにだけ切ればよく、時間では切らなくてよい" },
       ],
       correctChoiceId: "c",
       explanation:
@@ -450,10 +450,10 @@ export const authSessionsTokensCourse: Course = {
       id: "q18",
       prompt: "JWTの署名鍵が漏れたおそれがあります。必要な対応はどれですか？",
       choices: [
-        { id: "a", label: "利用者にパスワードの変更だけをお願いする" },
+        { id: "a", label: "利用者にパスワードの変更だけをお願いして、鍵はそのまま使い続ける" },
         { id: "b", label: "鍵を入れ替え、古い鍵をすべての検証の対象から外す" },
-        { id: "c", label: "トークンの有効期限を延ばして様子を見る" },
-        { id: "d", label: "原因を消すため、アクセスログを削除する" },
+        { id: "c", label: "トークンの有効期限を今より延ばして、しばらく様子を見る" },
+        { id: "d", label: "原因を消すため、アクセスログをすべて削除して、記録をなくす" },
       ],
       correctChoiceId: "b",
       explanation:
@@ -481,10 +481,10 @@ export const authSessionsTokensCourse: Course = {
       prompt:
         "複数のAPIサーバーが、共有の記録を引かずにそれぞれ手元で利用者を確かめたい構成で、選択肢になるものはどれですか？",
       choices: [
-        { id: "a", label: "有効期限のないJWTを、localStorage に保存する" },
+        { id: "a", label: "有効期限のないJWTを、ブラウザの localStorage に保存しておく" },
         { id: "b", label: "宛先を限った有効期限の短いJWTと、入れ替える更新トークン" },
-        { id: "c", label: "トークンをURLに載せて、各サービスへ渡す" },
-        { id: "d", label: "署名のないトークンを、すべてのサービスで共有する" },
+        { id: "c", label: "トークンをURLの末尾に載せて、各サービスへそのまま渡していく" },
+        { id: "d", label: "署名のないトークンを、すべてのサービスで同じものとして共有する" },
       ],
       correctChoiceId: "b",
       explanation:
