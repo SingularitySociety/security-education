@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import type { FlowScene, FlowStep } from "@security-education/course";
 import { cardStyle, theme, tint } from "../theme.ts";
-import { revealFrame } from "../reveal.ts";
+import { itemRevealFrame } from "../reveal.ts";
+import { breakAtDots } from "../breakAtDots.ts";
 import { useFadeUp, useGrow, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
@@ -51,7 +52,9 @@ const StepCard = ({ step, number, startFrame }: { step: FlowStep; number: number
     <div style={{ ...stepCardStyle(color), ...useFadeUp(startFrame) }}>
       <StepNumber number={number} color={color} startFrame={startFrame} />
       <IconTile name={iconForLanguage(language, step.label, step.detail)} size={150} color={color} />
-      <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35 }}>{step.label}</div>
+      <div style={{ fontSize: 36, fontWeight: 800, color: theme.text, lineHeight: 1.35, overflowWrap: "anywhere" }}>
+        {breakAtDots(step.label)}
+      </div>
     </div>
   );
 };
@@ -65,17 +68,20 @@ const Connector = ({ startFrame }: { startFrame: number }) => {
   );
 };
 
-export const FlowSceneView = ({ scene, narrationFrames }: { scene: FlowScene; narrationFrames: number }) => (
-  <div>
-    <Heading text={scene.heading} />
-    <div style={{ display: "flex", alignItems: "stretch" }}>
-      {scene.steps.map((step, index) => {
-        const startFrame = revealFrame(index, scene.steps.length, narrationFrames);
-        return [
-          index > 0 ? <Connector key={`connector-${step.label}`} startFrame={startFrame} /> : null,
-          <StepCard key={step.label} step={step} number={index + 1} startFrame={startFrame} />,
-        ];
-      })}
+export const FlowSceneView = ({ scene, narrationFrames }: { scene: FlowScene; narrationFrames: number }) => {
+  const language = useLanguage();
+  return (
+    <div>
+      <Heading text={scene.heading} />
+      <div style={{ display: "flex", alignItems: "stretch" }}>
+        {scene.steps.map((step, index) => {
+          const startFrame = itemRevealFrame(language, scene.id, index, scene.steps.length, narrationFrames);
+          return [
+            index > 0 ? <Connector key={`connector-${step.label}`} startFrame={startFrame} /> : null,
+            <StepCard key={step.label} step={step} number={index + 1} startFrame={startFrame} />,
+          ];
+        })}
+      </div>
     </div>
-  </div>
-);
+  );
+};

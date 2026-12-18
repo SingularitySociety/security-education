@@ -61,8 +61,8 @@ export const englishRealtimePhishingCourse: Course = {
         },
         { label: "A fake sign-in page", detail: "Looks just like the real one", tone: "danger" },
         {
-          label: "You type it in. The criminal uses it on the real site",
-          detail: "The criminal uses them on the real site",
+          label: "You type a password. The criminal uses it on the real site",
+          detail: "You also enter your username",
           tone: "danger",
         },
         { label: "The real site sends a code to your phone", detail: "To your phone", tone: "normal" },

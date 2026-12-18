@@ -1,6 +1,6 @@
 import type { PointsScene } from "@security-education/course";
 import { cardStyle, theme } from "../theme.ts";
-import { revealFrame } from "../reveal.ts";
+import { itemRevealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
@@ -69,6 +69,7 @@ const PointRow = ({
 
 export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene; narrationFrames: number }) => {
   const layout = layoutFor(scene.points.length);
+  const language = useLanguage();
   return (
     <div>
       <Heading text={scene.heading} fontSize={layout.headingSize} marginBottom={layout.headingGap} />
@@ -79,7 +80,7 @@ export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene
             text={point}
             number={index + 1}
             layout={layout}
-            startFrame={revealFrame(index, scene.points.length, narrationFrames)}
+            startFrame={itemRevealFrame(language, scene.id, index, scene.points.length, narrationFrames)}
           />
         ))}
       </div>
