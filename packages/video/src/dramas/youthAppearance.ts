@@ -42,7 +42,7 @@ export const youthAppearanceDrama: Drama = {
     { speaker: "kiryu", text: "部員しか見ないし、二十四時間で消えるから平気だよ。", emotion: "relaxed" },
     { speaker: "kiryu", text: "それに「脚長い」ってほめてるんだから、悪口じゃないでしょ。", emotion: "relaxed" },
     { speaker: "kiryu", text: "上げたら、真鍋も何かスタンプ押してよ。", emotion: "happy" },
-    { speaker: "manabe", text: "でも、鷲尾さん、最近お昼をほとんど食べてないみたいで。", emotion: "sad" },
+    { speaker: "manabe", text: "でも、鷲尾さん、こういうの、気にしてるかもしれないよ。", emotion: "sad" },
     { speaker: "kiryu", text: "考えすぎだって。ノリが悪いと思われるよ。", emotion: "neutral" },
     { speaker: "manabe", text: "そっか。スタンプ一つくらいなら、いいのかな。", emotion: "neutral" },
   ],
