@@ -49,7 +49,7 @@ export const over40HealthClaimsDrama: Drama = {
     },
     {
       speaker: "goto",
-      text: "通院も、もうやめたよ。中山さんも、最近よく眠れないって言ってたよね。",
+      text: "通院も、もうやめたよ。中山さんも、最近、健康診断の数字が気になるって言ってたよね。",
       emotion: "neutral",
     },
     { speaker: "goto", text: "初回は五百円だから、リンクを送っておくね。来週、感想を聞かせてよ。", emotion: "happy" },
