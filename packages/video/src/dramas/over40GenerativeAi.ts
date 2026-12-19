@@ -54,9 +54,9 @@ export const over40GenerativeAiDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "生成AIは、もっともらしい誤りを答えることがあります。",
+      text: "生成AIは、もっともらしくても、間違った答えを返すことがあります。",
       reading:
-        "ja /seːseː<t:生成> eːai<t:AI> wa<t:は> ‖<t:、> mottomoɾaɕii<t:もっともらしい> ajamaɾi<t:誤り> o<t:を> kotaeɾɯ<t:答える> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+        "ja /seːseː<t:生成> eːai<t:AI> wa<t:は> ‖<t:、> mottomoɾaɕikɯtemo<t:もっともらしくても> ‖<t:、> matɕiɡatta<t:間違った> kotae<t:答え> o<t:を> kaesɯ<t:返す> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "入れる前には会社の決まりを、使う前には元の資料を、確かめましょう。",
