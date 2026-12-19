@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { courseLanguage, kidsCourses } from "../packages/course/src/index.ts";
+import { courseLanguage, kidsCourses, subtitleFileName, videoCourses } from "../packages/course/src/index.ts";
 import { dramas } from "../packages/video/src/dramas/index.ts";
 import { dialogueSubtitleScene } from "../packages/video/src/kidsStage.ts";
 import { isCourseReadings, originalTextOf } from "../packages/video/src/readings.ts";
@@ -51,6 +51,7 @@ describe("isCommaInsideSpelledNumber", () => {
 
 const FPS = 30;
 const READINGS_DIR = path.join(import.meta.dirname, "../packages/video/readings");
+const WEB_PUBLIC_DIR = path.join(import.meta.dirname, "../packages/web/public");
 const DIGIT = "(?:いち|にい|にー|に|さん|よん|ごう|ご|ろく|なな|はち|きゅう|ゼロ|ぜろ|れい)";
 // Written apart from the rule under test, so a hole in the rule cannot hide itself here.
 const ENDS_ON_DIGIT = new RegExp(`(?:(?:^|[^\\p{L}\\p{N}])${DIGIT}|シャープ)、$`, "u");
@@ -145,5 +146,20 @@ describe("subtitles built the way the subtitle script builds them", () => {
     };
     const [first] = dramaCues(manifest, { teacher: "先生" }, "ja");
     assert.ok(first?.text.startsWith("先生：いち、いち、きゅう番"), String(first?.text));
+  });
+});
+
+const committedCues = (courseId: string): SubtitleCue[] =>
+  readFileSync(path.join(WEB_PUBLIC_DIR, subtitleFileName(courseId, "srt")), "utf8")
+    .replace(/\n$/, "")
+    .split("\n\n")
+    .map((block) => ({ startSeconds: 0, endSeconds: 0, text: block.split("\n").slice(2).join("\n") }));
+
+describe("committed subtitle files", () => {
+  it("never break a spelled-out number across cues, including files carried over from an earlier release", () => {
+    const splits = videoCourses
+      .filter((course) => courseLanguage(course.id) === "ja")
+      .flatMap((course) => splitsNumber(committedCues(course.id)).map((split) => `${course.id}: ${split}`));
+    assert.deepEqual(splits, []);
   });
 });
