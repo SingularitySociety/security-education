@@ -338,7 +338,7 @@ export const over40PowerHarassmentCourse: Course = {
       id: "q11",
       prompt: "よい指導の形として、レッスンの説明に合うものはどれですか？",
       choices: [
-        { id: "a", label: "実際に起きたことや、行動を具体的に伝える" },
+        { id: "a", label: "起きたことと行動を、具体的に言う" },
         { id: "b", label: "反省のため、ほかの人の前で言う" },
         { id: "c", label: "ほかの人と、比べて足りなさを言う" },
         { id: "d", label: "どこが悪いかは、自分で考えさせる" },
