@@ -76,6 +76,9 @@ import { over40FamilyLeaveCourse } from "./courses/over40FamilyLeave.ts";
 import { over40CaregivingCourse } from "./courses/over40Caregiving.ts";
 import { over40MentalHealthCourse } from "./courses/over40MentalHealth.ts";
 import { over40DisabilityCourse } from "./courses/over40Disability.ts";
+import { over40ForeignRootsCourse } from "./courses/over40ForeignRoots.ts";
+import { over40DrinkingCourse } from "./courses/over40Drinking.ts";
+import { over40GenerativeAiCourse } from "./courses/over40GenerativeAi.ts";
 import { youthPseudoscienceCourse } from "./courses/youthPseudoscience.ts";
 import { youthMoneyBasicsCourse } from "./courses/youthMoneyBasics.ts";
 import { webAppSecurityCourse } from "./courses/webAppSecurity.ts";
@@ -269,6 +272,9 @@ export const courses: readonly Course[] = [
   over40CaregivingCourse,
   over40MentalHealthCourse,
   over40DisabilityCourse,
+  over40ForeignRootsCourse,
+  over40DrinkingCourse,
+  over40GenerativeAiCourse,
   webAppSecurityCourse,
   apiSecurityCourse,
   secureDesignCourse,
