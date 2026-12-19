@@ -37,7 +37,7 @@ export const over40SogiDrama: Drama = {
     { speaker: "sasaki", text: "ところで、彼女いないの？ しぐさも、ちょっとおねえっぽいよね。", emotion: "happy" },
     { speaker: "aoki", text: "……はは、そうですかね。", emotion: "sad" },
     { speaker: "sasaki", text: "もしかして、そっち系なの？ なんてね。", emotion: "relaxed" },
-    { speaker: "aoki", text: "…………。", emotion: "sad" },
+    { speaker: "aoki", text: "……いえ、その……。", emotion: "sad" },
     { speaker: "sasaki", text: "冗談だって。次の飲み会も、よろしく頼むよ。", emotion: "happy" },
     { speaker: "aoki", text: "……はい。", emotion: "sad" },
   ],
