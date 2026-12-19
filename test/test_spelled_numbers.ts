@@ -141,6 +141,6 @@ describe("subtitles built the way the subtitle script builds them", () => {
       narration: timed([{ text: "おわり。" }]),
     };
     const [first] = dramaCues(manifest, { teacher: "先生" }, "ja");
-    assert.ok(first?.text.startsWith("先生：いち、いち、きゅう番"), first?.text);
+    assert.ok(first?.text.startsWith("先生：いち、いち、きゅう番"), String(first?.text));
   });
 });
