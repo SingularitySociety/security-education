@@ -44,9 +44,9 @@ export const over40SogiDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "しぐさや話し方は、性のあり方とは別のことです。",
+      text: "しぐさや話し方だけで、その人の性的指向や性自認は分かりません。",
       reading:
-        "ja /ɕiɡɯsa<t:しぐさ> ja<t:や> hanaɕikata<t:話し方> wa<t:は> ‖<t:、> seː<t:性> no<t:の> aɾikata<t:あり方> to<t:と> wa<t:は> betsɯ<t:別> no<t:の> koto<t:こと> desɯ<t:です。> ↘/",
+        "ja /ɕiɡɯsa<t:しぐさ> ja<t:や> hanaɕikata<t:話し方> dake<t:だけ> de<t:で> ‖<t:、> sono<t:その> çito<t:人> no<t:の> seːteki<t:性的> ɕikoː<t:指向> ja<t:や> seːdʑiɲiɴ<t:性自認> wa<t:は> wakaɾimaseɴ<t:分かりません。> ↘/",
     },
     {
       text: "性のあり方を笑いのネタにすると、言われた人も、そばで聞いている人も、深く傷つくことがあります。",
