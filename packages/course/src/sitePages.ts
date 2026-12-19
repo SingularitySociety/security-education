@@ -1,6 +1,7 @@
 import type { AudiencePage } from "./audiencePages.ts";
 import type { CourseCategory } from "./categories.ts";
 import type { ChecklistGroup } from "./checklist.ts";
+import { courseTagline } from "./courseTagline.ts";
 import { toReviewSections } from "./reviewPoints.ts";
 import type { Course } from "./types.ts";
 
@@ -65,11 +66,6 @@ const lessonSections = (course: Course): PageSection[] =>
     items: [{ text: section.narration }],
     layout: "paragraphs",
   }));
-
-const courseTagline = (course: Course): string => {
-  const [titleScene] = course.scenes;
-  return titleScene?.kind === "title" ? titleScene.subtitle : course.summary;
-};
 
 const courseLink = (course: Course): PageLink => ({
   text: `${course.title}：${course.summary}`,
