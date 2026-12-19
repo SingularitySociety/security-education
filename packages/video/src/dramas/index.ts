@@ -65,6 +65,9 @@ import { youthHiddenCrimesDrama } from "./youthHiddenCrimes.ts";
 import { over40UnconsciousBiasDrama } from "./over40UnconsciousBias.ts";
 import { over40GenderRolesDrama } from "./over40GenderRoles.ts";
 import { over40SexualHarassmentDrama } from "./over40SexualHarassment.ts";
+import { over40SogiDrama } from "./over40Sogi.ts";
+import { over40AppearanceDrama } from "./over40Appearance.ts";
+import { over40PrivateLifeDrama } from "./over40PrivateLife.ts";
 import { youthPseudoscienceDrama } from "./youthPseudoscience.ts";
 import { youthMoneyBasicsDrama } from "./youthMoneyBasics.ts";
 
@@ -119,6 +122,9 @@ export const dramas: Drama[] = [
   over40UnconsciousBiasDrama,
   over40GenderRolesDrama,
   over40SexualHarassmentDrama,
+  over40SogiDrama,
+  over40AppearanceDrama,
+  over40PrivateLifeDrama,
 ];
 
 export const englishDramas: readonly Drama[] = [
