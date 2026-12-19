@@ -55,7 +55,7 @@ export const over40GenerationsDrama: Drama = {
     {
       text: "世代の傾向の話は、目の前の一人に、当てはまるとは限りません。",
       reading:
-        "ja /seːdai<t:世代> no<t:の> keːkoː<t:傾向> no<t:の> hanaɕi<t:話> wa<t:は> ‖<t:、> me<t:目> no<t:の> mae<t:前> no<t:の> çitoɾi<t:一人> ɲi<t:に> ‖<t:、> atehamaɾɯ<t:当てはまる> to<t:と> wa<t:は> kaɡiɾimaseɴ<t:限りません。> ↘/",
+        "ja /sedai<t:世代> no<t:の> keːkoː<t:傾向> no<t:の> hanaɕi<t:話> wa<t:は> ‖<t:、> me<t:目> no<t:の> mae<t:前> no<t:の> çitoɾi<t:一人> ɲi<t:に> ‖<t:、> atehamaɾɯ<t:当てはまる> to<t:と> wa<t:は> kaɡiɾimaseɴ<t:限りません。> ↘/",
     },
     {
       text: "若い人にも、年上の人にも、同じことが言えます。",
@@ -65,7 +65,7 @@ export const over40GenerationsDrama: Drama = {
     {
       text: "世代で決めつけない話し方を、一緒に見ていきましょう。",
       reading:
-        "ja /seːdai<t:世代> de<t:で> kimetsɯkenai<t:決めつけない> hanaɕikata<t:話し方> o<t:を> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
+        "ja /sedai<t:世代> de<t:で> kimetsɯkenai<t:決めつけない> hanaɕikata<t:話し方> o<t:を> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> mite<t:見て> ikimaɕoː<t:いきましょう。> ↘/",
     },
   ],
 };
