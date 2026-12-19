@@ -269,7 +269,7 @@ export const youthAssumptionsCourse: Course = {
     },
     {
       id: "q2",
-      prompt: "最初の話で、芦田さんのお父さんは、どんな仕事をしていましたか？",
+      prompt: "進路の話に出てきた芦田さんのお父さんは、どんな仕事をしていましたか？",
       choices: [
         { id: "a", label: "近くの薬局の薬剤師" },
         { id: "b", label: "同じ病院の事務員" },
@@ -307,7 +307,7 @@ export const youthAssumptionsCourse: Course = {
       id: "q5",
       prompt: "冒頭の例で、準備の日から外された大槻さんは、本当はどうするつもりでしたか？",
       choices: [
-        { id: "a", label: "家で飾りを作って、準備の日は休む" },
+        { id: "a", label: "授業が終わってから、準備の日に出る" },
         { id: "b", label: "当日だけ来て、準備の日は家で休む" },
         { id: "c", label: "シフトを調整して、準備の日に出る" },
         { id: "d", label: "友だちに頼んで、準備の日は任せる" },
