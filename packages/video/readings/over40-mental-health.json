@@ -1,0 +1,158 @@
+{
+  "intro": [
+    "ja /kono<t:この> ɾessɯɴ<t:レッスン> de<t:で> wa<t:は> ‖<t:、> bɯka<t:部下> ja<t:や> doːɾʲoː<t:同僚> no<t:の> kokoɾo<t:心> no<t:の> ɸɯtɕoː<t:不調> ɲi<t:に> kidzɯita<t:気づいた> toki<t:とき> ɲi<t:に> ‖<t:、> naɲi<t:何> ɡa<t:が> dekiɾɯ<t:できる> ka<t:か> o<t:を> manabimasɯ<t:学びます。> ↘/",
+    "ja /saikiɴ<t:最近> ‖<t:、> ano<t:あの> çito<t:人> no<t:の> joːsɯ<t:様子> ɡa<t:が> sɯkoɕi<t:少し> tɕiɡaɯ<t:違う。> ↘/",
+    "ja /kiɲi<t:気に> natte<t:なって> mo<t:も> ‖<t:、> doː<t:どう> koe<t:声> o<t:を> kakeɾeba<t:かければ> joi<t:よい> ka<t:か> wakaɾanai<t:分からない。> ↘/",
+    "ja /sonna<t:そんな> keːkeɴ<t:経験> ɡa<t:が> aɾɯ<t:ある> kata<t:方> mo<t:も> iɾɯ<t:いる> to<t:と> omoimasɯ<t:思います。> ↘/",
+    "ja /semeɾɯ<t:責める> tame<t:ため> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /kidzɯite<t:気づいて> ‖<t:、> koe<t:声> o<t:を> kakete<t:かけて> ‖<t:、> semmoɴ<t:専門> no<t:の> madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡɯ<t:つなぐ> hoːhoː<t:方法> o<t:を> ‖<t:、> iɕɕo<t:一緒> ɲi<t:に> taɕikamete<t:確かめて> ikimaɕoː<t:いきましょう。> ↘/"
+  ],
+  "story": [
+    "ja /koɾe<t:これ> wa<t:は> ‖<t:、> ɕokɯba<t:職場> de<t:で> no<t:の> kakɯː<t:架空> no<t:の> ɾeː<t:例> desɯ<t:です。> ↘/",
+    "ja /boːtoː<t:冒頭> no<t:の> messeːdʑi<t:メッセージ> no<t:の> mae<t:前> kaɾa<t:から> ‖<t:、> ato<t:あと> made<t:まで> o<t:を> mite<t:見て> mimaɕoː<t:みましょう。> ↘/",
+    "ja /saɲdʑɯːdai<t:三十代> no<t:の> ɯeda<t:上田> saɴ<t:さん> wa<t:は> ‖<t:、> kono<t:この> sɯːɕɯːkaɴ<t:数週間> ‖<t:、> tɕikokɯ<t:遅刻> ja<t:や> misɯ<t:ミス> ɡa<t:が> ɸɯete<t:増えて> imaɕita<t:いました。> ↘/",
+    "ja /kaiɡi<t:会議> de<t:で> mo<t:も> ‖<t:、> kɯtɕikadzɯ<t:口数> ɡa<t:が> sɯkɯnakɯ<t:少なく> natte<t:なって> imaɕita<t:いました。> ↘/",
+    "ja /ɡodʑɯːdai<t:五十代> no<t:の> iɕida<t:石田> katɕoː<t:課長> wa<t:は> ‖<t:、> kiai<t:気合い> o<t:を> iɾeɾo<t:入れろ> ‖<t:、> to<t:と> dake<t:だけ> iimaɕita<t:言いました。> ↘/",
+    "ja /ɯeda<t:上田> saɴ<t:さん> ɲi<t:に> ‖<t:、> ɾijɯː<t:理由> wa<t:は> kikimaseɴ<t:聞きません> deɕita<t:でした。> ↘/",
+    "ja /aɾɯ<t:ある> asa<t:朝> ‖<t:、> ɯeda<t:上田> saɴ<t:さん> wa<t:は> ‖<t:、> ɡodzeɴ<t:午前> no<t:の> jasɯmi<t:休み> o<t:を> ‖<t:、> messeːdʑi<t:メッセージ> de<t:で> moːɕidemaɕita<t:申し出ました。> ↘/",
+    "ja /joɾɯ<t:夜> ‖<t:、> amaɾi<t:あまり> nemɯɾenakɯte<t:眠れなくて> ‖<t:、> to<t:と> mo<t:も> kakimaɕita<t:書きました。> ↘/",
+    "ja /iɕida<t:石田> katɕoː<t:課長> wa<t:は> ‖<t:、> amaete<t:甘えて> naide<t:ないで> ‖<t:、> koɾaɾeɾɯ<t:来られる> naɾa<t:なら> kite<t:来て> ‖<t:、> to<t:と> kaeɕimaɕita<t:返しました。> ↘/",
+    "ja /ɯeda<t:上田> saɴ<t:さん> wa<t:は> ‖<t:、> mɯɾi<t:無理> o<t:を> ɕite<t:して> ɕɯɕɕa<t:出社> ɕimaɕita<t:しました。> ↘/",
+    "ja /konna<t:こんな> toki<t:とき> wa<t:は> ‖<t:、> semedzɯ<t:責めず> ɲi<t:に> ‖<t:、> hoka<t:ほか> no<t:の> çito<t:人> ɲi<t:に> kikoe<t:聞こえ> ɲikɯi<t:にくい> baɕo<t:場所> de<t:で> koe<t:声> o<t:を> kake<t:かけ> ‖<t:、> hanaɕi<t:話> o<t:を> kikɯ<t:聞く> koto<t:こと> ɡa<t:が> dekimasɯ<t:できます。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> hoɲɲiɴ<t:本人> no<t:の> ɾʲoːkai<t:了解> o<t:を> ete<t:得て> ‖<t:、> saŋɡʲoːi<t:産業医> nado<t:など> no<t:の> ‖<t:、> semmoɴ<t:専門> no<t:の> madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡimasɯ<t:つなぎます。> ↘/"
+  ],
+  "past": [
+    "ja /idzeɴ<t:以前> wa<t:は> ‖<t:、> taɕoː<t:多少> taitɕoː<t:体調> ɡa<t:が> waɾɯkɯte<t:悪くて> mo<t:も> ‖<t:、> jasɯmadzɯ<t:休まず> ɲi<t:に> dete<t:出て> kɯɾɯ<t:くる> koto<t:こと> ɡa<t:が> ‖<t:、> madʑimesa<t:まじめさ> da<t:だ> ‖<t:、> to<t:と> saɾeɾɯ<t:される> koto<t:こと> mo<t:も> aɾimaɕita<t:ありました。> ↘/",
+    "ja /dʑibɯɴ<t:自分> mo<t:も> ‖<t:、> soːɕite<t:そうして> ɡambatte<t:がんばって> kita<t:きた> ‖<t:、> to<t:と> iɯ<t:いう> çito<t:人> mo<t:も> iɾɯ<t:いる> to<t:と> omoimasɯ<t:思います。> ↘/",
+    "ja /sono<t:その> dʑidai<t:時代> ɲi<t:に> wa<t:は> ‖<t:、> soɾe<t:それ> ɡa<t:が> ɸɯtsɯː<t:普通> datta<t:だった> no<t:の> kamo<t:かも> ɕiɾemaseɴ<t:しれません。> ↘/",
+    "ja /keɾedomo<t:けれども> ‖<t:、> kokoɾo<t:心> no<t:の> ɸɯtɕoː<t:不調> wa<t:は> ‖<t:、> kiai<t:気合い> ja<t:や> seːkakɯ<t:性格> dake<t:だけ> de<t:で> kimaɾɯ<t:決まる> mono<t:もの> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /ɕiɡoto<t:仕事> no<t:の> ɾʲoː<t:量> ja<t:や> ‖<t:、> ɕokɯba<t:職場> ja<t:や> kateː<t:家庭> no<t:の> dekiɡoto<t:出来事> nado<t:など> ‖<t:、> iɾoiɾo<t:いろいろ> na<t:な> koto<t:こと> ɡa<t:が> kasanatte<t:重なって> okoɾɯ<t:起こる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /nenɾeː<t:年齢> ja<t:や> tatɕiba<t:立場> ɲi<t:に> kakawaɾadzɯ<t:かかわらず> ‖<t:、> okoɾɯ<t:起こる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /amae<t:甘え> da<t:だ> ‖<t:、> to<t:と> iwaɾeɾɯ<t:言われる> to<t:と> ‖<t:、> tsɯɾasa<t:つらさ> o<t:を> kakɯsɯ<t:隠す> joː<t:よう> ɲi<t:に> naɾɯ<t:なる> çito<t:人> mo<t:も> imasɯ<t:います。> ↘/",
+    "ja /tsɯɾasa<t:つらさ> ɡa<t:が> kakɯɾeɾɯ<t:隠れる> to<t:と> ‖<t:、> ɸɯtɕoː<t:不調> ɲi<t:に> kidzɯkɯ<t:気づく> no<t:の> ɡa<t:が> okɯɾeɾɯ<t:遅れる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /kaeɾɯ<t:変える> no<t:の> wa<t:は> ‖<t:、> aite<t:相手> o<t:を> omoɯ<t:思う> kimotɕi<t:気持ち> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /kakeɾɯ<t:かける> kotoba<t:言葉> desɯ<t:です。> ↘/"
+  ],
+  "signs": [
+    "ja /kidzɯkɯ<t:気づく> koto<t:こと> wa<t:は> ‖<t:、> itsɯmo<t:いつも> to<t:と> tɕiɡaɯ<t:違う> joːsɯ<t:様子> kaɾa<t:から> hadʑimaɾimasɯ<t:始まります。> ↘/",
+    "ja /tatoeba<t:たとえば> ‖<t:、> tsɯɡi<t:次> no<t:の> joː<t:よう> na<t:な> koto<t:こと> desɯ<t:です。> ↘/",
+    "ja /tɕikokɯ<t:遅刻> ja<t:や> soːtai<t:早退> ‖<t:、> jasɯmi<t:休み> ɡa<t:が> ‖<t:、> mae<t:前> joɾi<t:より> ɸɯeɾɯ<t:増える。> ↘/",
+    "ja /misɯ<t:ミス> ɡa<t:が> ɸɯetaɾi<t:増えたり> ‖<t:、> ɕiɡoto<t:仕事> ɲi<t:に> mae<t:前> joɾi<t:より> dʑikaɴ<t:時間> ɡa<t:が> kakattaɾi<t:かかったり> sɯɾɯ<t:する。> ↘/",
+    "ja /kɯtɕikadzɯ<t:口数> ɡa<t:が> heɾɯ<t:減る> ‖<t:、> çoːdʑoː<t:表情> ɡa<t:が> katai<t:硬い> ‖<t:、> iɾaiɾa<t:イライラ> ɕite<t:して> iɾɯ<t:いる。> ↘/",
+    "ja /nemɯɾenai<t:眠れない> ‖<t:、> ɕokɯjokɯ<t:食欲> ɡa<t:が> nai<t:ない> ‖<t:、> to<t:と> hanasɯ<t:話す。> ↘/",
+    "ja /kɯɾabeɾɯ<t:比べる> no<t:の> wa<t:は> ‖<t:、> hoka<t:ほか> no<t:の> çito<t:人> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /sono<t:その> çito<t:人> no<t:の> ‖<t:、> itsɯmo<t:いつも> no<t:の> joːsɯ<t:様子> desɯ<t:です。> ↘/",
+    "ja /koːɕita<t:こうした> saiɴ<t:サイン> ɡa<t:が> atte<t:あって> mo<t:も> ‖<t:、> bʲoːmeː<t:病名> o<t:を> kimetsɯkenai<t:決めつけない> de<t:で> kɯdasai<t:ください。> ↘/",
+    "ja /bʲoːki<t:病気> no<t:の> ɕindaɴ<t:診断> o<t:を> sɯɾɯ<t:する> no<t:の> wa<t:は> ‖<t:、> iɕi<t:医師> desɯ<t:です。> ↘/"
+  ],
+  "no-pressure": [
+    "ja /koɲdʑoːɾoɴ<t:根性論> de<t:で> ‖<t:、> mɯɾi<t:無理> o<t:を> sasenai<t:させない> koto<t:こと> mo<t:も> taisetsɯ<t:大切> desɯ<t:です。> ↘/",
+    "ja /kiai<t:気合い> ɡa<t:が> taɾinai<t:足りない> ‖<t:、> amae<t:甘え> da<t:だ> ‖<t:、> to<t:と> wa<t:は> iimaseɴ<t:言いません。> ↘/",
+    "ja /minna<t:みんな> ‖<t:、> tsɯɾai<t:つらい> no<t:の> wa<t:は> onadʑi<t:同じ> da<t:だ> ‖<t:、> to<t:と> ‖<t:、> hoka<t:ほか> no<t:の> çito<t:人> to<t:と> kɯɾabeɾɯ<t:比べる> koto<t:こと> mo<t:も> ɕimaseɴ<t:しません。> ↘/",
+    "ja /itta<t:言った> ɡawa<t:側> wa<t:は> haɡemaɕi<t:励まし> no<t:の> tsɯmoɾi<t:つもり> demo<t:でも> ‖<t:、> iwaɾeta<t:言われた> ɡawa<t:側> wa<t:は> ‖<t:、> hanaɕite<t:話して> mo<t:も> mɯda<t:無駄> da<t:だ> ‖<t:、> to<t:と> kaɲdʑiɾɯ<t:感じる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /nemɯɾete<t:眠れて> inai<t:いない> çito<t:人> ɲi<t:に> ‖<t:、> dzaŋɡʲoː<t:残業> de<t:で> okɯɾe<t:遅れ> o<t:を> toɾimodosaseɾɯ<t:取り戻させる> koto<t:こと> mo<t:も> ɕimaseɴ<t:しません。> ↘/",
+    "ja /jasɯmi<t:休み> o<t:を> moːɕideta<t:申し出た> çito<t:人> o<t:を> ‖<t:、> sememaseɴ<t:責めません。> ↘/",
+    "ja /ɕiɡoto<t:仕事> no<t:の> ɾʲoː<t:量> ja<t:や> ɕimekiɾi<t:締め切り> wa<t:は> ‖<t:、> hoɲɲiɴ<t:本人> to<t:と> iɕɕo<t:一緒> ɲi<t:に> minaoɕimasɯ<t:見直します。> ↘/"
+  ],
+  "approach": [
+    "ja /koe<t:声> no<t:の> kakekata<t:かけ方> o<t:を> ‖<t:、> mite<t:見て> mimaɕoː<t:みましょう。> ↘/",
+    "ja /madzɯ<t:まず> ‖<t:、> hoka<t:ほか> no<t:の> çito<t:人> ɲi<t:に> kikoe<t:聞こえ> ɲikɯi<t:にくい> baɕo<t:場所> to<t:と> dʑikaɴ<t:時間> o<t:を> eɾabimasɯ<t:選びます。> ↘/",
+    "ja /isoɡaɕiː<t:忙しい> saitɕɯː<t:最中> ja<t:や> ‖<t:、> çitomae<t:人前> wa<t:は> sakemasɯ<t:避けます。> ↘/",
+    "ja /tsɯɡi<t:次> ɲi<t:に> ‖<t:、> kidzɯita<t:気づいた> koto<t:こと> o<t:を> ‖<t:、> dʑidʑitsɯ<t:事実> toɕite<t:として> tsɯtaemasɯ<t:伝えます。> ↘/",
+    "ja /saikiɴ<t:最近> ‖<t:、> osokɯ<t:遅く> made<t:まで> nokotte<t:残って> iɾɯ<t:いる> koto<t:こと> ɡa<t:が> oːi<t:多い> ne<t:ね> ‖<t:、> no<t:の> joː<t:よう> ɲi<t:に> iimasɯ<t:言います。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> ɕimpai<t:心配> ɕite<t:して> iɾɯ<t:いる> koto<t:こと> o<t:を> ‖<t:、> kotoba<t:言葉> ɲi<t:に> ɕimasɯ<t:します。> ↘/",
+    "ja /sɯkoɕi<t:少し> kiɲi<t:気に> natte<t:なって> ite<t:いて> ‖<t:、> to<t:と> tsɯtaemasɯ<t:伝えます。> ↘/",
+    "ja /hanasɯ<t:話す> ka<t:か> doː<t:どう> ka<t:か> wa<t:は> ‖<t:、> hoɲɲiɴ<t:本人> ɡa<t:が> kimemasɯ<t:決めます。> ↘/",
+    "ja /mɯɾi<t:無理> ɲi<t:に> kikidaɕimaseɴ<t:聞き出しません。> ↘/",
+    "ja /ima<t:今> wa<t:は> hanaɕitakɯnai<t:話したくない> ‖<t:、> to<t:と> iwaɾetaɾa<t:言われたら> ‖<t:、> itsɯdemo<t:いつでも> hanaseɾɯ<t:話せる> koto<t:こと> o<t:を> tsɯtaemasɯ<t:伝えます。> ↘/",
+    "ja /hanaɕitakɯ<t:話したく> nattaɾa<t:なったら> ‖<t:、> koe<t:声> o<t:を> kakete<t:かけて> ‖<t:、> to<t:と> itte<t:言って> okimasɯ<t:おきます。> ↘/"
+  ],
+  "listen": [
+    "ja /hanaɕite<t:話して> kɯɾetaɾa<t:くれたら> ‖<t:、> kikɯ<t:聞く> koto<t:こと> ɲi<t:に> ɕɯːtɕɯː<t:集中> ɕimasɯ<t:します。> ↘/",
+    "ja /totɕɯː<t:途中> de<t:で> saeɡiɾadzɯ<t:さえぎらず> ‖<t:、> saiɡo<t:最後> made<t:まで> kikimasɯ<t:聞きます。> ↘/",
+    "ja /sonna<t:そんな> koto<t:こと> de<t:で> ‖<t:、> toka<t:とか> ‖<t:、> kaŋɡaesɯɡi<t:考えすぎ> da<t:だ> ‖<t:、> to<t:と> çiteː<t:否定> ɕitaɾi<t:したり> ‖<t:、> sekkʲoː<t:説教> ɕitaɾi<t:したり> ɕimaseɴ<t:しません。> ↘/",
+    "ja /sɯɡɯ<t:すぐ> ɲi<t:に> ‖<t:、> dʑoɡeɴ<t:助言> ja<t:や> kaiketsɯsakɯ<t:解決策> o<t:を> dasanakɯte<t:出さなくて> mo<t:も> kamaimaseɴ<t:かまいません。> ↘/",
+    "ja /madzɯ<t:まず> wa<t:は> ‖<t:、> ɯketomemasɯ<t:受け止めます。> ↘/",
+    "ja /hanaɕite<t:話して> kɯɾeta<t:くれた> koto<t:こと> ɲi<t:に> ‖<t:、> oɾeː<t:お礼> o<t:を> iimasɯ<t:言います。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> kiita<t:聞いた> çito<t:人> ɡa<t:が> çitoɾi<t:一人> de<t:で> kakaedzɯ<t:抱えず> ‖<t:、> semmoɴ<t:専門> no<t:の> madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡimasɯ<t:つなぎます。> ↘/"
+  ],
+  "chat": [
+    "ja /boːtoː<t:冒頭> no<t:の> messeːdʑi<t:メッセージ> e<t:へ> no<t:の> heɲdʑi<t:返事> o<t:を> ‖<t:、> iinaoɕita<t:言い直した> ɾeː<t:例> desɯ<t:です。> ↘/",
+    "ja /koɾe<t:これ> mo<t:も> tsɯkɯɾibanaɕi<t:作り話> desɯ<t:です。> ↘/",
+    "ja /iɕida<t:石田> katɕoː<t:課長> wa<t:は> ‖<t:、> madzɯ<t:まず> ‖<t:、> jasɯmi<t:休み> no<t:の> ɾenɾakɯ<t:連絡> ɲi<t:に> oɾeː<t:お礼> o<t:を> ii<t:言い> ‖<t:、> semedzɯ<t:責めず> ɲi<t:に> ‖<t:、> jasɯmɯ<t:休む> joː<t:よう> ɲi<t:に> tsɯtaete<t:伝えて> imasɯ<t:います。> ↘/",
+    "ja /tsɯɡi<t:次> ɲi<t:に> ‖<t:、> nemɯɾete<t:眠れて> inai<t:いない> to<t:と> kiita<t:聞いた> koto<t:こと> to<t:と> ‖<t:、> ɕimpai<t:心配> ɕite<t:して> iɾɯ<t:いる> koto<t:こと> o<t:を> tsɯtaete<t:伝えて> imasɯ<t:います。> ↘/",
+    "ja /ɕiɡoto<t:仕事> wa<t:は> ‖<t:、> kotɕiɾa<t:こちら> de<t:で> tɕoːseː<t:調整> sɯɾɯ<t:する> ‖<t:、> to<t:と> mo<t:も> kaite<t:書いて> imasɯ<t:います。> ↘/",
+    "ja /kiai<t:気合い> ɡa<t:が> taɾinai<t:足りない> ‖<t:、> amaete<t:甘えて> iɾɯ<t:いる> ‖<t:、> to<t:と> wa<t:は> kaite<t:書いて> imaseɴ<t:いません。> ↘/",
+    "ja /soɕite<t:そして> ‖<t:、> otɕitsɯitaɾa<t:落ち着いたら> sɯkoɕi<t:少し> hanaseɾɯ<t:話せる> ka<t:か> ‖<t:、> to<t:と> kiite<t:聞いて> imasɯ<t:います。> ↘/",
+    "ja /saŋɡʲoːi<t:産業医> to<t:と> no<t:の> mendaɴ<t:面談> mo<t:も> dekiɾɯ<t:できる> ‖<t:、> to<t:と> ‖<t:、> oɕitsɯkedzɯ<t:押しつけず> ɲi<t:に> annai<t:案内> ɕite<t:して> imasɯ<t:います。> ↘/",
+    "ja /mendaɴ<t:面談> o<t:を> ɯkeɾɯ<t:受ける> ka<t:か> doː<t:どう> ka<t:か> o<t:を> kimeɾɯ<t:決める> no<t:の> wa<t:は> ‖<t:、> ɯeda<t:上田> saɴ<t:さん> desɯ<t:です。> ↘/"
+  ],
+  "connect": [
+    "ja /kanɾiɕokɯ<t:管理職> wa<t:は> ‖<t:、> bʲoːki<t:病気> ka<t:か> doː<t:どう> ka<t:か> o<t:を> handaɴ<t:判断> sɯɾɯ<t:する> tatɕiba<t:立場> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /kaiɕa<t:会社> no<t:の> saŋɡʲoːi<t:産業医> ja<t:や> ‖<t:、> hokeɴɕi<t:保健師> nado<t:など> no<t:の> hokeɴ<t:保健> sɯtaɸɸɯ<t:スタッフ> ɲi<t:に> ‖<t:、> tsɯnaɡimasɯ<t:つなぎます。> ↘/",
+    "ja /hoːɾitsɯ<t:法律> de<t:で> ‖<t:、> dʑoːdʑi<t:常時> ɡodʑɯːɲiɴ<t:五十人> idʑoː<t:以上> ɡa<t:が> hataɾakɯ<t:働く> dʑiɡʲoːdʑoː<t:事業場> de<t:で> wa<t:は> ‖<t:、> kaiɕa<t:会社> ɡa<t:が> saŋɡʲoːi<t:産業医> o<t:を> eɾabɯ<t:選ぶ> koto<t:こと> ɲi<t:に> natte<t:なって> imasɯ<t:います。> ↘/",
+    "ja /ɡodʑɯːɲiɴ<t:五十人> mimaɴ<t:未満> no<t:の> dʑiɡʲoːdʑoː<t:事業場> wa<t:は> ‖<t:、> tɕiiki<t:地域> saŋɡʲoː<t:産業> hokeɴ<t:保健> sentaː<t:センター> o<t:を> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> mɯɾʲoː<t:無料> de<t:で> ɾijoː<t:利用> dekimasɯ<t:できます。> ↘/",
+    "ja /mentaɾɯheɾɯsɯ<t:メンタルヘルス> ɲitsɯite<t:について> mo<t:も> ‖<t:、> iɕi<t:医師> ja<t:や> hokeɴɕi<t:保健師> ɡa<t:が> soːdaɴ<t:相談> ɲi<t:に> oːdʑimasɯ<t:応じます。> ↘/",
+    "ja /saŋɡʲoːi<t:産業医> ja<t:や> dʑiɲdʑi<t:人事> nado<t:など> ɲi<t:に> ‖<t:、> hoɲɲiɴ<t:本人> ɡa<t:が> wakaɾɯ<t:分かる> dʑoːhoː<t:情報> o<t:を> tsɯtaeɾɯ<t:伝える> mae<t:前> ɲi<t:に> wa<t:は> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> hoɲɲiɴ<t:本人> no<t:の> ɾʲoːkai<t:了解> o<t:を> emasɯ<t:得ます。> ↘/",
+    "ja /daɾe<t:だれ> ɲi<t:に> ‖<t:、> naɲi<t:何> o<t:を> tsɯtaeɾɯ<t:伝える> ka<t:か> o<t:を> ‖<t:、> hoɲɲiɴ<t:本人> to<t:と> iɕɕo<t:一緒> ɲi<t:に> kimemasɯ<t:決めます。> ↘/",
+    "ja /dʑibɯɴ<t:自分> no<t:の> taioː<t:対応> ɲi<t:に> majottaɾa<t:迷ったら> ‖<t:、> namae<t:名前> ja<t:や> bɯɕo<t:部署> nado<t:など> ‖<t:、> hoɲɲiɴ<t:本人> ɡa<t:が> wakaɾɯ<t:分かる> dʑoːhoː<t:情報> o<t:を> ɸɯsete<t:伏せて> ‖<t:、> soːdaɴ<t:相談> sɯɾɯ<t:する> koto<t:こと> mo<t:も> dekimasɯ<t:できます。> ↘/"
+  ],
+  "emergency": [
+    "ja /inotɕi<t:命> ɲi<t:に> kakawaɾɯ<t:関わる> toki<t:とき> wa<t:は> ‖<t:、> soːdaɴ<t:相談> no<t:の> madoɡɯtɕi<t:窓口> joɾi<t:より> saki<t:先> ɲi<t:に> ‖<t:、> kiŋkʲɯː<t:緊急> no<t:の> baŋɡoː<t:番号> desɯ<t:です。> ↘/",
+    "ja /inotɕi<t:命> ɲi<t:に> kakawaɾɯ<t:関わる> osoɾe<t:おそれ> ɡa<t:が> aɾɯ<t:ある> toki<t:とき> wa<t:は> ‖<t:、> sɯɡɯ<t:すぐ> ɲi<t:に> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> kʲɯːbaɴ<t:きゅう番> desɯ<t:です。> ↘/",
+    "ja /keɡa<t:けが> o<t:を> ɕite<t:して> iɾɯ<t:いる> ‖<t:、> kaɾada<t:体> no<t:の> ɡɯai<t:具合> ɡa<t:が> kʲɯː<t:急> ɲi<t:に> waɾɯkɯ<t:悪く> natta<t:なった> ‖<t:、> nado<t:など> ‖<t:、> kʲɯːkʲɯːɕa<t:救急車> ɡa<t:が> çitsɯjoː<t:必要> na<t:な> toki<t:とき> mo<t:も> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> kʲɯːbaɴ<t:きゅう番> desɯ<t:です。> ↘/",
+    "ja /mi<t:身> no<t:の> kikeɴ<t:危険> ɡa<t:が> aɾɯ<t:ある> toki<t:とき> wa<t:は> ‖<t:、> andzeɴ<t:安全> na<t:な> baɕo<t:場所> kaɾa<t:から> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾobaɴ<t:ゼロ番> desɯ<t:です。> ↘/",
+    "ja /dʑibɯɴ<t:自分> no<t:の> andzeɴ<t:安全> o<t:を> mamoɾeɾɯ<t:守れる> naɾa<t:なら> ‖<t:、> hoɲɲiɴ<t:本人> o<t:を> çitoɾi<t:一人> ɲi<t:に> sedzɯ<t:せず> ‖<t:、> tɕikakɯ<t:近く> no<t:の> çito<t:人> o<t:を> jobimasɯ<t:呼びます。> ↘/",
+    "ja /inotɕi<t:命> ja<t:や> andzeɴ<t:安全> ɲi<t:に> kakawaɾɯ<t:関わる> toki<t:とき> wa<t:は> ‖<t:、> hoɲɲiɴ<t:本人> no<t:の> ɾʲoːkai<t:了解> o<t:を> matadzɯ<t:待たず> ɲi<t:に> ‖<t:、> tasɯke<t:助け> o<t:を> jonde<t:呼んで> kɯdasai<t:ください。> ↘/"
+  ],
+  "privacy": [
+    "ja /hoɲɲiɴ<t:本人> no<t:の> dʑoːhoː<t:情報> no<t:の> atsɯkai<t:扱い> desɯ<t:です。> ↘/",
+    "ja /kiita<t:聞いた> hanaɕi<t:話> o<t:を> ‖<t:、> katte<t:勝手> ɲi<t:に> çiɾomemaseɴ<t:広めません。> ↘/",
+    "ja /tadaɕi<t:ただし> ‖<t:、> dzettai<t:絶対> ɲi<t:に> daɾe<t:だれ> ɲi<t:に> mo<t:も> iwanai<t:言わない> ‖<t:、> to<t:と> wa<t:は> jakɯsokɯ<t:約束> ɕimaseɴ<t:しません。> ↘/",
+    "ja /inotɕi<t:命> ja<t:や> andzeɴ<t:安全> ɲi<t:に> kakawaɾɯ<t:関わる> toki<t:とき> ja<t:や> ‖<t:、> semmoɴ<t:専門> no<t:の> madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡɯ<t:つなぐ> toki<t:とき> ɲi<t:に> ‖<t:、> tsɯtaeɾɯ<t:伝える> çitsɯjoː<t:必要> ɡa<t:が> deɾɯ<t:出る> koto<t:こと> ɡa<t:が> aɾɯ<t:ある> kaɾa<t:から> desɯ<t:です。> ↘/",
+    "ja /kawaɾi<t:代わり> ɲi<t:に> ‖<t:、> katte<t:勝手> ɲi<t:に> çiɾomenai<t:広めない> ‖<t:、> to<t:と> tsɯtaemasɯ<t:伝えます。> ↘/",
+    "ja /çitsɯjoː<t:必要> na<t:な> aite<t:相手> ɲi<t:に> ‖<t:、> çitsɯjoː<t:必要> na<t:な> koto<t:こと> dake<t:だけ> o<t:を> tsɯtaemasɯ<t:伝えます。> ↘/",
+    "ja /jasɯmi<t:休み> ɡa<t:が> tsɯdzɯkɯ<t:続く> toki<t:とき> ɲi<t:に> ‖<t:、> mawaɾi<t:周り> no<t:の> çito<t:人> ɲi<t:に> doː<t:どう> setsɯmeː<t:説明> sɯɾɯ<t:する> ka<t:か> wa<t:は> ‖<t:、> naɲi<t:何> o<t:を> ‖<t:、> doko<t:どこ> made<t:まで> hanasɯ<t:話す> ka<t:か> ‖<t:、> hoɲɲiɴ<t:本人> to<t:と> kimemasɯ<t:決めます。> ↘/",
+    "ja /hoːɾitsɯ<t:法律> de<t:で> wa<t:は> ‖<t:、> kaiɕa<t:会社> ɡa<t:が> keŋkoː<t:健康> kanɾi<t:管理> no<t:の> tame<t:ため> ɲi<t:に> atsɯmeɾɯ<t:集める> dʑoːhoː<t:情報> wa<t:は> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> keŋkoː<t:健康> o<t:を> mamoɾɯ<t:守る> no<t:の> ɲi<t:に> çitsɯjoː<t:必要> na<t:な> haɴi<t:範囲> ɲi<t:に> kaɡiɾaɾemasɯ<t:限られます。> ↘/",
+    "ja /hokaɴ<t:保管> ɕitaɾi<t:したり> tsɯkattaɾi<t:使ったり> sɯɾɯ<t:する> no<t:の> mo<t:も> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> atsɯmeta<t:集めた> mokɯteki<t:目的> no<t:の> haɴi<t:範囲> desɯ<t:です。> ↘/"
+  ],
+  "self": [
+    "ja /dʑibɯɴ<t:自分> dʑiɕiɴ<t:自身> no<t:の> koto<t:こと> desɯ<t:です。> ↘/",
+    "ja /kanɾiɕokɯ<t:管理職> ja<t:や> ‖<t:、> bɯka<t:部下> o<t:を> sasaeɾɯ<t:支える> ɡawa<t:側> mo<t:も> ‖<t:、> kokoɾo<t:心> no<t:の> ɸɯtɕoː<t:不調> ɲi<t:に> naɾɯ<t:なる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /bɯka<t:部下> to<t:と> ɯe<t:上> no<t:の> çito<t:人> no<t:の> aida<t:間> de<t:で> ‖<t:、> ɸɯtaɴ<t:負担> o<t:を> kakaete<t:抱えて> iɾɯ<t:いる> çito<t:人> mo<t:も> imasɯ<t:います。> ↘/",
+    "ja /dʑibɯɴ<t:自分> no<t:の> ‖<t:、> itsɯmo<t:いつも> to<t:と> tɕiɡaɯ<t:違う> saiɴ<t:サイン> ɲi<t:に> mo<t:も> ‖<t:、> me<t:目> o<t:を> mɯkete<t:向けて> kɯdasai<t:ください。> ↘/",
+    "ja /dʑibɯɴ<t:自分> wa<t:は> daidʑoːbɯ<t:大丈夫> ‖<t:、> to<t:と> ‖<t:、> çitoɾi<t:一人> de<t:で> kakaekomanakɯte<t:抱え込まなくて> kamaimaseɴ<t:かまいません。> ↘/",
+    "ja /kaiɕa<t:会社> no<t:の> saŋɡʲoːi<t:産業医> ja<t:や> hokeɴ<t:保健> sɯtaɸɸɯ<t:スタッフ> ɲi<t:に> ‖<t:、> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /koːseːɾoːdoːɕoː<t:厚生労働省> no<t:の> ‖<t:、> hataɾakɯ<t:働く> çito<t:人> no<t:の> mentaɾɯheɾɯsɯ<t:メンタルヘルス> no<t:の> peːdʑi<t:ページ> ‖<t:、> kokoɾo<t:こころ> no<t:の> mimi<t:耳> ɲi<t:に> mo<t:も> ‖<t:、> deɴwa<t:電話> nado<t:など> de<t:で> soːdaɴ<t:相談> dekiɾɯ<t:できる> madoɡɯtɕi<t:窓口> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    "ja /jasɯmɯ<t:休む> koto<t:こと> wa<t:は> ‖<t:、> amae<t:甘え> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/"
+  ],
+  "contacts": [
+    "ja /soːdaɴsaki<t:相談先> desɯ<t:です。> ↘/",
+    "ja /inotɕi<t:命> ɲi<t:に> kakawaɾɯ<t:関わる> osoɾe<t:おそれ> ja<t:や> ‖<t:、> kʲɯː<t:急> na<t:な> taitɕoː<t:体調> no<t:の> akka<t:悪化> de<t:で> ‖<t:、> kʲɯːkʲɯːɕa<t:救急車> ɡa<t:が> çitsɯjoː<t:必要> na<t:な> toki<t:とき> wa<t:は> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> kʲɯːbaɴ<t:きゅう番> desɯ<t:です。> ↘/",
+    "ja /mi<t:身> no<t:の> kikeɴ<t:危険> ɡa<t:が> aɾɯ<t:ある> toki<t:とき> wa<t:は> ‖<t:、> keːsatsɯ<t:警察> e<t:へ> no<t:の> kiŋkʲɯː<t:緊急> tsɯːhoː<t:通報> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾobaɴ<t:ゼロ番> desɯ<t:です。> ↘/",
+    "ja /kaiɕa<t:会社> no<t:の> saŋɡʲoːi<t:産業医> ja<t:や> hokeɴ<t:保健> sɯtaɸɸɯ<t:スタッフ> ‖<t:、> dʑiɲdʑi<t:人事> ɲi<t:に> wa<t:は> ‖<t:、> itɕido<t:一度> demo<t:でも> kiɲi<t:気に> nattaɾa<t:なったら> ‖<t:、> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /namae<t:名前> ja<t:や> bɯɕo<t:部署> nado<t:など> ‖<t:、> hoɲɲiɴ<t:本人> ɡa<t:が> wakaɾɯ<t:分かる> dʑoːhoː<t:情報> o<t:を> tsɯtaete<t:伝えて> soːdaɴ<t:相談> sɯɾɯ<t:する> toki<t:とき> wa<t:は> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> ‖<t:、> saki<t:先> ɲi<t:に> hoɲɲiɴ<t:本人> no<t:の> ɾʲoːkai<t:了解> o<t:を> emasɯ<t:得ます。> ↘/",
+    "ja /ɡodʑɯːɲiɴ<t:五十人> mimaɴ<t:未満> no<t:の> dʑiɡʲoːdʑoː<t:事業場> wa<t:は> ‖<t:、> tɕiiki<t:地域> saŋɡʲoː<t:産業> hokeɴ<t:保健> sentaː<t:センター> o<t:を> ‖<t:、> ɡeɴsokɯ<t:原則> toɕite<t:として> mɯɾʲoː<t:無料> de<t:で> ɾijoː<t:利用> dekimasɯ<t:できます。> ↘/",
+    "ja /koːseːɾoːdoːɕoː<t:厚生労働省> no<t:の> ‖<t:、> kokoɾo<t:こころ> no<t:の> mimi<t:耳> no<t:の> deɴwa<t:電話> soːdaɴ<t:相談> ɲi<t:に> wa<t:は> ‖<t:、> hataɾakɯ<t:働く> çito<t:人> ja<t:や> ‖<t:、> sono<t:その> kadzokɯ<t:家族> ‖<t:、> kaiɕa<t:会社> no<t:の> dʑiɲdʑi<t:人事> ɾoːmɯ<t:労務> no<t:の> tantoːɕa<t:担当者> ɡa<t:が> soːdaɴ<t:相談> dekimasɯ<t:できます。> ↘/",
+    "ja /kokoɾo<t:こころ> no<t:の> keŋkoː<t:健康> soːdaɴ<t:相談> toːitsɯ<t:統一> daijaɾɯ<t:ダイヤル> ɲi<t:に> deɴwa<t:電話> o<t:を> kakeɾɯ<t:かける> to<t:と> ‖<t:、> kaketa<t:かけた> baɕo<t:場所> no<t:の> ‖<t:、> koːteki<t:公的> na<t:な> soːdaɴ<t:相談> madoɡɯtɕi<t:窓口> ɲi<t:に> tsɯnaɡaɾimasɯ<t:つながります。> ↘/",
+    "ja /tɕiiki<t:地域> no<t:の> seːɕiɴ<t:精神> hokeɴ<t:保健> ɸɯkɯɕi<t:福祉> sentaː<t:センター> ja<t:や> hokeɲdʑo<t:保健所> mo<t:も> ‖<t:、> kokoɾo<t:心> no<t:の> keŋkoː<t:健康> no<t:の> soːdaɴ<t:相談> o<t:を> ɯketsɯkete<t:受け付けて> imasɯ<t:います。> ↘/",
+    "ja /baŋɡoː<t:番号> ja<t:や> ɯketsɯke<t:受付> dʑikaɴ<t:時間> wa<t:は> ‖<t:、> koːɕiki<t:公式> no<t:の> peːdʑi<t:ページ> de<t:で> taɕikamete<t:確かめて> kɯdasai<t:ください。> ↘/",
+    "ja /çitoɾi<t:一人> de<t:で> kakaenakɯte<t:抱えなくて> kamaimaseɴ<t:かまいません。> ↘/"
+  ],
+  "summary": [
+    "ja /matome<t:まとめ> desɯ<t:です。> ↘/",
+    "ja /kokoɾo<t:心> no<t:の> ɸɯtɕoː<t:不調> wa<t:は> ‖<t:、> kiai<t:気合い> ja<t:や> seːkakɯ<t:性格> dake<t:だけ> de<t:で> kimaɾɯ<t:決まる> mono<t:もの> de<t:で> wa<t:は> aɾimaseɴ<t:ありません。> ↘/",
+    "ja /tɕikokɯ<t:遅刻> ja<t:や> misɯ<t:ミス> ɡa<t:が> ɸɯeɾɯ<t:増える。> ↘/",
+    "ja /kɯtɕikadzɯ<t:口数> ɡa<t:が> heɾɯ<t:減る。> ↘/",
+    "ja /nemɯɾenai<t:眠れない> to<t:と> hanasɯ<t:話す。> ↘/",
+    "ja /koːɕita<t:こうした> heŋka<t:変化> ɲi<t:に> kidzɯitaɾa<t:気づいたら> ‖<t:、> bʲoːmeː<t:病名> o<t:を> kimetsɯkedzɯ<t:決めつけず> ɲi<t:に> ‖<t:、> koe<t:声> o<t:を> kakemasɯ<t:かけます。> ↘/",
+    "ja /kiai<t:気合い> ɡa<t:が> taɾinai<t:足りない> ‖<t:、> amae<t:甘え> da<t:だ> ‖<t:、> to<t:と> wa<t:は> iwadzɯ<t:言わず> ‖<t:、> koɲdʑoːɾoɴ<t:根性論> de<t:で> mɯɾi<t:無理> o<t:を> sasemaseɴ<t:させません。> ↘/",
+    "ja /hoka<t:ほか> no<t:の> çito<t:人> ɲi<t:に> kikoe<t:聞こえ> ɲikɯi<t:にくい> baɕo<t:場所> de<t:で> ‖<t:、> saiɡo<t:最後> made<t:まで> hanaɕi<t:話> o<t:を> kikimasɯ<t:聞きます。> ↘/",
+    "ja /ɸɯdaɴ<t:ふだん> wa<t:は> ‖<t:、> hoɲɲiɴ<t:本人> no<t:の> ɾʲoːkai<t:了解> o<t:を> ete<t:得て> ‖<t:、> saŋɡʲoːi<t:産業医> nado<t:など> ɲi<t:に> tsɯnaɡimasɯ<t:つなぎます。> ↘/",
+    "ja /inotɕi<t:命> ja<t:や> andzeɴ<t:安全> ɲi<t:に> kakawaɾɯ<t:関わる> kiŋkʲɯːdʑi<t:緊急時> wa<t:は> ‖<t:、> ɾʲoːkai<t:了解> o<t:を> matadzɯ<t:待たず> ɲi<t:に> tasɯke<t:助け> o<t:を> jobimasɯ<t:呼びます。> ↘/",
+    "ja /kʲɯːkʲɯːɕa<t:救急車> wa<t:は> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> kʲɯːbaɴ<t:きゅう番。> ↘/",
+    "ja /keːsatsɯ<t:警察> wa<t:は> ‖<t:、> itɕi<t:いち> ‖<t:、> itɕi<t:いち> ‖<t:、> dzeɾobaɴ<t:ゼロ番> desɯ<t:です。> ↘/",
+    "ja /dʑibɯɴ<t:自分> dʑiɕiɴ<t:自身> no<t:の> ɸɯtɕoː<t:不調> ɲi<t:に> mo<t:も> ‖<t:、> me<t:目> o<t:を> mɯkete<t:向けて> kɯdasai<t:ください。> ↘/",
+    "ja /kono<t:この> ato<t:あと> ‖<t:、> kakɯɲiɴ<t:確認> tesɯto<t:テスト> ɲi<t:に> sɯsɯnde<t:進んで> kɯdasai<t:ください。> ↘/"
+  ]
+}
