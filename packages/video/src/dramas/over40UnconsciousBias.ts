@@ -37,7 +37,7 @@ export const over40UnconsciousBiasDrama: Drama = {
     { speaker: "yamada", text: "お子さん、まだ小さいでしょう。大変だと思ってね。", emotion: "relaxed" },
     { speaker: "sato", text: "聞いてもらえたら、家族と相談して、調整できました。", emotion: "sad" },
     { speaker: "yamada", text: "いやいや、無理しなくていいよ。家のことも大変だろうから。", emotion: "happy" },
-    { speaker: "sato", text: "木村さんも、今はご家族の介護で忙しいと聞いていますけど……。", emotion: "neutral" },
+    { speaker: "sato", text: "木村さんにも、今の仕事の状況や、ご希望を聞いてみましたか……。", emotion: "neutral" },
     { speaker: "yamada", text: "男なんだから、そこは何とかするでしょう。", emotion: "relaxed" },
     { speaker: "sato", text: "そう、ですか……。", emotion: "sad" },
   ],
