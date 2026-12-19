@@ -272,7 +272,7 @@ export const over40OutingCourse: Course = {
       choices: [
         { id: "a", label: "周りには話さず、本人に真偽を確かめる" },
         { id: "b", label: "信頼できる人にだけ、そっと話す" },
-        { id: "c", label: "本人に確かめに行かず、周りにも広めない" },
+        { id: "c", label: "本人に確かめに行かず、そこで話を止める" },
         { id: "d", label: "推測だと前置きしてから、ほかの人に話す" },
       ],
       correctChoiceId: "c",
@@ -309,7 +309,7 @@ export const over40OutingCourse: Course = {
       id: "q10",
       prompt: "性的指向や性自認のほかに、同じことが起きる情報として、レッスンで挙げたものはどれですか？",
       choices: [
-        { id: "a", label: "仕事の担当を、変えたいと話したこと" },
+        { id: "a", label: "転職を考えて、求人を探していたこと" },
         { id: "b", label: "心の不調で、休んでいたこと" },
         { id: "c", label: "上司との面談を、申し込んだこと" },
         { id: "d", label: "勤務時間の変更を、希望したこと" },
