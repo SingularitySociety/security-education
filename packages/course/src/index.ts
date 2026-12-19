@@ -61,6 +61,9 @@ import { youthDividedIssuesCourse } from "./courses/youthDividedIssues.ts";
 import { youthForeignerHateCourse } from "./courses/youthForeignerHate.ts";
 import { youthHistoryMythsCourse } from "./courses/youthHistoryMyths.ts";
 import { youthHiddenCrimesCourse } from "./courses/youthHiddenCrimes.ts";
+import { youthAssumptionsCourse } from "./courses/youthAssumptions.ts";
+import { youthGenderRolesCourse } from "./courses/youthGenderRoles.ts";
+import { youthAppearanceCourse } from "./courses/youthAppearance.ts";
 import { over40UnconsciousBiasCourse } from "./courses/over40UnconsciousBias.ts";
 import { over40GenderRolesCourse } from "./courses/over40GenderRoles.ts";
 import { over40SexualHarassmentCourse } from "./courses/over40SexualHarassment.ts";
@@ -257,6 +260,9 @@ export const courses: readonly Course[] = [
   youthForeignerHateCourse,
   youthHistoryMythsCourse,
   youthHiddenCrimesCourse,
+  youthAssumptionsCourse,
+  youthGenderRolesCourse,
+  youthAppearanceCourse,
   over40UnconsciousBiasCourse,
   over40GenderRolesCourse,
   over40SexualHarassmentCourse,
