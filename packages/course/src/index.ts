@@ -61,6 +61,9 @@ import { youthDividedIssuesCourse } from "./courses/youthDividedIssues.ts";
 import { youthForeignerHateCourse } from "./courses/youthForeignerHate.ts";
 import { youthHistoryMythsCourse } from "./courses/youthHistoryMyths.ts";
 import { youthHiddenCrimesCourse } from "./courses/youthHiddenCrimes.ts";
+import { over40UnconsciousBiasCourse } from "./courses/over40UnconsciousBias.ts";
+import { over40GenderRolesCourse } from "./courses/over40GenderRoles.ts";
+import { over40SexualHarassmentCourse } from "./courses/over40SexualHarassment.ts";
 import { youthPseudoscienceCourse } from "./courses/youthPseudoscience.ts";
 import { youthMoneyBasicsCourse } from "./courses/youthMoneyBasics.ts";
 import { webAppSecurityCourse } from "./courses/webAppSecurity.ts";
@@ -239,6 +242,9 @@ export const courses: readonly Course[] = [
   youthForeignerHateCourse,
   youthHistoryMythsCourse,
   youthHiddenCrimesCourse,
+  over40UnconsciousBiasCourse,
+  over40GenderRolesCourse,
+  over40SexualHarassmentCourse,
   webAppSecurityCourse,
   apiSecurityCourse,
   secureDesignCourse,
@@ -356,7 +362,7 @@ export const videoFileName = (courseId: string): string => `videos/${courseId}.m
 // GitHub Pages rejects sites over 1 GB, and a GitHub release serves files as downloads, which Safari will not play, so
 // videos live in a Cloudflare R2 bucket. Each batch of renders gets a new tag, switched in the same commit as its
 // subtitles and durations, so a publish never replaces a file in use.
-export const VIDEO_RELEASE_TAG = "videos-2026-12-18.13";
+export const VIDEO_RELEASE_TAG = "videos-2026-12-19.1";
 
 // English videos are rendered on their own schedule, so they get their own tag.
 export const ENGLISH_VIDEO_TAG = "en-videos-2026-12-16.11";
