@@ -2,10 +2,19 @@ import type { EmailScene } from "@security-education/course";
 import { cardStyle, theme } from "../theme.ts";
 import { useFadeUp } from "./motion.ts";
 import { Highlight, RedFlagList, redFlagStartFrames } from "./RedFlags.tsx";
+import { useFitStep } from "./SceneFit.tsx";
+
+type EmailLayout = { cardPadding: number; cardGap: number };
+
+const ROOMY_EMAIL_LAYOUT: EmailLayout = { cardPadding: 48, cardGap: 28 };
+
+// A long email steps down to the tighter card only while it overflows the frame.
+const EMAIL_LAYOUTS: readonly EmailLayout[] = [ROOMY_EMAIL_LAYOUT, { cardPadding: 32, cardGap: 16 }];
 
 export const EmailSceneView = ({ scene, narrationFrames }: { scene: EmailScene; narrationFrames: number }) => {
   const { email } = scene;
   const startFrames = redFlagStartFrames(scene.redFlags, narrationFrames);
+  const layout = EMAIL_LAYOUTS[useFitStep(EMAIL_LAYOUTS.length - 1)] ?? ROOMY_EMAIL_LAYOUT;
   return (
     <div style={{ display: "flex", gap: 72, alignItems: "center" }}>
       <div
@@ -14,10 +23,10 @@ export const EmailSceneView = ({ scene, narrationFrames }: { scene: EmailScene; 
           flex: 3,
           ...cardStyle,
           color: theme.paperText,
-          padding: 48,
+          padding: layout.cardPadding,
           display: "flex",
           flexDirection: "column",
-          gap: 28,
+          gap: layout.cardGap,
           fontSize: 32,
         }}
       >
