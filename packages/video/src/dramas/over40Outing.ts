@@ -52,9 +52,9 @@ export const over40OutingDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "本人が打ち明けたことを、許可なくほかの人に話すことを、アウティングと言います。",
+      text: "本人の許可なく、その人の性のあり方を、ほかの人に話すことを、アウティングと言います。",
       reading:
-        "ja /hoɲɲiɴ<t:本人> ɡa<t:が> ɯtɕiaketa<t:打ち明けた> koto<t:こと> o<t:を> ‖<t:、> kʲoka<t:許可> nakɯ<t:なく> hoka<t:ほか> no<t:の> çito<t:人> ɲi<t:に> hanasɯ<t:話す> koto<t:こと> o<t:を> ‖<t:、> aɯtiŋɡɯ<t:アウティング> to<t:と> iimasɯ<t:言います。> ↘/",
+        "ja /hoɲɲiɴ<t:本人> no<t:の> kʲoka<t:許可> nakɯ<t:なく> ‖<t:、> sono<t:その> çito<t:人> no<t:の> seː<t:性> no<t:の> aɾikata<t:あり方> o<t:を> ‖<t:、> hoka<t:ほか> no<t:の> çito<t:人> ɲi<t:に> hanasɯ<t:話す> koto<t:こと> o<t:を> ‖<t:、> aɯtiŋɡɯ<t:アウティング> to<t:と> iimasɯ<t:言います。> ↘/",
     },
     {
       text: "心配する気持ちからでも、本人を深く傷つけることがあります。",

@@ -52,9 +52,9 @@ export const over40FeedbackDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "言った側に悪気がなくても、相手が受け取ったつらさは、本当にあったことです。",
+      text: "言った側に悪気がなくても、相手がつらかったという気持ちは、消えません。",
       reading:
-        "ja /itta<t:言った> ɡawa<t:側> ɲi<t:に> waɾɯɡi<t:悪気> ɡa<t:が> nakɯtemo<t:なくても> ‖<t:、> aite<t:相手> ɡa<t:が> ɯketotta<t:受け取った> tsɯɾasa<t:つらさ> wa<t:は> ‖<t:、> hontoː<t:本当> ɲi<t:に> atta<t:あった> koto<t:こと> desɯ<t:です。> ↘/",
+        "ja /itta<t:言った> ɡawa<t:側> ɲi<t:に> waɾɯɡi<t:悪気> ɡa<t:が> nakɯtemo<t:なくても> ‖<t:、> aite<t:相手> ɡa<t:が> tsɯɾakatta<t:つらかった> to<t:と> iɯ<t:いう> kimotɕi<t:気持ち> wa<t:は> ‖<t:、> kiemaseɴ<t:消えません。> ↘/",
     },
     {
       text: "冗談だと返すと、相手は、もう何も言えなくなることがあります。",

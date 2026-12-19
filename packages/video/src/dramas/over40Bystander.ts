@@ -53,9 +53,9 @@ export const over40BystanderDrama: Drama = {
         "ja /waɾɯɡi<t:悪気> wa<t:は> nai<t:ない> ‖<t:、> ki<t:気> ɲi<t:に> ɕinaide<t:しないで> ‖<t:、> to<t:と> iɯ<t:いう> kotoba<t:言葉> wa<t:は> ‖<t:、> iwaɾeta<t:言われた> çito<t:人> no<t:の> tsɯɾasa<t:つらさ> o<t:を> ‖<t:、> tɕiːsakɯ<t:小さく> atsɯkatte<t:扱って> ɕimaɯ<t:しまう> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "本人の気持ちと希望を聞く前に、だれかに話そうとすると、本人を追いつめることもあります。",
+      text: "本人が少し待ってほしいと言っているのに、本人に代わって話を進めると、追いつめてしまうことがあります。",
       reading:
-        "ja /hoɲɲiɴ<t:本人> no<t:の> kimotɕi<t:気持ち> to<t:と> kiboː<t:希望> o<t:を> kikɯ<t:聞く> mae<t:前> ɲi<t:に> ‖<t:、> daɾeka<t:だれか> ɲi<t:に> hanasoː<t:話そう> to<t:と> sɯɾɯ<t:する> to<t:と> ‖<t:、> hoɲɲiɴ<t:本人> o<t:を> oitsɯmeɾɯ<t:追いつめる> koto<t:こと> mo<t:も> aɾimasɯ<t:あります。> ↘/",
+        "ja /hoɲɲiɴ<t:本人> ɡa<t:が> sɯkoɕi<t:少し> matte<t:待って> hoɕiː<t:ほしい> to<t:と> itte<t:言って> iɾɯ<t:いる> noɲi<t:のに> ‖<t:、> hoɲɲiɴ<t:本人> ɲi<t:に> kawatte<t:代わって> hanaɕi<t:話> o<t:を> sɯsɯmeɾɯ<t:進める> to<t:と> ‖<t:、> oitsɯmete<t:追いつめて> ɕimaɯ<t:しまう> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
       text: "見ていた側にできることを、一緒に見ていきましょう。",
