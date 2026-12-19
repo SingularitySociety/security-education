@@ -71,6 +71,9 @@ import { over40PrivateLifeDrama } from "./over40PrivateLife.ts";
 import { over40OutingDrama } from "./over40Outing.ts";
 import { over40FeedbackDrama } from "./over40Feedback.ts";
 import { over40BystanderDrama } from "./over40Bystander.ts";
+import { over40PowerHarassmentDrama } from "./over40PowerHarassment.ts";
+import { over40GenerationsDrama } from "./over40Generations.ts";
+import { over40FamilyLeaveDrama } from "./over40FamilyLeave.ts";
 import { youthPseudoscienceDrama } from "./youthPseudoscience.ts";
 import { youthMoneyBasicsDrama } from "./youthMoneyBasics.ts";
 
@@ -131,6 +134,9 @@ export const dramas: Drama[] = [
   over40OutingDrama,
   over40FeedbackDrama,
   over40BystanderDrama,
+  over40PowerHarassmentDrama,
+  over40GenerationsDrama,
+  over40FamilyLeaveDrama,
 ];
 
 export const englishDramas: readonly Drama[] = [
