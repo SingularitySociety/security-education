@@ -4,6 +4,7 @@ import { urlRowRevealFrame } from "../reveal.ts";
 import { useFadeUp, usePop } from "./motion.ts";
 import { Heading } from "./Heading.tsx";
 import { useLabels, useLanguage } from "../videoLanguage.tsx";
+import { useFitStep } from "./SceneFit.tsx";
 
 type UrlRow = UrlScene["urls"][number];
 
@@ -17,10 +18,18 @@ const partStyle = (part: UrlPart, verdictColor: string) => {
 
 const COMPACT_ROW_THRESHOLD = 3;
 
-const layoutFor = (rowCount: number) =>
-  rowCount > COMPACT_ROW_THRESHOLD
-    ? { rowPadding: "18px 32px", rowGap: 20, headingMargin: 36 }
-    : { rowPadding: "28px 36px", rowGap: 32, headingMargin: 56 };
+type UrlLayout = { rowPadding: string; rowGap: number; headingMargin: number };
+
+const TIGHTEST_URL_LAYOUT: UrlLayout = { rowPadding: "12px 28px", rowGap: 12, headingMargin: 24 };
+
+// A scene starts by its row count and steps down to a tighter layout only while it overflows the frame.
+const URL_LAYOUTS: readonly UrlLayout[] = [
+  { rowPadding: "28px 36px", rowGap: 32, headingMargin: 56 },
+  { rowPadding: "18px 32px", rowGap: 20, headingMargin: 36 },
+  TIGHTEST_URL_LAYOUT,
+];
+
+const firstUrlLayoutIndex = (rowCount: number): number => (rowCount > COMPACT_ROW_THRESHOLD ? 1 : 0);
 
 const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: number; padding: string }) => {
   const verdictColor = row.verdict === "safe" ? theme.safe : theme.danger;
@@ -56,7 +65,9 @@ const UrlRowView = ({ row, startFrame, padding }: { row: UrlRow; startFrame: num
 };
 
 export const UrlSceneView = ({ scene, narrationFrames }: { scene: UrlScene; narrationFrames: number }) => {
-  const layout = layoutFor(scene.urls.length);
+  const firstIndex = firstUrlLayoutIndex(scene.urls.length);
+  const fitStep = useFitStep(URL_LAYOUTS.length - 1 - firstIndex);
+  const layout = URL_LAYOUTS[firstIndex + fitStep] ?? TIGHTEST_URL_LAYOUT;
   const language = useLanguage();
   return (
     <div>

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { TitleScene } from "@security-education/course";
 import { theme, tint } from "../theme.ts";
 import { useFadeUp, useGrow, usePop } from "./motion.ts";
-import { useLabels } from "../videoLanguage.tsx";
+import { useLabels, useLanguage } from "../videoLanguage.tsx";
 
 const SUBTITLE_DELAY_FRAMES = 15;
 const BADGE_DELAY_FRAMES = 4;
@@ -30,6 +30,9 @@ const titleStyle: CSSProperties = {
   WebkitBackgroundClip: "text",
   color: "transparent",
   paddingBottom: 8,
+  // Japanese has no spaces, so breaking anywhere can leave a lone character; break between phrases and even out the lines.
+  wordBreak: "auto-phrase",
+  textWrap: "balance",
 };
 
 const lineStyle = (grow: number): CSSProperties => ({
@@ -46,7 +49,9 @@ export const TitleSceneView = ({ scene }: { scene: TitleScene }) => {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
       <div style={{ ...usePop(BADGE_DELAY_FRAMES), ...badgeStyle }}>{labels.titleBadge}</div>
-      <div style={{ ...useFadeUp(0), ...titleStyle }}>{scene.title}</div>
+      <div lang={useLanguage()} style={{ ...useFadeUp(0), ...titleStyle }}>
+        {scene.title}
+      </div>
       <div style={lineStyle(line)} />
       <div style={{ ...useFadeUp(SUBTITLE_DELAY_FRAMES), marginTop: 40, fontSize: 52, color: theme.textMuted }}>
         {scene.subtitle}

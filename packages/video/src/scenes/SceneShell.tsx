@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import { useCallback, useRef, type ReactNode, type RefObject } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { cardStyle, theme, tint } from "../theme.ts";
 import { useLabels } from "../videoLanguage.tsx";
+import { frameOverflowPx } from "../fitToFrame.ts";
+import { SceneFitContext } from "./SceneFit.tsx";
 
 const FADE_FRAMES = 12;
 const ENTER_SCALE = 0.97;
@@ -39,8 +41,13 @@ const Header = ({ courseTitle }: { courseTitle: string }) => {
   );
 };
 
-const Progress = ({ sceneIndex, sceneCount }: { sceneIndex: number; sceneCount: number }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 24, color: theme.textMuted }}>
+type ProgressProps = { sceneIndex: number; sceneCount: number; progressRef: RefObject<HTMLDivElement | null> };
+
+const Progress = ({ sceneIndex, sceneCount, progressRef }: ProgressProps) => (
+  <div
+    ref={progressRef}
+    style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 24, color: theme.textMuted }}
+  >
     <div style={{ width: PROGRESS_WIDTH_PX, height: 10, borderRadius: 5, backgroundColor: tint(theme.text, 0.08) }}>
       <div
         style={{
@@ -66,14 +73,31 @@ const useEntrance = (frames: number) => {
   return { opacity, transform: `scale(${scale})`, filter: blur > 0 ? `blur(${blur}px)` : "none" };
 };
 
-export const SceneShell = ({ courseTitle, sceneIndex, sceneCount, frames, children }: SceneShellProps) => (
-  <AbsoluteFill style={{ padding: "52px 96px", gap: 12 }}>
-    <Header courseTitle={courseTitle} />
-    <div
-      style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", ...useEntrance(frames) }}
-    >
-      {children}
-    </div>
-    <Progress sceneIndex={sceneIndex} sceneCount={sceneCount} />
-  </AbsoluteFill>
-);
+// The progress bar is the last thing in the frame, so its layout position says whether the scene fits.
+const useMeasureOverflow = (progressRef: RefObject<HTMLDivElement | null>) =>
+  useCallback(() => {
+    const progress = progressRef.current;
+    const frame = progress?.offsetParent;
+    if (!progress || !(frame instanceof HTMLElement)) return undefined;
+    return frameOverflowPx({
+      contentBottomPx: progress.offsetTop + progress.offsetHeight,
+      frameHeightPx: frame.clientHeight,
+      paddingBottomPx: parseFloat(getComputedStyle(frame).paddingBottom),
+    });
+  }, [progressRef]);
+
+export const SceneShell = ({ courseTitle, sceneIndex, sceneCount, frames, children }: SceneShellProps) => {
+  const progressRef = useRef<HTMLDivElement>(null);
+  const measureOverflow = useMeasureOverflow(progressRef);
+  return (
+    <AbsoluteFill style={{ padding: "52px 96px", gap: 12 }}>
+      <Header courseTitle={courseTitle} />
+      <div
+        style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", ...useEntrance(frames) }}
+      >
+        <SceneFitContext.Provider value={measureOverflow}>{children}</SceneFitContext.Provider>
+      </div>
+      <Progress sceneIndex={sceneIndex} sceneCount={sceneCount} progressRef={progressRef} />
+    </AbsoluteFill>
+  );
+};

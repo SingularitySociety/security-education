@@ -6,6 +6,7 @@ import { Heading } from "./Heading.tsx";
 import { IconTile } from "./Icon.tsx";
 import { iconForLanguage } from "../iconRules.ts";
 import { useLanguage } from "../videoLanguage.tsx";
+import { useFitStep } from "./SceneFit.tsx";
 
 const NumberBadge = ({ number, startFrame }: { number: number; startFrame: number }) => (
   <div
@@ -28,14 +29,35 @@ const NumberBadge = ({ number, startFrame }: { number: number; startFrame: numbe
   </div>
 );
 
+type PointLayout = {
+  padding: string;
+  gap: number;
+  fontSize: number;
+  iconSize: number;
+  headingSize: number;
+  headingGap: number;
+};
+
+const TIGHTEST_LAYOUT: PointLayout = {
+  padding: "10px 26px",
+  gap: 10,
+  fontSize: 32,
+  iconSize: 56,
+  headingSize: 52,
+  headingGap: 20,
+};
+
+// From roomiest to tightest; a slide starts by its point count and steps down only while it overflows the frame.
+const POINT_LAYOUTS: readonly PointLayout[] = [
+  { padding: "28px 40px", gap: 28, fontSize: 46, iconSize: 96, headingSize: 76, headingGap: 56 },
+  { padding: "18px 36px", gap: 18, fontSize: 40, iconSize: 80, headingSize: 64, headingGap: 36 },
+  { padding: "12px 30px", gap: 12, fontSize: 35, iconSize: 64, headingSize: 56, headingGap: 26 },
+  TIGHTEST_LAYOUT,
+];
 const COMPACT_POINT_COUNT = 4;
+const LAST_LAYOUT_INDEX = POINT_LAYOUTS.length - 1;
 
-const layoutFor = (pointCount: number) =>
-  pointCount >= COMPACT_POINT_COUNT
-    ? { padding: "18px 36px", gap: 18, fontSize: 40, iconSize: 80, headingSize: 64, headingGap: 36 }
-    : { padding: "28px 40px", gap: 28, fontSize: 46, iconSize: 96, headingSize: 76, headingGap: 56 };
-
-type PointLayout = ReturnType<typeof layoutFor>;
+const firstLayoutIndex = (pointCount: number): number => (pointCount >= COMPACT_POINT_COUNT ? 1 : 0);
 
 const PointRow = ({
   text,
@@ -68,7 +90,9 @@ const PointRow = ({
 };
 
 export const PointsSceneView = ({ scene, narrationFrames }: { scene: PointsScene; narrationFrames: number }) => {
-  const layout = layoutFor(scene.points.length);
+  const firstIndex = firstLayoutIndex(scene.points.length);
+  const fitStep = useFitStep(LAST_LAYOUT_INDEX - firstIndex);
+  const layout = POINT_LAYOUTS[firstIndex + fitStep] ?? TIGHTEST_LAYOUT;
   return (
     <div>
       <Heading text={scene.heading} fontSize={layout.headingSize} marginBottom={layout.headingGap} />
