@@ -21,7 +21,7 @@ export const over40CaregivingCourse: Course = {
       steps: [
         {
           label: "中野さんが、遠くに住む母の介護を始める",
-          detail: "週末や、平日の通院の日に実家へ通う",
+          detail: "週末は実家へ通い、平日は母の通院に付き添う",
           tone: "normal",
         },
         {
