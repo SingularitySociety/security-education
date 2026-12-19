@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { frameOverflowPx, nextFitStep } from "../packages/video/src/fitToFrame.ts";
+import { frameOverflowPx, nextFitStep, renderHold, settledWithin } from "../packages/video/src/fitToFrame.ts";
 
 const FRAME_HEIGHT_PX = 1080;
 const PADDING_PX = 52;
@@ -49,12 +49,99 @@ describe("nextFitStep", () => {
     assert.equal(nextFitStep(0, 2, Number.NaN), 0);
   });
 
-  it("reaches a settled step within the ladder's length for any overflow sequence", () => {
-    Array.from({ length: 200 }, (_, seed) => seed).forEach((seed) => {
+  it("settles on the first step that fits and never measures more than once per step", () => {
+    Array.from({ length: 256 }, (_, seed) => seed).forEach((seed) => {
       const lastStep = seed % 4;
-      const overflows = Array.from({ length: 6 }, (_, i) => ((seed >> i) & 1 ? 50 : -50));
-      const settled = overflows.reduce((step, overflow) => nextFitStep(step, lastStep, overflow), 0);
-      assert.ok(settled >= 0 && settled <= lastStep);
+      const overflowAtStep = (step: number): number => ((seed >> step) & 1 ? 50 : -50);
+      const run = (step: number, measurements: number): { step: number; measurements: number } => {
+        const next = nextFitStep(step, lastStep, overflowAtStep(step));
+        return next === step ? { step, measurements: measurements + 1 } : run(next, measurements + 1);
+      };
+      const settled = run(0, 0);
+      const firstFitting = Array.from({ length: lastStep + 1 }, (_, step) => step).find(
+        (step) => overflowAtStep(step) <= 0,
+      );
+      assert.equal(settled.step, firstFitting ?? lastStep);
+      assert.equal(settled.measurements, settled.step + 1);
     });
+  });
+});
+
+const recordingHold = () => {
+  const acquired: number[] = [];
+  const released: number[] = [];
+  const hold = renderHold(
+    () => {
+      acquired.push(acquired.length + 1);
+      return acquired.length;
+    },
+    (handle) => released.push(handle),
+  );
+  return { hold, acquired, released };
+};
+
+describe("renderHold", () => {
+  it("releases each held handle exactly once", () => {
+    const { hold, acquired, released } = recordingHold();
+    hold.hold();
+    assert.equal(hold.isHeld(), true);
+    hold.release();
+    hold.release();
+    assert.deepEqual(acquired, [1]);
+    assert.deepEqual(released, [1]);
+    assert.equal(hold.isHeld(), false);
+  });
+
+  it("keeps the first handle when held twice", () => {
+    const { hold, acquired } = recordingHold();
+    hold.hold();
+    hold.hold();
+    assert.deepEqual(acquired, [1]);
+  });
+
+  it("does nothing when released with nothing held", () => {
+    const { hold, released } = recordingHold();
+    hold.release();
+    assert.deepEqual(released, []);
+  });
+
+  it("balances a mount, cleanup and remount (as React's strict mode replays effects), then settling", () => {
+    const { hold, acquired, released } = recordingHold();
+    hold.hold();
+    hold.release();
+    hold.hold();
+    hold.release();
+    assert.deepEqual(acquired, [1, 2]);
+    assert.deepEqual(released, [1, 2]);
+  });
+
+  it("releases on unmount before the scene settled, and not again afterwards", () => {
+    const { hold, released } = recordingHold();
+    hold.hold();
+    hold.release();
+    hold.release();
+    assert.deepEqual(released, [1]);
+  });
+});
+
+describe("settledWithin", () => {
+  const instant = (): Promise<void> => Promise.resolve();
+  const never = (): Promise<void> => new Promise(() => undefined);
+
+  it("resolves when the limit passes even if the promise never settles", async () => {
+    await settledWithin(new Promise(() => undefined), 1, instant);
+  });
+
+  it("resolves when the promise settles before the limit, or rejects", async () => {
+    await settledWithin(Promise.resolve("fonts"), 1, never);
+    await settledWithin(Promise.reject(new Error("fonts failed")), 1, never);
+  });
+
+  it("passes the limit to the wait", async () => {
+    const asked: number[] = [];
+    await settledWithin(new Promise(() => undefined), 4000, async (ms) => {
+      asked.push(ms);
+    });
+    assert.deepEqual(asked, [4000]);
   });
 });
