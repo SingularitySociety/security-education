@@ -194,7 +194,7 @@ export const over40SexualHarassmentCourse: Course = {
     },
     {
       id: "q2",
-      prompt: "同性の同僚からの場合と、取引先の人からの場合について、レッスンの説明はどれですか？",
+      prompt: "同性の同僚や取引先の人からの性的な言動も、職場のセクハラに当たることがありますか？",
       choices: [
         { id: "a", label: "同僚の場合のみ、当たりうる" },
         { id: "b", label: "取引先の場合のみ、当たりうる" },
@@ -208,10 +208,10 @@ export const over40SexualHarassmentCourse: Course = {
       id: "q3",
       prompt: "職場のセクハラが起こりうる相手について、レッスンの説明に合うものはどれですか？",
       choices: [
-        { id: "a", label: "相手が異性を好きな場合に起こる" },
-        { id: "b", label: "相手が同性を好きな場合に起こる" },
+        { id: "a", label: "相手が異性を好きな場合だけ起こる" },
+        { id: "b", label: "相手が同性を好きな場合だけ起こる" },
         { id: "c", label: "相手の性的指向や性自認を問わずに起こる" },
-        { id: "d", label: "相手が自分の性自認を伝えた場合に起こる" },
+        { id: "d", label: "相手が自分の性自認を伝えた場合だけ起こる" },
       ],
       correctChoiceId: "c",
       explanation: "相手の性的指向や性自認にかかわらず、性的な言動はセクハラに当たることがあります。",

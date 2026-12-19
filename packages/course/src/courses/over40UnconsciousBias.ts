@@ -307,7 +307,7 @@ export const over40UnconsciousBiasCourse: Course = {
       prompt: "思い込みを指摘されたとき、レッスンで最初にすることとして勧めたものはどれですか？",
       choices: [
         { id: "a", label: "判断の理由を、整理して説明する" },
-        { id: "b", label: "気づかせてくれたことに、礼を言う" },
+        { id: "b", label: "指摘されたことを、まず受け止める" },
         { id: "c", label: "別の担当者にも、意見を聞いてみる" },
         { id: "d", label: "改善の方法を、上司に相談してみる" },
       ],
