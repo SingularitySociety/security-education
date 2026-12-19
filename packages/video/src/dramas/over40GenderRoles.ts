@@ -44,9 +44,9 @@ export const over40GenderRolesDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "育児休業は、男性も女性も、法律で取ることができます。",
+      text: "条件を満たせば、男性も女性も、育児休業を取れます。",
       reading:
-        "ja /ikɯdʑi<t:育児> kʲɯːɡʲoː<t:休業> wa<t:は> ‖<t:、> daɴseː<t:男性> mo<t:も> dʑoseː<t:女性> mo<t:も> ‖<t:、> hoːɾitsɯ<t:法律> de<t:で> toɾɯ<t:取る> koto<t:こと> ɡa<t:が> dekimasɯ<t:できます。> ↘/",
+        "ja /dʑoːkeɴ<t:条件> o<t:を> mitaseba<t:満たせば> ‖<t:、> daɴseː<t:男性> mo<t:も> dʑoseː<t:女性> mo<t:も> ‖<t:、> ikɯdʑi<t:育児> kʲɯːɡʲoː<t:休業> o<t:を> toɾemasɯ<t:取れます。> ↘/",
     },
     {
       text: "休業の申し出を理由に、不利益をほのめかすことは、ハラスメントに当たることがあります。",

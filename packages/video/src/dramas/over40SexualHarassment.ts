@@ -37,7 +37,7 @@ export const over40SexualHarassmentDrama: Drama = {
     { speaker: "mori", text: "今度の土曜、二人で食事でもどう？", emotion: "happy" },
     { speaker: "kobayashi", text: "すみません、週末は予定がありまして。", emotion: "neutral" },
     { speaker: "mori", text: "じゃあ、次の週は？ 仕事の相談にも乗るよ。", emotion: "relaxed" },
-    { speaker: "kobayashi", text: "……少し、考えさせてください。", emotion: "sad" },
+    { speaker: "kobayashi", text: "……考えておきます。", emotion: "sad" },
     { speaker: "mori", text: "昨日も、肩をたたいたら、笑ってくれたじゃない。", emotion: "happy" },
     { speaker: "kobayashi", text: "それは……。", emotion: "sad" },
   ],
