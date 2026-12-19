@@ -40,6 +40,12 @@ describe("courseTagline", () => {
     assert.equal(courseTagline(courseWith("題名", [])), "まとめの一文");
   });
 
+  it("skips a blank line on the title card", () => {
+    assert.equal(courseTagline(courseWith("題名", [titleCard("問いかけ", "")])), "問いかけ");
+    assert.equal(courseTagline(courseWith("題名", [titleCard("問いかけ", " ")])), "問いかけ");
+    assert.equal(courseTagline(courseWith("題名", [titleCard("", "題名")])), "まとめの一文");
+  });
+
   it("never repeats the title for any published course", () => {
     const repeating = videoCourses.filter((course) => courseTagline(course).includes(course.title)).map((c) => c.id);
     assert.deepEqual(repeating, []);
