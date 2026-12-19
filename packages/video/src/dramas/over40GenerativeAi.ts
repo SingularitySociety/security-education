@@ -32,7 +32,7 @@ export const over40GenerativeAiDrama: Drama = {
     },
   ],
   lines: [
-    { speaker: "chiba", text: "久保さん、明日の提案書、生成AIで下書きを作ったよ。", emotion: "happy" },
+    { speaker: "chiba", text: "久保さん、明日の提案書、生成エーアイで下書きを作ったよ。", emotion: "happy" },
     {
       speaker: "chiba",
       text: "取引先の見積もりと、担当の方の名前や連絡先も、そのまま貼って頼んだんだ。",
@@ -47,7 +47,7 @@ export const over40GenerativeAiDrama: Drama = {
     { speaker: "kubo", text: "その数字と出典、元の資料で確かめましたか。", emotion: "neutral" },
     {
       speaker: "chiba",
-      text: "AIが出したんだから、合ってるでしょ。このまま、先方に送っておいて。",
+      text: "エーアイが出したんだから、合ってるでしょ。このまま、先方に送っておいて。",
       emotion: "neutral",
     },
   ],
