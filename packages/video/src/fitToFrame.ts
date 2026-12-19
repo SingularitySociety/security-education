@@ -27,7 +27,7 @@ export const renderHold = (acquire: () => number, continueWith: (handle: number)
   };
 };
 
-/** Resolves when the promise settles or the limit passes, whichever is first, so a promise that never settles cannot stall a render. */
+/** Resolves when the promise settles or the limit passes, whichever is first, so a promise that never settles cannot hold the slide's fitting forever. */
 export const settledWithin = async (
   promise: Promise<unknown>,
   limit_ms: number,

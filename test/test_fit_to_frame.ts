@@ -50,19 +50,21 @@ describe("nextFitStep", () => {
   });
 
   it("settles on the first step that fits and never measures more than once per step", () => {
-    Array.from({ length: 256 }, (_, seed) => seed).forEach((seed) => {
-      const lastStep = seed % 4;
-      const overflowAtStep = (step: number): number => ((seed >> step) & 1 ? 50 : -50);
-      const run = (step: number, measurements: number): { step: number; measurements: number } => {
-        const next = nextFitStep(step, lastStep, overflowAtStep(step));
-        return next === step ? { step, measurements: measurements + 1 } : run(next, measurements + 1);
-      };
-      const settled = run(0, 0);
-      const firstFitting = Array.from({ length: lastStep + 1 }, (_, step) => step).find(
-        (step) => overflowAtStep(step) <= 0,
-      );
-      assert.equal(settled.step, firstFitting ?? lastStep);
-      assert.equal(settled.measurements, settled.step + 1);
+    const LADDER_LENGTHS = [0, 1, 2, 3];
+    LADDER_LENGTHS.forEach((lastStep) => {
+      Array.from({ length: 2 ** (lastStep + 1) }, (_, mask) => mask).forEach((mask) => {
+        const overflowAtStep = (step: number): number => ((mask >> step) & 1 ? 50 : -50);
+        const run = (step: number, measurements: number): { step: number; measurements: number } => {
+          const next = nextFitStep(step, lastStep, overflowAtStep(step));
+          return next === step ? { step, measurements: measurements + 1 } : run(next, measurements + 1);
+        };
+        const settled = run(0, 0);
+        const firstFitting = Array.from({ length: lastStep + 1 }, (_, step) => step).find(
+          (step) => overflowAtStep(step) <= 0,
+        );
+        assert.equal(settled.step, firstFitting ?? lastStep, `lastStep ${lastStep}, mask ${mask}`);
+        assert.equal(settled.measurements, settled.step + 1);
+      });
     });
   });
 });
