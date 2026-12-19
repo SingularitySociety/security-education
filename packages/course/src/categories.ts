@@ -151,6 +151,7 @@ export const courseCategories: readonly CourseCategory[] = [
       "over40-foreign-roots",
       "over40-drinking",
       "over40-generative-ai",
+      "over40-interview-questions",
     ],
     upcoming: [],
   },
