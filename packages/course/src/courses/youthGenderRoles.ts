@@ -285,7 +285,7 @@ export const youthGenderRolesCourse: Course = {
       id: "q6",
       prompt: "「女子にはきつい」の言いかえとして、レッスンで紹介したものはどれですか？",
       choices: [
-        { id: "a", label: "「重い物は、あとでまとめて運ぼう」" },
+        { id: "a", label: "「重い物は、通り道の安全を確かめよう」" },
         { id: "b", label: "「重い物は、安全な運び方を確かめよう」" },
         { id: "c", label: "「重い物は、できる人から先に運ぼう」" },
         { id: "d", label: "「重い物は、運ぶ順番を決めておこう」" },
@@ -369,7 +369,7 @@ export const youthGenderRolesCourse: Course = {
     },
     {
       id: "q13",
-      prompt: "男女雇用機会均等法の「労働者」について、レッスンの説明に合うものはどれですか？",
+      prompt: "男女雇用機会均等法の「労働者」の意味を、レッスンではどう説明しましたか？",
       choices: [
         { id: "a", label: "正社員と、正社員を目指している人" },
         { id: "b", label: "十八歳以上で、学校を卒業した人" },
