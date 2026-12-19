@@ -80,7 +80,7 @@ export const over40PowerHarassmentCourse: Course = {
       kind: "points",
       heading: "暴力は、指導にならない",
       points: [
-        "殴る・蹴る・物を投げつけるは、身体的な攻撃の例",
+        "殴る・蹴る・物を投げつけることは、身体的な攻撃の例",
         "机をたたく・物に当たるなどの威圧も、相手を怖がらせる",
         "暴力は、犯罪に当たることがある",
         "暴力や身の危険は110番、救急車が必要なら119番",
@@ -278,7 +278,7 @@ export const over40PowerHarassmentCourse: Course = {
       choices: [
         { id: "a", label: "受け手の気持ちしだいで、パワハラに当たる" },
         { id: "b", label: "回数によっては、パワハラに当たる" },
-        { id: "c", label: "適正な指導は、パワハラの対象外となる" },
+        { id: "c", label: "パワハラの対象となる範囲の外にある" },
         { id: "d", label: "指導する人の役職によって、判断が変わる" },
       ],
       correctChoiceId: "c",
@@ -338,7 +338,7 @@ export const over40PowerHarassmentCourse: Course = {
       id: "q11",
       prompt: "よい指導の形として、レッスンの説明に合うものはどれですか？",
       choices: [
-        { id: "a", label: "人柄ではなく、事実と行動を指す" },
+        { id: "a", label: "実際に起きたことや、行動を具体的に伝える" },
         { id: "b", label: "反省のため、ほかの人の前で言う" },
         { id: "c", label: "ほかの人と、比べて足りなさを言う" },
         { id: "d", label: "どこが悪いかは、自分で考えさせる" },
