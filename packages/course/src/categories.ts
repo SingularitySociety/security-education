@@ -129,6 +129,13 @@ export const courseCategories: readonly CourseCategory[] = [
     upcoming: [],
   },
   {
+    id: "over40",
+    title: "40歳からのアップデート",
+    audience: "40歳以上の方",
+    courseIds: ["over40-unconscious-bias", "over40-gender-roles", "over40-sexual-harassment"],
+    upcoming: [],
+  },
+  {
     id: "safety",
     title: "身の安全と家族を守る",
     audience: "すべての人・家族・保護者",
