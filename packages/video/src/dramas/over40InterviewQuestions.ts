@@ -42,7 +42,7 @@ export const over40InterviewQuestionsDrama: Drama = {
     { speaker: "hirano", text: "家族のこと、ですか。それは、選考に関係があるのでしょうか。", emotion: "sad" },
     {
       speaker: "higuchi",
-      text: "いえいえ、雑談ですよ。ところで、ご結婚のご予定は？　お子さんが生まれても、続けられそうですか。",
+      text: "いえいえ、雑談ですよ。ところで、ご結婚のご予定は？　お子さんが生まれても、仕事を続けたいですか。",
       emotion: "happy",
     },
     { speaker: "hirano", text: "あの、それは、お答えしないといけませんか。", emotion: "sad" },
@@ -50,9 +50,9 @@ export const over40InterviewQuestionsDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "出身や家族のこと、結婚や子どもの予定は、仕事の適性や能力とは関係のないことです。",
+      text: "出身や家族のこと、結婚の予定や、子どもが生まれたあとのことは、仕事の適性や能力とは関係のない質問です。",
       reading:
-        "ja /ɕɯɕɕiɴ<t:出身> ja<t:や> kadzokɯ<t:家族> no<t:の> koto<t:こと> ‖<t:、> kekkoɴ<t:結婚> ja<t:や> kodomo<t:子ども> no<t:の> joteː<t:予定> wa<t:は> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> tekiseː<t:適性> ja<t:や> noːɾʲokɯ<t:能力> to<t:と> wa<t:は> kaŋkeː<t:関係> no<t:の> nai<t:ない> kotodesɯ<t:ことです。> ↘/",
+        "ja /ɕɯɕɕiɴ<t:出身> ja<t:や> kadzokɯ<t:家族> no<t:の> koto<t:こと> ‖<t:、> kekkoɴ<t:結婚> no<t:の> joteː<t:予定> ja<t:や> ‖<t:、> kodomo<t:子ども> ɡa<t:が> ɯmaɾeta<t:生まれた> ato<t:あと> no<t:の> koto<t:こと> wa<t:は> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> tekiseː<t:適性> ja<t:や> noːɾʲokɯ<t:能力> to<t:と> wa<t:は> kaŋkeː<t:関係> no<t:の> nai<t:ない> ɕitsɯmoɴ<t:質問> desɯ<t:です。> ↘/",
     },
     {
       text: "雑談のつもりでも、面接で聞けば、合否に影響し、就職差別につながるおそれがあります。",
