@@ -56,9 +56,9 @@ export const over40FamilyLeaveDrama: Drama = {
         "ja /jasɯmɯ<t:休む> naɾa<t:なら> ɕiɡoto<t:仕事> wa<t:は> makaseɾaɾenai<t:任せられない> ‖<t:、> to<t:と> ɸɯɾieki<t:不利益> o<t:を> honomekasɯ<t:ほのめかす> koto<t:こと> wa<t:は> ‖<t:、> haɾasɯmento<t:ハラスメント> ɲi<t:に> ataɾɯ<t:当たる> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
     },
     {
-      text: "周りの負担は、休む人のせいではなく、仕事の分け方で考えます。",
+      text: "休む人を責めずに、仕事の分け方を見直して、周りの負担を減らしましょう。",
       reading:
-        "ja /mawaɾi<t:周り> no<t:の> ɸɯtaɴ<t:負担> wa<t:は> ‖<t:、> jasɯmɯ<t:休む> çito<t:人> no<t:の> seː<t:せい> de<t:で> wa<t:は> nakɯ<t:なく> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> wakekata<t:分け方> de<t:で> kaŋɡaemasɯ<t:考えます。> ↘/",
+        "ja /jasɯmɯ<t:休む> çito<t:人> o<t:を> semedzɯ<t:責めず> ɲi<t:に> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> wakekata<t:分け方> o<t:を> minaoɕite<t:見直して> ‖<t:、> mawaɾi<t:周り> no<t:の> ɸɯtaɴ<t:負担> o<t:を> heɾaɕimaɕoː<t:減らしましょう。> ↘/",
     },
     {
       text: "制度を使う人を支える方法を、一緒に見ていきましょう。",
