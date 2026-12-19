@@ -3,6 +3,7 @@ import type { DramaManifest } from "./drama.ts";
 import { ENGLISH_MAX_CUE_CHARS, splitEnglishSentence } from "./englishText.ts";
 import { VIDEO_LABELS } from "./labels.ts";
 import { SCENE_LEAD_IN_FRAMES, sceneFramesFor, type VoiceDurations } from "./voice.ts";
+import { isCommaInsideSpelledNumber } from "./spelledNumbers.ts";
 
 // Where each sentence sits in a scene's narration audio, in seconds from the start of that audio.
 export type SentenceSpan = { startSeconds: number; endSeconds: number };
@@ -62,7 +63,8 @@ const piecesAtBreaks = (text: string): string[] =>
     .reduce<string[]>((pieces, char, index, chars) => {
       const current = (pieces.at(-1) ?? "") + char;
       const rest = pieces.slice(0, -1);
-      const breakHere = BREAK_AFTER.has(char) && !BREAK_AFTER.has(chars[index + 1] ?? "");
+      const breakHere =
+        BREAK_AFTER.has(char) && !BREAK_AFTER.has(chars[index + 1] ?? "") && !isCommaInsideSpelledNumber(chars, index);
       return breakHere ? [...rest, current, ""] : [...rest, current];
     }, [])
     .filter((piece) => piece.length > 0);
