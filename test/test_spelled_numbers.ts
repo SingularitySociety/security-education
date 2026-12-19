@@ -35,6 +35,9 @@ describe("isCommaInsideSpelledNumber", () => {
     assert.deepEqual(insideAt("先生：いち、いち、きゅう番"), [true, true]);
     assert.deepEqual(insideAt("『緊急』いち、いち、きゅう番"), [true, true]);
     assert.deepEqual(insideAt("お店やさん、いち"), [false]);
+    assert.deepEqual(insideAt("相談のシャープ、きゅう、いち、いち、ゼロ"), [true, true, true, true]);
+    assert.deepEqual(insideAt("𠮷さん、いち、いち"), [false, true]);
+    assert.deepEqual(insideAt("吉さん、いち、いち"), [false, true]);
   });
 
   it("answers false for anything that is not a comma, and at the edges", () => {
@@ -48,9 +51,9 @@ describe("isCommaInsideSpelledNumber", () => {
 
 const FPS = 30;
 const READINGS_DIR = path.join(import.meta.dirname, "../packages/video/readings");
-const DIGIT = "(?:シャープ|いち|にい|にー|に|さん|よん|ごう|ご|ろく|なな|はち|きゅう|ゼロ|ぜろ|れい)";
+const DIGIT = "(?:いち|にい|にー|に|さん|よん|ごう|ご|ろく|なな|はち|きゅう|ゼロ|ぜろ|れい)";
 // Written apart from the rule under test, so a hole in the rule cannot hide itself here.
-const ENDS_ON_DIGIT = new RegExp(`(?:^|[^\\p{L}\\p{N}])${DIGIT}、$`, "u");
+const ENDS_ON_DIGIT = new RegExp(`(?:(?:^|[^\\p{L}\\p{N}])${DIGIT}|シャープ)、$`, "u");
 const STARTS_ON_DIGIT = new RegExp(`^${DIGIT}`, "u");
 const SPEAKER_LABEL = /^[^、。：「」]{1,12}：/u;
 
