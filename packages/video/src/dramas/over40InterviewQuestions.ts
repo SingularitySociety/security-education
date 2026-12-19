@@ -50,9 +50,9 @@ export const over40InterviewQuestionsDrama: Drama = {
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
     {
-      text: "出身や家族のこと、結婚の予定や、子どもが生まれたあとのことは、仕事の適性や能力とは関係のない質問です。",
+      text: "出身や家族のこと、結婚の予定や、子どもが生まれても働き続けたいかを聞いても、仕事の適性や能力は分かりません。",
       reading:
-        "ja /ɕɯɕɕiɴ<t:出身> ja<t:や> kadzokɯ<t:家族> no<t:の> koto<t:こと> ‖<t:、> kekkoɴ<t:結婚> no<t:の> joteː<t:予定> ja<t:や> ‖<t:、> kodomo<t:子ども> ɡa<t:が> ɯmaɾeta<t:生まれた> ato<t:あと> no<t:の> koto<t:こと> wa<t:は> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> tekiseː<t:適性> ja<t:や> noːɾʲokɯ<t:能力> to<t:と> wa<t:は> kaŋkeː<t:関係> no<t:の> nai<t:ない> ɕitsɯmoɴ<t:質問> desɯ<t:です。> ↘/",
+        "ja /ɕɯɕɕiɴ<t:出身> ja<t:や> kadzokɯ<t:家族> no<t:の> koto<t:こと> ‖<t:、> kekkoɴ<t:結婚> no<t:の> joteː<t:予定> ja<t:や> ‖<t:、> kodomo<t:子ども> ɡa<t:が> ɯmaɾete<t:生まれて> mo<t:も> hataɾakitsɯdzɯketai<t:働き続けたい> ka<t:か> o<t:を> kiite<t:聞いて> mo<t:も> ‖<t:、> ɕiɡoto<t:仕事> no<t:の> tekiseː<t:適性> ja<t:や> noːɾʲokɯ<t:能力> wa<t:は> wakaɾimaseɴ<t:分かりません。> ↘/",
     },
     {
       text: "雑談のつもりでも、面接で聞けば、合否に影響し、就職差別につながるおそれがあります。",
