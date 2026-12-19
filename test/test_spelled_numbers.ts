@@ -2,10 +2,13 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { courseLanguage, kidsCourses } from "../packages/course/src/index.ts";
 import { dramas } from "../packages/video/src/dramas/index.ts";
+import { dialogueSubtitleScene } from "../packages/video/src/kidsStage.ts";
 import { isCourseReadings, originalTextOf } from "../packages/video/src/readings.ts";
 import { isCommaInsideSpelledNumber } from "../packages/video/src/spelledNumbers.ts";
-import { splitSentence } from "../packages/video/src/subtitles.ts";
+import { buildCues, dramaCues, type SubtitleCue, type SubtitleScene } from "../packages/video/src/subtitles.ts";
+import type { DramaManifest } from "../packages/video/src/drama.ts";
 
 const commaIndexes = (text: string): number[] => [...text].flatMap((char, index) => (char === "、" ? [index] : []));
 
@@ -28,6 +31,12 @@ describe("isCommaInsideSpelledNumber", () => {
     assert.deepEqual(insideAt("さんま、いわし"), [false]);
   });
 
+  it("treats a speaker label or a closing bracket as the start of the number", () => {
+    assert.deepEqual(insideAt("先生：いち、いち、きゅう番"), [true, true]);
+    assert.deepEqual(insideAt("『緊急』いち、いち、きゅう番"), [true, true]);
+    assert.deepEqual(insideAt("お店やさん、いち"), [false]);
+  });
+
   it("answers false for anything that is not a comma, and at the edges", () => {
     assert.equal(isCommaInsideSpelledNumber([..."いち。いち"], 2), false);
     assert.equal(isCommaInsideSpelledNumber([..."、いち"], 0), false);
@@ -37,34 +46,101 @@ describe("isCommaInsideSpelledNumber", () => {
   });
 });
 
+const FPS = 30;
 const READINGS_DIR = path.join(import.meta.dirname, "../packages/video/readings");
+const DIGIT = "(?:シャープ|いち|にい|にー|に|さん|よん|ごう|ご|ろく|なな|はち|きゅう|ゼロ|ぜろ|れい)";
+// Written apart from the rule under test, so a hole in the rule cannot hide itself here.
+const ENDS_ON_DIGIT = new RegExp(`(?:^|[^\\p{L}\\p{N}])${DIGIT}、$`, "u");
+const STARTS_ON_DIGIT = new RegExp(`^${DIGIT}`, "u");
+const SPEAKER_LABEL = /^[^、。：「」]{1,12}：/u;
 
-const readingSentences = (fileName: string): string[] => {
+const splitsNumber = (cues: readonly SubtitleCue[]): string[] =>
+  cues.slice(1).flatMap((cue, index) => {
+    const previous = cues[index]?.text ?? "";
+    const next = cue.text.replace(SPEAKER_LABEL, "");
+    return ENDS_ON_DIGIT.test(previous) && STARTS_ON_DIGIT.test(next) ? [`${previous} | ${cue.text}`] : [];
+  });
+
+const oneSecondEach = (scenes: readonly SubtitleScene[]) => ({
+  narrationSeconds: Object.fromEntries(scenes.map((scene) => [scene.id, scene.sentences.length + 1])),
+  sentenceTimings: Object.fromEntries(
+    scenes.map((scene) => [scene.id, scene.sentences.map((_, i) => ({ startSeconds: i, endSeconds: i + 1 }))]),
+  ),
+  fps: FPS,
+  language: "ja" as const,
+});
+
+const readingScenes = (fileName: string): SubtitleScene[] => {
   const readings: unknown = JSON.parse(readFileSync(path.join(READINGS_DIR, fileName), "utf8"));
   if (!isCourseReadings(readings)) throw new Error(`Malformed readings: ${fileName}`);
-  return Object.values(readings).flatMap((utterances) => utterances.map(originalTextOf));
+  return Object.entries(readings).map(([id, utterances]) => ({ id, sentences: utterances.map(originalTextOf) }));
 };
 
-const narrationSentences = (): string[] => [
-  ...readdirSync(READINGS_DIR)
+const courseCues = (): SubtitleCue[] =>
+  readdirSync(READINGS_DIR)
     .filter((fileName) => fileName.endsWith(".json"))
-    .flatMap(readingSentences),
-  ...dramas.flatMap((drama) => [...drama.lines, ...drama.narration].map((line) => line.text)),
-];
+    .flatMap((fileName) => {
+      const scenes = readingScenes(fileName);
+      return buildCues(scenes, oneSecondEach(scenes));
+    });
 
-const endsInsideNumber = (text: string, chunks: readonly string[]): boolean => {
-  const chars = [...text];
-  const ends = chunks
-    .slice(0, -1)
-    .reduce<number[]>((acc, chunk) => [...acc, (acc.at(-1) ?? 0) + [...chunk].length], []);
-  return ends.some((end) => isCommaInsideSpelledNumber(chars, end - 1));
-};
+const kidsCues = (): SubtitleCue[] =>
+  kidsCourses.flatMap((course) => {
+    const scenes = course.scenes.map(dialogueSubtitleScene);
+    return buildCues(scenes, oneSecondEach(scenes));
+  });
 
-describe("subtitle chunks of real narration", () => {
-  it("never end between two digits of a spelled-out number", () => {
-    const sentences = narrationSentences();
-    assert.ok(sentences.some((sentence) => sentence.includes("いち、いち、きゅう")));
-    const broken = sentences.filter((sentence) => endsInsideNumber(sentence, splitSentence(sentence)));
-    assert.deepEqual(broken, []);
+const timed = <Line extends { text: string }>(lines: readonly Line[]) =>
+  lines.map((line, i) => ({ ...line, audio: "", startSeconds: i, endSeconds: i + 1 }));
+
+const openingCues = (): SubtitleCue[] =>
+  dramas
+    .filter((drama) => courseLanguage(drama.courseId) === "ja")
+    .flatMap((drama) => {
+      const manifest: DramaManifest = {
+        durationSeconds: drama.lines.length + drama.narration.length + 1,
+        stopSeconds: drama.lines.length,
+        tracks: {},
+        lines: timed(drama.lines),
+        narration: timed(drama.narration),
+      };
+      const labels = Object.fromEntries(drama.actors.map((actor) => [actor.id, actor.captionName ?? actor.label]));
+      return dramaCues(manifest, labels, "ja");
+    });
+
+describe("subtitles built the way the subtitle script builds them", () => {
+  it("find spelled-out numbers to check", () => {
+    assert.ok(courseCues().some((cue) => cue.text.includes("いち、いち、きゅう")));
+    assert.ok(kidsCues().length > 0);
+    assert.ok(openingCues().length > 0);
+  });
+
+  it("never break a course narration inside a spelled-out number", () => {
+    assert.deepEqual(splitsNumber(courseCues()), []);
+  });
+
+  it("never break a kids' line inside a spelled-out number, with each speaker name taking room", () => {
+    assert.deepEqual(splitsNumber(kidsCues()), []);
+  });
+
+  it("never break an opening drama line inside a spelled-out number, with the speaker label taking room", () => {
+    assert.deepEqual(splitsNumber(openingCues()), []);
+  });
+
+  it("keeps the whole number in the first cue of a labelled line", () => {
+    const manifest: DramaManifest = {
+      durationSeconds: 3,
+      stopSeconds: 1,
+      tracks: {},
+      lines: timed([
+        {
+          speaker: "teacher",
+          text: "いち、いち、きゅう番に電話して救急車を呼んでもらうように近くの大人に頼みましょう。",
+        },
+      ]),
+      narration: timed([{ text: "おわり。" }]),
+    };
+    const [first] = dramaCues(manifest, { teacher: "先生" }, "ja");
+    assert.ok(first?.text.startsWith("先生：いち、いち、きゅう番"), first?.text);
   });
 });
