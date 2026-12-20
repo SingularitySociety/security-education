@@ -428,10 +428,10 @@ export const youthBystanderCourse: Course = {
       prompt:
         "バイト先で、パワハラの相談をしたことのほかに、不利に扱ってはいけない理由として紹介したものはどれですか？",
       choices: [
-        { id: "a", label: "働く時間の希望を出したこと" },
+        { id: "a", label: "相談窓口の場所を、店長に聞いたこと" },
         { id: "b", label: "相談への対応に協力し、事実を話したこと" },
-        { id: "c", label: "仕事の手順を質問したこと" },
-        { id: "d", label: "ほかの店舗への異動を願い出たこと" },
+        { id: "c", label: "相談の手順を、職場の掲示で調べたこと" },
+        { id: "d", label: "相談窓口の案内を、同僚に見せたこと" },
       ],
       correctChoiceId: "b",
       explanation:

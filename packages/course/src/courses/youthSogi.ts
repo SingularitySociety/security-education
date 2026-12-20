@@ -304,12 +304,12 @@ export const youthSogiCourse: Course = {
     },
     {
       id: "q5",
-      prompt: "三つの言葉のうち、すべての人に関わると説明したものはどれですか？",
+      prompt: "性的指向、性自認、性表現のうち、すべての人に関わるものはいくつあると説明しましたか？",
       choices: [
-        { id: "a", label: "性的指向と、性自認の二つ" },
-        { id: "b", label: "性自認と、性表現の二つ" },
-        { id: "c", label: "性的指向、性自認、性表現の三つ" },
-        { id: "d", label: "性的指向と、性表現の二つ" },
+        { id: "a", label: "一つです" },
+        { id: "b", label: "二つです" },
+        { id: "c", label: "三つです" },
+        { id: "d", label: "ゼロです" },
       ],
       correctChoiceId: "c",
       explanation: "三つとも、少数派の人だけのものではなく、すべての人にあります。",
@@ -433,7 +433,7 @@ export const youthSogiCourse: Course = {
       choices: [
         { id: "a", label: "逆らいにくい関係が背景にある" },
         { id: "b", label: "同じ店で長く働いてきた関係にある" },
-        { id: "c", label: "仕事の担当が同じ関係にある" },
+        { id: "c", label: "仕事の担当がずっと同じ関係にある" },
         { id: "d", label: "勤務する時間が重なる関係にある" },
       ],
       correctChoiceId: "a",
