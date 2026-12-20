@@ -1,0 +1,751 @@
+1
+00:00:01,200 --> 00:00:04,160
+Megan: Hey! Long time. Are you around right now?
+
+2
+00:00:04,760 --> 00:00:07,080
+Ryan: Megan! It's been a while. What's up?
+
+3
+00:00:07,680 --> 00:00:10,560
+Megan: I need a quick favor. I'm kind of in a bind.
+
+4
+00:00:11,160 --> 00:00:12,600
+Ryan: Sure. What happened?
+
+5
+00:00:13,200 --> 00:00:15,720
+Megan: Could you pick up a couple of gift cards for me?
+
+6
+00:00:15,720 --> 00:00:18,280
+Ryan: Gift cards? Can't you buy them yourself?
+
+7
+00:00:18,880 --> 00:00:21,760
+Megan: I'm stuck in a meeting. I'll pay you back tonight.
+
+8
+00:00:22,360 --> 00:00:25,360
+Megan: Just send me photos of the backs, including the PINs.
+
+9
+00:00:25,680 --> 00:00:28,380
+Ryan: Wouldn't it be faster to just talk on the phone?
+
+10
+00:00:28,520 --> 00:00:30,670
+Megan: I can't take calls right now. Sorry!
+
+11
+00:00:31,200 --> 00:00:34,400
+Ryan: Okay... For you, Megan, I'll go get them.
+
+12
+00:00:35,650 --> 00:00:37,136
+Wait! Stop right there.
+
+13
+00:00:37,536 --> 00:00:41,158
+Someone has taken over Megan's account and is pretending to be her.
+
+14
+00:00:41,558 --> 00:00:44,105
+If anyone asks you to buy gift cards and send
+
+15
+00:00:44,105 --> 00:00:46,481
+the numbers, stop, whoever it seems to be.
+
+16
+00:00:46,881 --> 00:00:48,739
+Let's see how Ryan could have checked.
+
+17
+00:00:50,367 --> 00:00:54,592
+In this lesson, you'll learn about messages that appear to come from someone
+
+18
+00:00:54,592 --> 00:00:57,983
+you know well, like a coworker, a friend, or a family member.
+
+19
+00:00:58,333 --> 00:01:02,698
+They may reach you by work chat, a messaging app, a text, or an email.
+
+20
+00:01:03,048 --> 00:01:05,927
+The name and the profile picture look real.
+
+21
+00:01:06,277 --> 00:01:09,435
+But the person typing may be someone who took over the account.
+
+22
+00:01:09,785 --> 00:01:12,105
+Because these messages are so hard to spot,
+
+23
+00:01:12,105 --> 00:01:15,126
+it is important to decide in advance how you will check.
+
+24
+00:01:15,476 --> 00:01:18,541
+Let's start by looking at how a fake can look so real.
+
+25
+00:01:19,767 --> 00:01:22,739
+There are three reasons a fake message can look real.
+
+26
+00:01:23,089 --> 00:01:25,597
+First, the real account may have been hacked.
+
+27
+00:01:25,947 --> 00:01:29,337
+Someone else got in, and is now sending messages as your friend.
+
+28
+00:01:29,687 --> 00:01:33,170
+Second, a display name and profile picture can be copied.
+
+29
+00:01:33,520 --> 00:01:37,110
+Anyone can create a new account and give it your boss's name,
+
+30
+00:01:37,110 --> 00:01:40,346
+or the name of your I T help desk, and use their photo.
+
+31
+00:01:40,696 --> 00:01:43,761
+Third, the sender address on an email can be faked.
+
+32
+00:01:44,111 --> 00:01:45,829
+So what you see on the screen,
+
+33
+00:01:45,829 --> 00:01:48,062
+the name, the picture, and the address,
+
+34
+00:01:48,062 --> 00:01:50,009
+can't prove who is really writing.
+
+35
+00:01:51,233 --> 00:01:52,766
+First, a personal example.
+
+36
+00:01:53,116 --> 00:01:56,738
+A message arrives from Megan, a friend you have known for years.
+
+37
+00:01:57,088 --> 00:01:59,526
+She asks you to buy gift cards at a store,
+
+38
+00:01:59,526 --> 00:02:02,197
+and send her photos of the backs of the cards.
+
+39
+00:02:02,547 --> 00:02:06,262
+She says she will pay you back, and she can't take calls right now.
+
+40
+00:02:06,612 --> 00:02:09,909
+Saying she can't take calls keeps you from checking with her by voice.
+
+41
+00:02:10,259 --> 00:02:12,024
+The account is really Megan's.
+
+42
+00:02:12,374 --> 00:02:14,278
+But someone else may be using it.
+
+43
+00:02:14,628 --> 00:02:17,850
+A familiar account, with years of past messages,
+
+44
+00:02:17,850 --> 00:02:20,804
+can make an unusual request seem believable.
+
+45
+00:02:21,154 --> 00:02:24,636
+Once someone has the number and the PIN on the back of a gift card,
+
+46
+00:02:24,636 --> 00:02:27,702
+they can use the money right away, without the card itself.
+
+47
+00:02:28,052 --> 00:02:32,557
+The FTC warns that anyone who demands payment with a gift card is a scammer.
+
+48
+00:02:32,907 --> 00:02:35,730
+A request to buy gift cards and send the numbers is
+
+49
+00:02:35,730 --> 00:02:38,387
+a reason to stop, whoever it seems to come from.
+
+50
+00:02:39,600 --> 00:02:41,318
+Next is a request for a code.
+
+51
+00:02:41,668 --> 00:02:44,798
+The message says, sorry, I used your phone number by
+
+52
+00:02:44,798 --> 00:02:47,566
+mistake, please send me the code you just got.
+
+53
+00:02:47,916 --> 00:02:50,563
+But the code was sent to your phone for a reason.
+
+54
+00:02:50,913 --> 00:02:53,295
+The person may be signing in to your account,
+
+55
+00:02:53,295 --> 00:02:55,464
+or setting up a new account in your name.
+
+56
+00:02:55,814 --> 00:02:59,047
+If you share it, they may take over your account and send
+
+57
+00:02:59,047 --> 00:03:01,712
+the same message to your friends, in your name.
+
+58
+00:03:02,062 --> 00:03:04,152
+A one-time code is only for you.
+
+59
+00:03:04,502 --> 00:03:09,053
+Never share it, no matter who asks, even someone who says they are from your bank.
+
+60
+00:03:10,267 --> 00:03:13,053
+Some of these scams don't start with money at all.
+
+61
+00:03:13,403 --> 00:03:16,329
+A friend sends you a direct message on social media.
+
+62
+00:03:16,679 --> 00:03:19,047
+Her friend's daughter is in an art contest.
+
+63
+00:03:19,397 --> 00:03:20,558
+Can you vote for her?
+
+64
+00:03:20,908 --> 00:03:24,856
+The link opens a page that looks like a sign-in page for your messaging app.
+
+65
+00:03:25,206 --> 00:03:29,292
+It asks for your phone number, your password, and the code sent to your phone.
+
+66
+00:03:29,642 --> 00:03:32,382
+If you type them in, your account can be taken over.
+
+67
+00:03:32,732 --> 00:03:36,726
+Then your account sends messages to your friends, asking them for money.
+
+68
+00:03:37,076 --> 00:03:40,745
+This is how account takeovers spread, from one friend to the next.
+
+69
+00:03:41,967 --> 00:03:44,707
+The same thing can happen in your company's work chat.
+
+70
+00:03:45,057 --> 00:03:47,044
+Kevin, a coworker on your team,
+
+71
+00:03:47,044 --> 00:03:50,057
+asks you to open a document from a shared link,
+
+72
+00:03:50,057 --> 00:03:52,301
+and sign in with your work account.
+
+73
+00:03:52,651 --> 00:03:53,859
+The account is real.
+
+74
+00:03:54,209 --> 00:03:58,713
+But the file isn't in the usual shared folder, and he says, just this once.
+
+75
+00:03:59,063 --> 00:04:01,336
+When someone takes over a work account,
+
+76
+00:04:01,336 --> 00:04:05,472
+they can use the company chat to send coworkers to a fake sign-in page.
+
+77
+00:04:05,822 --> 00:04:08,098
+The way to spot it is not the name.
+
+78
+00:04:08,448 --> 00:04:10,584
+It is what you are being asked to do.
+
+79
+00:04:11,800 --> 00:04:15,887
+Some work chat tools let people outside the company send you messages.
+
+80
+00:04:16,237 --> 00:04:17,537
+Scammers use this.
+
+81
+00:04:17,887 --> 00:04:20,146
+They name their account something like,
+
+82
+00:04:20,146 --> 00:04:21,536
+I T Help Desk, Internal,
+
+83
+00:04:21,536 --> 00:04:23,042
+and start a chat with you.
+
+84
+00:04:23,392 --> 00:04:27,386
+Look closely, and you may see a label that says, External.
+
+85
+00:04:27,736 --> 00:04:29,767
+Then they ask to share your screen,
+
+86
+00:04:29,767 --> 00:04:34,005
+and to install an app that lets them control your computer from far away.
+
+87
+00:04:34,355 --> 00:04:37,134
+If someone claims to be from inside your company,
+
+88
+00:04:37,134 --> 00:04:40,253
+but the chat shows an External label, stop right there.
+
+89
+00:04:41,467 --> 00:04:45,089
+The sender address on an email doesn't prove who sent it either.
+
+90
+00:04:45,439 --> 00:04:49,201
+This email seems to come from your own company's accounts payable team.
+
+91
+00:04:49,551 --> 00:04:54,055
+A sender address can be forged, and email security checks don't catch every fake.
+
+92
+00:04:54,405 --> 00:04:56,867
+A display name is even easier to fake.
+
+93
+00:04:57,217 --> 00:04:59,585
+Anyone can type in any name they want.
+
+94
+00:04:59,935 --> 00:05:04,068
+And even when the address is genuine, a real account may have been hacked.
+
+95
+00:05:04,418 --> 00:05:06,740
+So you can't decide from the sender alone.
+
+96
+00:05:07,090 --> 00:05:10,089
+If an email asks you to change where money goes,
+
+97
+00:05:10,089 --> 00:05:12,151
+and to confirm by replying to it,
+
+98
+00:05:12,151 --> 00:05:13,963
+that alone is a warning sign.
+
+99
+00:05:15,167 --> 00:05:18,975
+If even one part of a request seems unusual, stop and check.
+
+100
+00:05:19,325 --> 00:05:20,764
+Don't answer right away.
+
+101
+00:05:21,114 --> 00:05:22,879
+Never share a sign-in code.
+
+102
+00:05:23,229 --> 00:05:27,455
+Don't send money, give out account details, or follow a sign-in link under pressure.
+
+103
+00:05:27,805 --> 00:05:30,777
+Next, don't check through the same chat or email.
+
+104
+00:05:31,127 --> 00:05:32,885
+If you ask, is this really you,
+
+105
+00:05:32,885 --> 00:05:36,004
+the person who took over the account will just say yes.
+
+106
+00:05:36,354 --> 00:05:38,954
+Don't call a phone number written in the message, either.
+
+107
+00:05:39,304 --> 00:05:42,648
+Instead, contact the person another way you already know.
+
+108
+00:05:42,998 --> 00:05:47,224
+Use the number saved in your phone, the company directory, or talk in person.
+
+109
+00:05:47,574 --> 00:05:51,614
+When money or important information is involved, check with others too.
+
+110
+00:05:51,964 --> 00:05:53,990
+At work, that could be your manager,
+
+111
+00:05:53,990 --> 00:05:56,747
+the finance team, or the vendor's contact person.
+
+112
+00:05:57,097 --> 00:05:59,605
+In your personal life, it could be family members.
+
+113
+00:05:59,955 --> 00:06:02,957
+If something seems off, let the real person know,
+
+114
+00:06:02,957 --> 00:06:05,714
+and at work, report it to your security team.
+
+115
+00:06:06,933 --> 00:06:09,720
+Here is the right way to check on Kevin's message.
+
+116
+00:06:10,070 --> 00:06:11,834
+Instead of asking in the chat,
+
+117
+00:06:11,834 --> 00:06:15,364
+she calls the mobile number listed in the company directory.
+
+118
+00:06:15,714 --> 00:06:17,943
+Kevin says he didn't send anything.
+
+119
+00:06:18,293 --> 00:06:20,383
+His account has probably been taken over.
+
+120
+00:06:20,733 --> 00:06:24,820
+So she doesn't open the link, and she reports it to the company's security team.
+
+121
+00:06:25,170 --> 00:06:27,352
+Kevin also contacts them right away.
+
+122
+00:06:27,702 --> 00:06:29,653
+Don't worry that calling to check is rude.
+
+123
+00:06:30,003 --> 00:06:32,696
+It also helps protect the other person's account.
+
+124
+00:06:33,900 --> 00:06:36,872
+With family and friends, it helps to agree in advance.
+
+125
+00:06:37,222 --> 00:06:41,216
+If someone may be in immediate danger, call nine one one first.
+
+126
+00:06:41,566 --> 00:06:44,445
+Never share a sign-in code, even with someone you know.
+
+127
+00:06:44,795 --> 00:06:46,929
+Otherwise, if someone asks for money,
+
+128
+00:06:46,929 --> 00:06:50,043
+call them yourself at a number you already have saved.
+
+129
+00:06:50,393 --> 00:06:55,223
+Voices can be copied with A I, so don't decide based on a voice alone.
+
+130
+00:06:55,573 --> 00:06:58,337
+The FBI suggests that families create a secret
+
+131
+00:06:58,337 --> 00:07:00,681
+word or phrase to check who is calling.
+
+132
+00:07:01,031 --> 00:07:05,118
+Agree on it in person, and don't write it in a chat or a notes app.
+
+133
+00:07:05,468 --> 00:07:09,276
+If an account is taken over, the old messages in it can be read too.
+
+134
+00:07:10,500 --> 00:07:14,215
+At work, the people who manage the chat tool have a big role too.
+
+135
+00:07:14,565 --> 00:07:19,000
+Accounts of people who have left, outside guests who no longer need access,
+
+136
+00:07:19,000 --> 00:07:23,435
+and connected apps no one uses, should be handled by the company's process.
+
+137
+00:07:23,785 --> 00:07:25,550
+Disable access promptly.
+
+138
+00:07:25,900 --> 00:07:28,519
+Preserve any records the company needs to keep,
+
+139
+00:07:28,519 --> 00:07:32,922
+and remove accounts or apps only when company policy and retention requirements
+
+140
+00:07:32,922 --> 00:07:33,423
+allow it.
+
+141
+00:07:33,773 --> 00:07:36,560
+Accounts left behind are a way in for attackers.
+
+142
+00:07:36,910 --> 00:07:39,671
+When you invite people from outside the company,
+
+143
+00:07:39,671 --> 00:07:43,411
+add them only to the channels they need, not the whole workspace.
+
+144
+00:07:43,761 --> 00:07:47,476
+Accept chats from outside only from the organizations you work with.
+
+145
+00:07:47,826 --> 00:07:52,703
+And require a second step to sign in, and keep the number of administrators small.
+
+146
+00:07:53,933 --> 00:07:56,906
+If your account may have been taken over, act right away.
+
+147
+00:07:57,256 --> 00:08:01,574
+At work, contact your security team first and follow their instructions.
+
+148
+00:08:01,924 --> 00:08:06,197
+For a personal account, use a trusted device and open the service yourself.
+
+149
+00:08:06,547 --> 00:08:09,658
+Change your password, and change it anywhere else you used it.
+
+150
+00:08:10,008 --> 00:08:13,724
+Sign out of all devices using the account's security settings.
+
+151
+00:08:14,074 --> 00:08:17,046
+Turn on multi-factor authentication if it's available.
+
+152
+00:08:17,396 --> 00:08:18,932
+Check your recovery email,
+
+153
+00:08:18,932 --> 00:08:20,706
+phone number, sign-in methods,
+
+154
+00:08:20,706 --> 00:08:23,247
+connected apps, and email forwarding rules.
+
+155
+00:08:23,597 --> 00:08:27,173
+Save evidence of unauthorized changes and undo them.
+
+156
+00:08:27,523 --> 00:08:31,749
+If you can't sign in, use the account provider's official recovery process.
+
+157
+00:08:32,099 --> 00:08:34,421
+Don't use a link in a message you received.
+
+158
+00:08:34,771 --> 00:08:37,000
+Warn your contacts through another channel.
+
+159
+00:08:38,233 --> 00:08:40,830
+If you shared a password or a one-time code,
+
+160
+00:08:40,830 --> 00:08:44,549
+contact the company that runs the affected account immediately.
+
+161
+00:08:44,899 --> 00:08:47,035
+A one-time code can't be changed.
+
+162
+00:08:47,385 --> 00:08:50,172
+Follow the account recovery steps we just covered.
+
+163
+00:08:50,522 --> 00:08:52,890
+If money is involved, contact the bank,
+
+164
+00:08:52,890 --> 00:08:56,048
+card issuer, or payment service you used right away.
+
+165
+00:08:56,398 --> 00:08:58,999
+Ask whether they can stop or reverse the payment.
+
+166
+00:08:59,349 --> 00:09:00,928
+Don't delete the messages.
+
+167
+00:09:01,278 --> 00:09:03,646
+Take screenshots and keep your receipts.
+
+168
+00:09:03,996 --> 00:09:05,598
+If you sent gift card numbers,
+
+169
+00:09:05,598 --> 00:09:08,640
+contact the company that issued the gift card right away.
+
+170
+00:09:08,990 --> 00:09:11,064
+Tell them the card was used in a scam,
+
+171
+00:09:11,064 --> 00:09:14,284
+and ask whether they can freeze the money or give a refund.
+
+172
+00:09:14,634 --> 00:09:16,445
+Keep the cards and the receipts.
+
+173
+00:09:16,795 --> 00:09:19,547
+If you typed in a card number or bank details,
+
+174
+00:09:19,547 --> 00:09:21,342
+call your bank or card issuer,
+
+175
+00:09:21,342 --> 00:09:23,854
+using the number on the back of your card.
+
+176
+00:09:24,204 --> 00:09:28,291
+Getting money back is often hard, but the sooner you call, the better.
+
+177
+00:09:28,641 --> 00:09:32,931
+Then report it to the FTC at Report Fraud dot F T
+
+178
+00:09:32,931 --> 00:09:37,047
+C dot gov, and to the FBI at I C three dot gov.
+
+179
+00:09:37,397 --> 00:09:39,486
+You can also contact your local police.
+
+180
+00:09:39,836 --> 00:09:44,713
+At work, tell your security team right away, even at night or on a weekend.
+
+181
+00:09:45,933 --> 00:09:47,001
+Let's review.
+
+182
+00:09:47,351 --> 00:09:51,438
+A name, a picture, or a sender address does not prove who someone is.
+
+183
+00:09:51,788 --> 00:09:55,178
+If even one part of a request seems unusual, stop.
+
+184
+00:09:55,528 --> 00:09:57,293
+Never share a sign-in code.
+
+185
+00:09:57,643 --> 00:10:00,173
+Check with the person, and with others involved,
+
+186
+00:10:00,173 --> 00:10:02,333
+through another channel you already know.
+
+187
+00:10:02,683 --> 00:10:07,978
+At work, disable access no one needs, and limit what outside guests can see.
+
+188
+00:10:08,328 --> 00:10:09,860
+Now, go on to the quiz.

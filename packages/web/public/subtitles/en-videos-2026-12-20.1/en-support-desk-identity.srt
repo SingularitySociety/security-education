@@ -1,0 +1,747 @@
+1
+00:00:02,600 --> 00:00:06,050
+Maria: Thank you for calling Example Services support. This is Maria.
+
+2
+00:00:06,390 --> 00:00:10,870
+Fake customer: Hi, this is Steve Carter. I lost my phone, and I can't sign in.
+
+3
+00:00:11,220 --> 00:00:14,340
+Maria: Oh, I'm sorry to hear that. Let's see what I can do.
+
+4
+00:00:14,690 --> 00:00:18,290
+Fake customer: So, can you change my number to the one I'm calling from?
+
+5
+00:00:18,400 --> 00:00:21,760
+Maria: Before I change anything, I'll need to verify your identity.
+
+6
+00:00:22,110 --> 00:00:26,430
+Fake customer: I can give you my name, birthday, and address. That's enough, right?
+
+7
+00:00:26,780 --> 00:00:29,780
+Maria: Our policy is to call you back at the number on file.
+
+8
+00:00:29,930 --> 00:00:32,980
+Fake customer: That's the phone I lost! I just told you that!
+
+9
+00:00:33,240 --> 00:00:36,390
+Fake customer: I need it for work today. Please, just hurry up.
+
+10
+00:00:36,710 --> 00:00:40,550
+Maria: I'm so sorry. Okay, let's start with your date of birth.
+
+11
+00:00:40,900 --> 00:00:45,380
+Fake customer: April first, nineteen eighty-five. And I live on Example Street.
+
+12
+00:00:45,730 --> 00:00:48,680
+Maria: All right. I'll go ahead and change your number now.
+
+13
+00:00:49,220 --> 00:00:50,520
+Wait! Stop right there.
+
+14
+00:00:50,920 --> 00:00:53,985
+This caller is posing as the customer to take over the account.
+
+15
+00:00:54,385 --> 00:00:57,590
+Knowing a name and a birthday doesn't prove who someone is.
+
+16
+00:00:57,990 --> 00:01:00,915
+Let's look at how Maria can check who's really calling.
+
+17
+00:01:02,533 --> 00:01:05,403
+This lesson is for people who answer phones,
+
+18
+00:01:05,403 --> 00:01:08,534
+chats, or emails from customers, like help desk,
+
+19
+00:01:08,534 --> 00:01:11,078
+customer support, and front desk staff.
+
+20
+00:01:11,428 --> 00:01:15,469
+We'll follow Maria, who works at a support desk, through one day.
+
+21
+00:01:15,819 --> 00:01:17,490
+Her story is made up.
+
+22
+00:01:17,840 --> 00:01:21,098
+Along the way, we'll look at how to check that the person
+
+23
+00:01:21,098 --> 00:01:23,785
+contacting you is really who they say they are.
+
+24
+00:01:25,000 --> 00:01:27,883
+A support desk that changes account details,
+
+25
+00:01:27,883 --> 00:01:32,207
+issues replacements, or handles refunds is a doorway to customers'
+
+26
+00:01:32,207 --> 00:01:33,452
+accounts and money.
+
+27
+00:01:33,802 --> 00:01:36,988
+If someone poses as a customer and gets a change made,
+
+28
+00:01:36,988 --> 00:01:41,000
+they can replace the contact details and lock the real customer out.
+
+29
+00:01:41,350 --> 00:01:43,579
+Identity checks aren't about doubting people.
+
+30
+00:01:43,929 --> 00:01:46,530
+They protect the customer's money and information.
+
+31
+00:01:46,880 --> 00:01:49,890
+That's why everyone should follow the same verification
+
+32
+00:01:49,890 --> 00:01:51,478
+process, even under pressure.
+
+33
+00:01:52,700 --> 00:01:54,743
+Let's look at a scam that really happens.
+
+34
+00:01:55,093 --> 00:01:57,766
+A criminal poses as a real person and tells a
+
+35
+00:01:57,766 --> 00:02:00,202
+mobile carrier that their phone was lost.
+
+36
+00:02:00,552 --> 00:02:04,998
+They convince a store employee or a support agent to move that person's
+
+37
+00:02:04,998 --> 00:02:08,818
+phone number to a new SIM card, sometimes showing a fake I D.
+
+38
+00:02:09,168 --> 00:02:12,326
+Now the criminal's phone gets the victim's calls and texts.
+
+39
+00:02:12,676 --> 00:02:14,923
+That can include one-time banking codes,
+
+40
+00:02:14,923 --> 00:02:18,574
+which the criminal may use to get into an account and move money.
+
+41
+00:02:18,924 --> 00:02:20,874
+This is called SIM swapping.
+
+42
+00:02:21,224 --> 00:02:23,757
+The Federal Communications Commission,
+
+43
+00:02:23,757 --> 00:02:28,155
+or F C C, adopted rules to strengthen customer verification before
+
+44
+00:02:28,155 --> 00:02:33,020
+wireless carriers transfer a number to a new SIM card or another carrier.
+
+45
+00:02:33,370 --> 00:02:36,528
+Careful checks at the front line can help prevent this scam.
+
+46
+00:02:37,733 --> 00:02:39,194
+First thing in the morning,
+
+47
+00:02:39,194 --> 00:02:42,656
+Maria gets a call from someone who says he's the account holder.
+
+48
+00:02:43,006 --> 00:02:46,127
+He says he lost his phone and wants her to replace the number
+
+49
+00:02:46,127 --> 00:02:49,043
+on the account with the one he's calling from, right now.
+
+50
+00:02:49,393 --> 00:02:54,037
+He says he can tell her his name, birthday, and address, so that should be enough.
+
+51
+00:02:54,387 --> 00:02:56,988
+But changing contact details is a serious step.
+
+52
+00:02:57,338 --> 00:03:00,031
+It's often the first move in an account takeover.
+
+53
+00:03:01,233 --> 00:03:05,970
+Names, birthdays, and addresses can leak in data breaches, or be found online.
+
+54
+00:03:06,320 --> 00:03:09,432
+Caller I D and email display names can be faked.
+
+55
+00:03:09,782 --> 00:03:12,707
+Even the right email domain doesn't prove who's writing.
+
+56
+00:03:13,057 --> 00:03:15,008
+A real account can be taken over.
+
+57
+00:03:15,358 --> 00:03:18,520
+Photos of I D cards can be stolen or forged,
+
+58
+00:03:18,520 --> 00:03:22,185
+and even a familiar voice can be imitated with A I.
+
+59
+00:03:22,534 --> 00:03:26,621
+Don't rely on how real an image looks or how familiar a voice sounds.
+
+60
+00:03:26,971 --> 00:03:30,315
+Use only the verification methods your company approves.
+
+61
+00:03:30,665 --> 00:03:34,612
+Don't treat what someone knows, or what they show you, as proof.
+
+62
+00:03:34,962 --> 00:03:37,563
+If you can't verify the person, stop.
+
+63
+00:03:37,913 --> 00:03:41,628
+Follow your company's approved recovery or escalation process.
+
+64
+00:03:42,833 --> 00:03:44,041
+Here are the steps.
+
+65
+00:03:44,391 --> 00:03:47,827
+Until the check is done, don't read out any details on file.
+
+66
+00:03:48,177 --> 00:03:51,001
+Ask the person to provide the information your
+
+67
+00:03:51,001 --> 00:03:53,518
+company's verification process calls for.
+
+68
+00:03:53,868 --> 00:03:57,537
+If you read the details out, you hand the answers to an impostor.
+
+69
+00:03:57,887 --> 00:04:00,601
+When you call back, use the number already on
+
+70
+00:04:00,601 --> 00:04:03,134
+file, not the number the person gives you.
+
+71
+00:04:03,484 --> 00:04:08,500
+If the phone is lost, or the number or email may be compromised, don't rely on it.
+
+72
+00:04:08,850 --> 00:04:11,868
+Use your company's approved recovery process instead.
+
+73
+00:04:12,218 --> 00:04:16,942
+For sensitive changes, follow your company's process for notifying the customer
+
+74
+00:04:16,942 --> 00:04:21,367
+through trusted channels, including the original contact when appropriate.
+
+75
+00:04:21,717 --> 00:04:25,154
+That way, the customer can spot a change they didn't request.
+
+76
+00:04:25,504 --> 00:04:28,940
+Record failed checks in your company's approved system, too.
+
+77
+00:04:30,167 --> 00:04:34,857
+Late in the morning, someone claiming to be a customer starts an angry support chat.
+
+78
+00:04:35,207 --> 00:04:37,399
+The person says the order never came,
+
+79
+00:04:37,399 --> 00:04:41,486
+demands a refund right now, and wants it sent to a different account,
+
+80
+00:04:41,486 --> 00:04:42,730
+in a relative's name.
+
+81
+00:04:43,080 --> 00:04:46,703
+They even say they'll post Maria's name online if she doesn't do it.
+
+82
+00:04:47,053 --> 00:04:51,697
+Scammers use anger, threats, and supposed emergencies to rush you into a decision.
+
+83
+00:04:52,047 --> 00:04:55,205
+You don't have to skip steps because someone is pushing hard.
+
+84
+00:04:56,433 --> 00:04:58,384
+Real customers get upset, too.
+
+85
+00:04:58,734 --> 00:05:01,799
+Follow the same verification process for everyone.
+
+86
+00:05:02,149 --> 00:05:05,823
+If someone asks to change where a refund or a delivery goes,
+
+87
+00:05:05,823 --> 00:05:10,845
+check the destination against the details on file and follow your company's refund
+
+88
+00:05:10,845 --> 00:05:11,948
+or delivery rules.
+
+89
+00:05:12,298 --> 00:05:14,852
+If you're unsure, don't handle it alone.
+
+90
+00:05:15,202 --> 00:05:18,081
+Put the request on hold, and ask your supervisor.
+
+91
+00:05:18,431 --> 00:05:22,889
+If you run a small shop and handle the desk alone, don't decide on the spot.
+
+92
+00:05:23,239 --> 00:05:25,097
+Say you'll check and get back to them.
+
+93
+00:05:25,447 --> 00:05:29,255
+If a threat puts anyone in immediate danger, call nine one one first.
+
+94
+00:05:29,605 --> 00:05:32,459
+Once it's safe, preserve the evidence and report the
+
+95
+00:05:32,459 --> 00:05:35,039
+threat through your company's approved process.
+
+96
+00:05:36,267 --> 00:05:39,647
+In the afternoon, a call comes from someone who says
+
+97
+00:05:39,647 --> 00:05:42,443
+he's with the company's outside I T vendor.
+
+98
+00:05:42,793 --> 00:05:44,957
+He says he's looking into an outage,
+
+99
+00:05:44,957 --> 00:05:48,923
+and asks Maria for the username and password of the admin console.
+
+100
+00:05:49,273 --> 00:05:52,130
+When she points out that he isn't their usual contact,
+
+101
+00:05:52,130 --> 00:05:54,246
+he says he was moved onto their account,
+
+102
+00:05:54,246 --> 00:05:57,261
+and that customer data will be lost if she doesn't hurry.
+
+103
+00:05:57,611 --> 00:06:01,698
+The FBI and the Cybersecurity and Infrastructure Security Agency
+
+104
+00:06:01,698 --> 00:06:05,657
+have warned about attackers who call employees while posing as
+
+105
+00:06:05,657 --> 00:06:08,849
+I T or help desk staff to get passwords and codes.
+
+106
+00:06:10,067 --> 00:06:12,443
+Follow the same rules when someone claims to
+
+107
+00:06:12,443 --> 00:06:14,711
+be a business partner or an administrator.
+
+108
+00:06:15,061 --> 00:06:18,583
+Never give anyone a password or a one-time sign-in
+
+109
+00:06:18,583 --> 00:06:21,330
+code, whether by phone, chat, or email.
+
+110
+00:06:21,680 --> 00:06:23,562
+Hang up, and call back yourself,
+
+111
+00:06:23,562 --> 00:06:26,974
+using a number from the contract or the company directory.
+
+112
+00:06:27,324 --> 00:06:30,146
+If a partner says their bank account has changed,
+
+113
+00:06:30,146 --> 00:06:34,063
+check that too, through a separate channel you agreed on in advance,
+
+114
+00:06:34,063 --> 00:06:36,194
+not the one the message came through.
+
+115
+00:06:36,544 --> 00:06:41,281
+If you're unsure, escalate it to your supervisor or your I T security team.
+
+116
+00:06:41,631 --> 00:06:44,650
+Asking someone to wait while you check isn't rude.
+
+117
+00:06:45,867 --> 00:06:49,953
+That evening, Maria gets a follow-up email from someone she helped yesterday.
+
+118
+00:06:50,303 --> 00:06:53,694
+It says the follow-up questions are in an attached file.
+
+119
+00:06:54,044 --> 00:06:56,776
+Some attackers first send a harmless question to
+
+120
+00:06:56,776 --> 00:06:59,338
+get a conversation going with a support desk.
+
+121
+00:06:59,688 --> 00:07:03,057
+Then they send a file that carries malicious software,
+
+122
+00:07:03,057 --> 00:07:05,678
+calling it a document with more questions.
+
+123
+00:07:06,028 --> 00:07:08,999
+Attackers know that answering customers is your job,
+
+124
+00:07:08,999 --> 00:07:11,741
+and that you may feel you have to open the file.
+
+125
+00:07:12,967 --> 00:07:14,871
+Not every attachment is harmful.
+
+126
+00:07:15,221 --> 00:07:18,425
+But talking with someone once doesn't make their files safe.
+
+127
+00:07:18,775 --> 00:07:22,630
+Don't open unexpected attachments or follow unexpected links.
+
+128
+00:07:22,980 --> 00:07:26,788
+Report them to your security team through your company's approved process.
+
+129
+00:07:27,138 --> 00:07:29,615
+For routine inquiries, you can ask customers to
+
+130
+00:07:29,615 --> 00:07:31,828
+put their questions in the message itself.
+
+131
+00:07:32,178 --> 00:07:35,986
+If you already opened it, stop what you're doing as soon as you notice.
+
+132
+00:07:36,336 --> 00:07:38,333
+Don't delete anything yourself.
+
+133
+00:07:38,683 --> 00:07:42,816
+Report it to your security team right away, and follow their instructions.
+
+134
+00:07:43,166 --> 00:07:45,395
+Reporting quickly can help limit the damage.
+
+135
+00:07:46,600 --> 00:07:50,594
+The last call of the day is from someone who says she's a customer's mother.
+
+136
+00:07:50,944 --> 00:07:55,495
+She can't reach her daughter, and asks for the address and phone number on file.
+
+137
+00:07:55,845 --> 00:07:57,610
+It's natural to want to help.
+
+138
+00:07:57,960 --> 00:08:01,721
+But details on file can't be given to anyone other than the customer.
+
+139
+00:08:02,071 --> 00:08:06,065
+Your company may allow exceptions, such as an authorized representative.
+
+140
+00:08:06,415 --> 00:08:08,551
+Complete the required checks first.
+
+141
+00:08:08,901 --> 00:08:13,313
+Even if the caller really is family, the customer may not want them to know.
+
+142
+00:08:14,533 --> 00:08:17,320
+Unless one of your company's exceptions applies,
+
+143
+00:08:17,320 --> 00:08:19,700
+the basic rule is to tell others nothing,
+
+144
+00:08:19,700 --> 00:08:21,964
+not even whether someone is a customer.
+
+145
+00:08:22,314 --> 00:08:26,519
+If company policy allows, you can take a message without confirming
+
+146
+00:08:26,519 --> 00:08:30,348
+whether the person has an account or promising to pass it on.
+
+147
+00:08:30,698 --> 00:08:34,088
+Be careful about what you ask customers to share, too.
+
+148
+00:08:34,438 --> 00:08:37,803
+Never ask customers to tell you their password or
+
+149
+00:08:37,803 --> 00:08:40,893
+a one-time sign-in code, even to verify them.
+
+150
+00:08:41,243 --> 00:08:43,379
+Remind them to keep those secrets private.
+
+151
+00:08:44,600 --> 00:08:47,711
+If anyone is in immediate danger, call nine one one first.
+
+152
+00:08:48,061 --> 00:08:50,569
+Preserve the original messages and records.
+
+153
+00:08:50,919 --> 00:08:53,182
+In your company's approved system,
+
+154
+00:08:53,182 --> 00:08:55,113
+log the time, the name given,
+
+155
+00:08:55,113 --> 00:08:56,910
+the number and the request.
+
+156
+00:08:57,260 --> 00:09:02,043
+Report it through the approved channel so authorized staff can spot repeat attempts.
+
+157
+00:09:02,393 --> 00:09:05,482
+If you already shared a password or sign-in code,
+
+158
+00:09:05,482 --> 00:09:09,580
+approved an unexpected sign-in, or made a change for an impostor,
+
+159
+00:09:09,580 --> 00:09:12,796
+tell your supervisor and security team immediately.
+
+160
+00:09:13,146 --> 00:09:15,746
+Follow their instructions to secure the account.
+
+161
+00:09:16,096 --> 00:09:17,165
+Mistakes happen.
+
+162
+00:09:17,515 --> 00:09:21,230
+Reporting quickly can help limit the damage and protect the customer.
+
+163
+00:09:21,580 --> 00:09:23,623
+Remember this for your own phone, too.
+
+164
+00:09:23,973 --> 00:09:25,847
+If it suddenly shows no service,
+
+165
+00:09:25,847 --> 00:09:27,779
+it could be an outage or a fault,
+
+166
+00:09:27,779 --> 00:09:30,707
+but it could also mean your number was taken over.
+
+167
+00:09:31,057 --> 00:09:34,429
+If you suspect a SIM swap, contact your carrier immediately
+
+168
+00:09:34,429 --> 00:09:37,744
+through its official website or a number you know is real.
+
+169
+00:09:38,094 --> 00:09:39,720
+Use another phone if needed.
+
+170
+00:09:40,070 --> 00:09:43,042
+If money was sent or taken, call your bank immediately.
+
+171
+00:09:43,392 --> 00:09:47,571
+If other accounts may be affected, contact those providers right away, too.
+
+172
+00:09:47,921 --> 00:09:51,312
+Check your financial accounts for transactions you don't recognize.
+
+173
+00:09:51,662 --> 00:09:54,169
+Once you've regained control of your number,
+
+174
+00:09:54,169 --> 00:09:57,931
+use a trusted device to change the passwords on affected accounts.
+
+175
+00:09:58,281 --> 00:10:03,761
+Report the scam to the F T C at Report Fraud dot F T C dot gov.
+
+176
+00:10:04,111 --> 00:10:08,012
+If someone is using your identity, go to Identity Theft dot gov.
+
+177
+00:10:09,233 --> 00:10:10,348
+Let's review.
+
+178
+00:10:10,698 --> 00:10:13,624
+Even one warning sign is enough to stop and verify.
+
+179
+00:10:13,974 --> 00:10:15,718
+Don't treat what someone knows,
+
+180
+00:10:15,718 --> 00:10:17,350
+or the number they call from,
+
+181
+00:10:17,350 --> 00:10:18,757
+as proof of who they are.
+
+182
+00:10:19,107 --> 00:10:21,893
+When you're rushed, keep the same steps.
+
+183
+00:10:22,243 --> 00:10:26,191
+Use a trusted contact already on file or in the contract.
+
+184
+00:10:26,541 --> 00:10:30,720
+If that channel may be compromised, use the approved recovery process.
+
+185
+00:10:31,070 --> 00:10:33,446
+Record what happened in the approved system,
+
+186
+00:10:33,446 --> 00:10:35,714
+and report anything suspicious right away.
+
+187
+00:10:36,064 --> 00:10:37,690
+Now, go on to the quiz.
