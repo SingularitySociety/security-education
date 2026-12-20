@@ -408,7 +408,7 @@ export const youthAssumptionsCourse: Course = {
         { id: "a", label: "決めた理由を、整理して説明する" },
         { id: "b", label: "周りの人にも、意見を聞いてみる" },
         { id: "c", label: "次から気をつけると、約束をする" },
-        { id: "d", label: "言われたことを、まず受け止める" },
+        { id: "d", label: "言われたことを、いったん受け止める" },
       ],
       correctChoiceId: "d",
       explanation: "言い訳より先に、まず受け止めます。教えてくれてありがとう、と言えると、周りも話しやすくなります。",
