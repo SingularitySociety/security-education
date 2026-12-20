@@ -1,12 +1,12 @@
 import { AbsoluteFill, Html5Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { CSSProperties } from "react";
 import { callStatus, senderOf, type Drama, type DramaActor, type DramaManifest } from "../drama.ts";
+import { CAPTION_FONT_PX, CAPTION_PADDING_X_PX, DRAMA_COLUMN_FLEX, PAGE_PADDING_X_PX } from "../dramaColumn.ts";
 import { dramaSoundCues, SFX_VOLUME, sfxFileName } from "../sfx.ts";
 import { cardStyle, theme, tint } from "../theme.ts";
 import { useLabels, useLanguage } from "../videoLanguage.tsx";
 
 const STOP_FADE_FRAMES = 6;
-const CAPTION_FONT_PX = 46;
 
 type DramaSceneProps = { drama: Drama; manifest: DramaManifest; fps: number };
 
@@ -54,6 +54,7 @@ const actorColor = (actor: DramaActor): string => (actor.side === "left" ? theme
 
 const actorColumnStyle = ({ speaking, stopped }: ActorPanelProps): CSSProperties => ({
   flex: 1,
+  ...DRAMA_COLUMN_FLEX.actorColumn,
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
@@ -63,7 +64,7 @@ const actorColumnStyle = ({ speaking, stopped }: ActorPanelProps): CSSProperties
 });
 
 const actorFrameStyle = ({ actor, speaking, stopped }: ActorPanelProps): CSSProperties => ({
-  height: 640,
+  ...DRAMA_COLUMN_FLEX.actorFrame,
   width: "100%",
   display: "flex",
   justifyContent: "center",
@@ -86,8 +87,9 @@ const ActorPanel = (props: ActorPanelProps) => (
 );
 
 const captionStyle: CSSProperties = {
+  ...DRAMA_COLUMN_FLEX.caption,
   minHeight: 130,
-  padding: "18px 36px",
+  padding: `18px ${CAPTION_PADDING_X_PX}px`,
   ...cardStyle,
   borderRadius: 24,
   fontSize: CAPTION_FONT_PX,
@@ -188,7 +190,7 @@ const ActorPanels = ({
   speaker,
   stopped,
 }: DramaSceneProps & { speaker?: string; stopped: boolean }) => (
-  <div style={{ flex: 1, display: "flex", gap: 56 }}>
+  <div style={{ ...DRAMA_COLUMN_FLEX.panels, display: "flex", gap: 56 }}>
     {[...drama.actors].sort(leftFirst).map((actor) => (
       <ActorPanel
         key={actor.id}
@@ -208,7 +210,7 @@ export const DramaSceneView = ({ drama, manifest, fps }: DramaSceneProps) => {
   const arriving = seconds < (manifest.lines[0]?.startSeconds ?? 0);
   const caption = currentCaption(drama, manifest, seconds);
   return (
-    <AbsoluteFill style={{ padding: "48px 96px", gap: 28, display: "flex", flexDirection: "column" }}>
+    <AbsoluteFill style={{ padding: `48px ${PAGE_PADDING_X_PX}px`, gap: 28, display: "flex", flexDirection: "column" }}>
       <CallBanner drama={drama} arriving={arriving} />
       <ActorPanels drama={drama} manifest={manifest} fps={fps} speaker={speaker} stopped={stopped} />
       <Caption {...caption} />
