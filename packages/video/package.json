@@ -15,7 +15,8 @@
     "drama": "node --env-file-if-exists=.env scripts/generate-drama.ts",
     "sfx": "node scripts/generate-sfx.ts",
     "render:preview": "node scripts/render-preview.ts",
-    "release-videos": "node --env-file-if-exists=.env scripts/publish-videos.ts"
+    "release-videos": "node --env-file-if-exists=.env scripts/publish-videos.ts",
+    "drama:layout": "node scripts/check-drama-layout.ts"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.541",

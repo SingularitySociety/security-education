@@ -17,6 +17,7 @@
     "video:sfx": "yarn workspace @security-education/video sfx",
     "video:drama": "yarn workspace @security-education/video drama",
     "video:preview": "yarn workspace @security-education/video render:preview",
+    "video:drama-layout": "yarn workspace @security-education/video drama:layout",
     "video:build": "yarn video:voice && yarn video:sfx && yarn video:render && yarn video:subtitles",
     "video:publish": "yarn workspace @security-education/video release-videos"
   },

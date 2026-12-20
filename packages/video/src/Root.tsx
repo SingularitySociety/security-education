@@ -5,13 +5,13 @@ import { CourseVideo, type CourseVideoProps } from "./CourseVideo.tsx";
 import { dramaFrames, dramaManifestFileName, isDramaManifest } from "./drama.ts";
 import { findDrama } from "./dramas/index.ts";
 import { remakeCommand } from "./remakeHints.ts";
+import { DramaLayoutCheck, type DramaLayoutCheckProps } from "./scenes/DramaLayoutCheck.tsx";
 import { OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, OgImage } from "./OgImage.tsx";
 import { dialogueTimingProblems } from "./kidsStage.ts";
 import { isSentenceTimings, sentenceTimingsFileName } from "./subtitles.ts";
 import { durationsFileName, isVoiceDurations, sceneFramesFor, VIDEO_FPS } from "./voice.ts";
-
-const WIDTH_PX = 1920;
-const HEIGHT_PX = 1080;
+import { DRAMA_LAYOUT_CHECK_ID } from "./dramaLayoutCheck.ts";
+import { VIDEO_HEIGHT_PX, VIDEO_WIDTH_PX } from "./videoSize.ts";
 const PLACEHOLDER_FRAMES = 1;
 
 const STATIC_FETCH_TIMEOUT_MS = 30_000;
@@ -86,7 +86,12 @@ const calculateMetadata: CalculateMetadataFunction<CourseVideoProps> = async ({ 
   };
 };
 
-const videoSize = { fps: VIDEO_FPS, width: WIDTH_PX, height: HEIGHT_PX, durationInFrames: PLACEHOLDER_FRAMES };
+const videoSize = {
+  fps: VIDEO_FPS,
+  width: VIDEO_WIDTH_PX,
+  height: VIDEO_HEIGHT_PX,
+  durationInFrames: PLACEHOLDER_FRAMES,
+};
 
 const CourseComposition = ({ courseId }: { courseId: string }) => (
   <Composition
@@ -98,11 +103,22 @@ const CourseComposition = ({ courseId }: { courseId: string }) => (
   />
 );
 
+const layoutCheckMetadata: CalculateMetadataFunction<DramaLayoutCheckProps> = ({ props }) => ({
+  durationInFrames: Math.max(PLACEHOLDER_FRAMES, props.cases.length),
+});
+
 export const Root = () => (
   <>
     {videoCourses.map((course) => (
       <CourseComposition key={course.id} courseId={course.id} />
     ))}
+    <Composition
+      id={DRAMA_LAYOUT_CHECK_ID}
+      component={DramaLayoutCheck}
+      defaultProps={{ cases: [] }}
+      calculateMetadata={layoutCheckMetadata}
+      {...videoSize}
+    />
     <Composition
       id="og-image"
       component={OgImage}
