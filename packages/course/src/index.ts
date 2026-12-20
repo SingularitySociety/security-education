@@ -64,6 +64,9 @@ import { youthHiddenCrimesCourse } from "./courses/youthHiddenCrimes.ts";
 import { youthAssumptionsCourse } from "./courses/youthAssumptions.ts";
 import { youthGenderRolesCourse } from "./courses/youthGenderRoles.ts";
 import { youthAppearanceCourse } from "./courses/youthAppearance.ts";
+import { youthSogiCourse } from "./courses/youthSogi.ts";
+import { youthOutingCourse } from "./courses/youthOuting.ts";
+import { youthBystanderCourse } from "./courses/youthBystander.ts";
 import { over40UnconsciousBiasCourse } from "./courses/over40UnconsciousBias.ts";
 import { over40GenderRolesCourse } from "./courses/over40GenderRoles.ts";
 import { over40SexualHarassmentCourse } from "./courses/over40SexualHarassment.ts";
@@ -329,7 +332,7 @@ export const courses: readonly Course[] = [
 ];
 
 // Written but not yet published: listed as under construction until their videos are rendered.
-export const draftCourses: readonly Course[] = [];
+export const draftCourses: readonly Course[] = [youthSogiCourse, youthOutingCourse, youthBystanderCourse];
 
 export const findCourse = (courseId: string): Course | undefined => courses.find((course) => course.id === courseId);
 
