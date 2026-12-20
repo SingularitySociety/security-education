@@ -122,6 +122,7 @@ yarn video:build   # 動画を作り直すときだけ：ナレーション生�
   - `yarn video:sfx` — `packages/video/sfx/*.json`（JingleScript の楽譜）から効果音を作る（`yarn video:build` でも作る）
   - `yarn video:drama [courseId...] --kotodama` — ドラマの声（Kotodama、SpiralAI。`KOTODAMA_API_KEY` を環境変数か `packages/video/.env` に置く。`.env` は git に入れない）とアバター動画（AvatarScript）を作る。口の動きは AvatarScript が音声から合わせる。`--kotodama` を付けなければ ElevenLabs（`ELEVENLABS_API_KEY`）、`--mock` は音声サービスを使わずに流れだけ確かめる
   - `yarn video:preview <courseId...> [--first <秒>]` — 確認用に `packages/video/out/` へ描き出す（公開用の動画と長さの記録には触れない）。`--first` は冒頭だけ
+  - `yarn video:drama-layout [courseId...] [--worst <件数>]` — 再現ドラマの字幕を 1 コマずつブラウザで描いて測り、文字が枠からはみ出さないか・人物の枠が残るかを確かめる（`yarn test` には入らない）。`--worst` は見積もりで余裕の少ない順に絞る
   - 字幕はドラマの台詞（話す人の名前つき）とナレーションを先頭に入れ、講座の字幕をドラマの長さだけ後ろにずらす
 - `yarn workspace @security-education/video og [pageKey...]` — SNS で共有したときの画像（1200x630）を `packages/web/public/og/` に描き出す。キーはコースの id、`home`、`checklist`、`category-<id>`、`for-<id>`。ヒラギノで描くので macOS で作り、画像はコミットする（`yarn test` が画像の欠けを見つける）
 - `yarn workspace @security-education/video studio` — Remotion Studio でプレビュー

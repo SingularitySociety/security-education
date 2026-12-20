@@ -14,7 +14,8 @@ const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(
 const nextPaint = (): Promise<void> =>
   new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 
-const afterLayout = async (): Promise<void> => {
+/** Resolves once fonts have loaded (or the wait limit passed) and the page has painted. */
+export const afterLayout = async (): Promise<void> => {
   await settledWithin(document.fonts.ready, FONT_WAIT_LIMIT_MS, wait);
   await nextPaint();
 };
