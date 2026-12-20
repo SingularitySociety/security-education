@@ -233,7 +233,7 @@ export const youthGenderRolesCourse: Course = {
       id: "q2",
       prompt: "悪気がなくても決めつけが起きる理由として、レッスンで説明したものはどれですか？",
       choices: [
-        { id: "a", label: "集団のイメージから、一人の得意を予想する" },
+        { id: "a", label: "集団の印象で、個人の得意を予想する" },
         { id: "b", label: "前に担当した人の経験を、参考にする" },
         { id: "c", label: "係ごとに必要な人数を、先に決める" },
         { id: "d", label: "本人が希望した役割を、候補に入れる" },
@@ -273,7 +273,7 @@ export const youthGenderRolesCourse: Course = {
       prompt: "学校の係を、性別だけを理由に決められたときについて、レッスンで説明したことはどれですか？",
       choices: [
         { id: "a", label: "次の行事で、希望を伝え直してよい" },
-        { id: "b", label: "性別で決めた役割は、断ってもよい" },
+        { id: "b", label: "割り当てられた係を、断ってもよい" },
         { id: "c", label: "学年の代表を通して、変更を頼んでよい" },
         { id: "d", label: "希望者同士で、担当を交換してもよい" },
       ],
@@ -410,9 +410,9 @@ export const youthGenderRolesCourse: Course = {
       prompt:
         "バイト先で性別による仕事の担当分けに困ったとき、レッスンで紹介した、都道府県労働局の相談先の部はどれですか？",
       choices: [
-        { id: "a", label: "職業安定部の、職業対策課" },
+        { id: "a", label: "職業安定部" },
         { id: "b", label: "雇用環境・均等部" },
-        { id: "c", label: "労働基準部の、監督課" },
+        { id: "c", label: "労働基準部" },
         { id: "d", label: "総務部" },
       ],
       correctChoiceId: "b",
