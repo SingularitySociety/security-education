@@ -38,12 +38,12 @@ export const youthBystanderDrama: Drama = {
     { speaker: "kojima", text: "……そうですね。", emotion: "sad" },
     {
       speaker: "utsumi",
-      text: "なんなら、私から顧問の先生に話しとこうか？ 小島の名前は出さないから。",
+      text: "明日の練習の前に、私から顧問に話しとくよ。小島の名前は出さないから。",
       emotion: "happy",
     },
-    { speaker: "kojima", text: "え、それは、ちょっと待ってもらえますか。", emotion: "surprised" },
-    { speaker: "utsumi", text: "大丈夫、大丈夫。こういうのは早いほうがいいから。", emotion: "happy" },
-    { speaker: "kojima", text: "……すみません、少し考えさせてください。", emotion: "sad" },
+    { speaker: "kojima", text: "でも、遅刻した一年って、僕だけです。少し待ってもらえますか。", emotion: "surprised" },
+    { speaker: "utsumi", text: "大丈夫だって。次の練習までに、何とかしたいし。", emotion: "happy" },
+    { speaker: "kojima", text: "……すみません、どうするか、少し考えさせてください。", emotion: "sad" },
   ],
   narration: [
     { text: "ちょっと待ってください。", reading: "ja /tɕotto<t:ちょっと> matte<t:待って> kɯdasai<t:ください。> ↘/" },
@@ -51,6 +51,11 @@ export const youthBystanderDrama: Drama = {
       text: "悪気はない、気にしないで、という言葉は、言われた人のつらさを、小さく扱ってしまうことがあります。",
       reading:
         "ja /waɾɯɡi<t:悪気> wa<t:は> nai<t:ない> ‖<t:、> ki<t:気> ɲi<t:に> ɕinaide<t:しないで> ‖<t:、> to<t:と> iɯ<t:いう> kotoba<t:言葉> wa<t:は> ‖<t:、> iwaɾeta<t:言われた> çito<t:人> no<t:の> tsɯɾasa<t:つらさ> o<t:を> ‖<t:、> tɕiːsakɯ<t:小さく> atsɯkatte<t:扱って> ɕimaɯ<t:しまう> koto<t:こと> ɡa<t:が> aɾimasɯ<t:あります。> ↘/",
+    },
+    {
+      text: "名前を出さなくても、遅刻した一年生が一人なら、だれのことか分かってしまいます。",
+      reading:
+        "ja /namae<t:名前> o<t:を> dasanakɯte<t:出さなくて> mo<t:も> ‖<t:、> tɕikokɯ<t:遅刻> ɕita<t:した> itɕineɴseː<t:一年生> ɡa<t:が> çitoɾi<t:一人> naɾa<t:なら> ‖<t:、> daɾe<t:だれ> no<t:の> koto<t:こと> ka<t:か> wakatte<t:分かって> ɕimaimasɯ<t:しまいます。> ↘/",
     },
     {
       text: "本人が少し待ってほしいと言っているのに、本人に代わって話を進めると、追いつめてしまうことがあります。",

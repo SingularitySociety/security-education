@@ -33,7 +33,7 @@ export const youthSogiDrama: Drama = {
   ],
   lines: [
     { speaker: "kashiwagi", text: "さっきの昼休み、見た？ 瀬川、またハンドクリーム塗ってた。", emotion: "happy" },
-    { speaker: "kashiwagi", text: "しゃべり方もオネエっぽいし、あいつ絶対ホモでしょ。", emotion: "happy" },
+    { speaker: "kashiwagi", text: "しゃべり方もオネエっぽいし、あいつ、きっとそうだよね。", emotion: "neutral" },
     { speaker: "nonomura", text: "え、それ、瀬川さんに直接言ったの？", emotion: "surprised" },
     { speaker: "kashiwagi", text: "言ったよ。本人も笑ってたし、ただのノリだって。", emotion: "relaxed" },
     { speaker: "kashiwagi", text: "クラスのグループにも、流しとこうと思って。", emotion: "happy" },
