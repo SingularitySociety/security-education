@@ -126,7 +126,7 @@ export const youthOutingCourse: Course = {
     {
       id: "rumor",
       kind: "points",
-      heading: "サークルのグループに、うわさが届いたら",
+      heading: "うわさが届いたら、避けたい行動",
       points: [
         "「あの人、たぶんそうだよ」と、推測を話す",
         "聞いたうわさを、別の人に回す",
@@ -303,8 +303,7 @@ export const youthOutingCourse: Course = {
     },
     {
       id: "q4",
-      prompt:
-        "友だちから性のあり方を打ち明けられ、ほかの人に伝える許可はありません。アウティングにあたるのはどれですか？",
+      prompt: "友だちから性のあり方を打ち明けられ、共有の許可はありません。アウティングにあたるのはどれですか？",
       choices: [
         { id: "a", label: "本人が、自分のことを仲のよい友だちに話す" },
         { id: "b", label: "やりとりの画面を保存して、ほかの人に送る" },

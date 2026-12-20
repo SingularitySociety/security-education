@@ -290,9 +290,9 @@ export const youthBystanderCourse: Course = {
       prompt: "笑いのスタンプを押した人は、周りからどう見えると説明しましたか？",
       choices: [
         { id: "a", label: "話を終わらせたいように見える" },
-        { id: "b", label: "笑いに加わったように見える" },
+        { id: "b", label: "からかいに加わったように見える" },
         { id: "c", label: "返事に困っているように見える" },
-        { id: "d", label: "話題を変えたいように見える" },
+        { id: "d", label: "別の話題に変えたいように見える" },
       ],
       correctChoiceId: "b",
       explanation: "グループチャットでは、スタンプ一つでも、笑いに加わったように見えます。",
@@ -399,7 +399,7 @@ export const youthBystanderCourse: Course = {
     },
     {
       id: "q13",
-      prompt: "緊急でないとき、だれが言われたか分かる形で先生に話す前に、原則として何をしますか？",
+      prompt: "緊急でないとき、被害を受けた人が分かる形で先生に話す前に、原則として何をしますか？",
       choices: [
         { id: "a", label: "部の先輩たちの、了解を得る" },
         { id: "b", label: "部員のみんなの、了解を得る" },
